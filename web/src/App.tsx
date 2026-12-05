@@ -28,6 +28,7 @@ import { SourcesBrowser } from "./components/SourcesBrowser";
 import { AppEditor } from "./components/AppEditor";
 import { JsonPreview } from "./components/JsonPreview";
 import { AddAppModal } from "./components/AddAppModal";
+import { Footer } from "./components/Footer";
 import { AppIcon } from "./components/Icons";
 
 type TabId = "apps" | "sources" | "global" | "preview";
@@ -370,7 +371,7 @@ function App() {
   const enabledAppsCount = config.apps.filter((a) => a.enabled).length;
 
   return (
-    <div className="min-h-screen bg-(--bg-page) text-(--text-primary)">
+    <div className="flex min-h-screen flex-col bg-(--bg-page) text-(--text-primary)">
       <header className="sticky top-0 z-20 border-b border-(--border-subtle) bg-(--bg-glass) backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
           <div className="flex items-center gap-3">
@@ -529,7 +530,7 @@ function App() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
+      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6">
         <div className="mb-5 flex flex-wrap items-center gap-2 text-xs text-(--text-tertiary)">
           <span className="rounded-full border border-(--border-subtle) bg-(--bg-card) px-2.5 py-0.5 text-(--text-secondary)">
             {catalog ? `Catalog: ${catalog.sources.length} source(s)` : "Catalog: not loaded"}
@@ -670,6 +671,8 @@ function App() {
           />
         )}
       </main>
+
+      <Footer theme={theme} />
 
       {showAddAppModal && (
         <AddAppModal
