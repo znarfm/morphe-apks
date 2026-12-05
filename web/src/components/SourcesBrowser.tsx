@@ -30,13 +30,20 @@ interface SourcesBrowserProps {
 
 type BrowseView = "bundles" | "apps";
 
-function toClickableUrl(raw: string): string {
+function toClickableUrl(raw: string): string | null {
   const trimmed = raw.trim();
-  if (/^https?:\/\//i.test(trimmed)) return trimmed;
-  if (/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(trimmed)) {
-    return `https://github.com/${trimmed}`;
+  const candidate = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(trimmed)
+    ? `https://github.com/${trimmed}`
+    : trimmed;
+  try {
+    const parsed = new URL(candidate);
+    if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+      return parsed.href;
+    }
+  } catch {
+    // Invalid URL
   }
-  return trimmed;
+  return null;
 }
 
 export function SourcesBrowser({
@@ -130,12 +137,12 @@ export function SourcesBrowser({
               <div className="relative">
                 <Search className="pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-(--text-tertiary)" />
                 <input
-                  type="text"
+                  type="search"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search apps or bundles..."
                   aria-label="Search apps or bundles"
-                  className="w-52 rounded-full border border-(--border-subtle) bg-(--bg-elevated) py-1.5 pr-3 pl-8 text-xs text-(--text-primary) placeholder:text-(--text-tertiary) focus:border-(--brand-teal) focus:outline-none sm:w-64"
+                  className="w-52 rounded-full border border-(--border-subtle) bg-(--bg-elevated) py-1.5 pr-3 pl-8 text-xs text-(--text-primary) placeholder:text-(--text-tertiary) focus:border-(--brand-teal) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal) sm:w-64"
                 />
               </div>
 
@@ -146,6 +153,7 @@ export function SourcesBrowser({
               >
                 <button
                   type="button"
+                  aria-pressed={view === "apps"}
                   onClick={() => setView("apps")}
                   className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition ${
                     view === "apps"
@@ -158,6 +166,7 @@ export function SourcesBrowser({
                 </button>
                 <button
                   type="button"
+                  aria-pressed={view === "bundles"}
                   onClick={() => setView("bundles")}
                   className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition ${
                     view === "bundles"
@@ -188,20 +197,8 @@ export function SourcesBrowser({
                       key={sourceKey}
                       className="overflow-hidden rounded-xl border border-(--border-subtle) bg-(--bg-page) transition hover:border-(--border-hover)"
                     >
-                      <div
-                        role="button"
-                        tabIndex={0}
-                        onClick={() => toggleSource(sourceKey, defaultExpanded)}
-                        onKeyDown={(e) => {
-                          if (e.key === "Enter" || e.key === " ") {
-                            e.preventDefault();
-                            toggleSource(sourceKey, defaultExpanded);
-                          }
-                        }}
-                        aria-expanded={isExpanded}
-                        className="flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3.5 text-left transition hover:bg-(--bg-hover)"
-                      >
-                        <div className="flex min-w-0 items-center gap-3">
+                      <div className="flex w-full items-center justify-between gap-3 px-4 py-3.5">
+                        <div className="flex min-w-0 flex-1 items-center gap-3">
                           <BundleIcon
                             sourceUrl={source.url}
                             name={source.name}
@@ -225,7 +222,7 @@ export function SourcesBrowser({
                                 {source.version || "latest"}
                               </span>
                               {source.prerelease && (
-                                <span className="rounded-full bg-amber-500/15 px-2.5 py-0.5 text-xs font-medium text-amber-300">
+                                <span className="rounded-full bg-amber-500/15 px-2.5 py-0.5 text-xs font-medium text-(--text-warning)">
                                   prerelease
                                 </span>
                               )}
@@ -238,16 +235,19 @@ export function SourcesBrowser({
                             )}
 
                             <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-(--text-tertiary)">
-                              <a
-                                href={href}
-                                target="_blank"
-                                rel="noreferrer"
-                                onClick={(e) => e.stopPropagation()}
-                                className="inline-flex items-center gap-1 text-(--brand-teal) hover:underline"
-                              >
+                              {href ? (
+                                <a
+                                  href={href}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="inline-flex items-center gap-1 text-(--brand-teal) hover:underline"
+                                >
+                                  <span className="truncate">{source.url}</span>
+                                  <ExternalLink className="size-3 shrink-0" />
+                                </a>
+                              ) : (
                                 <span className="truncate">{source.url}</span>
-                                <ExternalLink className="size-3 shrink-0" />
-                              </a>
+                              )}
                               <span>•</span>
                               <span>
                                 {source.apps.length} app(s) • {source.patches.length} patch(es)
@@ -256,7 +256,13 @@ export function SourcesBrowser({
                           </div>
                         </div>
 
-                        <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-(--bg-control) px-2.5 py-1 text-xs font-medium text-(--text-secondary)">
+                        <button
+                          type="button"
+                          onClick={() => toggleSource(sourceKey, defaultExpanded)}
+                          aria-expanded={isExpanded}
+                          aria-label={`${isExpanded ? "Hide" : "Show"} apps in ${source.name}`}
+                          className="inline-flex shrink-0 items-center gap-1 rounded-full bg-(--bg-control) px-2.5 py-1 text-xs font-medium text-(--text-secondary) transition hover:bg-(--bg-hover) hover:text-(--text-primary)"
+                        >
                           {isExpanded ? (
                             <>
                               Hide
@@ -268,7 +274,7 @@ export function SourcesBrowser({
                               <ChevronRight className="size-3.5" />
                             </>
                           )}
-                        </span>
+                        </button>
                       </div>
 
                       {isExpanded && source.apps.length > 0 && (
@@ -342,6 +348,7 @@ export function SourcesBrowser({
                         type="button"
                         onClick={() => onAddAppFromCatalog(primary.source, primary.app)}
                         title={`Add ${item.appName} from ${primary.source.name}`}
+                        aria-label={`Add ${item.appName} from ${primary.source.name}`}
                         className="inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-(--border-subtle) bg-(--bg-card) text-(--text-tertiary) transition hover:border-(--brand-teal)/60 hover:text-(--brand-teal)"
                       >
                         <Plus className="size-4" />
@@ -452,7 +459,7 @@ export function SourcesBrowser({
                 aria-label="Fork repository"
                 value={forkRepo}
                 onChange={(e) => setForkRepo(e.target.value)}
-                className="min-w-0 flex-1 rounded-lg border border-(--border-subtle) bg-(--bg-elevated) px-2.5 py-1.5 text-xs text-(--text-primary) focus:border-(--brand-teal) focus:outline-none"
+                className="min-w-0 flex-1 rounded-lg border border-(--border-subtle) bg-(--bg-elevated) px-2.5 py-1.5 text-xs text-(--text-primary) focus:border-(--brand-teal) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal)"
               />
               <a
                 href={dispatchUrl}
@@ -479,14 +486,14 @@ export function SourcesBrowser({
 
           <form onSubmit={handleApplyOptions} className="mt-4 space-y-3">
             <div className="flex flex-wrap items-center gap-3">
-              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-(--border-subtle) bg-(--bg-page) px-3 py-1.5 text-xs font-medium text-(--text-secondary) transition hover:border-(--brand-teal)/60">
+              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-(--border-subtle) bg-(--bg-page) px-3 py-1.5 text-xs font-medium text-(--text-secondary) transition focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-(--brand-teal) hover:border-(--brand-teal)/60">
                 <FileUp className="size-3.5" />
                 Choose options.json file
                 <input
                   type="file"
                   accept=".json,application/json"
                   onChange={handleFileUpload}
-                  className="hidden"
+                  className="sr-only"
                 />
               </label>
 
@@ -494,7 +501,7 @@ export function SourcesBrowser({
                 aria-label="Target app for options.json"
                 value={targetAppId}
                 onChange={(e) => setTargetAppId(e.target.value)}
-                className="rounded-lg border border-(--border-subtle) bg-(--bg-page) px-2.5 py-1.5 text-xs text-(--text-primary) focus:border-(--brand-teal) focus:outline-none"
+                className="rounded-lg border border-(--border-subtle) bg-(--bg-page) px-2.5 py-1.5 text-xs text-(--text-primary) focus:border-(--brand-teal) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal)"
               >
                 {apps.map((app) => (
                   <option key={app.id} value={app.id}>
@@ -509,27 +516,30 @@ export function SourcesBrowser({
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 <input
                   type="text"
+                  aria-label="New app name"
                   value={newAppName}
                   onChange={(e) => setNewAppName(e.target.value)}
                   placeholder="App Name (e.g. YouTube)"
-                  className="rounded-lg border border-(--border-subtle) bg-(--bg-page) px-3 py-1.5 text-xs text-(--text-primary) focus:border-(--brand-teal) focus:outline-none"
+                  className="rounded-lg border border-(--border-subtle) bg-(--bg-page) px-3 py-1.5 text-xs text-(--text-primary) focus:border-(--brand-teal) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal)"
                 />
                 <input
                   type="text"
+                  aria-label="New app package name"
                   value={newPackageName}
                   onChange={(e) => setNewPackageName(e.target.value)}
                   placeholder="Package (e.g. com.google.android.youtube)"
-                  className="rounded-lg border border-(--border-subtle) bg-(--bg-page) px-3 py-1.5 text-xs text-(--text-primary) focus:border-(--brand-teal) focus:outline-none"
+                  className="rounded-lg border border-(--border-subtle) bg-(--bg-page) px-3 py-1.5 text-xs text-(--text-primary) focus:border-(--brand-teal) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal)"
                 />
               </div>
             )}
 
             <textarea
               rows={6}
+              aria-label="options.json content"
               value={optionsText}
               onChange={(e) => setOptionsText(e.target.value)}
               placeholder='Paste options.json content here: [{"meta": {...}, "patches": {...}}]'
-              className="w-full rounded-xl border border-(--border-subtle) bg-(--bg-elevated) p-3 font-mono text-xs text-(--text-secondary) focus:border-(--brand-teal) focus:outline-none"
+              className="w-full rounded-xl border border-(--border-subtle) bg-(--bg-elevated) p-3 font-mono text-xs text-(--text-secondary) focus:border-(--brand-teal) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal)"
             />
 
             <button

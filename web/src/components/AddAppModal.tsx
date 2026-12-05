@@ -112,18 +112,20 @@ export function AddAppModal({
           <div className="relative min-w-0 flex-1">
             <Search className="pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-(--text-tertiary)" />
             <input
-              type="text"
+              type="search"
               autoFocus
+              aria-label="Search apps, package names, or bundles"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search apps, package names, or bundles..."
-              className="w-full rounded-full border border-(--border-subtle) bg-(--bg-elevated) py-1.5 pr-3 pl-8 text-xs text-(--text-primary) placeholder:text-(--text-tertiary) focus:border-(--brand-teal) focus:outline-none"
+              className="w-full rounded-full border border-(--border-subtle) bg-(--bg-elevated) py-1.5 pr-3 pl-8 text-xs text-(--text-primary) placeholder:text-(--text-tertiary) focus:border-(--brand-teal) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal)"
             />
           </div>
 
-          <div className="inline-flex items-center gap-1.5">
+          <div className="inline-flex items-center gap-1.5" role="group" aria-label="Catalog view">
             <button
               type="button"
+              aria-pressed={view === "apps"}
               onClick={() => setView("apps")}
               className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition ${
                 view === "apps"
@@ -136,6 +138,7 @@ export function AddAppModal({
             </button>
             <button
               type="button"
+              aria-pressed={view === "bundles"}
               onClick={() => setView("bundles")}
               className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition ${
                 view === "bundles"
@@ -188,6 +191,7 @@ export function AddAppModal({
                             onClose();
                           }}
                           title={`Add ${item.appName} (${primary.source.name})`}
+                          aria-label={`Add ${item.appName} (${primary.source.name})`}
                           className="inline-flex size-7 shrink-0 items-center justify-center rounded-full border border-(--border-subtle) bg-(--bg-card) text-(--text-tertiary) transition hover:border-(--brand-teal)/60 hover:text-(--brand-teal)"
                         >
                           <Plus className="size-3.5" />

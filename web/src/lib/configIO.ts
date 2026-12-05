@@ -1,4 +1,3 @@
-import JSZip from "jszip";
 import type { AppConfig, Catalog, MorpheConfig, PatchBundle, PatchEntry } from "../types";
 import { findSourceForApp, getCompatiblePatches } from "./catalogHelpers";
 
@@ -292,6 +291,7 @@ export async function exportConfigZip(
   optionsByAppId: Record<string, PatchBundle[]>,
   catalog: Catalog | null,
 ): Promise<Blob> {
+  const { default: JSZip } = await import("jszip");
   const zip = new JSZip();
   zip.file("config.json", exportConfigJson(config));
 
@@ -308,6 +308,7 @@ export async function importConfigZip(data: ArrayBuffer | Blob | Uint8Array): Pr
   config: MorpheConfig;
   optionsByPath: Record<string, PatchBundle[]>;
 }> {
+  const { default: JSZip } = await import("jszip");
   const zip = await JSZip.loadAsync(data);
   const configEntry = zip.file("config.json");
   if (!configEntry) {
