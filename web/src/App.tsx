@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Archive,
+  ChevronDown,
   Download,
   FileJson,
   FolderUp,
@@ -34,6 +35,7 @@ import { GlobalSettingsForm } from "./components/GlobalSettingsForm";
 import { SourcesBrowser } from "./components/SourcesBrowser";
 import { AppEditor } from "./components/AppEditor";
 import { JsonPreview } from "./components/JsonPreview";
+import { AddAppModal } from "./components/AddAppModal";
 import { AppIcon } from "./components/Icons";
 
 function normalizeRepoSlug(raw: string): string {
@@ -63,6 +65,20 @@ export function App() {
   const [customSources] = useState<CustomSource[]>([]);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [showAddAppModal, setShowAddAppModal] = useState(false);
+  const [showFileMenu, setShowFileMenu] = useState(false);
+  const fileMenuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!showFileMenu) return;
+    const handleClickOutside = (e: MouseEvent) => {
+      if (fileMenuRef.current && !fileMenuRef.current.contains(e.target as Node)) {
+        setShowFileMenu(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [showFileMenu]);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -329,86 +345,48 @@ export function App() {
   return (
     <div className="min-h-screen bg-[var(--bg-page)] text-[var(--text-primary)]">
       <header className="sticky top-0 z-20 border-b border-[var(--border-subtle)] bg-[var(--bg-glass)] backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-3 sm:px-6">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
           <div className="flex items-center gap-3">
             <img
               src={theme === "dark" ? "./morphe_wordmark_dark.svg" : "./morphe_wordmark_light.svg"}
               alt="Morphe"
-              className="h-6 w-auto shrink-0"
+              className="h-8 w-auto shrink-0"
             />
             <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-control)] px-2.5 py-0.5 text-[11px] font-semibold tracking-wider text-[var(--text-tertiary)] uppercase">
               APKS
             </span>
           </div>
 
-          <nav
-            aria-label="Configurator sections"
-            className="flex flex-wrap items-center gap-5"
-          >
-            {(
-              [
-                { id: "apps", label: "Apps & Patches" },
-                { id: "sources", label: "Sources & Catalog" },
-                { id: "global", label: "Global Settings" },
-                { id: "preview", label: "JSON Preview" },
-              ] as const
-            ).map(({ id, label }) => {
-              const isActive = activeTab === id;
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  onClick={() => setActiveTab(id)}
-                  className={`text-sm font-medium transition ${
-                    isActive ? "text-[var(--brand-teal)]" : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                  }`}
-                >
-                  {label}
-                </button>
-              );
-            })}
-          </nav>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]">
-              <FolderUp className="h-3.5 w-3.5" />
-              Import catalog.json
-              <input
-                type="file"
-                accept=".json,application/json"
-                onChange={handleImportCatalogFile}
-                className="hidden"
-              />
-            </label>
-
-            <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]">
-              <FileJson className="h-3.5 w-3.5" />
-              Import config / zip
-              <input
-                type="file"
-                accept=".json,.zip,application/json,application/zip"
-                onChange={handleImportConfigOrZip}
-                className="hidden"
-              />
-            </label>
-
-            <button
-              type="button"
-              onClick={handleExportConfigOnly}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]"
+          <div className="flex flex-wrap items-center gap-5">
+            <nav
+              aria-label="Configurator sections"
+              className="flex flex-wrap items-center gap-5"
             >
-              <Download className="h-3.5 w-3.5" />
-              config.json
-            </button>
-
-            <button
-              type="button"
-              onClick={handleExportZip}
-              className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#1E5AA8] to-[#00AFAE] px-4 py-1.5 text-xs font-semibold text-white transition hover:opacity-90"
-            >
-              <Archive className="h-3.5 w-3.5" />
-              Export morphe-config.zip
-            </button>
+              {(
+                [
+                  { id: "apps", label: "Apps & Patches" },
+                  { id: "sources", label: "Sources & Catalog" },
+                  { id: "global", label: "Global Settings" },
+                  { id: "preview", label: "JSON Preview" },
+                ] as const
+              ).map(({ id, label }) => {
+                const isActive = activeTab === id;
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => setActiveTab(id)}
+                    className={`text-sm font-medium transition ${
+                      isActive
+                        ? "text-[var(--brand-teal)]"
+                        : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                    }`}
+                  >
+                    {label}
+                  </button>
+                );
+              })}
+            </nav>
 
             <button
               type="button"
@@ -419,6 +397,97 @@ export function App() {
             >
               {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
+
+            <div className="flex items-center gap-2">
+              <div className="relative" ref={fileMenuRef}>
+                <button
+                  type="button"
+                  onClick={() => setShowFileMenu((prev) => !prev)}
+                  aria-expanded={showFileMenu}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]"
+                >
+                  <FileJson className="h-3.5 w-3.5" />
+                  Import / Export
+                  <ChevronDown className="h-3.5 w-3.5" />
+                </button>
+
+                {showFileMenu && (
+                  <div className="absolute right-0 mt-2 w-72 overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-1.5 shadow-xl">
+                    <label className="flex cursor-pointer items-start gap-2.5 rounded-lg px-3 py-2 text-left transition hover:bg-[var(--bg-hover)]">
+                      <FileJson className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand-teal)]" />
+                      <div>
+                        <div className="text-xs font-medium text-[var(--text-primary)]">
+                          Import config / zip
+                        </div>
+                        <div className="text-[11px] text-[var(--text-tertiary)]">
+                          Load an existing config.json or morphe-config.zip
+                        </div>
+                      </div>
+                      <input
+                        type="file"
+                        accept=".json,.zip,application/json,application/zip"
+                        onChange={(e) => {
+                          setShowFileMenu(false);
+                          void handleImportConfigOrZip(e);
+                        }}
+                        className="hidden"
+                      />
+                    </label>
+
+                    <label className="flex cursor-pointer items-start gap-2.5 rounded-lg px-3 py-2 text-left transition hover:bg-[var(--bg-hover)]">
+                      <FolderUp className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand-teal)]" />
+                      <div>
+                        <div className="text-xs font-medium text-[var(--text-primary)]">
+                          Import catalog.json
+                        </div>
+                        <div className="text-[11px] text-[var(--text-tertiary)]">
+                          Load a custom indexed patch catalog
+                        </div>
+                      </div>
+                      <input
+                        type="file"
+                        accept=".json,application/json"
+                        onChange={(e) => {
+                          setShowFileMenu(false);
+                          void handleImportCatalogFile(e);
+                        }}
+                        className="hidden"
+                      />
+                    </label>
+
+                    <div className="my-1 border-t border-[var(--border-subtle)]" />
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setShowFileMenu(false);
+                        handleExportConfigOnly();
+                      }}
+                      className="flex w-full items-start gap-2.5 rounded-lg px-3 py-2 text-left transition hover:bg-[var(--bg-hover)]"
+                    >
+                      <Download className="mt-0.5 h-4 w-4 shrink-0 text-[var(--text-secondary)]" />
+                      <div>
+                        <div className="text-xs font-medium text-[var(--text-primary)]">
+                          Download config.json
+                        </div>
+                        <div className="text-[11px] text-[var(--text-tertiary)]">
+                          Export config.json without options/*.json
+                        </div>
+                      </div>
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              <button
+                type="button"
+                onClick={handleExportZip}
+                className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#1E5AA8] to-[#00AFAE] px-4 py-1.5 text-xs font-semibold text-white transition hover:opacity-90"
+              >
+                <Archive className="h-3.5 w-3.5" />
+                Export morphe-config.zip
+              </button>
+            </div>
           </div>
         </div>
       </header>
@@ -458,7 +527,7 @@ export function App() {
                 </h2>
                 <button
                   type="button"
-                  onClick={handleAddCustomApp}
+                  onClick={() => setShowAddAppModal(true)}
                   className="inline-flex items-center gap-1 rounded-full bg-[var(--brand-teal)]/15 px-2.5 py-1 text-xs font-medium text-[var(--brand-teal)] transition hover:bg-[var(--brand-teal)]/25"
                 >
                   <Plus className="h-3.5 w-3.5" />
@@ -562,6 +631,15 @@ export function App() {
           />
         )}
       </main>
+
+      {showAddAppModal && (
+        <AddAppModal
+          catalog={catalog}
+          onSelectFromCatalog={handleAddAppFromCatalog}
+          onAddBlankApp={handleAddCustomApp}
+          onClose={() => setShowAddAppModal(false)}
+        />
+      )}
     </div>
   );
 }
