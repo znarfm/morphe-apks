@@ -18,7 +18,7 @@
       "patchesSource": "MorpheApp/morphe-patches",
       "patchesVersion": "latest",
       "prerelease": false,
-      "optionsFile": "options/youtube-morphe.json",
+      "optionsFile": "options/youtube-morphe-patches.json",
       "version": "auto",
       "apkSources": {
         "apkmirror": "https://www.apkmirror.com/apk/google-inc/youtube",
@@ -38,7 +38,7 @@
       "patchesSource": "MorpheApp/morphe-patches",
       "patchesVersion": "latest",
       "prerelease": false,
-      "optionsFile": "options/yt-music-morphe.json",
+      "optionsFile": "options/yt-music-morphe-patches.json",
       "version": "auto",
       "apkSources": {
         "apkmirror": "https://www.apkmirror.com/apk/google-inc/youtube-music",
@@ -58,7 +58,7 @@
       "patchesSource": "MorpheApp/morphe-patches",
       "patchesVersion": "latest",
       "prerelease": false,
-      "optionsFile": "options/reddit-morphe.json",
+      "optionsFile": "options/reddit-morphe-patches.json",
       "version": "auto",
       "apkmirrorDpi": "nodpi anydpi 120-640dpi",
       "apkSources": {
@@ -79,7 +79,7 @@
       "patchesSource": "RookieEnough/De-ReVanced",
       "patchesVersion": "latest",
       "prerelease": false,
-      "optionsFile": "options/google-photos.json",
+      "optionsFile": "options/google-photos-de-revanced.json",
       "version": "auto",
       "apkSources": {
         "apkmirror": "https://www.apkmirror.com/apk/google-inc/photos/",
@@ -99,7 +99,7 @@
       "patchesSource": "RookieEnough/De-ReVanced",
       "patchesVersion": "latest",
       "prerelease": false,
-      "optionsFile": "options/strava.json",
+      "optionsFile": "options/strava-de-revanced.json",
       "version": "auto",
       "apkSources": {
         "apkmirror": "",

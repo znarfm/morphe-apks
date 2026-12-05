@@ -520,12 +520,25 @@ export function AppEditor({
 
           <label className="flex flex-col gap-1">
             <span className="text-xs font-medium text-[var(--text-secondary)]">Options File</span>
-            <input
-              type="text"
-              value={app.optionsFile}
-              onChange={(e) => updateField("optionsFile", e.target.value)}
-              className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-2 font-mono text-sm text-[var(--text-primary)] focus:border-[var(--brand-teal)] focus:outline-none"
-            />
+            <div className="flex items-center overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] focus-within:border-[var(--brand-teal)]">
+              <span
+                className="shrink-0 select-none border-r border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-2 font-mono text-xs text-[var(--text-tertiary)]"
+                aria-hidden="true"
+              >
+                options/
+              </span>
+              <input
+                type="text"
+                aria-label="Options File"
+                value={app.optionsFile.replace(/^options\//, "")}
+                onChange={(e) => {
+                  const clean = e.target.value.replace(/^options\//, "").replace(/^\/+/, "");
+                  updateField("optionsFile", `options/${clean}`);
+                }}
+                placeholder="app-patches.json"
+                className="min-w-0 flex-1 bg-transparent px-2.5 py-2 font-mono text-sm text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus:outline-none"
+              />
+            </div>
           </label>
 
           <div className="flex items-end pb-2">

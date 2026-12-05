@@ -223,7 +223,9 @@ export function App() {
   };
 
   const handleAddAppFromCatalog = (source: CatalogSource, app: CatalogApp) => {
-    let baseId = slugifyAppId(app.appName || app.packageName);
+    const repoSlug = normalizeRepoSlug(source.url);
+    const patchName = repoSlug.includes("/") ? repoSlug.split("/")[1] : source.id || source.name;
+    let baseId = slugifyAppId(`${app.appName || app.packageName}-${patchName}`);
     let candidateId = baseId;
     let counter = 2;
     while (config.apps.some((a) => a.id === candidateId)) {
@@ -234,7 +236,7 @@ export function App() {
       appName: app.appName || candidateId,
       packageName: app.packageName,
       brand: config.defaultBrand,
-      patchesSource: normalizeRepoSlug(source.url),
+      patchesSource: repoSlug,
       patchesVersion: "latest",
       prerelease: source.prerelease,
       version: app.recommendedVersion || "auto",
@@ -347,11 +349,19 @@ export function App() {
       <header className="sticky top-0 z-20 border-b border-[var(--border-subtle)] bg-[var(--bg-glass)] backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
           <div className="flex items-center gap-3">
-            <img
-              src={theme === "dark" ? "./morphe_wordmark_dark.svg" : "./morphe_wordmark_light.svg"}
-              alt="Morphe"
-              className="h-8 w-auto shrink-0"
-            />
+            <a
+              href="https://morphe.software/"
+              target="_blank"
+              rel="noreferrer"
+              title="Morphe official website"
+              className="inline-flex items-center transition hover:opacity-85"
+            >
+              <img
+                src={theme === "dark" ? "./morphe_wordmark_dark.svg" : "./morphe_wordmark_light.svg"}
+                alt="Morphe"
+                className="h-8 w-auto shrink-0"
+              />
+            </a>
             <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-control)] px-2.5 py-0.5 text-[11px] font-semibold tracking-wider text-[var(--text-tertiary)] uppercase">
               APKS
             </span>
