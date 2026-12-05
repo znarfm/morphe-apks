@@ -66,6 +66,8 @@ export function AppIcon({ packageName, appName, size = "md" }: AppIconProps) {
         src={url}
         alt=""
         loading="lazy"
+        decoding="async"
+        referrerPolicy="no-referrer"
         onError={() => setFailedUrl(url)}
         className={`${SIZE_CLASSES[size]} shrink-0 bg-(--bg-elevated) object-cover ring-1 ring-white/10`}
       />
@@ -106,6 +108,8 @@ export function BundleIcon({ sourceUrl, name, className = "h-9 w-9" }: BundleIco
         src={activeUrl}
         alt=""
         loading="lazy"
+        decoding="async"
+        referrerPolicy="no-referrer"
         onError={() => {
           if (stage === "primary" && info.fallbackUrl) {
             setStage("fallback");

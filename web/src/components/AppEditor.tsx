@@ -98,7 +98,7 @@ function OptionValueInput({
             const found = entries.find((item) => formatOptionValue(item.val) === e.target.value);
             onChange(found ? found.val : e.target.value);
           }}
-          className="rounded-md border border-(--border-subtle) bg-(--bg-elevated) px-2.5 py-1.5 text-xs text-(--text-primary) focus:border-(--brand-teal) focus:outline-none"
+          className="rounded-md border border-(--border-subtle) bg-(--bg-elevated) px-2.5 py-1.5 text-xs text-(--text-primary) focus:border-(--brand-teal) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal)"
         >
           {entries.map((entry) => (
             <option key={formatOptionValue(entry.val)} value={formatOptionValue(entry.val)}>
@@ -112,7 +112,7 @@ function OptionValueInput({
           aria-label={`${option.title || option.key} value`}
           value={currentStr}
           onChange={(e) => onChange(e.target.value)}
-          className="flex-1 rounded-md border border-(--border-subtle) bg-(--bg-elevated) px-2.5 py-1.5 text-xs text-(--text-primary) focus:border-(--brand-teal) focus:outline-none"
+          className="flex-1 rounded-md border border-(--border-subtle) bg-(--bg-elevated) px-2.5 py-1.5 text-xs text-(--text-primary) focus:border-(--brand-teal) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal)"
         />
       </div>
     );
@@ -140,7 +140,7 @@ function OptionValueInput({
           const num = Number(raw);
           onChange(Number.isFinite(num) ? num : raw);
         }}
-        className="w-full rounded-md border border-(--border-subtle) bg-(--bg-elevated) px-2.5 py-1.5 text-xs text-(--text-primary) focus:border-(--brand-teal) focus:outline-none"
+        className="w-full rounded-md border border-(--border-subtle) bg-(--bg-elevated) px-2.5 py-1.5 text-xs text-(--text-primary) focus:border-(--brand-teal) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal)"
       />
     );
   }
@@ -160,7 +160,7 @@ function OptionValueInput({
           }
         }}
         placeholder='JSON value, e.g. ["a", "b"]'
-        className="w-full rounded-md border border-(--border-subtle) bg-(--bg-elevated) px-2.5 py-1.5 font-mono text-xs text-(--text-primary) focus:border-(--brand-teal) focus:outline-none"
+        className="w-full rounded-md border border-(--border-subtle) bg-(--bg-elevated) px-2.5 py-1.5 font-mono text-xs text-(--text-primary) focus:border-(--brand-teal) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal)"
       />
     );
   }
@@ -171,7 +171,7 @@ function OptionValueInput({
       type="text"
       value={formatOptionValue(value)}
       onChange={(e) => onChange(e.target.value)}
-      className="w-full rounded-md border border-(--border-subtle) bg-(--bg-elevated) px-2.5 py-1.5 text-xs text-(--text-primary) focus:border-(--brand-teal) focus:outline-none"
+      className="w-full rounded-md border border-(--border-subtle) bg-(--bg-elevated) px-2.5 py-1.5 text-xs text-(--text-primary) focus:border-(--brand-teal) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal)"
     />
   );
 }
@@ -340,14 +340,14 @@ export function AppEditor({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-(--border-subtle) bg-(--bg-elevated) px-3 py-1.5 text-xs font-medium text-(--text-primary) hover:border-(--brand-teal)/60">
+            <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-(--border-subtle) bg-(--bg-elevated) px-3 py-1.5 text-xs font-medium text-(--text-primary) focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-(--brand-teal) hover:border-(--brand-teal)/60">
               <FileUp className="size-3.5" />
               Import options.json
               <input
                 type="file"
                 accept=".json,application/json"
                 onChange={handleUploadOptions}
-                className="hidden"
+                className="sr-only"
               />
             </label>
             <button
@@ -362,7 +362,7 @@ export function AppEditor({
               type="button"
               onClick={() => onRemoveApp(app.id)}
               aria-label={`Remove ${app.appName || app.id}`}
-              className="inline-flex items-center gap-1 rounded-lg border border-rose-500/30 bg-rose-500/10 px-2.5 py-1.5 text-xs font-medium text-rose-300 hover:bg-rose-500/20"
+              className="inline-flex items-center gap-1 rounded-lg border border-rose-500/30 bg-rose-500/10 px-2.5 py-1.5 text-xs font-medium text-(--text-danger) hover:bg-rose-500/20"
             >
               <Trash2 className="size-3.5" />
               Remove
@@ -377,7 +377,7 @@ export function AppEditor({
               type="text"
               value={app.appName}
               onChange={(e) => updateField("appName", e.target.value)}
-              className="rounded-lg border border-(--border-subtle) bg-(--bg-elevated) px-3 py-2 text-sm text-(--text-primary) focus:border-(--brand-teal) focus:outline-none"
+              className="rounded-lg border border-(--border-subtle) bg-(--bg-elevated) px-3 py-2 text-sm text-(--text-primary) focus:border-(--brand-teal) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal)"
             />
           </label>
 
@@ -387,7 +387,7 @@ export function AppEditor({
               type="text"
               value={app.id}
               onChange={(e) => updateField("id", e.target.value)}
-              className="rounded-lg border border-(--border-subtle) bg-(--bg-elevated) px-3 py-2 font-mono text-sm text-(--text-primary) focus:border-(--brand-teal) focus:outline-none"
+              className="rounded-lg border border-(--border-subtle) bg-(--bg-elevated) px-3 py-2 font-mono text-sm text-(--text-primary) focus:border-(--brand-teal) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal)"
             />
           </label>
 
@@ -398,7 +398,7 @@ export function AppEditor({
               value={app.packageName}
               onChange={(e) => updateField("packageName", e.target.value)}
               placeholder="com.google.android.youtube"
-              className="rounded-lg border border-(--border-subtle) bg-(--bg-elevated) px-3 py-2 font-mono text-sm text-(--text-primary) focus:border-(--brand-teal) focus:outline-none"
+              className="rounded-lg border border-(--border-subtle) bg-(--bg-elevated) px-3 py-2 font-mono text-sm text-(--text-primary) focus:border-(--brand-teal) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal)"
             />
           </label>
 
@@ -408,7 +408,7 @@ export function AppEditor({
               type="text"
               value={app.brand}
               onChange={(e) => updateField("brand", e.target.value)}
-              className="rounded-lg border border-(--border-subtle) bg-(--bg-elevated) px-3 py-2 text-sm text-(--text-primary) focus:border-(--brand-teal) focus:outline-none"
+              className="rounded-lg border border-(--border-subtle) bg-(--bg-elevated) px-3 py-2 text-sm text-(--text-primary) focus:border-(--brand-teal) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal)"
             />
           </label>
 
@@ -417,7 +417,7 @@ export function AppEditor({
             <select
               value={app.arch}
               onChange={(e) => updateField("arch", e.target.value as ArchOption)}
-              className="rounded-lg border border-(--border-subtle) bg-(--bg-elevated) px-3 py-2 text-sm text-(--text-primary) focus:border-(--brand-teal) focus:outline-none"
+              className="rounded-lg border border-(--border-subtle) bg-(--bg-elevated) px-3 py-2 text-sm text-(--text-primary) focus:border-(--brand-teal) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal)"
             >
               {ARCH_OPTIONS.map((arch) => (
                 <option key={arch} value={arch}>
@@ -432,7 +432,7 @@ export function AppEditor({
             <select
               value={app.buildMode}
               onChange={(e) => updateField("buildMode", e.target.value as BuildMode)}
-              className="rounded-lg border border-(--border-subtle) bg-(--bg-elevated) px-3 py-2 text-sm text-(--text-primary) focus:border-(--brand-teal) focus:outline-none"
+              className="rounded-lg border border-(--border-subtle) bg-(--bg-elevated) px-3 py-2 text-sm text-(--text-primary) focus:border-(--brand-teal) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal)"
             >
               {BUILD_MODES.map((mode) => (
                 <option key={mode} value={mode}>
@@ -448,7 +448,7 @@ export function AppEditor({
               aria-label="Patches Source"
               value={app.patchesSource}
               onChange={(e) => updateField("patchesSource", e.target.value)}
-              className="rounded-lg border border-(--border-subtle) bg-(--bg-elevated) px-3 py-2 text-sm text-(--text-primary) focus:border-(--brand-teal) focus:outline-none"
+              className="rounded-lg border border-(--border-subtle) bg-(--bg-elevated) px-3 py-2 text-sm text-(--text-primary) focus:border-(--brand-teal) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal)"
             >
               {sourceOptions.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -465,7 +465,7 @@ export function AppEditor({
               value={app.patchesVersion}
               onChange={(e) => updateField("patchesVersion", e.target.value)}
               placeholder="latest"
-              className="rounded-lg border border-(--border-subtle) bg-(--bg-elevated) px-3 py-2 text-sm text-(--text-primary) focus:border-(--brand-teal) focus:outline-none"
+              className="rounded-lg border border-(--border-subtle) bg-(--bg-elevated) px-3 py-2 text-sm text-(--text-primary) focus:border-(--brand-teal) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal)"
             />
           </label>
 
@@ -483,7 +483,7 @@ export function AppEditor({
                     if (e.target.value === "__custom__") return;
                     updateField("version", e.target.value);
                   }}
-                  className="w-full rounded-lg border border-(--border-subtle) bg-(--bg-elevated) px-3 py-2 text-sm text-(--text-primary) focus:border-(--brand-teal) focus:outline-none"
+                  className="w-full rounded-lg border border-(--border-subtle) bg-(--bg-elevated) px-3 py-2 text-sm text-(--text-primary) focus:border-(--brand-teal) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal)"
                 >
                   <option value="auto">auto</option>
                   {compatibleVersions.map((ver) => (
@@ -502,7 +502,7 @@ export function AppEditor({
                 value={app.version}
                 onChange={(e) => updateField("version", e.target.value)}
                 placeholder="auto"
-                className="rounded-lg border border-(--border-subtle) bg-(--bg-elevated) px-3 py-2 text-sm text-(--text-primary) focus:border-(--brand-teal) focus:outline-none"
+                className="rounded-lg border border-(--border-subtle) bg-(--bg-elevated) px-3 py-2 text-sm text-(--text-primary) focus:border-(--brand-teal) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal)"
               />
             )}
           </label>
@@ -525,7 +525,7 @@ export function AppEditor({
                   updateField("optionsFile", `options/${clean}`);
                 }}
                 placeholder="app-patches.json"
-                className="min-w-0 flex-1 bg-transparent px-2.5 py-2 font-mono text-sm text-(--text-primary) placeholder:text-(--text-tertiary) focus:outline-none"
+                className="min-w-0 flex-1 bg-transparent px-2.5 py-2 font-mono text-sm text-(--text-primary) placeholder:text-(--text-tertiary) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal)"
               />
             </div>
           </label>
@@ -551,33 +551,33 @@ export function AppEditor({
             <label className="flex flex-col gap-1">
               <span className="text-xs font-medium text-(--text-secondary)">APKMirror URL</span>
               <input
-                type="text"
+                type="url"
                 value={app.apkSources.apkmirror ?? ""}
                 onChange={(e) => updateApkSource("apkmirror", e.target.value)}
                 placeholder="https://www.apkmirror.com/apk/..."
-                className="rounded-lg border border-(--border-subtle) bg-(--bg-elevated) px-3 py-1.5 text-sm text-(--text-primary) focus:border-(--brand-teal) focus:outline-none"
+                className="rounded-lg border border-(--border-subtle) bg-(--bg-elevated) px-3 py-1.5 text-sm text-(--text-primary) focus:border-(--brand-teal) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal)"
               />
             </label>
 
             <label className="flex flex-col gap-1">
               <span className="text-xs font-medium text-(--text-secondary)">Uptodown URL</span>
               <input
-                type="text"
+                type="url"
                 value={app.apkSources.uptodown ?? ""}
                 onChange={(e) => updateApkSource("uptodown", e.target.value)}
                 placeholder="https://youtube.en.uptodown.com/android"
-                className="rounded-lg border border-(--border-subtle) bg-(--bg-elevated) px-3 py-1.5 text-sm text-(--text-primary) focus:border-(--brand-teal) focus:outline-none"
+                className="rounded-lg border border-(--border-subtle) bg-(--bg-elevated) px-3 py-1.5 text-sm text-(--text-primary) focus:border-(--brand-teal) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal)"
               />
             </label>
 
             <label className="flex flex-col gap-1">
               <span className="text-xs font-medium text-(--text-secondary)">Archive.org URL</span>
               <input
-                type="text"
+                type="url"
                 value={app.apkSources.archive ?? ""}
                 onChange={(e) => updateApkSource("archive", e.target.value)}
                 placeholder="https://archive.org/download/..."
-                className="rounded-lg border border-(--border-subtle) bg-(--bg-elevated) px-3 py-1.5 text-sm text-(--text-primary) focus:border-(--brand-teal) focus:outline-none"
+                className="rounded-lg border border-(--border-subtle) bg-(--bg-elevated) px-3 py-1.5 text-sm text-(--text-primary) focus:border-(--brand-teal) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal)"
               />
             </label>
 
@@ -590,7 +590,7 @@ export function AppEditor({
                 value={app.apkSources.github ?? ""}
                 onChange={(e) => updateApkSource("github", e.target.value)}
                 placeholder="owner/repo"
-                className="rounded-lg border border-(--border-subtle) bg-(--bg-elevated) px-3 py-1.5 text-sm text-(--text-primary) focus:border-(--brand-teal) focus:outline-none"
+                className="rounded-lg border border-(--border-subtle) bg-(--bg-elevated) px-3 py-1.5 text-sm text-(--text-primary) focus:border-(--brand-teal) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal)"
               />
             </label>
           </div>
@@ -613,10 +613,11 @@ export function AppEditor({
             <Search className="pointer-events-none absolute top-2 left-2.5 size-4 text-(--text-tertiary)" />
             <input
               type="search"
+              aria-label="Filter patches"
               value={patchQuery}
               onChange={(e) => setPatchQuery(e.target.value)}
               placeholder="Filter patches..."
-              className="rounded-lg border border-(--border-subtle) bg-(--bg-elevated) py-1.5 pr-3 pl-8 text-sm text-(--text-primary) focus:border-(--brand-teal) focus:outline-none"
+              className="rounded-lg border border-(--border-subtle) bg-(--bg-elevated) py-1.5 pr-3 pl-8 text-sm text-(--text-primary) focus:border-(--brand-teal) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal)"
             />
           </div>
         </div>

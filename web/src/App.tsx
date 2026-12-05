@@ -409,6 +409,7 @@ function App() {
                   <button
                     key={id}
                     type="button"
+                    aria-current={isActive ? "page" : undefined}
                     onClick={() => setActiveTab(id)}
                     className={`text-sm font-medium transition ${
                       isActive
@@ -450,7 +451,7 @@ function App() {
                   popover="auto"
                   className="file-menu-popover w-72 overflow-hidden rounded-xl border border-(--border-subtle) bg-(--bg-card) p-1.5 text-(--text-primary) shadow-xl"
                 >
-                  <label className="flex cursor-pointer items-start gap-2.5 rounded-lg px-3 py-2 text-left transition hover:bg-(--bg-hover)">
+                  <label className="flex cursor-pointer items-start gap-2.5 rounded-lg px-3 py-2 text-left transition focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-(--brand-teal) hover:bg-(--bg-hover)">
                     <FileJson className="mt-0.5 size-4 shrink-0 text-(--brand-teal)" />
                     <div>
                       <div className="text-xs font-medium text-(--text-primary)">
@@ -467,11 +468,11 @@ function App() {
                         hideFileMenu();
                         void handleImportConfigOrZip(e);
                       }}
-                      className="hidden"
+                      className="sr-only"
                     />
                   </label>
 
-                  <label className="flex cursor-pointer items-start gap-2.5 rounded-lg px-3 py-2 text-left transition hover:bg-(--bg-hover)">
+                  <label className="flex cursor-pointer items-start gap-2.5 rounded-lg px-3 py-2 text-left transition focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-(--brand-teal) hover:bg-(--bg-hover)">
                     <FolderUp className="mt-0.5 size-4 shrink-0 text-(--brand-teal)" />
                     <div>
                       <div className="text-xs font-medium text-(--text-primary)">
@@ -488,7 +489,7 @@ function App() {
                         hideFileMenu();
                         void handleImportCatalogFile(e);
                       }}
-                      className="hidden"
+                      className="sr-only"
                     />
                   </label>
 
@@ -548,7 +549,7 @@ function App() {
         {errorMessage && (
           <div
             role="alert"
-            className="mb-4 rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-2 text-sm text-rose-200"
+            className="mb-4 rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-2 text-sm text-(--text-danger)"
           >
             {errorMessage}
           </div>
@@ -556,7 +557,10 @@ function App() {
 
         {activeTab === "apps" && (
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-            <aside className="space-y-3 lg:col-span-3">
+            <aside
+              aria-label="Configured apps"
+              className="space-y-3 lg:sticky lg:top-20 lg:col-span-3 lg:max-h-[calc(100vh-6rem)] lg:self-start lg:overflow-y-auto"
+            >
               <div className="flex items-center justify-between">
                 <h2 className="text-xs font-semibold tracking-wider text-(--text-tertiary) uppercase">
                   Configured Apps
