@@ -52,13 +52,21 @@ export interface PatchBundle {
   patches: Record<string, PatchEntry>;
 }
 
+export interface CatalogPatchOptionValue {
+  label: string;
+  value: unknown;
+}
+
 export interface CatalogPatchOption {
   key: string;
   title?: string | null;
   description?: string | null;
   type: string;
   default?: unknown;
-  values?: Record<string, unknown> | unknown[] | null;
+  values?:
+    | Record<string, unknown>
+    | Array<CatalogPatchOptionValue | string | number | boolean>
+    | null;
 }
 
 export type CompatiblePackageEntry =
