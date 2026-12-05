@@ -78,9 +78,21 @@ function OptionValueInput({
       (!Array.isArray(option.values) && Object.keys(option.values).length > 0))
   ) {
     const entries: Array<{ label: string; val: unknown }> = Array.isArray(option.values)
-      ? option.values.map((v) => ({ label: String(v), val: v }))
+      ? option.values.map((v) => {
+          if (v && typeof v === "object" && "value" in v) {
+            const item = v as { label?: unknown; value: unknown };
+            return {
+              label:
+                typeof item.label === "string" && item.label
+                  ? item.label
+                  : formatOptionValue(item.value),
+              val: item.value,
+            };
+          }
+          return { label: formatOptionValue(v), val: v };
+        })
       : Object.entries(option.values).map(([k, v]) => ({
-          label: `${k} (${String(v)})`,
+          label: `${k} (${formatOptionValue(v)})`,
           val: v,
         }));
 
