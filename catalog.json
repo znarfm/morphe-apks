@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T14:34:20.317Z",
+  "generatedAt": "2026-12-05T14:44:47.847Z",
   "cliVersion": "2.6.3",
   "sources": [
     {
@@ -5426,6 +5426,103 @@
           ],
           "universal": false,
           "enabledByDefault": false,
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "morphe-google-photos",
+      "name": "Morphe Google Photos",
+      "url": "https://github.com/Akash-Sriram/morphe-google-photos",
+      "prerelease": false,
+      "version": "v1.19.0",
+      "apps": [
+        {
+          "packageName": "com.google.android.apps.photos",
+          "appName": "Photos",
+          "compatibleVersions": [
+            "8.0.0.1011730683"
+          ],
+          "recommendedVersion": "8.0.0.1011730683"
+        }
+      ],
+      "patches": [
+        {
+          "name": "Custom branding",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": [
+            {
+              "key": "app-name",
+              "title": "app-name",
+              "description": "The application name displayed on the launcher and system.",
+              "type": "String",
+              "default": "Morphe Google Photos",
+              "values": []
+            },
+            {
+              "key": "package-name",
+              "title": "package-name",
+              "description": "Select a preset or tap the field to type a custom package name. Presets: Morphe default (app.morphe.android.apps.photos), Official (com.google.android.apps.photos), Clone (app.morphe.android.apps.photos.clone).",
+              "type": "String",
+              "default": "app.morphe.android.apps.photos",
+              "values": [
+                {
+                  "label": "app.morphe.android.apps.photos",
+                  "value": "Morphe default"
+                },
+                {
+                  "label": "com.google.android.apps.photos",
+                  "value": "Official package"
+                },
+                {
+                  "label": "app.morphe.android.apps.photos.clone",
+                  "value": "Clone variant"
+                }
+              ]
+            },
+            {
+              "key": "change-icon",
+              "title": "change-icon",
+              "description": "Replaces the launcher icon, in-app logos, and collapsing pinwheel animation with custom Morphe branding. Turn off to keep the stock Google Photos icons.",
+              "type": "File",
+              "default": true,
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "Morphe Core",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "GmsCore support",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "AMOLED dark theme",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
           "options": []
         }
       ]
