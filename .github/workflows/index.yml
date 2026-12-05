@@ -24,6 +24,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GH_TOKEN || secrets.GITHUB_TOKEN }}
 
       - name: Set up Java 21
         uses: actions/setup-java@v4
@@ -56,8 +58,8 @@ jobs:
 
       - name: Commit updated sources and catalog
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "${{ github.repository_owner }}"
+          git config user.email "${{ github.repository_owner_id }}+${{ github.repository_owner }}@users.noreply.github.com"
           git add sources.json catalog.json
           if ! git diff --cached --quiet; then
             git commit -m "chore(catalog): update patch catalog"
