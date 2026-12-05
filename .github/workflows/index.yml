@@ -6,7 +6,11 @@ on:
   workflow_dispatch:
     inputs:
       source_url:
-        description: "Optional patch source URL or owner/repo to add to sources.json"
+        description: "Patch source URL(s) or owner/repo(s) to add (comma or space separated)"
+        required: false
+        type: string
+      remove_source:
+        description: "Patch source ID(s), URL(s), or owner/repo(s) to remove (comma or space separated)"
         required: false
         type: string
       prerelease:
@@ -45,11 +49,15 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SOURCE_URL: ${{ inputs.source_url }}
+          REMOVE_SOURCE: ${{ inputs.remove_source }}
           FORCE_PRERELEASE: ${{ inputs.prerelease }}
         run: |
           ARGS=(--sources sources.json --out catalog.json)
           if [ -n "$SOURCE_URL" ]; then
             ARGS+=(--add-source "$SOURCE_URL")
+          fi
+          if [ -n "$REMOVE_SOURCE" ]; then
+            ARGS+=(--remove-source "$REMOVE_SOURCE")
           fi
           if [ "$FORCE_PRERELEASE" = "true" ]; then
             ARGS+=(--prerelease)
