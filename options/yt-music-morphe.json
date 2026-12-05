@@ -1,0 +1,12 @@
+[
+  {
+    "meta": {
+      "source": "MorpheApp/morphe-patches"
+    },
+    "patches": {
+      "Custom branding": {
+        "enabled": false
+      }
+    }
+  }
+]

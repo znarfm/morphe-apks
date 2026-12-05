@@ -1,0 +1,6 @@
+# Keep local README.md during merges
+README.md merge=ours
+
+# Keep config and options during merges
+config.json merge=ours
+options/ merge=ours

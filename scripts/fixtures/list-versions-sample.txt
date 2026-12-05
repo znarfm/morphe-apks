@@ -1,0 +1,9 @@
+INFO: Package name: com.google.android.youtube
+Form factor: Mobile
+Most common compatible versions:
+	20.14.43 [versionCodes: ARM64_V8A=1552701120] (2 patches)
+	20.13.41 (1 patch)
+
+Package name: com.google.android.apps.youtube.music
+Most common compatible versions:
+	8.05.51 (1 patch)

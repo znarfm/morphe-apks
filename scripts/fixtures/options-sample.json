@@ -1,0 +1,29 @@
+[
+  {
+    "meta": {
+      "created_at": "2026-12-05T00:00:00Z",
+      "source": "morphe-patches.mpp",
+      "sha256": "deadbeef"
+    },
+    "patches": {
+      "Hide ads": {
+        "enabled": true,
+        "options": {
+          "hideGeneralAds": true,
+          "adBlockMode": "standard"
+        }
+      },
+      "Custom branding": {
+        "enabled": false,
+        "options": {
+          "customName": "YouTube Morphe",
+          "retryCount": 3
+        }
+      },
+      "Spoof client": {
+        "enabled": true,
+        "options": {}
+      }
+    }
+  }
+]

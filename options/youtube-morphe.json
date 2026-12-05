@@ -1,0 +1,19 @@
+[
+  {
+    "meta": {
+      "source": "MorpheApp/morphe-patches"
+    },
+    "patches": {
+      "Custom branding": {
+        "enabled": false
+      },
+      "Hide Shorts components": {
+        "enabled": true,
+        "options": {
+          "hideShortsAppShortcut": true,
+          "hideShortsWidget": true
+        }
+      }
+    }
+  }
+]

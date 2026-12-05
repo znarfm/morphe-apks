@@ -1,0 +1,925 @@
+#!/usr/bin/env bash
+
+MODULE_TEMPLATE_DIR="module"
+CWD=$(pwd)
+TEMP_DIR="temp"
+BIN_DIR="bin"
+BUILD_DIR="build"
+DL_SRCS=("github" "archive" "apkmirror" "uptodown")
+
+if [ "${GH_TOKEN-}" ]; then GH_HEADER="Authorization: token ${GH_TOKEN}"; else GH_HEADER=""; fi
+if [ "${GH_REPO-}" ]; then GITHUB_REPOSITORY="${GH_REPO}"; fi
+NEXT_VER_CODE=${NEXT_VER_CODE:-$(date +'%Y%m%d')}
+OS=$(uname -s)
+
+pr() { echo -e "\033[0;32m[+] ${1}\033[0m"; }
+epr() {
+	echo >&2 -e "\033[0;31m[-] ${1}\033[0m"
+	if [ "${GITHUB_REPOSITORY-}" ]; then echo >&2 -e "::error::utils.sh [-] ${1}\n"; fi
+}
+wpr() {
+	echo >&2 -e "\033[0;33m[!] ${1}\033[0m"
+	if [ "${GITHUB_REPOSITORY-}" ]; then echo >&2 -e "::warning::utils.sh [!] ${1}\n"; fi
+}
+
+_clean_tmp() {
+	rm -rf ./${TEMP_DIR}/*tmp.* ./${TEMP_DIR}/*tmp_* ./${TEMP_DIR}/*/*tmp.* ./${TEMP_DIR}/*-temporary-files ./*-temporary-files
+}
+
+abort() {
+	epr "ABORT: ${1-}"
+	_clean_tmp
+	trap - SIGTERM SIGINT EXIT
+	kill -9 -- -$$ 2>/dev/null || :
+	exit 1
+}
+
+run_java() {
+	if [ "${JAVA_HOME_21_X64-}" ]; then
+		env -i JAVA_HOME="$JAVA_HOME_21_X64" "$JAVA_HOME_21_X64/bin/java" --enable-native-access=ALL-UNNAMED "$@"
+	else
+		env -i PATH="$PATH" java --enable-native-access=ALL-UNNAMED "$@"
+	fi
+}
+
+isoneof() {
+	local i=$1 v
+	shift
+	for v; do [ "$v" = "$i" ] && return 0; done
+	return 1
+}
+
+semver_validate() {
+	local a="${1%-*}"
+	a="${a#v}"
+	local ac="${a//[.0-9]/}"
+	[ "${#ac}" -eq 0 ]
+}
+
+get_highest_ver() {
+	local vers m
+	vers=$(tee)
+	m=$(head -1 <<<"$vers")
+	if [ -z "$m" ]; then return 1; fi
+	if ! semver_validate "$m"; then echo "$m"; else sort -s -t- -k1,1Vr <<<"$vers" | head -1; fi
+}
+
+_req() {
+	local ip="$1" op="$2"
+	shift 2
+	local dlp="$op"
+	if [ "$op" != "-" ]; then
+		if [ -f "$op" ]; then return 0; fi
+		dlp="$(dirname "$op")/tmp.$(basename "$op")"
+		if [ -f "$dlp" ]; then
+			while [ -f "$dlp" ]; do sleep 1; done
+			return 0
+		fi
+	fi
+	if ! curl -L -c "$TEMP_DIR/cookie.txt" -b "$TEMP_DIR/cookie.txt" --connect-timeout 10 --retry 1 --fail -s -S "$@" "$ip" -o "$dlp"; then
+		epr "Request failed: $ip"
+		if [ "$dlp" != "-" ]; then rm -f "$dlp"; fi
+		return 1
+	fi
+	if [ "$dlp" != "-" ]; then
+		mv -f "$dlp" "$op"
+	fi
+}
+
+req() { _req "$1" "$2" -H "User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:108.0) Gecko/20100101 Firefox/108.0"; }
+gh_req() {
+	if [ -n "$GH_HEADER" ]; then
+		_req "$1" "$2" -H "$GH_HEADER"
+	else
+		_req "$1" "$2"
+	fi
+}
+gh_dl() {
+	if [ ! -f "$1" ]; then
+		pr "Getting '$1' from '$2'" >&2
+		if [ -n "$GH_HEADER" ]; then
+			_req "$2" "$1" -H "$GH_HEADER" -H "Accept: application/octet-stream"
+		else
+			_req "$2" "$1" -H "Accept: application/octet-stream"
+		fi
+	fi
+}
+
+log() { echo -e "$1  " >>"build.md"; }
+
+set_prebuilts() {
+	APKSIGNER="${BIN_DIR}/apksigner.jar"
+	local arch
+	arch=$(uname -m)
+	if [ "$arch" = "aarch64" ]; then
+		arch=arm64
+	elif [ "${arch:0:5}" = "armv7" ]; then
+		arch=arm
+	fi
+	HTMLQ="${BIN_DIR}/htmlq/htmlq-${arch}"
+}
+
+get_prebuilts() {
+	local cli_src=$1 cli_ver=$2 patches_src=$3 patches_ver=$4 prerelease=${5:-false}
+	pr "Getting prebuilts (${patches_src%/*})" >&2
+	local cl_dir=${patches_src%/*}
+	cl_dir=${TEMP_DIR}/${cl_dir,,}-morphe
+	mkdir -p "$cl_dir"
+
+	local src_ver tag src ver dir rv_rel name_ver file grab_cl resp url tag_name matches asset name
+	for src_ver in "Patches $patches_src $patches_ver $prerelease" "CLI $cli_src $cli_ver false"; do
+		read -r tag src ver pre <<<"$src_ver"
+
+		dir=${src%/*}
+		dir=${TEMP_DIR}/${dir,,}-morphe
+		mkdir -p "$dir"
+
+		rv_rel="https://api.github.com/repos/${src}/releases"
+		if [ "$ver" = "dev" ] || { [ "$ver" = "latest" ] && [ "$pre" = "true" ]; }; then
+			resp=$(gh_req "$rv_rel" -) || return 1
+			ver=$(jq -e -r '.[] | .tag_name' <<<"$resp" | get_highest_ver) || return 1
+		fi
+		if [ "$ver" = "latest" ]; then
+			rv_rel+="/latest"
+			name_ver="*"
+		else
+			rv_rel+="/tags/${ver}"
+			name_ver="$ver"
+		fi
+
+		if [ "$tag" = "CLI" ]; then
+			file=$(find "$dir" -maxdepth 1 -name "morphe-desktop-${name_ver#v}*-all.jar" -type f 2>/dev/null || true)
+			grab_cl="false"
+		elif [ "$tag" = "Patches" ]; then
+			file=$(find "$dir" -maxdepth 1 -name "*patches-${name_ver#v}.mpp" -type f 2>/dev/null || true)
+			grab_cl="true"
+		else
+			abort "unreachable"
+		fi
+
+		if [ "$ver" = "latest" ]; then
+			file=$(grep -v '/[^/]*dev[^/]*$' <<<"$file" | head -1 || true)
+		else
+			file=$(grep "/[^/]*${ver#v}[^/]*\$" <<<"$file" | head -1 || true)
+		fi
+
+		if [ -z "$file" ]; then
+			resp=$(gh_req "$rv_rel" -) || return 1
+			tag_name=$(jq -r '.tag_name' <<<"$resp") || return 1
+			if [ "$tag" = "CLI" ]; then
+				matches=$(jq -e '.assets | map(select(.name | endswith("-all.jar")))' <<<"$resp") || return 1
+			else
+				matches=$(jq -e '.assets | map(select(.name | endswith(".mpp")))' <<<"$resp") || return 1
+			fi
+			if [ "$(jq 'length' <<<"$matches")" -gt 1 ]; then
+				local matches_new
+				matches_new=$(jq -e -r 'map(select(.name | contains("-dev") | not))' <<<"$matches" || true)
+				if [ -n "$matches_new" ] && [ "$(jq 'length' <<<"$matches_new")" -eq 1 ]; then
+					matches=$matches_new
+				fi
+			fi
+			if [ "$(jq 'length' <<<"$matches")" -eq 0 ]; then
+				epr "No matching asset found in ${src} (${tag_name})"
+				return 1
+			elif [ "$(jq 'length' <<<"$matches")" -ne 1 ]; then
+				wpr "More than 1 asset found for ${src} (${tag_name}). Using the first one."
+			fi
+			asset=$(jq -r '.[0]' <<<"$matches")
+			url=$(jq -r '.url' <<<"$asset")
+			name=$(jq -r '.name' <<<"$asset")
+			if [ "$tag" = "Patches" ]; then
+				name="patches-${tag_name#v}.mpp"
+			fi
+
+			file="${dir}/${name}"
+			gh_dl "$file" "$url" >&2 || return 1
+			echo "$tag: ${src}/${name}  " >>"${cl_dir}/changelog.md"
+		else
+			grab_cl="false"
+			name=$(basename "$file")
+			tag_name=$(cut -d'-' -f2- <<<"$name")
+			tag_name="v${tag_name%.*}"
+		fi
+
+		if [ "$tag" = "Patches" ] && [ "$grab_cl" = "true" ]; then
+			echo -e "[Changelog](https://github.com/${src}/releases/tag/${tag_name})\n" >>"${cl_dir}/changelog.md"
+		fi
+		echo -n "$file "
+	done
+	echo
+}
+
+config_update() {
+	local config_json=$1
+	if [ ! -f build.md ]; then abort "build.md not available"; fi
+	declare -A sources
+	: >"$TEMP_DIR/skipped"
+	local upped=()
+	local prcfg=false
+	local count i app_id enabled patches_src patches_ver pre rv_rel last_patches tag_name asset_name op
+
+	count=$(jq -r '.apps | length' <<<"$config_json")
+	for ((i = 0; i < count; i++)); do
+		enabled=$(jq -r ".apps[$i].enabled // true" <<<"$config_json")
+		if [ "$enabled" = "false" ]; then continue; fi
+		app_id=$(jq -r ".apps[$i].id" <<<"$config_json")
+		patches_src=$(jq -r ".apps[$i].patchesSource // \"$DEF_PATCHES_SRC\"" <<<"$config_json")
+		patches_ver=$(jq -r ".apps[$i].patchesVersion // \"$DEF_PATCHES_VER\"" <<<"$config_json")
+		pre=$(jq -r ".apps[$i].prerelease // false" <<<"$config_json")
+
+		local key="${patches_src}/${patches_ver}/${pre}"
+		if [[ -v sources["$key"] ]]; then
+			if [ "${sources["$key"]}" = "1" ]; then upped+=("$app_id"); fi
+		else
+			sources["$key"]=0
+			rv_rel="https://api.github.com/repos/${patches_src}/releases"
+			if [ "$patches_ver" = "dev" ] || { [ "$patches_ver" = "latest" ] && [ "$pre" = "true" ]; }; then
+				last_patches=$(gh_req "$rv_rel" - | jq -e -r '.[0]') || continue
+			elif [ "$patches_ver" = "latest" ]; then
+				last_patches=$(gh_req "$rv_rel/latest" -) || continue
+			else
+				last_patches=$(gh_req "$rv_rel/tags/${patches_ver}" -) || continue
+			fi
+			tag_name=$(jq -e -r '.tag_name' <<<"$last_patches") || abort "config_update error: No tag name"
+			if ! asset_name=$(jq -e -r '.assets[] | select(.name | endswith(".mpp")) | .name' <<<"$last_patches" | head -1); then
+				abort "config_update error: No .mpp asset in '$patches_src' ($tag_name)"
+			fi
+			if [ -n "$asset_name" ]; then
+				local target_name="patches-${tag_name#v}.mpp"
+				if ! op=$(grep -m1 "^Patches: ${patches_src}/${target_name}" build.md); then
+					sources["$key"]=1
+					prcfg=true
+					upped+=("$app_id")
+				else
+					echo "$op" >>"$TEMP_DIR/skipped"
+				fi
+			fi
+		fi
+	done
+
+	if [ "$prcfg" = true ]; then
+		local ids_json
+		ids_json=$(printf '%s\n' "${upped[@]}" | jq -R . | jq -s .)
+		jq --argjson ids "$ids_json" '.apps |= map(select(.id as $id | $ids | index($id) != null))' <<<"$config_json"
+	fi
+}
+
+patches_list_versions() {
+	local cli_jar=$1 patches_jar=$2 pkg_name=$3 is_experimental=$4
+	local args=(list-versions --patches "$patches_jar" -f "$pkg_name")
+	if [ "$is_experimental" = "true" ]; then args+=(-x); fi
+	local op
+	if op=$(run_java -jar "$cli_jar" "${args[@]}" 2>&1); then
+		echo "$op"
+		return 0
+	fi
+	epr "Could not list versions ($pkg_name) $cli_jar: '$op'"
+	return 1
+}
+
+patches_list() {
+	local cli_jar=$1 patches_jar=$2 pkg_name=$3 is_experimental=$4
+	local args=(list-patches --patches "$patches_jar" -f "$pkg_name" -p -v)
+	if [ "$is_experimental" = "true" ]; then args+=(-x); fi
+	local op
+	if op=$(run_java -jar "$cli_jar" "${args[@]}" 2>&1); then
+		echo "$op"
+		return 0
+	fi
+	epr "Could not get patches list ($pkg_name) $cli_jar: '$op'"
+	return 1
+}
+
+get_patch_last_supported_ver() {
+	local cli_jar=$1 patches_jar=$2 pkg_name=$3 is_experimental=$4
+	local op
+	op=$(patches_list_versions "$cli_jar" "$patches_jar" "$pkg_name" "$is_experimental") || return 1
+	op=$(sed -n '/Most common compatible versions:/,$p' <<<"$op" | awk 'NR > 1 {print $1}')
+	if [ -z "$op" ]; then
+		abort "No patches found for '$pkg_name' in patches '$patches_jar'"
+	elif [ "$op" = "Any" ]; then
+		return 0
+	fi
+	get_highest_ver <<<"$op" || return 1
+}
+
+merge_splits() {
+	local bundle=$1 output=$2
+	pr "Merging splits"
+	if [ ! -f "$TEMP_DIR/apkeditor.jar" ]; then
+		local resp dlurl
+		resp=$(gh_req "https://api.github.com/repos/REAndroid/APKEditor/releases/latest" -) || return 1
+		dlurl=$(jq -e -r '.assets[] | select(.name | endswith(".jar")) | .browser_download_url' <<<"$resp" | head -1) || return 1
+		gh_dl "$TEMP_DIR/apkeditor.jar" "$dlurl" >/dev/null || return 1
+	fi
+	local op
+	if ! op=$(run_java -jar "$TEMP_DIR/apkeditor.jar" merge -i "$bundle" -o "${output}-unsigned" -clean-meta -f 2>&1); then
+		epr "APKEditor error: $op"
+		return 1
+	fi
+	if ! op=$(run_java -jar "$APKSIGNER" sign --ks ks-p12.keystore --ks-pass pass:123456789 --key-pass pass:123456789 --ks-key-alias jhc \
+		--out "${output}" "${output}-unsigned" 2>&1); then
+		epr "apksigner error: $op"
+		return 1
+	fi
+	rm -f "${output}.idsig" "${output}-unsigned"
+	return 0
+}
+
+# -------------------- apkmirror --------------------
+apkmirror_search() {
+	local resp="$1" dpi="$2" arch="$3" apk_bundle="$4"
+	local dlurl="" node app_table emptyCheck
+
+	local apparch=('universal' 'noarch' 'arm64-v8a + armeabi-v7a')
+	if [ "$arch" != "all" ]; then
+		apparch+=("$arch")
+	fi
+
+	local appdpi=("nodpi" "anydpi")
+	if [ -n "$dpi" ]; then
+		local d
+		for d in $dpi; do
+			appdpi+=("$d")
+		done
+	fi
+
+	local n
+	for ((n = 1; n < 40; n++)); do
+		node=$($HTMLQ "div.table-row.headerFont:nth-last-child($n)" -r "span:nth-child(n+3)" <<<"$resp")
+		if [ -z "$node" ]; then break; fi
+		emptyCheck=$($HTMLQ -t -w "div.table-cell:nth-child(1) > a:nth-child(1)" <<<"$node" | xargs)
+		if [ -z "$emptyCheck" ]; then break; fi
+		app_table=$($HTMLQ --text --ignore-whitespace <<<"$node")
+		if [ "$(sed -n 3p <<<"$app_table")" != "$apk_bundle" ]; then continue; fi
+		dlurl=$($HTMLQ --base https://www.apkmirror.com --attribute href "div:nth-child(1) > a:nth-child(1)" <<<"$node")
+		if isoneof "$(sed -n 6p <<<"$app_table")" "${appdpi[@]}" &&
+			isoneof "$(sed -n 4p <<<"$app_table")" "${apparch[@]}"; then
+			echo "$dlurl"
+			return 0
+		fi
+	done
+	if [ "$n" -eq 2 ] && [ -n "$dlurl" ]; then
+		echo "$dlurl"
+		return 0
+	fi
+	return 1
+}
+
+dl_apkmirror() {
+	local url=$1 version=${2// /-} output=$3 arch=$4 dpi=$5 is_bundle=false
+
+	if [ -f "${output}.apkm" ]; then
+		merge_splits "${output}.apkm" "${output}"
+		return 0
+	fi
+
+	if [ "$arch" = "arm-v7a" ]; then arch="armeabi-v7a"; fi
+	local resp node apkmname dlurl=""
+	apkmname=$($HTMLQ "h1.marginZero" --text <<<"$__APKMIRROR_RESP__")
+	apkmname="${apkmname,,}"
+	apkmname="${apkmname// /-}"
+	apkmname="${apkmname//[^a-z0-9-]/}"
+	url="${url}/${apkmname}-${version//./-}-release/"
+	resp=$(req "$url" -) || return 1
+	node=$($HTMLQ "div.table-row.headerFont:nth-last-child(1)" -r "span:nth-child(n+3)" <<<"$resp")
+	if [ -n "$node" ]; then
+		local type
+		for type in APK BUNDLE; do
+			if dlurl=$(apkmirror_search "$resp" "$dpi" "$arch" "$type"); then
+				if [ "$type" = "BUNDLE" ]; then
+					is_bundle=true
+				else
+					is_bundle=false
+				fi
+				break
+			fi
+		done
+		if [ -z "$dlurl" ]; then return 1; fi
+		resp=$(req "$dlurl" -) || return 1
+	fi
+	url=$(echo "$resp" | $HTMLQ --base https://www.apkmirror.com --attribute href "a.btn") || return 1
+	url=$(req "$url" - | $HTMLQ --base https://www.apkmirror.com --attribute href "span > a[rel = nofollow]") || return 1
+
+	if [ "$is_bundle" = true ]; then
+		req "$url" "${output}.apkm" || return 1
+		merge_splits "${output}.apkm" "${output}"
+	else
+		req "$url" "${output}" || return 1
+	fi
+}
+
+get_apkmirror_vers() {
+	local vers apkm_resp
+	apkm_resp=$(req "https://www.apkmirror.com/uploads/?appcategory=${__APKMIRROR_CAT__}" -) || return 1
+	vers=$(sed -n 's;.*Version:</span><span class="infoSlide-value">\(.*\) </span>.*;\1;p' <<<"$apkm_resp" | awk '{$1=$1}1')
+
+	vers=$(grep -iv "\(beta\|alpha\)" <<<"$vers" || true)
+	local v r_vers=()
+	local IFS=$'\n'
+	for v in $vers; do
+		grep -iq "${v} \(beta\|alpha\)" <<<"$apkm_resp" || r_vers+=("$v")
+	done
+	echo "${r_vers[*]}"
+}
+
+get_apkmirror_pkg_name() { sed -n 's;.*id=\(.*\)" class="accent_color.*;\1;p' <<<"$__APKMIRROR_RESP__"; }
+get_apkmirror_resp() {
+	__APKMIRROR_RESP__=$(req "${1}" -) || return 1
+	__APKMIRROR_CAT__="${1##*/}"
+}
+
+# -------------------- uptodown --------------------
+get_uptodown_resp() {
+	__UPTODOWN_RESP__=$(req "${1}/versions" -) || return 1
+	__UPTODOWN_RESP_PKG__=$(req "${1}/download" -) || return 1
+}
+get_uptodown_vers() { $HTMLQ --text ".version" <<<"$__UPTODOWN_RESP__"; }
+dl_uptodown() {
+	local uptodown_dlurl=$1 version=$2 output=$3 arch=$4 _dpi=$5
+	if [ "$arch" = "arm-v7a" ]; then arch="armeabi-v7a"; fi
+
+	local apparch=('arm64-v8a, armeabi-v7a, x86_64' 'arm64-v8a, armeabi-v7a, x86, x86_64' 'arm64-v8a, armeabi-v7a')
+	if [ "$arch" != "all" ]; then
+		apparch+=("$arch")
+	fi
+
+	local op resp data_code i
+	data_code=$($HTMLQ "#detail-app-name" --attribute data-code <<<"$__UPTODOWN_RESP__")
+	local versionURL=""
+	local is_bundle=false
+	for i in {1..20}; do
+		resp=$(req "${uptodown_dlurl}/apps/${data_code}/versions/${i}" -) || continue
+		if ! op=$(jq -e -r ".data | map(select(.version == \"${version}\")) | .[0]" <<<"$resp"); then
+			continue
+		fi
+		if [ "$(jq -e -r ".kindFile" <<<"$op")" = "xapk" ]; then is_bundle=true; fi
+		if versionURL=$(jq -e -r '.versionURL' <<<"$op"); then break; else return 1; fi
+	done
+	if [ -z "$versionURL" ]; then return 1; fi
+	versionURL=$(jq -e -r '.url + "/" + .extraURL + "/" + (.versionID | tostring)' <<<"$versionURL")
+	resp=$(req "$versionURL" -) || return 1
+
+	local data_version files node_arch="" data_file_id node_class file_type n
+	data_version=$($HTMLQ '.button.variants' --attribute data-version <<<"$resp") || return 1
+	if [ -n "$data_version" ]; then
+		files=$(req "${uptodown_dlurl%/*}/app/${data_code}/version/${data_version}/files" - | jq -e -r .content) || return 1
+		for ((n = 1; n < 12; n += 1)); do
+			node_class=$($HTMLQ -w -t ".content > :nth-child($n)" --attribute class <<<"$files") || return 1
+			if [ "$node_class" != "variant" ]; then
+				node_arch=$($HTMLQ -w -t ".content > :nth-child($n)" <<<"$files" | xargs) || return 1
+				continue
+			fi
+			if [ -z "$node_arch" ]; then return 1; fi
+			if ! isoneof "$node_arch" "${apparch[@]}"; then continue; fi
+
+			file_type=$($HTMLQ -w -t ".content > :nth-child($n) > .v-file > span" <<<"$files") || return 1
+			if [ "$file_type" = "xapk" ]; then is_bundle=true; else is_bundle=false; fi
+			data_file_id=$($HTMLQ ".content > :nth-child($n) > .v-report" --attribute data-file-id <<<"$files") || return 1
+			resp=$(req "${uptodown_dlurl}/download/${data_file_id}-x" -)
+			break
+		done
+		if [ "$n" -eq 12 ]; then return 1; fi
+	fi
+	local data_url
+	data_url=$($HTMLQ "#detail-download-button" --attribute data-url <<<"$resp") || return 1
+	if [ "$is_bundle" = true ]; then
+		req "https://dw.uptodown.com/dwn/${data_url}" "${output}.apkm" || return 1
+		merge_splits "${output}.apkm" "${output}"
+	else
+		req "https://dw.uptodown.com/dwn/${data_url}" "$output"
+	fi
+}
+get_uptodown_pkg_name() { $HTMLQ --text "tr.full:nth-child(1) > td:nth-child(3)" <<<"$__UPTODOWN_RESP_PKG__"; }
+
+# -------------------- archive --------------------
+dl_archive() {
+	local url=$1 version=$2 output=$3 arch=$4
+	local path version_f=${version// /}
+	version_f=${version_f#v}
+
+	if [ -f "${output}.apkm" ]; then
+		merge_splits "${output}.apkm" "$output"
+		return 0
+	fi
+
+	if ! path=$(grep -m1 "${version_f}-${arch// /}" <<<"$__ARCHIVE_RESP__"); then
+		path=$(grep -m1 "${version_f}-all" <<<"$__ARCHIVE_RESP__") || return 1
+	fi
+
+	if [ "${path##*.}" = "apkm" ]; then
+		req "${url}/${path}" "${output}.apkm" || return 1
+		merge_splits "${output}.apkm" "$output"
+	else
+		req "${url}/${path}" "${output}" || return 1
+	fi
+}
+get_archive_resp() {
+	__ARCHIVE_PKG_NAME__=$(awk -F/ '{print $NF}' <<<"$1")
+	local r
+	r=$(req "$1" -)
+	if [ -z "$r" ]; then return 1; else __ARCHIVE_RESP__=$(sed -n 's;^<a href="\(.*\)"[^"]*;\1;p' <<<"$r"); fi
+}
+get_archive_vers() { sed 's/^[^-]*-//;s/-\(all\|arm64-v8a\|armeabi-v7a\|arm-v7a\|x86_64\|x86\)\.\(apk\|apkm\)//g' <<<"$__ARCHIVE_RESP__"; }
+get_archive_pkg_name() { echo "$__ARCHIVE_PKG_NAME__"; }
+
+# -------------------- github --------------------
+get_github_resp() {
+	local url=$1
+	__GITHUB_DL_MODE__="direct"
+	__GITHUB_RESP__=""
+	__GITHUB_APKNAME__=""
+
+	if [[ "$url" =~ ^https?://github\.com/([^/]+/[^/]+)/releases/tag/([^/]+)$ ]]; then
+		__GITHUB_DL_MODE__="release"
+		local repo="${BASH_REMATCH[1]}" tag="${BASH_REMATCH[2]}"
+		__GITHUB_RESP__=$(gh_req "https://api.github.com/repos/${repo}/releases/tags/${tag}" -) || return 1
+	elif [[ "$url" =~ ^https?://github\.com/([^/]+/[^/]+)/?$ ]]; then
+		__GITHUB_DL_MODE__="release"
+		local repo="${BASH_REMATCH[1]}"
+		__GITHUB_RESP__=$(gh_req "https://api.github.com/repos/${repo}/releases/latest" -) || return 1
+	else
+		__GITHUB_APKNAME__=$(awk -F/ '{print $NF}' <<<"$url")
+	fi
+}
+
+get_github_vers() {
+	if [ "$__GITHUB_DL_MODE__" = "release" ]; then
+		jq -r '.assets[] | select(.name | test("\\.(apk|apkm)$")) | .name' <<<"$__GITHUB_RESP__" |
+			sed -n 's/^[^-]*-\([^-]*\)-.*$/\1/p'
+	else
+		cut -d- -f2 <<<"$__GITHUB_APKNAME__"
+	fi
+}
+
+get_github_pkg_name() {
+	if [ "$__GITHUB_DL_MODE__" = "release" ]; then
+		local first_asset
+		first_asset=$(jq -r '.assets[] | select(.name | test("\\.(apk|apkm)$")) | .name' <<<"$__GITHUB_RESP__" | head -1)
+		if [ -n "$first_asset" ]; then
+			cut -d- -f1 <<<"$first_asset"
+		else
+			jq -r '.tag_name // empty' <<<"$__GITHUB_RESP__"
+		fi
+	else
+		cut -d- -f1 <<<"$__GITHUB_APKNAME__"
+	fi
+}
+
+dl_github() {
+	local url=$1 version=${2// /-} output=$3 arch=$4 _dpi=$5
+	local version_f=${version#v}
+	local arch_f=${arch// /}
+
+	if [ "$__GITHUB_DL_MODE__" = "release" ]; then
+		local asset_url="" asset_name=""
+		local assets_json
+		assets_json=$(jq -c '[.assets[] | select(.name | test("\\.(apk|apkm)$"))]' <<<"$__GITHUB_RESP__")
+		asset_url=$(jq -r --arg v "$version_f" --arg a "$arch_f" '
+			(map(select((.name | contains($v)) and (.name | contains($a)))) | .[0]) //
+			(map(select((.name | contains($v)) and (.name | contains("all")))) | .[0]) //
+			(map(select(.name | contains($v))) | .[0]) //
+			.[0] | .browser_download_url // empty
+		' <<<"$assets_json")
+		asset_name=$(jq -r --arg u "$asset_url" '.[] | select(.browser_download_url == $u) | .name' <<<"$assets_json" | head -1)
+		if [ -z "$asset_url" ]; then
+			epr "No APK/APKM asset found in GitHub release '$url'"
+			return 1
+		fi
+		if [ "${asset_name##*.}" = "apkm" ]; then
+			gh_dl "${output}.apkm" "$asset_url" || return 1
+			merge_splits "${output}.apkm" "${output}"
+		else
+			gh_dl "${output}" "$asset_url" || return 1
+		fi
+	else
+		if ! grep -q "${version_f}-${arch_f}" <<<"$url"; then
+			epr "Given github url '$url' for $output does not match '${version_f}-${arch_f}'."
+			return 1
+		fi
+		if [ "${url##*.}" = "apkm" ]; then
+			req "$url" "${output}.apkm" || return 1
+			merge_splits "${output}.apkm" "${output}"
+		else
+			req "$url" "${output}" || return 1
+		fi
+	fi
+}
+
+# --------------------------------------------------
+
+patch_apk() {
+	local stock_input=$1 patched_apk=$2 cli_jar=$3 patches_jar=$4
+	shift 4
+	local extra_args=("$@")
+	local tmp_files
+	tmp_files="$(pwd)/$(mktemp -d -p "$TEMP_DIR")"
+
+	local cmd=(
+		run_java -jar "$cli_jar" patch
+		-p "$patches_jar"
+		--keystore=ks.keystore
+		--keystore-entry-password=123456789
+		--keystore-password=123456789
+		--signer=jhc
+		--keystore-entry-alias=jhc
+		-t "$tmp_files"
+		-o "$patched_apk"
+	)
+	cmd+=("${extra_args[@]}" "$stock_input")
+
+	pr "${cmd[*]}"
+	if "${cmd[@]}"; then
+		[ -f "$patched_apk" ]
+	else
+		rm -f "$patched_apk"
+		return 1
+	fi
+}
+
+check_sig() {
+	local file=$1 pkg_name=$2
+	local sig
+	if [ -f sig.txt ] && grep -q "$pkg_name" sig.txt; then
+		sig=$(run_java -jar "$APKSIGNER" verify --print-certs "$file" | grep '^Signer' | grep 'SHA-256' | tail -1 | awk '{print $NF}')
+		echo "$pkg_name signature: ${sig}"
+		grep -qFx "$sig $pkg_name" sig.txt
+	fi
+}
+
+build_morphe() {
+	eval "declare -A args=${1#*=}"
+	local version="" pkg_name=""
+	local mode_arg=${args[build_mode]} version_mode=${args[version]}
+	local app_name=${args[app_name]}
+	local app_name_l=${app_name,,}
+	app_name_l=${app_name_l// /-}
+	local app_id=${args[id]}
+	local dl_from=${args[dl_from]}
+	local arch=${args[arch]}
+	local arch_f="${arch// /}"
+	local cli_jar=${args[cli]}
+	local patches_jar=${args[ptjar]}
+
+	local p_patcher_args=()
+	if [ "${args[prerelease]}" = "true" ]; then
+		p_patcher_args+=(--prerelease)
+	fi
+	if [ -n "${args[options_file]}" ]; then
+		p_patcher_args+=(--options-file "${args[options_file]}")
+	fi
+
+	local tried_dl=()
+	if [ -n "${args[pkg_name]}" ]; then
+		pkg_name="${args[pkg_name]}"
+	else
+		local dl_p
+		for dl_p in "${DL_SRCS[@]}"; do
+			if [ -z "${args[${dl_p}_dlurl]}" ]; then continue; fi
+			if ! get_"${dl_p}"_resp "${args[${dl_p}_dlurl]}" || ! pkg_name=$(get_"${dl_p}"_pkg_name); then
+				args[${dl_p}_dlurl]=""
+				epr "ERROR: Could not find ${app_id} in ${dl_p}"
+				continue
+			fi
+			tried_dl+=("$dl_p")
+			dl_from=$dl_p
+			break
+		done
+	fi
+
+	if [ -z "$pkg_name" ]; then
+		epr "empty pkg name, not building ${app_id}."
+		return 0
+	fi
+	pr "Package name of '${app_id}' is '$pkg_name'"
+
+	local is_experimental="false"
+	if [ "$version_mode" = "experimental" ]; then is_experimental="true"; fi
+
+	local list_patches
+	list_patches=$(patches_list "$cli_jar" "$patches_jar" "$pkg_name" "$is_experimental") || return 1
+
+	local get_latest_ver=false
+	if isoneof "$version_mode" "auto" "experimental"; then
+		if ! version=$(get_patch_last_supported_ver "$cli_jar" "$patches_jar" "$pkg_name" "$is_experimental"); then
+			epr "get_patch_last_supported_ver failed '$list_patches'"
+			return 0
+		elif [ -z "$version" ]; then
+			get_latest_ver="true"
+		fi
+	elif [ "$version_mode" = "latest" ]; then
+		get_latest_ver="true"
+		p_patcher_args+=(-f)
+	else
+		version=$version_mode
+		p_patcher_args+=(-f)
+	fi
+
+	if [ "$get_latest_ver" = "true" ]; then
+		if ! isoneof "$dl_from" "${tried_dl[@]}"; then
+			if ! get_"${dl_from}"_resp "${args[${dl_from}_dlurl]}"; then
+				abort "ERROR: Could not get '${app_id}' from '${dl_from}'"
+			fi
+		fi
+		local pkgvers
+		pkgvers=$(get_"${dl_from}"_vers)
+		version=$(get_highest_ver <<<"$pkgvers") || version=$(head -1 <<<"$pkgvers")
+	fi
+
+	if [ -z "$version" ]; then
+		epr "empty version, not building ${app_id}."
+		return 0
+	fi
+
+	local build_mode_arr=()
+	if [ "$mode_arg" = "module" ]; then
+		build_mode_arr=(module)
+	elif [ "$mode_arg" = "apk" ]; then
+		build_mode_arr=(apk)
+	elif [ "$mode_arg" = "both" ]; then
+		build_mode_arr=(apk module)
+	fi
+
+	pr "Choosing version '${version}' for ${app_id}"
+	local version_f=${version// /}
+	version_f=${version_f#v}
+	local stock_apk="${TEMP_DIR}/${pkg_name}-${version_f}-${arch_f}.apk"
+	if [ ! -f "$stock_apk" ]; then
+		local dl_p
+		for dl_p in "${DL_SRCS[@]}"; do
+			if [ -z "${args[${dl_p}_dlurl]}" ]; then continue; fi
+			pr "Downloading '${app_id}' from '${dl_p}'"
+			if ! isoneof "$dl_p" "${tried_dl[@]}"; then
+				if ! get_"${dl_p}"_resp "${args[${dl_p}_dlurl]}"; then
+					epr "ERROR: Could not get '${app_id}' from '${dl_p}'"
+					continue
+				fi
+			fi
+			if ! dl_"${dl_p}" "${args[${dl_p}_dlurl]}" "$version" "$stock_apk" "$arch" "${args[dpi]}" "$get_latest_ver"; then
+				epr "ERROR: Could not download '${app_id}' from '${dl_p}' with version '${version}', arch '${arch}', dpi '${args[dpi]}'"
+				continue
+			fi
+			break
+		done
+		if [ ! -f "$stock_apk" ]; then
+			epr "Stock apk not found ($stock_apk)"
+			return 0
+		fi
+	fi
+
+	local sig_op
+	if [ -f "${stock_apk}.apkm" ]; then
+		rm -rf "${stock_apk}-zip"
+		unzip -j "${stock_apk}.apkm" -d "${stock_apk}-zip" >/dev/null
+		local a="${stock_apk}-zip/base.apk"
+		if ! sig_op=$(check_sig "$a" "$pkg_name" 2>&1); then
+			epr "Not building $app_id, apk signature mismatch '$a': $sig_op"
+			rm -rf "${stock_apk}-zip"
+			return 0
+		fi
+		rm -rf "${stock_apk}-zip"
+	else
+		if ! sig_op=$(check_sig "$stock_apk" "$pkg_name" 2>&1); then
+			epr "Not building $app_id, apk signature mismatch '$stock_apk': $sig_op"
+			return 0
+		fi
+	fi
+
+	log "${app_id}: ${version}"
+	if [ -n "${args[patcher_args]}" ]; then
+		local extra_tok
+		for extra_tok in ${args[patcher_args]}; do
+			p_patcher_args+=("$extra_tok")
+		done
+	fi
+
+	local microg_patch
+	microg_patch=$(grep "^Name: " <<<"$list_patches" | grep -i "gmscore\|microg" | head -1 || true)
+	microg_patch=${microg_patch#*: }
+
+	local patcher_args patched_apk build_mode
+	local brand_f=${args[brand],,}
+	brand_f=${brand_f// /-}
+
+	for build_mode in "${build_mode_arr[@]}"; do
+		patcher_args=("${p_patcher_args[@]}")
+		pr "Building '${app_id}' in '$build_mode' mode"
+		if [ -n "$microg_patch" ]; then
+			patched_apk="${TEMP_DIR}/${app_name_l}-${brand_f}-${version_f}-${arch_f}-${build_mode}.apk"
+		else
+			patched_apk="${TEMP_DIR}/${app_name_l}-${brand_f}-${version_f}-${arch_f}.apk"
+		fi
+
+		if [ "$build_mode" = "apk" ]; then
+			if [ -n "$microg_patch" ]; then
+				patcher_args+=(-e "$microg_patch")
+			fi
+			if [ "$arch" = "arm64-v8a" ]; then
+				patcher_args+=(--striplibs arm64-v8a)
+			elif [ "$arch" = "armeabi-v7a" ] || [ "$arch" = "arm-v7a" ]; then
+				patcher_args+=(--striplibs armeabi-v7a)
+			elif [ "$arch" = "x86" ]; then
+				patcher_args+=(--striplibs x86)
+			elif [ "$arch" = "x86_64" ]; then
+				patcher_args+=(--striplibs x86_64)
+			else
+				patcher_args+=(--striplibs arm64-v8a,armeabi-v7a)
+			fi
+		elif [ "$build_mode" = "module" ]; then
+			patcher_args+=(--mount)
+			if [ -n "$microg_patch" ]; then
+				patcher_args+=(-d "$microg_patch")
+			fi
+		else
+			abort "unreachable"
+		fi
+
+		local apk_output="${BUILD_DIR}/${app_name_l}-${brand_f}-v${version_f}-${arch_f}.apk"
+		if [ "${NORB:-}" != true ] || { [ ! -f "$patched_apk" ] && [ ! -f "$apk_output" ]; }; then
+			if ! patch_apk "$stock_apk" "$patched_apk" "$cli_jar" "$patches_jar" "${patcher_args[@]}"; then
+				epr "Building '${app_id}' failed!"
+				return 0
+			fi
+		fi
+		if [ "$build_mode" = "apk" ]; then
+			if [ "${NORB:-}" != true ] || { [ ! -f "$patched_apk" ] && [ ! -f "$apk_output" ]; }; then
+				mv -f "$patched_apk" "$apk_output"
+			else
+				cp -f "$patched_apk" "$apk_output"
+			fi
+			pr "Built ${app_id} (non-root): '${apk_output}'"
+			continue
+		fi
+
+		local base_template
+		base_template=$(mktemp -d -p "$TEMP_DIR")
+		cp -a "$MODULE_TEMPLATE_DIR/." "$base_template"
+		local upj="${app_id,,}-update.json"
+
+		module_config "$base_template" "$pkg_name" "$version" "$arch"
+
+		local patches_ver_str="${patches_jar##*-}"
+		module_prop \
+			"${args[module_prop_name]}" \
+			"${app_name} ${args[brand]}" \
+			"${version} (patches ${patches_ver_str})" \
+			"${app_name} ${args[brand]} module" \
+			"https://raw.githubusercontent.com/${GITHUB_REPOSITORY-}/update/${upj}" \
+			"$base_template"
+
+		local module_output="${app_name_l}-${brand_f}-module-v${version_f}-${arch_f}.zip"
+		pr "Packing module ${app_id}"
+		cp -f "$patched_apk" "${base_template}/base.apk"
+
+		if [ "${args[include_stock]}" != "disable" ]; then
+			mkdir -p "${base_template}/stock/"
+			if [ "${args[include_stock]}" = "merged" ]; then
+				cp -f "$stock_apk" "${base_template}/stock/base.apk"
+			elif [ "${args[include_stock]}" = "split" ]; then
+				if [ ! -f "${stock_apk}.apkm" ]; then
+					epr "Cannot include as 'split' because stock apk of $app_id is not a bundle"
+					return 0
+				fi
+				if [ "$arch" = "arm64-v8a" ]; then
+					unzip -j "${stock_apk}.apkm" '*.apk' -x '*x86_64.apk' -x '*x86.apk' -x '*armeabi_v7a.apk' -d "${base_template}/stock/" >/dev/null 2>&1
+				elif [ "$arch" = "armeabi-v7a" ] || [ "$arch" = "arm-v7a" ]; then
+					unzip -j "${stock_apk}.apkm" '*.apk' -x '*x86_64.apk' -x '*x86.apk' -x '*arm64_v8a.apk' -d "${base_template}/stock/" >/dev/null 2>&1
+				elif [ "$arch" = "x86" ]; then
+					unzip -j "${stock_apk}.apkm" '*.apk' -x '*x86_64.apk' -x '*arm64_v8a.apk' -x '*armeabi_v7a.apk' -d "${base_template}/stock/" >/dev/null 2>&1
+				elif [ "$arch" = "x86_64" ]; then
+					unzip -j "${stock_apk}.apkm" '*.apk' -x '*x86.apk' -x '*arm64_v8a.apk' -x '*armeabi_v7a.apk' -d "${base_template}/stock/" >/dev/null 2>&1
+				else
+					unzip -j "${stock_apk}.apkm" '*.apk' -x '*x86_64.apk' -x '*x86.apk' -d "${base_template}/stock/" >/dev/null 2>&1
+				fi
+			fi
+		fi
+
+		pushd >/dev/null "$base_template" || abort "Module template dir not found"
+		zip -"$COMPRESSION_LEVEL" -FSqr "${CWD}/${BUILD_DIR}/${module_output}" .
+		popd >/dev/null || :
+		pr "Built ${app_id} (root): '${BUILD_DIR}/${module_output}'"
+	done
+}
+
+module_config() {
+	local ma=""
+	if [ "$4" = "arm64-v8a" ]; then
+		ma="arm64"
+	elif [ "$4" = "armeabi-v7a" ] || [ "$4" = "arm-v7a" ]; then
+		ma="arm"
+	fi
+	echo "PKG_NAME=$2
+PKG_VER=$3
+MODULE_ARCH=$ma" >"$1/config"
+}
+
+module_prop() {
+	echo "id=${1}
+name=${2}
+version=v${3}
+versionCode=${NEXT_VER_CODE}
+author=morphe-apks
+description=${4}" >"${6}/module.prop"
+
+	if [ "$ENABLE_MODULE_UPDATE" = true ]; then echo "updateJson=${5}" >>"${6}/module.prop"; fi
+}

@@ -1,0 +1,18 @@
+{
+  "sources": [
+    {
+      "id": "morphe-official",
+      "name": "Morphe Patches",
+      "repo": "MorpheApp/morphe-patches",
+      "url": "https://github.com/MorpheApp/morphe-patches",
+      "defaultPrerelease": false
+    },
+    {
+      "id": "de-revanced",
+      "name": "De-ReVanced",
+      "repo": "RookieEnough/De-ReVanced",
+      "url": "https://github.com/RookieEnough/De-ReVanced",
+      "defaultPrerelease": false
+    }
+  ]
+}

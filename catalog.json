@@ -1,0 +1,115 @@
+{
+  "generatedAt": "2026-12-05T00:00:00.000Z",
+  "cliVersion": "1.0.0",
+  "sources": [
+    {
+      "id": "morphe-official",
+      "name": "Morphe Patches",
+      "url": "https://github.com/MorpheApp/morphe-patches",
+      "prerelease": false,
+      "version": "v1.0.0",
+      "apps": [
+        {
+          "packageName": "com.google.android.youtube",
+          "appName": "YouTube",
+          "compatibleVersions": [
+            "20.14.43",
+            "20.13.41"
+          ],
+          "recommendedVersion": "20.14.43"
+        },
+        {
+          "packageName": "com.google.android.apps.youtube.music",
+          "appName": "YouTube Music",
+          "compatibleVersions": [
+            "8.05.51"
+          ],
+          "recommendedVersion": "8.05.51"
+        }
+      ],
+      "patches": [
+        {
+          "name": "Hide ads",
+          "description": "Removes general ads from YouTube.",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "hideGeneralAds",
+              "title": "Hide general ads",
+              "description": "Hide ads on home feed and search.",
+              "type": "Boolean",
+              "default": true,
+              "values": []
+            },
+            {
+              "key": "adBlockMode",
+              "title": "Ad block mode",
+              "description": "Select ad blocking aggressiveness.",
+              "type": "String",
+              "default": "standard",
+              "values": [
+                {
+                  "label": "Standard",
+                  "value": "standard"
+                },
+                {
+                  "label": "Strict",
+                  "value": "strict"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Custom branding",
+          "description": "Changes the app name and icon.",
+          "compatiblePackages": [
+            "com.google.android.youtube",
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": [
+            {
+              "key": "customName",
+              "title": "App name",
+              "description": "Custom app name to display.",
+              "type": "String",
+              "default": "YouTube Morphe",
+              "values": []
+            },
+            {
+              "key": "retryCount",
+              "title": "Retry count",
+              "description": "",
+              "type": "Int",
+              "default": 3,
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "Spoof client",
+          "description": "Spoofs client info to prevent playback issues.",
+          "compatiblePackages": [],
+          "universal": true,
+          "enabledByDefault": true,
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "de-revanced",
+      "name": "De-ReVanced",
+      "url": "https://github.com/RookieEnough/De-ReVanced",
+      "prerelease": false,
+      "version": null,
+      "apps": [],
+      "patches": []
+    }
+  ]
+}

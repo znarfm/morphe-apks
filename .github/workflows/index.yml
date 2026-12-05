@@ -1,0 +1,67 @@
+name: Index Patch Catalog
+
+on:
+  schedule:
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+    inputs:
+      source_url:
+        description: "Optional patch source URL or owner/repo to add to sources.json"
+        required: false
+        type: string
+      prerelease:
+        description: "Force prerelease channel for all sources"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run indexer tests
+        run: node --test scripts/index-patches.test.mjs
+
+      - name: Index patch sources
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SOURCE_URL: ${{ inputs.source_url }}
+          FORCE_PRERELEASE: ${{ inputs.prerelease }}
+        run: |
+          ARGS=(--sources sources.json --out catalog.json)
+          if [ -n "$SOURCE_URL" ]; then
+            ARGS+=(--add-source "$SOURCE_URL")
+          fi
+          if [ "$FORCE_PRERELEASE" = "true" ]; then
+            ARGS+=(--prerelease)
+          fi
+          node scripts/index-patches.mjs "${ARGS[@]}"
+
+      - name: Commit updated sources and catalog
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sources.json catalog.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(catalog): update patch catalog"
+            git push
+          else
+            echo "No changes to sources.json or catalog.json"
+          fi
