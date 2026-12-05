@@ -20,6 +20,13 @@
       "repo": "lokesh-sparrow/loki-patches",
       "url": "https://github.com/lokesh-sparrow/loki-patches",
       "defaultPrerelease": false
+    },
+    {
+      "id": "morphe-google-photos",
+      "name": "Morphe Google Photos",
+      "repo": "Akash-Sriram/morphe-google-photos",
+      "url": "https://github.com/Akash-Sriram/morphe-google-photos",
+      "defaultPrerelease": false
     }
   ]
 }
