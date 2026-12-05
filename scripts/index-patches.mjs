@@ -940,18 +940,100 @@ async function indexSingleSource({ source, jarPath, workDir, forcePrerelease }) 
   };
 }
 
+export function splitSourceInputs(raw) {
+  if (!raw) return [];
+  const items = Array.isArray(raw) ? raw : [raw];
+  return items
+    .flatMap((item) => String(item).split(/[\s,]+/))
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
+function normalizeUrlKey(url) {
+  return String(url ?? "").trim().replace(/\/+$/, "").toLowerCase();
+}
+
+export function applySourceMutations(sourcesList, { addSources = [], removeSources = [] } = {}) {
+  let dirty = false;
+  const addedUrls = new Set();
+  const removedIds = [];
+  let nextList = [...sourcesList];
+
+  const toRemove = splitSourceInputs(removeSources);
+  if (toRemove.length > 0) {
+    const removeKeys = new Set();
+    for (const raw of toRemove) {
+      removeKeys.add(normalizeUrlKey(raw));
+      try {
+        const normalized = normalizeSourceInput(raw);
+        removeKeys.add(normalizeUrlKey(normalized.url));
+        if (normalized.repo) removeKeys.add(normalizeUrlKey(normalized.repo));
+        if (normalized.id) removeKeys.add(normalizeUrlKey(normalized.id));
+      } catch {
+        // Treat as raw id/slug
+      }
+    }
+
+    nextList = nextList.filter((s) => {
+      const matches =
+        removeKeys.has(normalizeUrlKey(s.id)) ||
+        removeKeys.has(normalizeUrlKey(s.repo)) ||
+        removeKeys.has(normalizeUrlKey(s.url));
+      if (matches) {
+        removedIds.push(s.id);
+        dirty = true;
+        return false;
+      }
+      return true;
+    });
+  }
+
+  const toAdd = splitSourceInputs(addSources);
+  for (const raw of toAdd) {
+    const newEntry = normalizeSourceInput(raw);
+    const key = normalizeUrlKey(newEntry.url);
+    const exists = nextList.some((s) => normalizeUrlKey(s.url) === key);
+    if (!exists) {
+      const existingIds = new Set(nextList.map((s) => s.id));
+      if (existingIds.has(newEntry.id)) {
+        const baseId = newEntry.repo
+          ? newEntry.repo.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "")
+          : newEntry.id;
+        let candidate = baseId;
+        let counter = 2;
+        while (existingIds.has(candidate)) {
+          candidate = `${baseId}-${counter++}`;
+        }
+        newEntry.id = candidate;
+      }
+      nextList.push(newEntry);
+      dirty = true;
+      addedUrls.add(key);
+    }
+  }
+
+  return { sourcesList: nextList, dirty, addedUrls, removedIds };
+}
+
 function parseCliArgs(argv) {
   const opts = {
     sourcesPath: "sources.json",
     outPath: "catalog.json",
     jarPath: null,
-    addSource: null,
+    addSources: [],
+    removeSources: [],
     prerelease: false,
     help: false,
   };
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
-    if (arg === "--sources" || arg === "--out" || arg === "--jar" || arg === "--add-source") {
+    if (
+      arg === "--sources" ||
+      arg === "--out" ||
+      arg === "--jar" ||
+      arg === "--add-source" ||
+      arg === "--remove-source"
+    ) {
       const val = argv[i + 1];
       if (!val || val.startsWith("-")) {
         throw new Error(`Missing value for ${arg}`);
@@ -959,7 +1041,8 @@ function parseCliArgs(argv) {
       if (arg === "--sources") opts.sourcesPath = val;
       else if (arg === "--out") opts.outPath = val;
       else if (arg === "--jar") opts.jarPath = val;
-      else if (arg === "--add-source") opts.addSource = val;
+      else if (arg === "--add-source") opts.addSources.push(val);
+      else if (arg === "--remove-source") opts.removeSources.push(val);
       i++;
     }
     else if (arg === "--prerelease") opts.prerelease = true;
@@ -973,7 +1056,7 @@ async function main() {
   const opts = parseCliArgs(process.argv.slice(2));
   if (opts.help) {
     console.log(
-      "Usage: index-patches.mjs [--sources sources.json] [--out catalog.json] [--jar path.jar] [--add-source url] [--prerelease]"
+      "Usage: index-patches.mjs [--sources sources.json] [--out catalog.json] [--jar path.jar] [--add-source url[,url...]] [--remove-source id|url[,...]] [--prerelease]"
     );
     return;
   }
@@ -981,35 +1064,21 @@ async function main() {
   const sourcesFile = resolve(opts.sourcesPath);
   const outFile = resolve(opts.outPath);
   const rawSources = JSON.parse(readFileSync(sourcesFile, "utf8"));
-  const sourcesList = Array.isArray(rawSources) ? rawSources : rawSources.sources ?? [];
-  let sourcesDirty = false;
-  let addedSourceUrl = null;
+  const initialList = Array.isArray(rawSources) ? rawSources : rawSources.sources ?? [];
 
-  if (opts.addSource) {
-    const newEntry = normalizeSourceInput(opts.addSource);
-    const exists = sourcesList.some(
-      (s) => s.url.replace(/\/+$/, "").toLowerCase() === newEntry.url.toLowerCase()
-    );
-    if (!exists) {
-      const existingIds = new Set(sourcesList.map((s) => s.id));
-      if (existingIds.has(newEntry.id)) {
-        const baseId = newEntry.repo
-          ? newEntry.repo.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "")
-          : newEntry.id;
-        let candidate = baseId;
-        let counter = 2;
-        while (existingIds.has(candidate)) {
-          candidate = `${baseId}-${counter++}`;
-        }
-        newEntry.id = candidate;
-      }
-      sourcesList.push(newEntry);
-      sourcesDirty = true;
-      addedSourceUrl = newEntry.url.toLowerCase();
-      console.error(`Added source ${newEntry.id} (${newEntry.url}) to ${opts.sourcesPath}`);
-    } else {
-      console.error(`Source already exists in ${opts.sourcesPath}: ${newEntry.url}`);
-    }
+  const mutation = applySourceMutations(initialList, {
+    addSources: opts.addSources,
+    removeSources: opts.removeSources,
+  });
+  const sourcesList = mutation.sourcesList;
+  let sourcesDirty = mutation.dirty;
+  const addedUrls = mutation.addedUrls;
+
+  for (const id of mutation.removedIds) {
+    console.error(`Removed source ${id} from ${opts.sourcesPath}`);
+  }
+  for (const url of addedUrls) {
+    console.error(`Added source ${url} to ${opts.sourcesPath}`);
   }
 
   const jarPath = await findOrDownloadJar(opts.jarPath);
@@ -1022,7 +1091,7 @@ async function main() {
   try {
     const indexedSources = await mapWithConcurrency(sourcesList, 4, async (source) => {
       const normalizedUrl = source.url.replace(/\/+$/, "").toLowerCase();
-      const isNewlyAdded = addedSourceUrl !== null && normalizedUrl === addedSourceUrl;
+      const isNewlyAdded = addedUrls.has(normalizedUrl);
       try {
         const { bundleName, entry } = await indexSingleSource({
           source,
