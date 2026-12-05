@@ -10,7 +10,26 @@ DL_SRCS=("github" "archive" "apkmirror" "uptodown")
 if [ "${GH_TOKEN-}" ]; then GH_HEADER="Authorization: token ${GH_TOKEN}"; else GH_HEADER=""; fi
 if [ "${GH_REPO-}" ]; then GITHUB_REPOSITORY="${GH_REPO}"; fi
 NEXT_VER_CODE=${NEXT_VER_CODE:-$(date +'%Y%m%d')}
-OS=$(uname -s)
+
+declare -A ARCH_SHORT=(
+	["arm64-v8a"]="arm64"
+	["armeabi-v7a"]="arm"
+	["arm-v7a"]="arm"
+)
+declare -A ARCH_STRIPLIBS=(
+	["arm64-v8a"]="arm64-v8a"
+	["armeabi-v7a"]="armeabi-v7a"
+	["arm-v7a"]="armeabi-v7a"
+	["x86"]="x86"
+	["x86_64"]="x86_64"
+)
+declare -A ARCH_UNZIP_EXCLUDES=(
+	["arm64-v8a"]="*x86_64.apk *x86.apk *armeabi_v7a.apk"
+	["armeabi-v7a"]="*x86_64.apk *x86.apk *arm64_v8a.apk"
+	["arm-v7a"]="*x86_64.apk *x86.apk *arm64_v8a.apk"
+	["x86"]="*x86_64.apk *arm64_v8a.apk *armeabi_v7a.apk"
+	["x86_64"]="*x86.apk *arm64_v8a.apk *armeabi_v7a.apk"
+)
 
 pr() { echo -e "\033[0;32m[+] ${1}\033[0m"; }
 epr() {
@@ -88,20 +107,16 @@ _req() {
 
 req() { _req "$1" "$2" -H "User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:108.0) Gecko/20100101 Firefox/108.0"; }
 gh_req() {
-	if [ -n "$GH_HEADER" ]; then
-		_req "$1" "$2" -H "$GH_HEADER"
-	else
-		_req "$1" "$2"
-	fi
+	local hdrs=()
+	[ -n "$GH_HEADER" ] && hdrs+=(-H "$GH_HEADER")
+	_req "$1" "$2" "${hdrs[@]}"
 }
 gh_dl() {
 	if [ ! -f "$1" ]; then
 		pr "Getting '$1' from '$2'" >&2
-		if [ -n "$GH_HEADER" ]; then
-			_req "$2" "$1" -H "$GH_HEADER" -H "Accept: application/octet-stream"
-		else
-			_req "$2" "$1" -H "Accept: application/octet-stream"
-		fi
+		local hdrs=(-H "Accept: application/octet-stream")
+		[ -n "$GH_HEADER" ] && hdrs+=(-H "$GH_HEADER")
+		_req "$2" "$1" "${hdrs[@]}"
 	fi
 }
 
@@ -196,9 +211,6 @@ get_prebuilts() {
 			echo "$tag: ${src}/${name}  " >>"${cl_dir}/changelog.md"
 		else
 			grab_cl="false"
-			name=$(basename "$file")
-			tag_name=$(cut -d'-' -f2- <<<"$name")
-			tag_name="v${tag_name%.*}"
 		fi
 
 		if [ "$tag" = "Patches" ] && [ "$grab_cl" = "true" ]; then
@@ -732,13 +744,11 @@ build_morphe() {
 	fi
 
 	local build_mode_arr=()
-	if [ "$mode_arg" = "module" ]; then
-		build_mode_arr=(module)
-	elif [ "$mode_arg" = "apk" ]; then
-		build_mode_arr=(apk)
-	elif [ "$mode_arg" = "both" ]; then
-		build_mode_arr=(apk module)
-	fi
+	case "$mode_arg" in
+		module) build_mode_arr=(module) ;;
+		apk) build_mode_arr=(apk) ;;
+		both) build_mode_arr=(apk module) ;;
+	esac
 
 	pr "Choosing version '${version}' for ${app_id}"
 	local version_f=${version// /}
@@ -755,7 +765,7 @@ build_morphe() {
 					continue
 				fi
 			fi
-			if ! dl_"${dl_p}" "${args[${dl_p}_dlurl]}" "$version" "$stock_apk" "$arch" "${args[dpi]}" "$get_latest_ver"; then
+			if ! dl_"${dl_p}" "${args[${dl_p}_dlurl]}" "$version" "$stock_apk" "$arch" "${args[dpi]}"; then
 				epr "ERROR: Could not download '${app_id}' from '${dl_p}' with version '${version}', arch '${arch}', dpi '${args[dpi]}'"
 				continue
 			fi
@@ -767,23 +777,19 @@ build_morphe() {
 		fi
 	fi
 
-	local sig_op
+	local sig_op sig_target="$stock_apk" sig_tmp=""
 	if [ -f "${stock_apk}.apkm" ]; then
-		rm -rf "${stock_apk}-zip"
-		unzip -j "${stock_apk}.apkm" -d "${stock_apk}-zip" >/dev/null
-		local a="${stock_apk}-zip/base.apk"
-		if ! sig_op=$(check_sig "$a" "$pkg_name" 2>&1); then
-			epr "Not building $app_id, apk signature mismatch '$a': $sig_op"
-			rm -rf "${stock_apk}-zip"
-			return 0
-		fi
-		rm -rf "${stock_apk}-zip"
-	else
-		if ! sig_op=$(check_sig "$stock_apk" "$pkg_name" 2>&1); then
-			epr "Not building $app_id, apk signature mismatch '$stock_apk': $sig_op"
-			return 0
-		fi
+		sig_tmp="${stock_apk}-zip"
+		rm -rf "$sig_tmp"
+		unzip -j "${stock_apk}.apkm" -d "$sig_tmp" >/dev/null
+		sig_target="${sig_tmp}/base.apk"
 	fi
+	if ! sig_op=$(check_sig "$sig_target" "$pkg_name" 2>&1); then
+		epr "Not building $app_id, apk signature mismatch '$sig_target': $sig_op"
+		[ -n "$sig_tmp" ] && rm -rf "$sig_tmp"
+		return 0
+	fi
+	[ -n "$sig_tmp" ] && rm -rf "$sig_tmp"
 
 	log "${app_id}: ${version}"
 	if [ -n "${args[patcher_args]}" ]; then
@@ -814,17 +820,7 @@ build_morphe() {
 			if [ -n "$microg_patch" ]; then
 				patcher_args+=(-e "$microg_patch")
 			fi
-			if [ "$arch" = "arm64-v8a" ]; then
-				patcher_args+=(--striplibs arm64-v8a)
-			elif [ "$arch" = "armeabi-v7a" ] || [ "$arch" = "arm-v7a" ]; then
-				patcher_args+=(--striplibs armeabi-v7a)
-			elif [ "$arch" = "x86" ]; then
-				patcher_args+=(--striplibs x86)
-			elif [ "$arch" = "x86_64" ]; then
-				patcher_args+=(--striplibs x86_64)
-			else
-				patcher_args+=(--striplibs arm64-v8a,armeabi-v7a)
-			fi
+			patcher_args+=(--striplibs "${ARCH_STRIPLIBS[$arch]:-arm64-v8a,armeabi-v7a}")
 		elif [ "$build_mode" = "module" ]; then
 			patcher_args+=(--mount)
 			if [ -n "$microg_patch" ]; then
@@ -835,18 +831,12 @@ build_morphe() {
 		fi
 
 		local apk_output="${BUILD_DIR}/${app_name_l}-${brand_f}-v${version_f}-${arch_f}.apk"
-		if [ "${NORB:-}" != true ] || { [ ! -f "$patched_apk" ] && [ ! -f "$apk_output" ]; }; then
-			if ! patch_apk "$stock_apk" "$patched_apk" "$cli_jar" "$patches_jar" "${patcher_args[@]}"; then
-				epr "Building '${app_id}' failed!"
-				return 0
-			fi
+		if ! patch_apk "$stock_apk" "$patched_apk" "$cli_jar" "$patches_jar" "${patcher_args[@]}"; then
+			epr "Building '${app_id}' failed!"
+			return 0
 		fi
 		if [ "$build_mode" = "apk" ]; then
-			if [ "${NORB:-}" != true ] || { [ ! -f "$patched_apk" ] && [ ! -f "$apk_output" ]; }; then
-				mv -f "$patched_apk" "$apk_output"
-			else
-				cp -f "$patched_apk" "$apk_output"
-			fi
+			mv -f "$patched_apk" "$apk_output"
 			pr "Built ${app_id} (non-root): '${apk_output}'"
 			continue
 		fi
@@ -880,17 +870,11 @@ build_morphe() {
 					epr "Cannot include as 'split' because stock apk of $app_id is not a bundle"
 					return 0
 				fi
-				if [ "$arch" = "arm64-v8a" ]; then
-					unzip -j "${stock_apk}.apkm" '*.apk' -x '*x86_64.apk' -x '*x86.apk' -x '*armeabi_v7a.apk' -d "${base_template}/stock/" >/dev/null 2>&1
-				elif [ "$arch" = "armeabi-v7a" ] || [ "$arch" = "arm-v7a" ]; then
-					unzip -j "${stock_apk}.apkm" '*.apk' -x '*x86_64.apk' -x '*x86.apk' -x '*arm64_v8a.apk' -d "${base_template}/stock/" >/dev/null 2>&1
-				elif [ "$arch" = "x86" ]; then
-					unzip -j "${stock_apk}.apkm" '*.apk' -x '*x86_64.apk' -x '*arm64_v8a.apk' -x '*armeabi_v7a.apk' -d "${base_template}/stock/" >/dev/null 2>&1
-				elif [ "$arch" = "x86_64" ]; then
-					unzip -j "${stock_apk}.apkm" '*.apk' -x '*x86.apk' -x '*arm64_v8a.apk' -x '*armeabi_v7a.apk' -d "${base_template}/stock/" >/dev/null 2>&1
-				else
-					unzip -j "${stock_apk}.apkm" '*.apk' -x '*x86_64.apk' -x '*x86.apk' -d "${base_template}/stock/" >/dev/null 2>&1
-				fi
+				local excl_args=() excl_pat
+				for excl_pat in ${ARCH_UNZIP_EXCLUDES[$arch]:-*x86_64.apk *x86.apk}; do
+					excl_args+=(-x "$excl_pat")
+				done
+				unzip -j "${stock_apk}.apkm" '*.apk' "${excl_args[@]}" -d "${base_template}/stock/" >/dev/null 2>&1
 			fi
 		fi
 
@@ -902,12 +886,7 @@ build_morphe() {
 }
 
 module_config() {
-	local ma=""
-	if [ "$4" = "arm64-v8a" ]; then
-		ma="arm64"
-	elif [ "$4" = "armeabi-v7a" ] || [ "$4" = "arm-v7a" ]; then
-		ma="arm"
-	fi
+	local ma="${ARCH_SHORT[$4]:-}"
 	echo "PKG_NAME=$2
 PKG_VER=$3
 MODULE_ARCH=$ma" >"$1/config"

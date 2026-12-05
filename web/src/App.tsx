@@ -14,14 +14,15 @@ import type {
   Catalog,
   CatalogApp,
   CatalogSource,
-  CustomSource,
   MorpheConfig,
   PatchBundle,
 } from "./types";
+import { normalizeRepoSlug } from "./lib/catalogHelpers";
 import {
   buildOptionsForApp,
   createDefaultAppConfig,
   createDefaultConfig,
+  createUniqueAppId,
   downloadBlob,
   exportConfigJson,
   exportConfigZip,
@@ -29,7 +30,7 @@ import {
   importConfigZip,
   normalizeConfig,
   normalizeOptionsFile,
-  slugifyAppId,
+  resolveOptionsPath,
 } from "./lib/configIO";
 import { GlobalSettingsForm } from "./components/GlobalSettingsForm";
 import { SourcesBrowser } from "./components/SourcesBrowser";
@@ -37,12 +38,6 @@ import { AppEditor } from "./components/AppEditor";
 import { JsonPreview } from "./components/JsonPreview";
 import { AddAppModal } from "./components/AddAppModal";
 import { AppIcon } from "./components/Icons";
-
-function normalizeRepoSlug(raw: string): string {
-  const trimmed = raw.trim().replace(/\/+$/, "");
-  const ghMatch = trimmed.match(/^https?:\/\/github\.com\/([^/]+\/[^/]+?)(?:\.git)?$/i);
-  return ghMatch ? ghMatch[1] : trimmed;
-}
 
 type TabId = "apps" | "sources" | "global" | "preview";
 type ThemeMode = "dark" | "light";
@@ -55,14 +50,13 @@ function getInitialTheme(): ThemeMode {
   return "dark";
 }
 
-export function App() {
+function App() {
   const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
   const [activeTab, setActiveTab] = useState<TabId>("apps");
   const [catalog, setCatalog] = useState<Catalog | null>(null);
   const [config, setConfig] = useState<MorpheConfig>(() => createDefaultConfig());
   const [optionsByAppId, setOptionsByAppId] = useState<Record<string, PatchBundle[]>>({});
   const [selectedAppId, setSelectedAppId] = useState<string | null>(null);
-  const [customSources] = useState<CustomSource[]>([]);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [showAddAppModal, setShowAddAppModal] = useState(false);
@@ -121,7 +115,7 @@ export function App() {
         const loadedOptions: Record<string, PatchBundle[]> = {};
         await Promise.all(
           loadedConfig.apps.map(async (app) => {
-            const relPath = (app.optionsFile || `options/${app.id}.json`).replace(/^\.?\//, "");
+            const relPath = resolveOptionsPath(app);
             try {
               const optRes = await fetch(`./${relPath}`);
               if (optRes.ok) {
@@ -187,7 +181,7 @@ export function App() {
         );
         const mappedOptions: Record<string, PatchBundle[]> = {};
         for (const app of nextConfig.apps) {
-          const cleanPath = (app.optionsFile || `options/${app.id}.json`).replace(/^\.?\//, "");
+          const cleanPath = resolveOptionsPath(app);
           if (optionsByPath[cleanPath]) {
             mappedOptions[app.id] = optionsByPath[cleanPath];
           }
@@ -225,12 +219,7 @@ export function App() {
   const handleAddAppFromCatalog = (source: CatalogSource, app: CatalogApp) => {
     const repoSlug = normalizeRepoSlug(source.url);
     const patchName = repoSlug.includes("/") ? repoSlug.split("/")[1] : source.id || source.name;
-    let baseId = slugifyAppId(`${app.appName || app.packageName}-${patchName}`);
-    let candidateId = baseId;
-    let counter = 2;
-    while (config.apps.some((a) => a.id === candidateId)) {
-      candidateId = `${baseId}-${counter++}`;
-    }
+    const candidateId = createUniqueAppId(`${app.appName || app.packageName}-${patchName}`, config.apps);
     const newApp = createDefaultAppConfig({
       id: candidateId,
       appName: app.appName || candidateId,
@@ -291,12 +280,7 @@ export function App() {
     const bundles = normalizeOptionsFile(JSON.parse(rawText));
     if (targetAppId === "new") {
       const name = newAppName || "Imported App";
-      let baseId = slugifyAppId(name);
-      let candidateId = baseId;
-      let counter = 2;
-      while (config.apps.some((a) => a.id === candidateId)) {
-        candidateId = `${baseId}-${counter++}`;
-      }
+      const candidateId = createUniqueAppId(name, config.apps);
       const newApp = createDefaultAppConfig({
         id: candidateId,
         appName: name,
@@ -598,7 +582,6 @@ export function App() {
                 <AppEditor
                   app={selectedApp}
                   catalog={catalog}
-                  customSources={customSources}
                   optionsBundles={optionsByAppId[selectedApp.id]}
                   onChangeApp={handleUpdateApp}
                   onChangeOptions={(bundles) =>

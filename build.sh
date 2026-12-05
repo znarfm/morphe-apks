@@ -77,7 +77,7 @@ validate_config() {
 		abort "Root of '$cfg_file' must be a JSON object"
 	fi
 
-	local enable_mod_upd comp_level cli_src def_patches_src
+	local enable_mod_upd comp_level
 	enable_mod_upd=$(jq -r 'if has("enableModuleUpdate") then (.enableModuleUpdate | type) else "boolean" end' "$cfg_file")
 	if [ "$enable_mod_upd" != "boolean" ]; then
 		abort "enableModuleUpdate must be a boolean"
@@ -111,7 +111,7 @@ validate_config() {
 	local enabled_count=0
 
 	for ((i = 0; i < count; i++)); do
-		local app_json app_id enabled build_mode arch include_stock prerelease upd_checks opt_file
+		local app_json app_id enabled build_mode arch include_stock prerelease opt_file
 		app_json=$(jq -c ".apps[$i]" "$cfg_file")
 
 		app_id=$(jq -r '.id // empty' <<<"$app_json")
@@ -132,11 +132,6 @@ validate_config() {
 		if jq -e 'has("prerelease")' <<<"$app_json" >/dev/null; then
 			prerelease=$(jq -r '.prerelease | tostring' <<<"$app_json")
 			vtf "$prerelease" "apps[$i].prerelease ($app_id)"
-		fi
-
-		if jq -e 'has("enableUpdateChecks")' <<<"$app_json" >/dev/null; then
-			upd_checks=$(jq -r '.enableUpdateChecks | tostring' <<<"$app_json")
-			vtf "$upd_checks" "apps[$i].enableUpdateChecks ($app_id)"
 		fi
 
 		build_mode=$(jq -r '.buildMode // "apk"' <<<"$app_json")
@@ -217,12 +212,6 @@ for file in "$TEMP_DIR"/*/changelog.md; do
 	[ -f "$file" ] && : >"$file"
 done
 
-mkdir -p "${MODULE_TEMPLATE_DIR}/bin/arm64" "${MODULE_TEMPLATE_DIR}/bin/arm" "${MODULE_TEMPLATE_DIR}/bin/x86" "${MODULE_TEMPLATE_DIR}/bin/x64"
-gh_dl "${MODULE_TEMPLATE_DIR}/bin/arm64/cmpr" "https://github.com/j-hc/cmpr/releases/latest/download/cmpr-arm64-v8a"
-gh_dl "${MODULE_TEMPLATE_DIR}/bin/arm/cmpr" "https://github.com/j-hc/cmpr/releases/latest/download/cmpr-armeabi-v7a"
-gh_dl "${MODULE_TEMPLATE_DIR}/bin/x86/cmpr" "https://github.com/j-hc/cmpr/releases/latest/download/cmpr-x86"
-gh_dl "${MODULE_TEMPLATE_DIR}/bin/x64/cmpr" "https://github.com/j-hc/cmpr/releases/latest/download/cmpr-x86_64"
-
 APP_COUNT=$(jq -r '.apps | length' <<<"$CONFIG_JSON")
 for ((i = 0; i < APP_COUNT; i++)); do
 	APP_JSON=$(jq -c ".apps[$i]" <<<"$CONFIG_JSON")
@@ -257,6 +246,7 @@ for ((i = 0; i < APP_COUNT; i++)); do
 	app_args[patcher_args]=$(jq -r '.patcherArgs // ""' <<<"$APP_JSON")
 	app_args[dpi]=$(jq -r '.apkmirrorDpi // .dpi // ""' <<<"$APP_JSON")
 	app_args[arch]=$(jq -r '.arch // "all"' <<<"$APP_JSON")
+	[ "${app_args[arch]}" = "arm-v7a" ] && app_args[arch]="armeabi-v7a"
 
 	app_id_f=${app_id,,}
 	app_id_f=${app_id_f// /-}
@@ -288,10 +278,9 @@ for ((i = 0; i < APP_COUNT; i++)); do
 		app_args[module_prop_name]="${module_prop_name_b}-arm"
 		build_morphe "$(declare -p app_args)"
 	else
-		if [ "${app_args[arch]}" = "arm64-v8a" ]; then
-			app_args[module_prop_name]="${app_args[module_prop_name]}-arm64"
-		elif [ "${app_args[arch]}" = "armeabi-v7a" ] || [ "${app_args[arch]}" = "arm-v7a" ]; then
-			app_args[module_prop_name]="${app_args[module_prop_name]}-arm"
+		local arch_short="${ARCH_SHORT[${app_args[arch]}]:-}"
+		if [ -n "$arch_short" ]; then
+			app_args[module_prop_name]="${app_args[module_prop_name]}-${arch_short}"
 		fi
 		build_morphe "$(declare -p app_args)"
 	fi

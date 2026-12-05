@@ -24,16 +24,19 @@ const KNOWN_APP_NAMES = {
   "com.adobe.lrmobile": "Lightroom",
 };
 
+const MORPHE_JAR_RE = /^morphe-desktop-.*-all\.jar$/;
+
+function slugify(value) {
+  return value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+}
+
 const SKIP_PACKAGE_PARTS = new Set(["com", "org", "net", "io", "me", "app", "android", "apps", "free"]);
 
 /**
  * Resolve a human-readable app name from a package name.
  * Mirrors SupportedApp.getDisplayName in morphe-desktop.
  */
-export function resolveAppName(packageName, providedName = null) {
-  if (providedName && providedName.trim()) {
-    return providedName.trim();
-  }
+export function resolveAppName(packageName) {
   if (KNOWN_APP_NAMES[packageName]) {
     return KNOWN_APP_NAMES[packageName];
   }
@@ -334,9 +337,7 @@ export function parseListPatches(text) {
           }
         } else if (trimmed === "Compatible versions:") {
           pkgSubSection = "versions";
-        } else if (trimmed === "Version codes:") {
-          pkgSubSection = "codes";
-        } else if (trimmed.startsWith("Form factor:")) {
+        } else if (trimmed === "Version codes:" || trimmed.startsWith("Form factor:")) {
           pkgSubSection = null;
         }
       }
@@ -440,7 +441,7 @@ export function parseManifest(manifestText) {
 /**
  * Read a UTF-8 text entry from a ZIP/JAR/MPP archive using Central Directory metadata.
  */
-export function readZipEntryText(zipPath, entryName) {
+function readZipEntryText(zipPath, entryName) {
   const buf = readFileSync(zipPath);
   const minEocd = Math.max(0, buf.length - 65557);
   let eocdOffset = -1;
@@ -674,10 +675,7 @@ export function normalizeSourceInput(input) {
     }
   }
 
-  const id = rawName
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "") || "custom-source";
+  const id = slugify(rawName) || "custom-source";
 
   const name = rawName
     .replace(/[-_]+/g, " ")
@@ -768,7 +766,7 @@ async function fetchJson(url) {
 async function resolveLatestMorpheJar(cacheDir) {
   mkdirSync(cacheDir, { recursive: true });
   const release = await fetchJson("https://api.github.com/repos/MorpheApp/morphe-desktop/releases/latest");
-  const asset = release.assets?.find((a) => /^morphe-desktop-.*-all\.jar$/.test(a.name));
+  const asset = release.assets?.find((a) => MORPHE_JAR_RE.test(a.name));
   if (!asset) {
     throw new Error("Could not find morphe-desktop-*-all.jar in latest MorpheApp/morphe-desktop release");
   }
@@ -796,7 +794,7 @@ async function findOrDownloadJar(explicitJar) {
   if (process.env.MORPHE_JAR && existsSync(process.env.MORPHE_JAR)) {
     return resolve(process.env.MORPHE_JAR);
   }
-  const cwdFiles = readdirSync(process.cwd()).filter((f) => /^morphe-desktop-.*-all\.jar$/.test(f));
+  const cwdFiles = readdirSync(process.cwd()).filter((f) => MORPHE_JAR_RE.test(f));
   if (cwdFiles.length > 0) {
     return resolve(cwdFiles.sort(compareVersionsDesc)[0]);
   }
@@ -805,7 +803,7 @@ async function findOrDownloadJar(explicitJar) {
     return await resolveLatestMorpheJar(cacheDir);
   } catch (err) {
     if (existsSync(cacheDir)) {
-      const cached = readdirSync(cacheDir).filter((f) => /^morphe-desktop-.*-all\.jar$/.test(f));
+      const cached = readdirSync(cacheDir).filter((f) => MORPHE_JAR_RE.test(f));
       if (cached.length > 0) {
         const fallback = join(cacheDir, cached.sort(compareVersionsDesc)[0]);
         console.error(`Warning: failed to check latest morphe-desktop JAR (${err.message}); using cached ${basename(fallback)}`);
@@ -870,7 +868,7 @@ function loadPreviousCatalogMap(outFile) {
     const existing = JSON.parse(readFileSync(outFile, "utf8"));
     for (const src of existing?.sources ?? []) {
       if (src?.id) byId.set(src.id, src);
-      if (src?.url) byUrl.set(src.url.replace(/\/+$/, "").toLowerCase(), src);
+      if (src?.url) byUrl.set(normalizeUrlKey(src.url), src);
     }
   } catch (err) {
     console.error(`Warning: could not read existing catalog at ${outFile}: ${err.message}`);
@@ -940,7 +938,7 @@ async function indexSingleSource({ source, jarPath, workDir, forcePrerelease }) 
   };
 }
 
-export function splitSourceInputs(raw) {
+function splitSourceInputs(raw) {
   if (!raw) return [];
   const items = Array.isArray(raw) ? raw : [raw];
   return items
@@ -953,7 +951,7 @@ function normalizeUrlKey(url) {
   return String(url ?? "").trim().replace(/\/+$/, "").toLowerCase();
 }
 
-export function applySourceMutations(sourcesList, { addSources = [], removeSources = [] } = {}) {
+function applySourceMutations(sourcesList, { addSources = [], removeSources = [] } = {}) {
   let dirty = false;
   const addedUrls = new Set();
   const removedIds = [];
@@ -996,9 +994,7 @@ export function applySourceMutations(sourcesList, { addSources = [], removeSourc
     if (!exists) {
       const existingIds = new Set(nextList.map((s) => s.id));
       if (existingIds.has(newEntry.id)) {
-        const baseId = newEntry.repo
-          ? newEntry.repo.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "")
-          : newEntry.id;
+        const baseId = newEntry.repo ? slugify(newEntry.repo) : newEntry.id;
         let candidate = baseId;
         let counter = 2;
         while (existingIds.has(candidate)) {
@@ -1090,7 +1086,7 @@ async function main() {
   const workDir = mkdtempSync(join(tmpdir(), "morphe-index-"));
   try {
     const indexedSources = await mapWithConcurrency(sourcesList, 4, async (source) => {
-      const normalizedUrl = source.url.replace(/\/+$/, "").toLowerCase();
+      const normalizedUrl = normalizeUrlKey(source.url);
       const isNewlyAdded = addedUrls.has(normalizedUrl);
       try {
         const { bundleName, entry } = await indexSingleSource({

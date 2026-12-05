@@ -100,10 +100,3 @@ export interface Catalog {
   cliVersion: string;
   sources: CatalogSource[];
 }
-
-export interface CustomSource {
-  id: string;
-  url: string;
-  name: string;
-  addedAt: string;
-}

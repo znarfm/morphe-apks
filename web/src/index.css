@@ -2,9 +2,7 @@
 
 :root {
   color-scheme: light;
-  --brand-blue: #1e5aa8;
   --brand-teal: #00afae;
-  --morphe-gradient: linear-gradient(135deg, #1e5aa8 0%, #00afae 100%);
 
   --bg-page: #ffffff;
   --bg-card: #fafafa;
@@ -27,9 +25,7 @@
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --brand-blue: #4a7fc8;
   --brand-teal: #20cfce;
-  --morphe-gradient: linear-gradient(135deg, #1e5aa8 0%, #00afae 100%);
 
   --bg-page: #18181b;
   --bg-card: #1f1f23;
