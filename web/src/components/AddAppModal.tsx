@@ -57,13 +57,13 @@ export function AddAppModal({
       onClick={onClose}
     >
       <div
-        className="flex max-h-[82vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] shadow-2xl"
+        className="flex max-h-[82vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-(--border-subtle) bg-(--bg-card) shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between gap-3 border-b border-[var(--border-subtle)] px-5 py-4">
+        <div className="flex items-center justify-between gap-3 border-b border-(--border-subtle) px-5 py-4">
           <div>
-            <h2 className="text-base font-semibold text-[var(--text-primary)]">Add App</h2>
-            <p className="text-xs text-[var(--text-tertiary)]">
+            <h2 className="text-base font-semibold text-(--text-primary)">Add App</h2>
+            <p className="text-xs text-(--text-tertiary)">
               Pick an app from indexed patch bundles or create a blank custom entry.
             </p>
           </div>
@@ -71,22 +71,22 @@ export function AddAppModal({
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-page)] text-[var(--text-secondary)] transition hover:text-[var(--text-primary)]"
+            className="inline-flex size-8 items-center justify-center rounded-full border border-(--border-subtle) bg-(--bg-page) text-(--text-secondary) transition hover:text-(--text-primary)"
           >
-            <X className="h-4 w-4" />
+            <X className="size-4" />
           </button>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-page)]/50 px-5 py-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-(--border-subtle) bg-(--bg-page)/50 px-5 py-3">
           <div className="relative min-w-0 flex-1">
-            <Search className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[var(--text-tertiary)]" />
+            <Search className="pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-(--text-tertiary)" />
             <input
               type="text"
               autoFocus
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search apps, package names, or bundles..."
-              className="w-full rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] py-1.5 pr-3 pl-8 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus:border-[var(--brand-teal)] focus:outline-none"
+              className="w-full rounded-full border border-(--border-subtle) bg-(--bg-elevated) py-1.5 pr-3 pl-8 text-xs text-(--text-primary) placeholder:text-(--text-tertiary) focus:border-(--brand-teal) focus:outline-none"
             />
           </div>
 
@@ -96,11 +96,11 @@ export function AddAppModal({
               onClick={() => setView("apps")}
               className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition ${
                 view === "apps"
-                  ? "border-[var(--brand-teal)]/50 bg-[var(--brand-teal)]/15 text-[var(--brand-teal)]"
-                  : "border-[var(--border-subtle)] bg-[var(--bg-page)] text-[var(--text-tertiary)] hover:text-[var(--text-primary)]"
+                  ? "border-(--brand-teal)/50 bg-(--brand-teal)/15 text-(--brand-teal)"
+                  : "border-(--border-subtle) bg-(--bg-page) text-(--text-tertiary) hover:text-(--text-primary)"
               }`}
             >
-              <LayoutGrid className="h-3.5 w-3.5" />
+              <LayoutGrid className="size-3.5" />
               Apps
             </button>
             <button
@@ -108,11 +108,11 @@ export function AddAppModal({
               onClick={() => setView("bundles")}
               className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition ${
                 view === "bundles"
-                  ? "border-[var(--brand-teal)]/50 bg-[var(--brand-teal)]/15 text-[var(--brand-teal)]"
-                  : "border-[var(--border-subtle)] bg-[var(--bg-page)] text-[var(--text-tertiary)] hover:text-[var(--text-primary)]"
+                  ? "border-(--brand-teal)/50 bg-(--brand-teal)/15 text-(--brand-teal)"
+                  : "border-(--border-subtle) bg-(--bg-page) text-(--text-tertiary) hover:text-(--text-primary)"
               }`}
             >
-              <Package className="h-3.5 w-3.5" />
+              <Package className="size-3.5" />
               Bundles
             </button>
           </div>
@@ -120,9 +120,9 @@ export function AddAppModal({
 
         <div className="flex-1 overflow-y-auto p-5">
           {!catalog || catalog.sources.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-[var(--border-subtle)] bg-[var(--bg-surface)] p-8 text-center text-sm text-[var(--text-tertiary)]">
+            <div className="rounded-xl border border-dashed border-(--border-subtle) bg-(--bg-surface) p-8 text-center text-sm text-(--text-tertiary)">
               No catalog loaded yet. Create a blank custom app below or import{" "}
-              <code className="text-[var(--brand-teal)]">catalog.json</code>.
+              <code className="text-(--brand-teal)">catalog.json</code>.
             </div>
           ) : view === "apps" ? (
             aggregatedApps.length > 0 ? (
@@ -132,7 +132,7 @@ export function AddAppModal({
                   return (
                     <div
                       key={item.packageName}
-                      className="flex flex-col justify-between gap-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] p-3 transition hover:border-[var(--brand-teal)]/50"
+                      className="flex flex-col justify-between gap-2.5 rounded-xl border border-(--border-subtle) bg-(--bg-page) p-3 transition hover:border-(--brand-teal)/50"
                     >
                       <div className="flex items-center justify-between gap-2.5">
                         <div className="flex min-w-0 items-center gap-2.5">
@@ -142,10 +142,10 @@ export function AddAppModal({
                             size="md"
                           />
                           <div className="min-w-0">
-                            <div className="truncate text-sm font-medium text-[var(--text-primary)]">
+                            <div className="truncate text-sm font-medium text-(--text-primary)">
                               {item.appName}
                             </div>
-                            <div className="truncate font-mono text-[11px] text-[var(--text-tertiary)]">
+                            <div className="truncate font-mono text-[11px] text-(--text-tertiary)">
                               {item.packageName}
                             </div>
                           </div>
@@ -157,14 +157,14 @@ export function AddAppModal({
                             onClose();
                           }}
                           title={`Add ${item.appName} (${primary.source.name})`}
-                          className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-tertiary)] transition hover:border-[var(--brand-teal)]/60 hover:text-[var(--brand-teal)]"
+                          className="inline-flex size-7 shrink-0 items-center justify-center rounded-full border border-(--border-subtle) bg-(--bg-card) text-(--text-tertiary) transition hover:border-(--brand-teal)/60 hover:text-(--brand-teal)"
                         >
-                          <Plus className="h-3.5 w-3.5" />
+                          <Plus className="size-3.5" />
                         </button>
                       </div>
 
                       {item.entries.length > 1 && (
-                        <div className="flex flex-wrap gap-1 border-t border-[var(--border-subtle)] pt-2">
+                        <div className="flex flex-wrap gap-1 border-t border-(--border-subtle) pt-2">
                           {item.entries.map(({ source, app }) => (
                             <button
                               key={`${source.id}-${source.prerelease}`}
@@ -173,9 +173,9 @@ export function AddAppModal({
                                 onSelectFromCatalog(source, app);
                                 onClose();
                               }}
-                              className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2 py-0.5 text-[11px] text-[var(--text-secondary)] transition hover:border-[var(--brand-teal)]/60 hover:text-[var(--brand-teal)]"
+                              className="inline-flex items-center gap-1 rounded-full border border-(--border-subtle) bg-(--bg-card) px-2 py-0.5 text-[11px] text-(--text-secondary) transition hover:border-(--brand-teal)/60 hover:text-(--brand-teal)"
                             >
-                              <Plus className="h-2.5 w-2.5" />
+                              <Plus className="size-2.5" />
                               {source.name}
                             </button>
                           ))}
@@ -186,7 +186,7 @@ export function AddAppModal({
                 })}
               </div>
             ) : (
-              <div className="rounded-xl border border-dashed border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 text-center text-sm text-[var(--text-tertiary)]">
+              <div className="rounded-xl border border-dashed border-(--border-subtle) bg-(--bg-surface) p-6 text-center text-sm text-(--text-tertiary)">
                 No apps match &ldquo;{query}&rdquo;.
               </div>
             )
@@ -195,15 +195,15 @@ export function AddAppModal({
               {filteredSources.map((source) => (
                 <div
                   key={`${source.id}-${source.prerelease}`}
-                  className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] p-3.5"
+                  className="rounded-xl border border-(--border-subtle) bg-(--bg-page) p-3.5"
                 >
                   <div className="mb-2.5 flex items-center gap-2.5">
-                    <BundleIcon sourceUrl={source.url} name={source.name} className="h-7 w-7" />
+                    <BundleIcon sourceUrl={source.url} name={source.name} className="size-7" />
                     <div className="min-w-0">
-                      <div className="truncate text-sm font-semibold text-[var(--text-primary)]">
+                      <div className="truncate text-sm font-semibold text-(--text-primary)">
                         {source.name}
                       </div>
-                      <div className="truncate text-[11px] text-[var(--text-tertiary)]">
+                      <div className="truncate text-[11px] text-(--text-tertiary)">
                         {source.url}
                       </div>
                     </div>
@@ -217,20 +217,20 @@ export function AddAppModal({
                           onSelectFromCatalog(source, app);
                           onClose();
                         }}
-                        className="group flex items-center justify-between gap-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-card)] p-2.5 text-left transition hover:border-[var(--brand-teal)]/60"
+                        className="group flex items-center justify-between gap-2.5 rounded-lg border border-(--border-subtle) bg-(--bg-card) p-2.5 text-left transition hover:border-(--brand-teal)/60"
                       >
                         <div className="flex min-w-0 items-center gap-2.5">
                           <AppIcon packageName={app.packageName} appName={app.appName} size="sm" />
                           <div className="min-w-0">
-                            <div className="truncate text-xs font-medium text-[var(--text-primary)]">
+                            <div className="truncate text-xs font-medium text-(--text-primary)">
                               {app.appName}
                             </div>
-                            <div className="truncate font-mono text-[10px] text-[var(--text-tertiary)]">
+                            <div className="truncate font-mono text-[10px] text-(--text-tertiary)">
                               {app.packageName}
                             </div>
                           </div>
                         </div>
-                        <Plus className="h-3.5 w-3.5 shrink-0 text-[var(--text-tertiary)] group-hover:text-[var(--brand-teal)]" />
+                        <Plus className="size-3.5 shrink-0 text-(--text-tertiary) group-hover:text-(--brand-teal)" />
                       </button>
                     ))}
                   </div>
@@ -238,14 +238,14 @@ export function AddAppModal({
               ))}
             </div>
           ) : (
-            <div className="rounded-xl border border-dashed border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 text-center text-sm text-[var(--text-tertiary)]">
+            <div className="rounded-xl border border-dashed border-(--border-subtle) bg-(--bg-surface) p-6 text-center text-sm text-(--text-tertiary)">
               No bundles match &ldquo;{query}&rdquo;.
             </div>
           )}
         </div>
 
-        <div className="flex items-center justify-between gap-3 border-t border-[var(--border-subtle)] bg-[var(--bg-page)]/60 px-5 py-3">
-          <span className="text-xs text-[var(--text-tertiary)]">
+        <div className="flex items-center justify-between gap-3 border-t border-(--border-subtle) bg-(--bg-page)/60 px-5 py-3">
+          <span className="text-xs text-(--text-tertiary)">
             Don&apos;t see your app in the catalog?
           </span>
           <button
@@ -254,9 +254,9 @@ export function AddAppModal({
               onAddBlankApp();
               onClose();
             }}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-primary)] transition hover:border-[var(--brand-teal)]/60 hover:text-[var(--brand-teal)]"
+            className="inline-flex items-center gap-1.5 rounded-full border border-(--border-subtle) bg-(--bg-card) px-3.5 py-1.5 text-xs font-medium text-(--text-primary) transition hover:border-(--brand-teal)/60 hover:text-(--brand-teal)"
           >
-            <Plus className="h-3.5 w-3.5" />
+            <Plus className="size-3.5" />
             Create blank custom app
           </button>
         </div>

@@ -28,53 +28,53 @@ export function JsonPreview({ config, selectedApp, optionsByAppId, catalog }: Js
 
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-      <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-4">
+      <section className="rounded-2xl border border-(--border-subtle) bg-(--bg-card) p-4">
         <div className="mb-3 flex items-center justify-between">
-          <h3 className="font-mono text-sm font-semibold text-[var(--text-primary)]">config.json</h3>
+          <h3 className="font-mono text-sm font-semibold text-(--text-primary)">config.json</h3>
           <button
             type="button"
             onClick={() => handleCopy(configText, "config")}
-            className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-1 text-xs font-medium text-[var(--text-secondary)] transition hover:border-[var(--brand-teal)]/60 hover:text-[var(--text-primary)]"
+            className="inline-flex items-center gap-1 rounded-full border border-(--border-subtle) bg-(--bg-page) px-3 py-1 text-xs font-medium text-(--text-secondary) transition hover:border-(--brand-teal)/60 hover:text-(--text-primary)"
           >
             {copiedTarget === "config" ? (
-              <Check className="h-3.5 w-3.5 text-[var(--brand-teal)]" />
+              <Check className="size-3.5 text-(--brand-teal)" />
             ) : (
-              <Copy className="h-3.5 w-3.5" />
+              <Copy className="size-3.5" />
             )}
             {copiedTarget === "config" ? "Copied" : "Copy"}
           </button>
         </div>
-        <pre className="max-h-[540px] overflow-auto rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3.5 font-mono text-xs text-[var(--text-secondary)]">
+        <pre className="max-h-[540px] overflow-auto rounded-xl border border-(--border-subtle) bg-(--bg-elevated) p-3.5 font-mono text-xs text-(--text-secondary)">
           {configText}
         </pre>
       </section>
 
-      <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-4">
+      <section className="rounded-2xl border border-(--border-subtle) bg-(--bg-card) p-4">
         <div className="mb-3 flex items-center justify-between">
-          <h3 className="font-mono text-sm font-semibold text-[var(--text-primary)]">
+          <h3 className="font-mono text-sm font-semibold text-(--text-primary)">
             {selectedApp ? selectedApp.optionsFile : "options/<app>.json"}
           </h3>
           {optionsText && (
             <button
               type="button"
               onClick={() => handleCopy(optionsText, "options")}
-              className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-1 text-xs font-medium text-[var(--text-secondary)] transition hover:border-[var(--brand-teal)]/60 hover:text-[var(--text-primary)]"
+              className="inline-flex items-center gap-1 rounded-full border border-(--border-subtle) bg-(--bg-page) px-3 py-1 text-xs font-medium text-(--text-secondary) transition hover:border-(--brand-teal)/60 hover:text-(--text-primary)"
             >
               {copiedTarget === "options" ? (
-                <Check className="h-3.5 w-3.5 text-[var(--brand-teal)]" />
+                <Check className="size-3.5 text-(--brand-teal)" />
               ) : (
-                <Copy className="h-3.5 w-3.5" />
+                <Copy className="size-3.5" />
               )}
               {copiedTarget === "options" ? "Copied" : "Copy"}
             </button>
           )}
         </div>
         {optionsText ? (
-          <pre className="max-h-[540px] overflow-auto rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3.5 font-mono text-xs text-[var(--text-secondary)]">
+          <pre className="max-h-[540px] overflow-auto rounded-xl border border-(--border-subtle) bg-(--bg-elevated) p-3.5 font-mono text-xs text-(--text-secondary)">
             {optionsText}
           </pre>
         ) : (
-          <div className="rounded-xl border border-dashed border-[var(--border-subtle)] bg-[var(--bg-surface)] p-8 text-center text-sm text-[var(--text-tertiary)]">
+          <div className="rounded-xl border border-dashed border-(--border-subtle) bg-(--bg-surface) p-8 text-center text-sm text-(--text-tertiary)">
             Select or add an app to preview its options JSON.
           </div>
         )}

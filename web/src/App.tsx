@@ -1,14 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import {
-  Archive,
-  ChevronDown,
-  Download,
-  FileJson,
-  FolderUp,
-  Moon,
-  Plus,
-  Sun,
-} from "lucide-react";
+import { Archive, ChevronDown, Download, FileJson, FolderUp, Moon, Plus, Sun } from "lucide-react";
 import type {
   AppConfig,
   Catalog,
@@ -219,7 +210,10 @@ function App() {
   const handleAddAppFromCatalog = (source: CatalogSource, app: CatalogApp) => {
     const repoSlug = normalizeRepoSlug(source.url);
     const patchName = repoSlug.includes("/") ? repoSlug.split("/")[1] : source.id || source.name;
-    const candidateId = createUniqueAppId(`${app.appName || app.packageName}-${patchName}`, config.apps);
+    const candidateId = createUniqueAppId(
+      `${app.appName || app.packageName}-${patchName}`,
+      config.apps,
+    );
     const newApp = createDefaultAppConfig({
       id: candidateId,
       appName: app.appName || candidateId,
@@ -329,8 +323,8 @@ function App() {
   const enabledAppsCount = config.apps.filter((a) => a.enabled).length;
 
   return (
-    <div className="min-h-screen bg-[var(--bg-page)] text-[var(--text-primary)]">
-      <header className="sticky top-0 z-20 border-b border-[var(--border-subtle)] bg-[var(--bg-glass)] backdrop-blur-md">
+    <div className="min-h-screen bg-(--bg-page) text-(--text-primary)">
+      <header className="sticky top-0 z-20 border-b border-(--border-subtle) bg-(--bg-glass) backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
           <div className="flex items-center gap-3">
             <a
@@ -341,21 +335,20 @@ function App() {
               className="inline-flex items-center transition hover:opacity-85"
             >
               <img
-                src={theme === "dark" ? "./morphe_wordmark_dark.svg" : "./morphe_wordmark_light.svg"}
+                src={
+                  theme === "dark" ? "./morphe_wordmark_dark.svg" : "./morphe_wordmark_light.svg"
+                }
                 alt="Morphe"
                 className="h-8 w-auto shrink-0"
               />
             </a>
-            <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-control)] px-2.5 py-0.5 text-[11px] font-semibold tracking-wider text-[var(--text-tertiary)] uppercase">
+            <span className="rounded-full border border-(--border-subtle) bg-(--bg-control) px-2.5 py-0.5 text-[11px] font-semibold tracking-wider text-(--text-tertiary) uppercase">
               APKS
             </span>
           </div>
 
           <div className="flex flex-wrap items-center gap-5">
-            <nav
-              aria-label="Configurator sections"
-              className="flex flex-wrap items-center gap-5"
-            >
+            <nav aria-label="Configurator sections" className="flex flex-wrap items-center gap-5">
               {(
                 [
                   { id: "apps", label: "Apps & Patches" },
@@ -372,8 +365,8 @@ function App() {
                     onClick={() => setActiveTab(id)}
                     className={`text-sm font-medium transition ${
                       isActive
-                        ? "text-[var(--brand-teal)]"
-                        : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                        ? "text-(--brand-teal)"
+                        : "text-(--text-secondary) hover:text-(--text-primary)"
                     }`}
                   >
                     {label}
@@ -387,9 +380,9 @@ function App() {
               onClick={toggleTheme}
               aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
               title={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-secondary)] transition hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]"
+              className="inline-flex size-8 items-center justify-center rounded-full border border-(--border-subtle) bg-(--bg-card) text-(--text-secondary) transition hover:border-(--border-hover) hover:text-(--text-primary)"
             >
-              {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+              {theme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}
             </button>
 
             <div className="flex items-center gap-2">
@@ -398,22 +391,22 @@ function App() {
                   type="button"
                   onClick={() => setShowFileMenu((prev) => !prev)}
                   aria-expanded={showFileMenu}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-(--border-subtle) bg-(--bg-card) px-3.5 py-1.5 text-xs font-medium text-(--text-secondary) transition hover:border-(--border-hover) hover:text-(--text-primary)"
                 >
-                  <FileJson className="h-3.5 w-3.5" />
+                  <FileJson className="size-3.5" />
                   Import / Export
-                  <ChevronDown className="h-3.5 w-3.5" />
+                  <ChevronDown className="size-3.5" />
                 </button>
 
                 {showFileMenu && (
-                  <div className="absolute right-0 mt-2 w-72 overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-1.5 shadow-xl">
-                    <label className="flex cursor-pointer items-start gap-2.5 rounded-lg px-3 py-2 text-left transition hover:bg-[var(--bg-hover)]">
-                      <FileJson className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand-teal)]" />
+                  <div className="absolute right-0 mt-2 w-72 overflow-hidden rounded-xl border border-(--border-subtle) bg-(--bg-card) p-1.5 shadow-xl">
+                    <label className="flex cursor-pointer items-start gap-2.5 rounded-lg px-3 py-2 text-left transition hover:bg-(--bg-hover)">
+                      <FileJson className="mt-0.5 size-4 shrink-0 text-(--brand-teal)" />
                       <div>
-                        <div className="text-xs font-medium text-[var(--text-primary)]">
+                        <div className="text-xs font-medium text-(--text-primary)">
                           Import config / zip
                         </div>
-                        <div className="text-[11px] text-[var(--text-tertiary)]">
+                        <div className="text-[11px] text-(--text-tertiary)">
                           Load an existing config.json or morphe-config.zip
                         </div>
                       </div>
@@ -428,13 +421,13 @@ function App() {
                       />
                     </label>
 
-                    <label className="flex cursor-pointer items-start gap-2.5 rounded-lg px-3 py-2 text-left transition hover:bg-[var(--bg-hover)]">
-                      <FolderUp className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand-teal)]" />
+                    <label className="flex cursor-pointer items-start gap-2.5 rounded-lg px-3 py-2 text-left transition hover:bg-(--bg-hover)">
+                      <FolderUp className="mt-0.5 size-4 shrink-0 text-(--brand-teal)" />
                       <div>
-                        <div className="text-xs font-medium text-[var(--text-primary)]">
+                        <div className="text-xs font-medium text-(--text-primary)">
                           Import catalog.json
                         </div>
-                        <div className="text-[11px] text-[var(--text-tertiary)]">
+                        <div className="text-[11px] text-(--text-tertiary)">
                           Load a custom indexed patch catalog
                         </div>
                       </div>
@@ -449,7 +442,7 @@ function App() {
                       />
                     </label>
 
-                    <div className="my-1 border-t border-[var(--border-subtle)]" />
+                    <div className="my-1 border-t border-(--border-subtle)" />
 
                     <button
                       type="button"
@@ -457,14 +450,14 @@ function App() {
                         setShowFileMenu(false);
                         handleExportConfigOnly();
                       }}
-                      className="flex w-full items-start gap-2.5 rounded-lg px-3 py-2 text-left transition hover:bg-[var(--bg-hover)]"
+                      className="flex w-full items-start gap-2.5 rounded-lg px-3 py-2 text-left transition hover:bg-(--bg-hover)"
                     >
-                      <Download className="mt-0.5 h-4 w-4 shrink-0 text-[var(--text-secondary)]" />
+                      <Download className="mt-0.5 size-4 shrink-0 text-(--text-secondary)" />
                       <div>
-                        <div className="text-xs font-medium text-[var(--text-primary)]">
+                        <div className="text-xs font-medium text-(--text-primary)">
                           Download config.json
                         </div>
-                        <div className="text-[11px] text-[var(--text-tertiary)]">
+                        <div className="text-[11px] text-(--text-tertiary)">
                           Export config.json without options/*.json
                         </div>
                       </div>
@@ -476,9 +469,9 @@ function App() {
               <button
                 type="button"
                 onClick={handleExportZip}
-                className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#1E5AA8] to-[#00AFAE] px-4 py-1.5 text-xs font-semibold text-white transition hover:opacity-90"
+                className="inline-flex items-center gap-1.5 rounded-full bg-linear-to-r from-[#1E5AA8] to-[#00AFAE] px-4 py-1.5 text-xs font-semibold text-white transition hover:opacity-90"
               >
-                <Archive className="h-3.5 w-3.5" />
+                <Archive className="size-3.5" />
                 Export morphe-config.zip
               </button>
             </div>
@@ -487,18 +480,18 @@ function App() {
       </header>
 
       <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
-        <div className="mb-5 flex flex-wrap items-center gap-2 text-xs text-[var(--text-tertiary)]">
-          <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2.5 py-0.5 text-[var(--text-secondary)]">
+        <div className="mb-5 flex flex-wrap items-center gap-2 text-xs text-(--text-tertiary)">
+          <span className="rounded-full border border-(--border-subtle) bg-(--bg-card) px-2.5 py-0.5 text-(--text-secondary)">
             {catalog ? `Catalog: ${catalog.sources.length} source(s)` : "Catalog: not loaded"}
           </span>
-          <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2.5 py-0.5 text-[var(--text-secondary)]">
+          <span className="rounded-full border border-(--border-subtle) bg-(--bg-card) px-2.5 py-0.5 text-(--text-secondary)">
             Apps: {enabledAppsCount}/{config.apps.length} enabled
           </span>
         </div>
         {statusMessage && (
           <div
             role="status"
-            className="mb-4 rounded-xl border border-[var(--brand-teal)]/40 bg-[var(--brand-teal)]/10 px-4 py-2 text-sm text-[var(--brand-teal)]"
+            className="mb-4 rounded-xl border border-(--brand-teal)/40 bg-(--brand-teal)/10 px-4 py-2 text-sm text-(--brand-teal)"
           >
             {statusMessage}
           </div>
@@ -516,24 +509,24 @@ function App() {
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             <aside className="space-y-3 lg:col-span-3">
               <div className="flex items-center justify-between">
-                <h2 className="text-xs font-semibold tracking-wider text-[var(--text-tertiary)] uppercase">
+                <h2 className="text-xs font-semibold tracking-wider text-(--text-tertiary) uppercase">
                   Configured Apps
                 </h2>
                 <button
                   type="button"
                   onClick={() => setShowAddAppModal(true)}
-                  className="inline-flex items-center gap-1 rounded-full bg-[var(--brand-teal)]/15 px-2.5 py-1 text-xs font-medium text-[var(--brand-teal)] transition hover:bg-[var(--brand-teal)]/25"
+                  className="inline-flex items-center gap-1 rounded-full bg-(--brand-teal)/15 px-2.5 py-1 text-xs font-medium text-(--brand-teal) transition hover:bg-(--brand-teal)/25"
                 >
-                  <Plus className="h-3.5 w-3.5" />
+                  <Plus className="size-3.5" />
                   Add App
                 </button>
               </div>
 
               {config.apps.length === 0 ? (
-                <div className="rounded-xl border border-dashed border-[var(--border-subtle)] bg-[var(--bg-card)] p-4 text-xs text-[var(--text-tertiary)]">
-                  No apps configured yet. Click <strong className="text-[var(--text-primary)]">Add App</strong>{" "}
-                  or pick one from <strong className="text-[var(--text-primary)]">Sources &amp; Catalog</strong>
-                  .
+                <div className="rounded-xl border border-dashed border-(--border-subtle) bg-(--bg-card) p-4 text-xs text-(--text-tertiary)">
+                  No apps configured yet. Click{" "}
+                  <strong className="text-(--text-primary)">Add App</strong> or pick one from{" "}
+                  <strong className="text-(--text-primary)">Sources &amp; Catalog</strong>.
                 </div>
               ) : (
                 <ul className="space-y-2">
@@ -546,8 +539,8 @@ function App() {
                           onClick={() => setSelectedAppId(app.id)}
                           className={`flex w-full items-center justify-between gap-2.5 rounded-xl border px-3 py-2.5 text-left text-sm transition ${
                             isSelected
-                              ? "border-[var(--brand-teal)]/60 bg-[var(--brand-teal)]/10 text-[var(--text-primary)]"
-                              : "border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:border-[var(--border-hover)]"
+                              ? "border-(--brand-teal)/60 bg-(--brand-teal)/10 text-(--text-primary)"
+                              : "border-(--border-subtle) bg-(--bg-card) text-(--text-secondary) hover:border-(--border-hover)"
                           }`}
                         >
                           <div className="flex min-w-0 items-center gap-2.5">
@@ -558,14 +551,14 @@ function App() {
                             />
                             <div className="min-w-0">
                               <div className="truncate font-medium">{app.appName || app.id}</div>
-                              <div className="truncate font-mono text-[11px] text-[var(--text-tertiary)]">
+                              <div className="truncate font-mono text-[11px] text-(--text-tertiary)">
                                 {app.packageName || "no package"}
                               </div>
                             </div>
                           </div>
                           <span
-                            className={`ml-1 h-2 w-2 shrink-0 rounded-full ${
-                              app.enabled ? "bg-[var(--brand-teal)]" : "bg-[#52525b]"
+                            className={`ml-1 size-2 shrink-0 rounded-full ${
+                              app.enabled ? "bg-(--brand-teal)" : "bg-[#52525b]"
                             }`}
                             title={app.enabled ? "Enabled" : "Disabled"}
                           />
@@ -595,7 +588,7 @@ function App() {
                   onRemoveApp={handleRemoveApp}
                 />
               ) : (
-                <div className="rounded-2xl border border-dashed border-[var(--border-subtle)] bg-[var(--bg-card)] p-10 text-center text-sm text-[var(--text-tertiary)]">
+                <div className="rounded-2xl border border-dashed border-(--border-subtle) bg-(--bg-card) p-10 text-center text-sm text-(--text-tertiary)">
                   Select an app from the sidebar or add a new app to configure patches and APK
                   sources.
                 </div>

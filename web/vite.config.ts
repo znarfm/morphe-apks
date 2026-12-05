@@ -38,11 +38,29 @@ const IGNORE_PATTERNS = [".agents/**", ".claude/**", "skills-lock.json"];
 export default defineConfig({
   fmt: {
     ignorePatterns: IGNORE_PATTERNS,
+    sortTailwindcss: {
+      stylesheet: "./src/index.css",
+    },
   },
   lint: {
     ignorePatterns: IGNORE_PATTERNS,
-    jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
-    rules: { "vite-plus/prefer-vite-plus-imports": "error" },
+    jsPlugins: [
+      { name: "vite-plus", specifier: "vite-plus/oxlint-plugin" },
+      { name: "better-tailwindcss", specifier: "eslint-plugin-better-tailwindcss" },
+    ],
+    settings: {
+      "better-tailwindcss": {
+        entryPoint: "src/index.css",
+      },
+    },
+    rules: {
+      "vite-plus/prefer-vite-plus-imports": "error",
+      "better-tailwindcss/enforce-canonical-classes": "error",
+      "better-tailwindcss/no-duplicate-classes": "error",
+      "better-tailwindcss/no-unnecessary-whitespace": "error",
+      "better-tailwindcss/no-conflicting-classes": "error",
+      "better-tailwindcss/no-deprecated-classes": "warn",
+    },
     options: { typeAware: true, typeCheck: true },
   },
   test: {
