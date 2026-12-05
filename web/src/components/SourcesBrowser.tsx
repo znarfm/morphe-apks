@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import {
+  BadgeCheck,
   ChevronDown,
   ChevronRight,
   ExternalLink,
@@ -12,6 +13,7 @@ import {
 } from "lucide-react";
 import type { AppConfig, Catalog, CatalogApp, CatalogSource } from "../types";
 import { buildForkDispatchUrl } from "../lib/catalogHelpers";
+import { getBundleAvatarInfo } from "../lib/icons";
 import { AppIcon, BundleIcon } from "./Icons";
 
 interface SourcesBrowserProps {
@@ -231,8 +233,17 @@ export function SourcesBrowser({
                           />
                           <div className="min-w-0">
                             <div className="flex flex-wrap items-center gap-2">
-                              <h3 className="truncate font-semibold text-[var(--text-primary)]">
-                                {source.name}
+                              <h3 className="inline-flex items-center gap-1.5 truncate font-semibold text-[var(--text-primary)]">
+                                <span className="truncate">{source.name}</span>
+                                {getBundleAvatarInfo(source.url).isMorpheOfficial && (
+                                  <span
+                                    title="Official Morphe Patches"
+                                    aria-label="Official Morphe Patches"
+                                    className="inline-flex shrink-0 text-[var(--brand-teal)]"
+                                  >
+                                    <BadgeCheck className="h-4 w-4" />
+                                  </span>
+                                )}
                               </h3>
                               <span className="rounded-full bg-[var(--bg-surface)] px-2.5 py-0.5 text-xs font-medium text-[var(--text-secondary)]">
                                 {source.version || "latest"}
@@ -397,6 +408,26 @@ export function SourcesBrowser({
             <code className="text-[var(--brand-teal)]">catalog.json</code> from the header.
           </div>
         )}
+
+        <a
+          href="https://morphe-patches.software/"
+          target="_blank"
+          rel="noreferrer"
+          className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-dashed border-[var(--border-subtle)] bg-[var(--bg-page)] px-4 py-3.5 transition hover:border-[var(--brand-teal)]/60 hover:bg-[var(--bg-hover)]"
+        >
+          <div className="min-w-0">
+            <div className="text-sm font-semibold text-[var(--text-primary)]">
+              Looking for more apps &amp; community bundles?
+            </div>
+            <p className="text-xs text-[var(--text-tertiary)]">
+              Browse the full Morphe community directory on morphe-patches.software
+            </p>
+          </div>
+          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[var(--brand-teal)]/15 px-3 py-1.5 text-xs font-medium text-[var(--brand-teal)]">
+            Browse more apps
+            <ExternalLink className="h-3.5 w-3.5" />
+          </span>
+        </a>
       </section>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
