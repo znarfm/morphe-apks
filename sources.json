@@ -13,6 +13,13 @@
       "repo": "RookieEnough/De-ReVanced",
       "url": "https://github.com/RookieEnough/De-ReVanced",
       "defaultPrerelease": false
+    },
+    {
+      "id": "loki-patches",
+      "name": "Loki Patches",
+      "repo": "lokesh-sparrow/loki-patches",
+      "url": "https://github.com/lokesh-sparrow/loki-patches",
+      "defaultPrerelease": false
     }
   ]
 }
