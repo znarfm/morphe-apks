@@ -1,36 +1,2154 @@
 {
-  "generatedAt": "2026-12-05T00:00:00.000Z",
-  "cliVersion": "1.0.0",
+  "generatedAt": "2026-12-05T14:23:47.572Z",
+  "cliVersion": "2.6.3",
   "sources": [
     {
       "id": "morphe-official",
       "name": "Morphe Patches",
       "url": "https://github.com/MorpheApp/morphe-patches",
       "prerelease": false,
-      "version": "v1.0.0",
+      "version": "v2.5.0",
       "apps": [
+        {
+          "packageName": "com.reddit.frontpage",
+          "appName": "Reddit",
+          "compatibleVersions": [
+            "2026.40.0",
+            "2026.37.0",
+            "2026.24.0",
+            "2026.10.0",
+            "2024.02.0"
+          ],
+          "recommendedVersion": "2026.40.0"
+        },
         {
           "packageName": "com.google.android.youtube",
           "appName": "YouTube",
           "compatibleVersions": [
-            "20.14.43",
-            "20.13.41"
+            "21.35.448",
+            "21.30.216",
+            "21.28.208",
+            "21.23.492",
+            "20.26.46"
           ],
-          "recommendedVersion": "20.14.43"
+          "recommendedVersion": "21.35.448"
         },
         {
           "packageName": "com.google.android.apps.youtube.music",
           "appName": "YouTube Music",
           "compatibleVersions": [
-            "8.05.51"
+            "9.35.54",
+            "9.30.53",
+            "9.15.51"
           ],
-          "recommendedVersion": "8.05.51"
+          "recommendedVersion": "9.35.54"
         }
       ],
       "patches": [
         {
+          "name": "Clone app",
+          "description": "",
+          "compatiblePackages": [],
+          "universal": true,
+          "enabledByDefault": false,
+          "options": [
+            {
+              "key": "packageName",
+              "title": "packageName",
+              "description": "Package name to use for the cloned app.",
+              "type": "String",
+              "default": "Default",
+              "values": [
+                {
+                  "label": "Default",
+                  "value": "Default"
+                }
+              ]
+            },
+            {
+              "key": "updatePermissions",
+              "title": "updatePermissions",
+              "description": "Update custom permissions declared by the app. Fixes installation conflicts, but can break features in certain apps.",
+              "type": "String",
+              "default": true,
+              "values": []
+            },
+            {
+              "key": "updateProviders",
+              "title": "updateProviders",
+              "description": "Update provider names declared by the app. Fixes installation conflicts, but can break features in certain apps.",
+              "type": "String",
+              "default": true,
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "Change installer source",
+          "description": "",
+          "compatiblePackages": [],
+          "universal": true,
+          "enabledByDefault": false,
+          "options": [
+            {
+              "key": "packageInstallerName",
+              "title": "packageInstallerName",
+              "description": "",
+              "type": "String",
+              "default": "com.android.vending",
+              "values": [
+                {
+                  "label": "com.android.vending",
+                  "value": "Google Play"
+                },
+                {
+                  "label": "com.sec.android.app.samsungapps",
+                  "value": "Samsung Galaxy Store"
+                },
+                {
+                  "label": "com.amazon.venezia",
+                  "value": "Amazon Appstore"
+                },
+                {
+                  "label": "com.huawei.appmarket",
+                  "value": "Huawei AppGallery"
+                },
+                {
+                  "label": "com.xiaomi.mipicks",
+                  "value": "Xiaomi GetApps"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Override certificate pinning",
+          "description": "",
+          "compatiblePackages": [],
+          "universal": true,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Spoof signature",
+          "description": "",
+          "compatiblePackages": [],
+          "universal": true,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Disable Play Store updates",
+          "description": "",
+          "compatiblePackages": [],
+          "universal": true,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
           "name": "Hide ads",
-          "description": "Removes general ads from YouTube.",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Disable audio ducking",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "No automatic mix",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Crossfade",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Remove viewer discretion dialog",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Discord Rich Presence",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Disable dislike redirection",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Downloads",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Jam queue sharing",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Queue likes filter",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "A-B loop",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Pause when muted",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Playlist track tap action",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Remember repeat state",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Remember shuffle state",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Scrobbling",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Sonos Cast",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "SoundProof",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Disable swipe to change track",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Apple Music animated artwork",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Custom branding",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "customName",
+              "title": "customName",
+              "description": "Custom app name.",
+              "type": "String",
+              "default": null,
+              "values": []
+            },
+            {
+              "key": "customIcon",
+              "title": "customIcon",
+              "description": "",
+              "type": "File",
+              "default": null,
+              "values": []
+            },
+            {
+              "key": "appIcon",
+              "title": "appIcon",
+              "description": "",
+              "type": "File",
+              "default": null,
+              "values": [
+                {
+                  "label": "null",
+                  "value": "Automatic"
+                },
+                {
+                  "label": "original",
+                  "value": "Original"
+                },
+                {
+                  "label": "black",
+                  "value": "Black"
+                },
+                {
+                  "label": "dark",
+                  "value": "Dark"
+                },
+                {
+                  "label": "light",
+                  "value": "Light"
+                },
+                {
+                  "label": "play",
+                  "value": "Play"
+                },
+                {
+                  "label": "play_black",
+                  "value": "Play black"
+                },
+                {
+                  "label": "custom",
+                  "value": "Custom"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Change header",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "custom",
+              "title": "custom",
+              "description": "",
+              "type": "String",
+              "default": null,
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "Hide music action buttons",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Navigation bar",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Disable auto captions",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Custom font",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Glass menus",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide flyout menu components",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide layout components",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Settings menu filter",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Third-party lyrics",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Change miniplayer color",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Enable forced miniplayer",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Enable swipe to dismiss miniplayer",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Miniplayer previous and next buttons",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Force portrait orientation",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Playlist tags",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Return YouTube Dislike",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "SponsorBlock",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Change start page",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Theme",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "darkThemeColor",
+              "title": "darkThemeColor",
+              "description": "Can be a hex color (#RRGGBB) or a color resource reference. Setting a color of either theme applies both while patching and removes the in-app theme color settings.",
+              "type": "String",
+              "default": "in-app",
+              "values": [
+                {
+                  "label": "in-app",
+                  "value": "Change in the app"
+                },
+                {
+                  "label": "@android:color/black",
+                  "value": "Pure black"
+                },
+                {
+                  "label": "@android:color/system_neutral1_900 (Material You (Neutral))",
+                  "value": "@android:color/system_neutral1_900 (Material You (Neutral))"
+                },
+                {
+                  "label": "@android:color/system_accent1_800 (Material You (Primary))",
+                  "value": "@android:color/system_accent1_800 (Material You (Primary))"
+                },
+                {
+                  "label": "@android:color/system_accent2_800 (Material You (Secondary))",
+                  "value": "@android:color/system_accent2_800 (Material You (Secondary))"
+                },
+                {
+                  "label": "@android:color/system_accent3_800 (Material You (Tertiary))",
+                  "value": "@android:color/system_accent3_800 (Material You (Tertiary))"
+                },
+                {
+                  "label": "#0F0F0F",
+                  "value": "Modern YouTube"
+                },
+                {
+                  "label": "#212121",
+                  "value": "Classic YouTube"
+                },
+                {
+                  "label": "#181825 (Catppuccin (Mocha))",
+                  "value": "#181825 (Catppuccin (Mocha))"
+                },
+                {
+                  "label": "#290025",
+                  "value": "Dark pink"
+                },
+                {
+                  "label": "#001029",
+                  "value": "Dark blue"
+                },
+                {
+                  "label": "#002905",
+                  "value": "Dark green"
+                },
+                {
+                  "label": "#282900",
+                  "value": "Dark yellow"
+                },
+                {
+                  "label": "#291800",
+                  "value": "Dark orange"
+                },
+                {
+                  "label": "#290000",
+                  "value": "Dark red"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Play album songs",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Android Auto",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Android Auto third-party apps",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Enable exclusive audio playback",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Enable audio/video switch",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Remove background playback restrictions",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Enable debugging",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Check watch history domain name resolution",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "GmsCore support",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Media notification controls",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Open other music player links",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "PoToken provider",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Sanitize sharing links",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Network proxy",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Disable QUIC protocol",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "App refresh rate",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Open system share sheet",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Spoof video streams",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Spoof app version",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Disable DRC audio",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Force original audio",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Skip silence",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Smart loudness control",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Video effects",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Remember video quality",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Playback speed",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide ads",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Custom font",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Finer text size",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Force system font",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide Answers preview",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide Ask button",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "AutoModerator comments",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Feed auto-scroll",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "High quality avatars",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Disable refresh on back to exit",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Disable bottom bar auto-hide",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "High-contrast navigation buttons",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Custom branding name for Reddit",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": [
+            {
+              "key": "appName",
+              "title": "appName",
+              "description": "The name of the app.",
+              "type": "String",
+              "default": "Reddit Morphe",
+              "values": [
+                {
+                  "label": "Reddit Morphe",
+                  "value": "Default"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Collapse all comments",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide comment flairs and badges",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Colorize comment indent lines",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide communities shelf",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide community highlights",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide community menu badge",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Content-type filter",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Copy text",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Double-tap to upvote",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Comment emoji reply",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Keep feed position",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Flair filters",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Show flairs in home feed",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Full width feed media",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Customize navigation bar",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Always show Hide",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide interactive posts",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Keyword filters",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Feed media max height",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide media viewer components",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Keep media viewer in subreddit",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Media viewer black background",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Media viewer fade",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Swipe up for comments",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Disable modern home",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide home tabs",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Home feed tabs",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide navigation buttons",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide People also search for section",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Video playback speed",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Customize post layout",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide post buttons",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Disable post detail swipe",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Search hidden profiles",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Post quick buttons",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide Related Posts section",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Full-screen reply",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Disable screenshot popup",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide Reddit search",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Custom Feeds sidebar row",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide sidebar components",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Settings in sidebar",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Post side panel",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Immersive mode",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "See-through status bar",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Remove subreddit dialog",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide suspension banner",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Tablet grid feed",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Theme",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide Trending shelves",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Video picture-in-picture",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Default video quality",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide Videos for you shelf",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "App icon",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Disable home feed auto-refresh",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Remember collapsed comments",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Enable debugging",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Download all from gallery",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Download location",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Spoof signature",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Start as guest",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Open links directly",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Open links externally",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Sanitize sharing links",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Private browsing mode",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Redgifs audio",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Share post content",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Open system share sheet",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Disable trackers",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Fix NSFW warnings and unintended reveals",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Permanently disable NSFW content",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide ads",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Ask flyout menu",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Autoplay control",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Casting",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Channel search",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Comment search",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Disable continue watching prompt",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Copy text",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Copy video link",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Remove viewer discretion dialog",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Disable double tap actions",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Double tap to seek",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Downloads",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Feed video actions",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Disable haptic feedback",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hold gesture",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Loop count",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Loop video",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Mark as watched",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "On-the-go player",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Change picture-in-picture actions",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Picture-in-picture button",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Play all",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Playlist improvements",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Playlist button",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Playlist search",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Open post images in fullscreen",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Download post images",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Translate posts",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Reload video",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Save to Watch later",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Seekbar",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Swipe controls",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Force animations",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Custom branding",
+          "description": "",
           "compatiblePackages": [
             "com.google.android.youtube"
           ],
@@ -38,65 +2156,1233 @@
           "enabledByDefault": true,
           "options": [
             {
-              "key": "hideGeneralAds",
-              "title": "Hide general ads",
-              "description": "Hide ads on home feed and search.",
-              "type": "Boolean",
-              "default": true,
+              "key": "customName",
+              "title": "customName",
+              "description": "Custom app name.",
+              "type": "String",
+              "default": null,
               "values": []
             },
             {
-              "key": "adBlockMode",
-              "title": "Ad block mode",
-              "description": "Select ad blocking aggressiveness.",
-              "type": "String",
-              "default": "standard",
+              "key": "customIcon",
+              "title": "customIcon",
+              "description": "",
+              "type": "File",
+              "default": null,
+              "values": []
+            },
+            {
+              "key": "appIcon",
+              "title": "appIcon",
+              "description": "",
+              "type": "File",
+              "default": null,
               "values": [
                 {
-                  "label": "Standard",
-                  "value": "standard"
+                  "label": "null",
+                  "value": "Automatic"
                 },
                 {
-                  "label": "Strict",
-                  "value": "strict"
+                  "label": "original",
+                  "value": "Original"
+                },
+                {
+                  "label": "black",
+                  "value": "Black"
+                },
+                {
+                  "label": "dark",
+                  "value": "Dark"
+                },
+                {
+                  "label": "light",
+                  "value": "Light"
+                },
+                {
+                  "label": "play",
+                  "value": "Play"
+                },
+                {
+                  "label": "play_black",
+                  "value": "Play black"
+                },
+                {
+                  "label": "custom",
+                  "value": "Custom"
                 }
               ]
             }
           ]
         },
         {
-          "name": "Custom branding",
-          "description": "Changes the app name and icon.",
+          "name": "Change header",
+          "description": "",
           "compatiblePackages": [
-            "com.google.android.youtube",
-            "com.google.android.apps.youtube.music"
+            "com.google.android.youtube"
           ],
           "universal": false,
-          "enabledByDefault": false,
+          "enabledByDefault": true,
           "options": [
             {
-              "key": "customName",
-              "title": "App name",
-              "description": "Custom app name to display.",
-              "type": "String",
-              "default": "YouTube Morphe",
-              "values": []
-            },
-            {
-              "key": "retryCount",
-              "title": "Retry count",
+              "key": "custom",
+              "title": "custom",
               "description": "",
-              "type": "Int",
-              "default": 3,
+              "type": "String",
+              "default": null,
               "values": []
             }
           ]
         },
         {
-          "name": "Spoof client",
-          "description": "Spoofs client info to prevent playback issues.",
-          "compatiblePackages": [],
-          "universal": true,
+          "name": "Hide video action buttons",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Navigation bar",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "hideSearchAppShortcut",
+              "title": "hideSearchAppShortcut",
+              "description": "Permanently hides the shortcut to open Search when long pressing the app icon in your launcher.",
+              "type": "String",
+              "default": false,
+              "values": []
+            },
+            {
+              "key": "hideSubscriptionsAppShortcut",
+              "title": "hideSubscriptionsAppShortcut",
+              "description": "Permanently hides the shortcut to open Subscriptions when long pressing the app icon in your launcher.",
+              "type": "String",
+              "default": false,
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "Hide player overlay buttons",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Captions",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "DeArrow",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Disable layout updates",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Feed card layout",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Disable auto feed refresh",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Feed view count",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Add to queue",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Custom font",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Change form factor",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Glass menus",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Ambient mode",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide autoplay preview",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide end screen cards",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide end screen suggested video",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide layout components",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide info cards",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide player flyout menu components",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Disable player popup panels",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide related video overlay",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide related videos",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Disable rolling number animations",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Settings menu filter",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide Shorts components",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "hideShortsAppShortcut",
+              "title": "hideShortsAppShortcut",
+              "description": "Permanently hides the shortcut to open Shorts when long pressing the app icon in your launcher.",
+              "type": "String",
+              "default": false,
+              "values": []
+            },
+            {
+              "key": "hideShortsWidget",
+              "title": "hideShortsWidget",
+              "description": "Permanently hides the launcher widget Shorts button.",
+              "type": "String",
+              "default": false,
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "Disable sign in to TV popup",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide timestamp",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Translate live chat",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Open channel of live avatar",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Miniplayer",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Override YouTube Music buttons",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Niconico comments",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Ungroup notifications",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Restore original titles",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Playback in feeds",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Mute button",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Disable fullscreen gestures",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Exit fullscreen mode",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Force fullscreen landscape",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Fullscreen video scale",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Open videos fullscreen",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Player icon style",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "customIcons",
+              "title": "customIcons",
+              "description": "",
+              "type": "File",
+              "default": null,
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "Custom player overlay opacity",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Fullscreen playlist panel",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Disable playlist autoplay",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Reverse playlist autoplay",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Return YouTube Dislike",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Return YouTube Username",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Disable scrolling speed limit",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Open system share sheet",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Shorts action buttons",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Shorts autoplay",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Shorts icon style",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "customIcons",
+              "title": "customIcons",
+              "description": "",
+              "type": "File",
+              "default": null,
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "Enable Shorts scrolling in incognito",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Disable Shorts resuming on startup",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Open Shorts in regular player",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Snackbar",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "SponsorBlock",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Change start page",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide status bar",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Theme",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "darkThemeColor",
+              "title": "darkThemeColor",
+              "description": "Can be a hex color (#RRGGBB) or a color resource reference. Setting a color of either theme applies both while patching and removes the in-app theme color settings.",
+              "type": "String",
+              "default": "in-app",
+              "values": [
+                {
+                  "label": "in-app",
+                  "value": "Change in the app"
+                },
+                {
+                  "label": "@android:color/black",
+                  "value": "Pure black"
+                },
+                {
+                  "label": "@android:color/system_neutral1_900 (Material You (Neutral))",
+                  "value": "@android:color/system_neutral1_900 (Material You (Neutral))"
+                },
+                {
+                  "label": "@android:color/system_accent1_800 (Material You (Primary))",
+                  "value": "@android:color/system_accent1_800 (Material You (Primary))"
+                },
+                {
+                  "label": "@android:color/system_accent2_800 (Material You (Secondary))",
+                  "value": "@android:color/system_accent2_800 (Material You (Secondary))"
+                },
+                {
+                  "label": "@android:color/system_accent3_800 (Material You (Tertiary))",
+                  "value": "@android:color/system_accent3_800 (Material You (Tertiary))"
+                },
+                {
+                  "label": "#0F0F0F",
+                  "value": "Modern YouTube"
+                },
+                {
+                  "label": "#212121",
+                  "value": "Classic YouTube"
+                },
+                {
+                  "label": "#181825 (Catppuccin (Mocha))",
+                  "value": "#181825 (Catppuccin (Mocha))"
+                },
+                {
+                  "label": "#290025",
+                  "value": "Dark pink"
+                },
+                {
+                  "label": "#001029",
+                  "value": "Dark blue"
+                },
+                {
+                  "label": "#002905",
+                  "value": "Dark green"
+                },
+                {
+                  "label": "#282900",
+                  "value": "Dark yellow"
+                },
+                {
+                  "label": "#291800",
+                  "value": "Dark orange"
+                },
+                {
+                  "label": "#290000",
+                  "value": "Dark red"
+                }
+              ]
+            },
+            {
+              "key": "lightThemeColor",
+              "title": "lightThemeColor",
+              "description": "Can be a hex color (#RRGGBB) or a color resource reference. Setting a color of either theme applies both while patching and removes the in-app theme color settings.",
+              "type": "String",
+              "default": "in-app",
+              "values": [
+                {
+                  "label": "in-app",
+                  "value": "Change in the app"
+                },
+                {
+                  "label": "@android:color/white",
+                  "value": "White"
+                },
+                {
+                  "label": "@android:color/system_neutral1_100 (Material You (Neutral))",
+                  "value": "@android:color/system_neutral1_100 (Material You (Neutral))"
+                },
+                {
+                  "label": "@android:color/system_accent1_200 (Material You (Primary))",
+                  "value": "@android:color/system_accent1_200 (Material You (Primary))"
+                },
+                {
+                  "label": "@android:color/system_accent2_200 (Material You (Secondary))",
+                  "value": "@android:color/system_accent2_200 (Material You (Secondary))"
+                },
+                {
+                  "label": "@android:color/system_accent3_200 (Material You (Tertiary))",
+                  "value": "@android:color/system_accent3_200 (Material You (Tertiary))"
+                },
+                {
+                  "label": "#E6E9EF (Catppuccin (Latte))",
+                  "value": "#E6E9EF (Catppuccin (Latte))"
+                },
+                {
+                  "label": "#FCCFF3",
+                  "value": "Light pink"
+                },
+                {
+                  "label": "#D1E0FF",
+                  "value": "Light blue"
+                },
+                {
+                  "label": "#CCFFCC",
+                  "value": "Light green"
+                },
+                {
+                  "label": "#FDFFCC",
+                  "value": "Light yellow"
+                },
+                {
+                  "label": "#FFE6CC",
+                  "value": "Light orange"
+                },
+                {
+                  "label": "#FFD6D6",
+                  "value": "Light red"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Bypass image region restrictions",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Wide search bar",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "AI channel filter",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Remove background playback restrictions",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Enable debugging",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Check watch history domain name resolution",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "GmsCore support",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Bypass link redirects",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Open links externally",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Open shared links",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Media notification controls",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Android Auto parked app mode",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "PoToken provider",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Sanitize sharing links",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Ghost mode",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Network proxy",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Disable QUIC protocol",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "App refresh rate",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Spoof video streams",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Spoof app version",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Spoof device dimensions",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Channel whitelist",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Disable DRC audio",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Force original audio",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Skip silence",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Playback buffer",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Disable video codecs",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Video delay",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Video effects",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Remember live stream playback position",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Video quality",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Series tracking",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Playback speed",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Replay slower button",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Voice over translation",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
           "enabledByDefault": true,
           "options": []
         }
@@ -107,9 +3393,1087 @@
       "name": "De-ReVanced",
       "url": "https://github.com/RookieEnough/De-ReVanced",
       "prerelease": false,
-      "version": null,
-      "apps": [],
-      "patches": []
+      "version": "v1.6.6",
+      "apps": [
+        {
+          "packageName": "com.drinkplusplus.angulus",
+          "appName": "Angulus",
+          "compatibleVersions": [],
+          "recommendedVersion": null
+        },
+        {
+          "packageName": "com.bandcamp.android",
+          "appName": "Bandcamp",
+          "compatibleVersions": [],
+          "recommendedVersion": null
+        },
+        {
+          "packageName": "com.cricbuzz.android",
+          "appName": "Cricbuzz",
+          "compatibleVersions": [
+            "6.24.01"
+          ],
+          "recommendedVersion": "6.24.01"
+        },
+        {
+          "packageName": "com.disney.disneyplus",
+          "appName": "Disneyplus",
+          "compatibleVersions": [],
+          "recommendedVersion": null
+        },
+        {
+          "packageName": "com.myprog.hexedit",
+          "appName": "Hexedit",
+          "compatibleVersions": [],
+          "recommendedVersion": null
+        },
+        {
+          "packageName": "ginlemon.iconpackstudio",
+          "appName": "Iconpackstudio",
+          "compatibleVersions": [
+            "2.2 build 016"
+          ],
+          "recommendedVersion": "2.2 build 016"
+        },
+        {
+          "packageName": "net.binarymode.android.irplus",
+          "appName": "Irplus",
+          "compatibleVersions": [],
+          "recommendedVersion": null
+        },
+        {
+          "packageName": "com.facebook.katana",
+          "appName": "Katana",
+          "compatibleVersions": [
+            "580.0.0.51.74"
+          ],
+          "recommendedVersion": "580.0.0.51.74"
+        },
+        {
+          "packageName": "com.letterboxd.letterboxd",
+          "appName": "Letterboxd",
+          "compatibleVersions": [],
+          "recommendedVersion": null
+        },
+        {
+          "packageName": "de.gmx.mobile.android.mail",
+          "appName": "Mail",
+          "compatibleVersions": [],
+          "recommendedVersion": null
+        },
+        {
+          "packageName": "com.amazon.mp3",
+          "appName": "Mp3",
+          "compatibleVersions": [
+            "26.36.1"
+          ],
+          "recommendedVersion": "26.36.1"
+        },
+        {
+          "packageName": "nl.sanomamedia.android.nu",
+          "appName": "Nu",
+          "compatibleVersions": [],
+          "recommendedVersion": null
+        },
+        {
+          "packageName": "com.microsoft.office.officelens",
+          "appName": "Officelens",
+          "compatibleVersions": [
+            "16.0.19628.20008"
+          ],
+          "recommendedVersion": "16.0.19628.20008"
+        },
+        {
+          "packageName": "com.facebook.orca",
+          "appName": "Orca",
+          "compatibleVersions": [
+            "586.0.0.55.92"
+          ],
+          "recommendedVersion": "586.0.0.55.92"
+        },
+        {
+          "packageName": "com.peacocktv.peacockandroid",
+          "appName": "Peacockandroid",
+          "compatibleVersions": [
+            "7.9.21"
+          ],
+          "recommendedVersion": "7.9.21"
+        },
+        {
+          "packageName": "com.microblink.photomath",
+          "appName": "Photomath",
+          "compatibleVersions": [],
+          "recommendedVersion": null
+        },
+        {
+          "packageName": "com.google.android.apps.photos",
+          "appName": "Photos",
+          "compatibleVersions": [
+            "7.92.0.977185651",
+            "7.80.0.929302933"
+          ],
+          "recommendedVersion": "7.92.0.977185651"
+        },
+        {
+          "packageName": "com.adobe.photoshopmix",
+          "appName": "Photoshopmix",
+          "compatibleVersions": [],
+          "recommendedVersion": null
+        },
+        {
+          "packageName": "jp.pxv.android",
+          "appName": "Pxv",
+          "compatibleVersions": [
+            "6.202.1",
+            "6.196.0",
+            "6.141.1"
+          ],
+          "recommendedVersion": "6.141.1"
+        },
+        {
+          "packageName": "com.google.android.apps.recorder",
+          "appName": "Recorder",
+          "compatibleVersions": [],
+          "recommendedVersion": null
+        },
+        {
+          "packageName": "com.amazon.mShop.android.shopping",
+          "appName": "Shopping",
+          "compatibleVersions": [],
+          "recommendedVersion": null
+        },
+        {
+          "packageName": "com.nothing.smartcenter",
+          "appName": "Smartcenter",
+          "compatibleVersions": [],
+          "recommendedVersion": null
+        },
+        {
+          "packageName": "com.strava",
+          "appName": "Strava",
+          "compatibleVersions": [
+            "477.14"
+          ],
+          "recommendedVersion": "477.14"
+        },
+        {
+          "packageName": "com.viber.voip",
+          "appName": "Voip",
+          "compatibleVersions": [
+            "26.1.2.0",
+            "25.9.2.0"
+          ],
+          "recommendedVersion": "25.9.2.0"
+        }
+      ],
+      "patches": [
+        {
+          "name": "Clone app",
+          "description": "",
+          "compatiblePackages": [],
+          "universal": true,
+          "enabledByDefault": false,
+          "options": [
+            {
+              "key": "packageName",
+              "title": "packageName",
+              "description": "The name of the package to rename the app to.",
+              "type": "String",
+              "default": "Default",
+              "values": [
+                {
+                  "label": "Default",
+                  "value": "Default"
+                }
+              ]
+            },
+            {
+              "key": "updatePermissions",
+              "title": "updatePermissions",
+              "description": "Update compatibility receiver permissions. Enabling this can fix installation errors, but this can also break features in certain apps.",
+              "type": "String",
+              "default": false,
+              "values": []
+            },
+            {
+              "key": "updateProviders",
+              "title": "updateProviders",
+              "description": "Update provider names declared by the app. Enabling this can fix installation errors, but this can also break features in certain apps.",
+              "type": "String",
+              "default": false,
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "Always allow deep-linking",
+          "description": "",
+          "compatiblePackages": [
+            "com.amazon.mShop.android.shopping"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Skip ads",
+          "description": "",
+          "compatiblePackages": [
+            "com.amazon.mp3"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Rename shared permissions",
+          "description": "",
+          "compatiblePackages": [
+            "com.amazon.mp3"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlimited track skipping",
+          "description": "",
+          "compatiblePackages": [
+            "com.amazon.mp3"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Unlimited",
+          "description": "",
+          "compatiblePackages": [
+            "com.amazon.mp3"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Prevent log upload",
+          "description": "",
+          "compatiblePackages": [
+            "com.amazon.mp3"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide ads",
+          "description": "",
+          "compatiblePackages": [
+            "com.drinkplusplus.angulus"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Remove play limits",
+          "description": "",
+          "compatiblePackages": [
+            "com.bandcamp.android"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide ads",
+          "description": "",
+          "compatiblePackages": [
+            "com.cricbuzz.android"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Skip ads",
+          "description": "",
+          "compatiblePackages": [
+            "com.disney.disneyplus"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Disable all ads",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.katana"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Disable analytics and telemetry",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.katana"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Download Media",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.katana"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Clean Home feed",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.katana"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Disable auto refresh",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.katana"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Reels 2x speed",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.katana"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Messenger install compatibility",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.katana"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Optimize Facebook",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.katana"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Facebook signature compatibility",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.katana"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Open Marketplace on launch",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.katana"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Picture-in-picture",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.katana"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Media quality controls",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.katana"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "De-Vanced Settings",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.katana"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "AMOLED dark theme",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.katana"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Material You theme",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.katana"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide ads",
+          "description": "",
+          "compatiblePackages": [
+            "de.gmx.mobile.android.mail"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Force enable FreePhone",
+          "description": "",
+          "compatiblePackages": [
+            "de.gmx.mobile.android.mail"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide Premium upgrade button",
+          "description": "",
+          "compatiblePackages": [
+            "de.gmx.mobile.android.mail"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Enable DCIM folders backup control",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Spoof features",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "featuresToEnable",
+              "title": "featuresToEnable",
+              "description": "Google Pixel exclusive features to enable. Features up to Pixel XL enable the unlimited storage feature.",
+              "type": "List",
+              "default": [
+                "com.google.android.apps.photos.NEXUS_PRELOAD",
+                "com.google.android.apps.photos.nexus_preload"
+              ],
+              "values": []
+            },
+            {
+              "key": "featuresToDisable",
+              "title": "featuresToDisable",
+              "description": "Google Pixel exclusive features to disable.Features after Pixel XL may have to be disabled for unlimited storage depending on the device.",
+              "type": "List",
+              "default": [
+                "com.google.android.apps.photos.PIXEL_2017_PRELOAD",
+                "com.google.android.apps.photos.PIXEL_2018_PRELOAD",
+                "com.google.android.apps.photos.PIXEL_2019_MIDYEAR_PRELOAD",
+                "com.google.android.apps.photos.PIXEL_2019_PRELOAD",
+                "com.google.android.feature.PIXEL_EXPERIENCE",
+                "com.google.android.feature.PIXEL_2017_EXPERIENCE",
+                "com.google.android.feature.PIXEL_2018_EXPERIENCE",
+                "com.google.android.feature.PIXEL_2019_MIDYEAR_EXPERIENCE",
+                "com.google.android.feature.PIXEL_2019_EXPERIENCE",
+                "com.google.android.feature.PIXEL_2020_MIDYEAR_EXPERIENCE",
+                "com.google.android.feature.PIXEL_2020_EXPERIENCE",
+                "com.google.android.feature.PIXEL_2021_MIDYEAR_EXPERIENCE",
+                "com.google.android.feature.PIXEL_2021_EXPERIENCE",
+                "com.google.android.feature.PIXEL_2022_MIDYEAR_EXPERIENCE",
+                "com.google.android.feature.PIXEL_2022_EXPERIENCE",
+                "com.google.android.feature.PIXEL_2023_MIDYEAR_EXPERIENCE",
+                "com.google.android.feature.PIXEL_2023_EXPERIENCE",
+                "com.google.android.feature.PIXEL_2024_MIDYEAR_EXPERIENCE",
+                "com.google.android.feature.PIXEL_2024_EXPERIENCE",
+                "com.google.android.feature.PIXEL_2025_MIDYEAR_EXPERIENCE",
+                "com.google.android.feature.PIXEL_2025_EXPERIENCE",
+                "com.google.android.feature.PIXEL_2026_MIDYEAR_EXPERIENCE",
+                "com.google.android.feature.PIXEL_2026_EXPERIENCE"
+              ],
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "GmsCore support",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Fix selected account persistence",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Remove device restrictions",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.recorder"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Disable ads",
+          "description": "",
+          "compatiblePackages": [
+            "com.myprog.hexedit"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock pro",
+          "description": "",
+          "compatiblePackages": [
+            "ginlemon.iconpackstudio"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Remove ads",
+          "description": "",
+          "compatiblePackages": [
+            "net.binarymode.android.irplus"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide ads",
+          "description": "",
+          "compatiblePackages": [
+            "com.letterboxd.letterboxd"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock app icons",
+          "description": "",
+          "compatiblePackages": [
+            "com.letterboxd.letterboxd"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide inbox ads",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide inbox stories and notes tray",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide inbox subtabs",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Disable typing indicator",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide Facebook buttons",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Open links externally",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Remove Meta AI",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Spoof package version",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": [
+            {
+              "key": "versionCode",
+              "title": "versionCode",
+              "description": "The version code to set. Must be higher than the Play Store version to suppress updates. Defaults to the maximum value.",
+              "type": "String",
+              "default": "2147483647",
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "Hide OneDrive migration",
+          "description": "",
+          "compatiblePackages": [
+            "com.microsoft.office.officelens"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Prevent native JVM invalidation",
+          "description": "",
+          "compatiblePackages": [
+            "com.microsoft.office.officelens"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Show K1 token(s)",
+          "description": "",
+          "compatiblePackages": [
+            "com.nothing.smartcenter"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide ads",
+          "description": "",
+          "compatiblePackages": [
+            "nl.sanomamedia.android.nu"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Spoof certificate",
+          "description": "",
+          "compatiblePackages": [
+            "nl.sanomamedia.android.nu"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide ads",
+          "description": "",
+          "compatiblePackages": [
+            "com.peacocktv.peacockandroid"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Spoof device ID",
+          "description": "",
+          "compatiblePackages": [
+            "com.microblink.photomath"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide update popup",
+          "description": "",
+          "compatiblePackages": [
+            "com.microblink.photomath"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock plus",
+          "description": "",
+          "compatiblePackages": [
+            "com.microblink.photomath"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Bypass login",
+          "description": "",
+          "compatiblePackages": [
+            "com.adobe.photoshopmix"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide ads",
+          "description": "",
+          "compatiblePackages": [
+            "jp.pxv.android"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Remove popular search time limit",
+          "description": "",
+          "compatiblePackages": [
+            "jp.pxv.android"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Add activity export",
+          "description": "",
+          "compatiblePackages": [
+            "com.strava"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide distractions",
+          "description": "",
+          "compatiblePackages": [
+            "com.strava"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "upselling",
+              "title": "upselling",
+              "description": "Elements that suggest you subscribe.",
+              "type": "String",
+              "default": true,
+              "values": []
+            },
+            {
+              "key": "promo",
+              "title": "promo",
+              "description": "Elements that promote features, challenges, clubs, etc.",
+              "type": "String",
+              "default": true,
+              "values": []
+            },
+            {
+              "key": "followSuggestions",
+              "title": "followSuggestions",
+              "description": "Popular athletes, followers, people near you etc.",
+              "type": "String",
+              "default": true,
+              "values": []
+            },
+            {
+              "key": "challengeSuggestions",
+              "title": "challengeSuggestions",
+              "description": "Random challenges Strava wants you to join.",
+              "type": "String",
+              "default": true,
+              "values": []
+            },
+            {
+              "key": "joinChallenge",
+              "title": "joinChallenge",
+              "description": "Challenges your follows have joined.",
+              "type": "String",
+              "default": false,
+              "values": []
+            },
+            {
+              "key": "joinClub",
+              "title": "joinClub",
+              "description": "Clubs your follows have joined.",
+              "type": "String",
+              "default": false,
+              "values": []
+            },
+            {
+              "key": "activityLookback",
+              "title": "activityLookback",
+              "description": "Your activity from X years ago",
+              "type": "String",
+              "default": false,
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "Add 'Give Kudos' button to 'Group Activity'",
+          "description": "",
+          "compatiblePackages": [
+            "com.strava"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Add media download",
+          "description": "",
+          "compatiblePackages": [
+            "com.strava"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Overwrite media upload parameters",
+          "description": "",
+          "compatiblePackages": [
+            "com.strava"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "compressionQuality",
+              "title": "compressionQuality",
+              "description": "This is used as the JPEG quality setting (≤ 100).",
+              "type": "String",
+              "default": null,
+              "values": []
+            },
+            {
+              "key": "maxDuration",
+              "title": "maxDuration",
+              "description": "The maximum length (≤ 3600) of a video before it gets trimmed.",
+              "type": "String",
+              "default": null,
+              "values": []
+            },
+            {
+              "key": "maxSize",
+              "title": "maxSize",
+              "description": "The image gets resized so that the smaller dimension (width/height) does not exceed this value (≤ 10000).",
+              "type": "String",
+              "default": null,
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "Enable password login",
+          "description": "",
+          "compatiblePackages": [
+            "com.strava"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Block Snowplow tracking",
+          "description": "",
+          "compatiblePackages": [
+            "com.strava"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Disable Quick Edit",
+          "description": "",
+          "compatiblePackages": [
+            "com.strava"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Add route export",
+          "description": "",
+          "compatiblePackages": [
+            "com.strava"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock subscription features",
+          "description": "",
+          "compatiblePackages": [
+            "com.strava"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide Ads",
+          "description": "",
+          "compatiblePackages": [
+            "com.viber.voip"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide navigation buttons",
+          "description": "",
+          "compatiblePackages": [
+            "com.viber.voip"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": [
+            {
+              "key": "hideExplore",
+              "title": "hideExplore",
+              "description": "",
+              "type": "String",
+              "default": true,
+              "values": []
+            },
+            {
+              "key": "hidePay",
+              "title": "hidePay",
+              "description": "",
+              "type": "String",
+              "default": true,
+              "values": []
+            },
+            {
+              "key": "hideCamera",
+              "title": "hideCamera",
+              "description": "",
+              "type": "String",
+              "default": true,
+              "values": []
+            },
+            {
+              "key": "hideMarketplace",
+              "title": "hideMarketplace",
+              "description": "",
+              "type": "String",
+              "default": true,
+              "values": []
+            }
+          ]
+        }
+      ]
     }
   ]
 }
