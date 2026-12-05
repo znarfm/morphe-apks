@@ -5,10 +5,12 @@ Static React + Vite (`vite-plus`) web UI for configuring [morphe-apks](../README
 ## Quickstart
 
 ### Prerequisites
+
 - Node.js (LTS)
 - `pnpm` (`12.26.0`, declared in [package.json](package.json))
 
 ### Install & run
+
 ```bash
 cd web
 pnpm install
@@ -22,6 +24,7 @@ pnpm dev
 - **No required environment variables**: Runs entirely client-side as a static site; deployed to GitHub Pages via [../.github/workflows/pages.yml](../.github/workflows/pages.yml).
 
 ### npm scripts ([package.json](package.json))
+
 - `pnpm dev` — start Vite dev server (`vp dev`).
 - `pnpm build` — typecheck (`tsc -b`) and build production bundle into `dist/` (`vp build`).
 - `pnpm preview` — preview the production build locally (`vp preview`).
@@ -46,6 +49,7 @@ web/
 ```
 
 ### Testing, linting & formatting
+
 ```bash
 pnpm --dir web test
 pnpm --dir web exec vp lint
@@ -54,5 +58,6 @@ pnpm --dir web build
 ```
 
 ### Contributing & Help
+
 - Report bugs or open PRs in [znarfm/morphe-apks](https://github.com/znarfm/morphe-apks).
 - Upstream Morphe documentation and community links are available at [morphe.software](https://morphe.software).
