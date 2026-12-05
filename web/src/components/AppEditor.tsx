@@ -59,14 +59,14 @@ function OptionValueInput({
     return (
       <label
         htmlFor={inputId}
-        className="inline-flex cursor-pointer items-center gap-2 text-xs text-[#fafafa]"
+        className="inline-flex cursor-pointer items-center gap-2 text-xs text-[var(--text-primary)]"
       >
         <input
           id={inputId}
           type="checkbox"
           checked={Boolean(value)}
           onChange={(e) => onChange(e.target.checked)}
-          className="h-4 w-4 rounded border-[#3f3f46] bg-[#141417] accent-[#20CFCE]"
+          className="h-4 w-4 rounded border-[var(--border-hover)] bg-[var(--bg-elevated)] accent-[var(--brand-teal)]"
         />
         <span>{value ? "true" : "false"}</span>
       </label>
@@ -99,7 +99,7 @@ function OptionValueInput({
             const found = entries.find((item) => formatOptionValue(item.val) === e.target.value);
             onChange(found ? found.val : e.target.value);
           }}
-          className="rounded-md border border-[#303036] bg-[#141417] px-2.5 py-1.5 text-xs text-[#fafafa] focus:border-[#20CFCE] focus:outline-none"
+          className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-1.5 text-xs text-[var(--text-primary)] focus:border-[var(--brand-teal)] focus:outline-none"
         >
           {entries.map((entry) => (
             <option key={formatOptionValue(entry.val)} value={formatOptionValue(entry.val)}>
@@ -113,7 +113,7 @@ function OptionValueInput({
           aria-label={`${option.title || option.key} value`}
           value={currentStr}
           onChange={(e) => onChange(e.target.value)}
-          className="flex-1 rounded-md border border-[#303036] bg-[#141417] px-2.5 py-1.5 text-xs text-[#fafafa] focus:border-[#20CFCE] focus:outline-none"
+          className="flex-1 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-1.5 text-xs text-[var(--text-primary)] focus:border-[var(--brand-teal)] focus:outline-none"
         />
       </div>
     );
@@ -141,7 +141,7 @@ function OptionValueInput({
           const num = Number(raw);
           onChange(Number.isFinite(num) ? num : raw);
         }}
-        className="w-full rounded-md border border-[#303036] bg-[#141417] px-2.5 py-1.5 text-xs text-[#fafafa] focus:border-[#20CFCE] focus:outline-none"
+        className="w-full rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-1.5 text-xs text-[var(--text-primary)] focus:border-[var(--brand-teal)] focus:outline-none"
       />
     );
   }
@@ -161,7 +161,7 @@ function OptionValueInput({
           }
         }}
         placeholder='JSON value, e.g. ["a", "b"]'
-        className="w-full rounded-md border border-[#303036] bg-[#141417] px-2.5 py-1.5 font-mono text-xs text-[#fafafa] focus:border-[#20CFCE] focus:outline-none"
+        className="w-full rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-1.5 font-mono text-xs text-[var(--text-primary)] focus:border-[var(--brand-teal)] focus:outline-none"
       />
     );
   }
@@ -172,7 +172,7 @@ function OptionValueInput({
       type="text"
       value={formatOptionValue(value)}
       onChange={(e) => onChange(e.target.value)}
-      className="w-full rounded-md border border-[#303036] bg-[#141417] px-2.5 py-1.5 text-xs text-[#fafafa] focus:border-[#20CFCE] focus:outline-none"
+      className="w-full rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-1.5 text-xs text-[var(--text-primary)] focus:border-[var(--brand-teal)] focus:outline-none"
     />
   );
 }
@@ -289,12 +289,31 @@ export function AppEditor({
     e.target.value = "";
   };
 
-  const sourceSuggestions = useMemo(() => {
-    const set = new Set<string>();
-    catalog?.sources.forEach((s) => set.add(s.url));
-    customSources.forEach((s) => set.add(s.url));
-    return Array.from(set);
-  }, [catalog, customSources]);
+  const sourceOptions = useMemo(() => {
+    const bySlug = new Map<string, string>();
+    const toSlug = (raw: string) => {
+      const trimmed = raw.trim().replace(/\/+$/, "");
+      const m = trimmed.match(/^https?:\/\/github\.com\/([^/]+\/[^/]+?)(?:\.git)?$/i);
+      return m ? m[1] : trimmed;
+    };
+    catalog?.sources.forEach((s) => {
+      const slug = toSlug(s.url);
+      if (!bySlug.has(slug)) {
+        bySlug.set(slug, `${s.name} (${slug})`);
+      }
+    });
+    customSources.forEach((s) => {
+      const slug = toSlug(s.url);
+      if (!bySlug.has(slug)) {
+        bySlug.set(slug, `${s.name} (${slug})`);
+      }
+    });
+    const currentSlug = toSlug(app.patchesSource);
+    if (currentSlug && !bySlug.has(currentSlug)) {
+      bySlug.set(currentSlug, currentSlug);
+    }
+    return Array.from(bySlug.entries()).map(([value, label]) => ({ value, label }));
+  }, [catalog, customSources, app.patchesSource]);
 
   const isCustomVersion =
     app.version !== "auto" &&
@@ -303,8 +322,8 @@ export function AppEditor({
 
   return (
     <div className="space-y-6">
-      <section className="rounded-2xl border border-[#303036] bg-[#1f1f23] p-6">
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-[#303036] pb-4">
+      <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
           <div className="flex items-center gap-3">
             <AppIcon packageName={app.packageName} appName={app.appName || app.id} size="lg" />
             <label className="inline-flex cursor-pointer items-center gap-2">
@@ -313,19 +332,19 @@ export function AppEditor({
                 aria-label="Enable app"
                 checked={app.enabled}
                 onChange={(e) => updateField("enabled", e.target.checked)}
-                className="h-4 w-4 rounded border-[#3f3f46] bg-[#141417] accent-[#20CFCE]"
+                className="h-4 w-4 rounded border-[var(--border-hover)] bg-[var(--bg-elevated)] accent-[var(--brand-teal)]"
               />
-              <span className="text-lg font-semibold text-[#fafafa]">{app.appName || app.id}</span>
+              <span className="text-lg font-semibold text-[var(--text-primary)]">{app.appName || app.id}</span>
             </label>
             {app.packageName && (
-              <span className="rounded-md bg-[#27272a] px-2 py-0.5 font-mono text-xs text-[#d4d4d8]">
+              <span className="rounded-md bg-[var(--bg-surface)] px-2 py-0.5 font-mono text-xs text-[var(--text-secondary)]">
                 {app.packageName}
               </span>
             )}
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#303036] bg-[#141417] px-3 py-1.5 text-xs font-medium text-[#fafafa] hover:border-[#20CFCE]/60">
+            <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--brand-teal)]/60">
               <FileUp className="h-3.5 w-3.5" />
               Import options.json
               <input
@@ -338,7 +357,7 @@ export function AppEditor({
             <button
               type="button"
               onClick={() => onDownloadAppOptions(app)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#303036] bg-[#141417] px-3 py-1.5 text-xs font-medium text-[#fafafa] hover:border-[#20CFCE]/60"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--brand-teal)]/60"
             >
               <Download className="h-3.5 w-3.5" />
               Download {app.id}.json
@@ -357,52 +376,52 @@ export function AppEditor({
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           <label className="flex flex-col gap-1">
-            <span className="text-xs font-medium text-[#d4d4d8]">App Name</span>
+            <span className="text-xs font-medium text-[var(--text-secondary)]">App Name</span>
             <input
               type="text"
               value={app.appName}
               onChange={(e) => updateField("appName", e.target.value)}
-              className="rounded-lg border border-[#303036] bg-[#141417] px-3 py-2 text-sm text-[#fafafa] focus:border-[#20CFCE] focus:outline-none"
+              className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--brand-teal)] focus:outline-none"
             />
           </label>
 
           <label className="flex flex-col gap-1">
-            <span className="text-xs font-medium text-[#d4d4d8]">App ID</span>
+            <span className="text-xs font-medium text-[var(--text-secondary)]">App ID</span>
             <input
               type="text"
               value={app.id}
               onChange={(e) => updateField("id", e.target.value)}
-              className="rounded-lg border border-[#303036] bg-[#141417] px-3 py-2 font-mono text-sm text-[#fafafa] focus:border-[#20CFCE] focus:outline-none"
+              className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-2 font-mono text-sm text-[var(--text-primary)] focus:border-[var(--brand-teal)] focus:outline-none"
             />
           </label>
 
           <label className="flex flex-col gap-1">
-            <span className="text-xs font-medium text-[#d4d4d8]">Package Name</span>
+            <span className="text-xs font-medium text-[var(--text-secondary)]">Package Name</span>
             <input
               type="text"
               value={app.packageName}
               onChange={(e) => updateField("packageName", e.target.value)}
               placeholder="com.google.android.youtube"
-              className="rounded-lg border border-[#303036] bg-[#141417] px-3 py-2 font-mono text-sm text-[#fafafa] focus:border-[#20CFCE] focus:outline-none"
+              className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-2 font-mono text-sm text-[var(--text-primary)] focus:border-[var(--brand-teal)] focus:outline-none"
             />
           </label>
 
           <label className="flex flex-col gap-1">
-            <span className="text-xs font-medium text-[#d4d4d8]">Brand</span>
+            <span className="text-xs font-medium text-[var(--text-secondary)]">Brand</span>
             <input
               type="text"
               value={app.brand}
               onChange={(e) => updateField("brand", e.target.value)}
-              className="rounded-lg border border-[#303036] bg-[#141417] px-3 py-2 text-sm text-[#fafafa] focus:border-[#20CFCE] focus:outline-none"
+              className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--brand-teal)] focus:outline-none"
             />
           </label>
 
           <label className="flex flex-col gap-1">
-            <span className="text-xs font-medium text-[#d4d4d8]">Architecture</span>
+            <span className="text-xs font-medium text-[var(--text-secondary)]">Architecture</span>
             <select
               value={app.arch}
               onChange={(e) => updateField("arch", e.target.value as ArchOption)}
-              className="rounded-lg border border-[#303036] bg-[#141417] px-3 py-2 text-sm text-[#fafafa] focus:border-[#20CFCE] focus:outline-none"
+              className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--brand-teal)] focus:outline-none"
             >
               {ARCH_OPTIONS.map((arch) => (
                 <option key={arch} value={arch}>
@@ -413,11 +432,11 @@ export function AppEditor({
           </label>
 
           <label className="flex flex-col gap-1">
-            <span className="text-xs font-medium text-[#d4d4d8]">Build Mode</span>
+            <span className="text-xs font-medium text-[var(--text-secondary)]">Build Mode</span>
             <select
               value={app.buildMode}
               onChange={(e) => updateField("buildMode", e.target.value as BuildMode)}
-              className="rounded-lg border border-[#303036] bg-[#141417] px-3 py-2 text-sm text-[#fafafa] focus:border-[#20CFCE] focus:outline-none"
+              className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--brand-teal)] focus:outline-none"
             >
               {BUILD_MODES.map((mode) => (
                 <option key={mode} value={mode}>
@@ -428,34 +447,34 @@ export function AppEditor({
           </label>
 
           <label className="flex flex-col gap-1">
-            <span className="text-xs font-medium text-[#d4d4d8]">Patches Source</span>
-            <input
-              type="text"
-              list="patches-source-list"
+            <span className="text-xs font-medium text-[var(--text-secondary)]">Patches Source</span>
+            <select
+              aria-label="Patches Source"
               value={app.patchesSource}
               onChange={(e) => updateField("patchesSource", e.target.value)}
-              className="rounded-lg border border-[#303036] bg-[#141417] px-3 py-2 text-sm text-[#fafafa] focus:border-[#20CFCE] focus:outline-none"
-            />
-            <datalist id="patches-source-list">
-              {sourceSuggestions.map((src) => (
-                <option key={src} value={src} />
+              className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--brand-teal)] focus:outline-none"
+            >
+              {sourceOptions.map((opt) => (
+                <option key={opt.value} value={opt.value}>
+                  {opt.label}
+                </option>
               ))}
-            </datalist>
+            </select>
           </label>
 
           <label className="flex flex-col gap-1">
-            <span className="text-xs font-medium text-[#d4d4d8]">Patches Version</span>
+            <span className="text-xs font-medium text-[var(--text-secondary)]">Patches Version</span>
             <input
               type="text"
               value={app.patchesVersion}
               onChange={(e) => updateField("patchesVersion", e.target.value)}
               placeholder="latest"
-              className="rounded-lg border border-[#303036] bg-[#141417] px-3 py-2 text-sm text-[#fafafa] focus:border-[#20CFCE] focus:outline-none"
+              className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--brand-teal)] focus:outline-none"
             />
           </label>
 
           <label className="flex flex-col gap-1">
-            <span className="text-xs font-medium text-[#d4d4d8]">
+            <span className="text-xs font-medium text-[var(--text-secondary)]">
               Target App Version
               {recommendedVersion ? ` (recommended: ${recommendedVersion})` : ""}
             </span>
@@ -468,7 +487,7 @@ export function AppEditor({
                     if (e.target.value === "__custom__") return;
                     updateField("version", e.target.value);
                   }}
-                  className="w-full rounded-lg border border-[#303036] bg-[#141417] px-3 py-2 text-sm text-[#fafafa] focus:border-[#20CFCE] focus:outline-none"
+                  className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--brand-teal)] focus:outline-none"
                 >
                   <option value="auto">auto</option>
                   {compatibleVersions.map((ver) => (
@@ -487,18 +506,18 @@ export function AppEditor({
                 value={app.version}
                 onChange={(e) => updateField("version", e.target.value)}
                 placeholder="auto"
-                className="rounded-lg border border-[#303036] bg-[#141417] px-3 py-2 text-sm text-[#fafafa] focus:border-[#20CFCE] focus:outline-none"
+                className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-2 text-sm text-[var(--text-primary)] focus:border-[var(--brand-teal)] focus:outline-none"
               />
             )}
           </label>
 
           <label className="flex flex-col gap-1">
-            <span className="text-xs font-medium text-[#d4d4d8]">Options File</span>
+            <span className="text-xs font-medium text-[var(--text-secondary)]">Options File</span>
             <input
               type="text"
               value={app.optionsFile}
               onChange={(e) => updateField("optionsFile", e.target.value)}
-              className="rounded-lg border border-[#303036] bg-[#141417] px-3 py-2 font-mono text-sm text-[#fafafa] focus:border-[#20CFCE] focus:outline-none"
+              className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-2 font-mono text-sm text-[var(--text-primary)] focus:border-[var(--brand-teal)] focus:outline-none"
             />
           </label>
 
@@ -508,95 +527,95 @@ export function AppEditor({
                 type="checkbox"
                 checked={app.prerelease}
                 onChange={(e) => updateField("prerelease", e.target.checked)}
-                className="h-4 w-4 rounded border-[#3f3f46] bg-[#141417] accent-[#20CFCE]"
+                className="h-4 w-4 rounded border-[var(--border-hover)] bg-[var(--bg-elevated)] accent-[var(--brand-teal)]"
               />
-              <span className="text-sm text-[#fafafa]">Use prerelease patches</span>
+              <span className="text-sm text-[var(--text-primary)]">Use prerelease patches</span>
             </label>
           </div>
         </div>
 
-        <div className="mt-5 border-t border-[#303036] pt-4">
-          <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-[#a1a1aa]">
+        <div className="mt-5 border-t border-[var(--border-subtle)] pt-4">
+          <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-[var(--text-tertiary)]">
             APK Download Sources
           </h3>
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
             <label className="flex flex-col gap-1">
-              <span className="text-xs font-medium text-[#d4d4d8]">APKMirror URL</span>
+              <span className="text-xs font-medium text-[var(--text-secondary)]">APKMirror URL</span>
               <input
                 type="text"
                 value={app.apkSources.apkmirror ?? ""}
                 onChange={(e) => updateApkSource("apkmirror", e.target.value)}
                 placeholder="https://www.apkmirror.com/apk/..."
-                className="rounded-lg border border-[#303036] bg-[#141417] px-3 py-1.5 text-sm text-[#fafafa] focus:border-[#20CFCE] focus:outline-none"
+                className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1.5 text-sm text-[var(--text-primary)] focus:border-[var(--brand-teal)] focus:outline-none"
               />
             </label>
 
             <label className="flex flex-col gap-1">
-              <span className="text-xs font-medium text-[#d4d4d8]">Uptodown URL</span>
+              <span className="text-xs font-medium text-[var(--text-secondary)]">Uptodown URL</span>
               <input
                 type="text"
                 value={app.apkSources.uptodown ?? ""}
                 onChange={(e) => updateApkSource("uptodown", e.target.value)}
                 placeholder="https://youtube.en.uptodown.com/android"
-                className="rounded-lg border border-[#303036] bg-[#141417] px-3 py-1.5 text-sm text-[#fafafa] focus:border-[#20CFCE] focus:outline-none"
+                className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1.5 text-sm text-[var(--text-primary)] focus:border-[var(--brand-teal)] focus:outline-none"
               />
             </label>
 
             <label className="flex flex-col gap-1">
-              <span className="text-xs font-medium text-[#d4d4d8]">Archive.org URL</span>
+              <span className="text-xs font-medium text-[var(--text-secondary)]">Archive.org URL</span>
               <input
                 type="text"
                 value={app.apkSources.archive ?? ""}
                 onChange={(e) => updateApkSource("archive", e.target.value)}
                 placeholder="https://archive.org/download/..."
-                className="rounded-lg border border-[#303036] bg-[#141417] px-3 py-1.5 text-sm text-[#fafafa] focus:border-[#20CFCE] focus:outline-none"
+                className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1.5 text-sm text-[var(--text-primary)] focus:border-[var(--brand-teal)] focus:outline-none"
               />
             </label>
 
             <label className="flex flex-col gap-1">
-              <span className="text-xs font-medium text-[#d4d4d8]">GitHub Repo / Asset</span>
+              <span className="text-xs font-medium text-[var(--text-secondary)]">GitHub Repo / Asset</span>
               <input
                 type="text"
                 value={app.apkSources.github ?? ""}
                 onChange={(e) => updateApkSource("github", e.target.value)}
                 placeholder="owner/repo"
-                className="rounded-lg border border-[#303036] bg-[#141417] px-3 py-1.5 text-sm text-[#fafafa] focus:border-[#20CFCE] focus:outline-none"
+                className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1.5 text-sm text-[var(--text-primary)] focus:border-[var(--brand-teal)] focus:outline-none"
               />
             </label>
           </div>
         </div>
       </section>
 
-      <section className="rounded-xl border border-[#303036] bg-[#1f1f23] p-6">
+      <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 className="text-base font-semibold text-[#fafafa]">
+            <h3 className="text-base font-semibold text-[var(--text-primary)]">
               Patches &amp; Options ({patchRows.length})
             </h3>
-            <p className="text-xs text-[#a1a1aa]">
+            <p className="text-xs text-[var(--text-tertiary)]">
               Toggle patches and customize option values exported to{" "}
-              <code className="text-[#20CFCE]">{app.optionsFile}</code>.
+              <code className="text-[var(--brand-teal)]">{app.optionsFile}</code>.
             </p>
           </div>
 
           <div className="relative">
-            <Search className="pointer-events-none absolute left-2.5 top-2 h-4 w-4 text-[#71717a]" />
+            <Search className="pointer-events-none absolute left-2.5 top-2 h-4 w-4 text-[var(--text-tertiary)]" />
             <input
               type="search"
               value={patchQuery}
               onChange={(e) => setPatchQuery(e.target.value)}
               placeholder="Filter patches..."
-              className="rounded-lg border border-[#303036] bg-[#141417] py-1.5 pl-8 pr-3 text-sm text-[#fafafa] focus:border-[#20CFCE] focus:outline-none"
+              className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] py-1.5 pl-8 pr-3 text-sm text-[var(--text-primary)] focus:border-[var(--brand-teal)] focus:outline-none"
             />
           </div>
         </div>
 
         {patchRows.length === 0 ? (
-          <div className="rounded-lg border border-dashed border-[#303036] bg-[#141417]/60 p-6 text-center text-sm text-[#a1a1aa]">
+          <div className="rounded-lg border border-dashed border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 text-center text-sm text-[var(--text-tertiary)]">
             No patches found for this source/package in{" "}
-            <code className="text-[#20CFCE]">catalog.json</code>. You can still import an{" "}
-            <code className="text-[#20CFCE]">options.json</code> file generated by{" "}
-            <code className="text-[#d4d4d8]">morphe-desktop</code>.
+            <code className="text-[var(--brand-teal)]">catalog.json</code>. You can still import an{" "}
+            <code className="text-[var(--brand-teal)]">options.json</code> file generated by{" "}
+            <code className="text-[var(--text-secondary)]">morphe-desktop</code>.
           </div>
         ) : (
           <div className="space-y-3">
@@ -610,33 +629,33 @@ export function AppEditor({
               const catalogOptMap = new Map((meta?.options ?? []).map((o) => [o.key, o]));
 
               return (
-                <div key={name} className="rounded-lg border border-[#303036] bg-[#18181b] p-4">
+                <div key={name} className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] p-4">
                   <div className="flex items-start justify-between gap-3">
                     <label className="flex cursor-pointer items-start gap-3">
                       <input
                         type="checkbox"
                         checked={entry.enabled}
                         onChange={(e) => togglePatch(name, e.target.checked)}
-                        className="mt-0.5 h-4 w-4 rounded border-[#3f3f46] bg-[#141417] accent-[#20CFCE]"
+                        className="mt-0.5 h-4 w-4 rounded border-[var(--border-hover)] bg-[var(--bg-elevated)] accent-[var(--brand-teal)]"
                       />
                       <div>
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-medium text-[#fafafa]">{name}</span>
+                          <span className="font-medium text-[var(--text-primary)]">{name}</span>
                           {meta?.universal && (
-                            <span className="rounded bg-[#27272a] px-1.5 py-0.5 text-[10px] uppercase tracking-wider text-[#d4d4d8]">
+                            <span className="rounded bg-[var(--bg-surface)] px-1.5 py-0.5 text-[10px] uppercase tracking-wider text-[var(--text-secondary)]">
                               universal
                             </span>
                           )}
                         </div>
                         {meta?.description && (
-                          <p className="mt-0.5 text-xs text-[#a1a1aa]">{meta.description}</p>
+                          <p className="mt-0.5 text-xs text-[var(--text-tertiary)]">{meta.description}</p>
                         )}
                       </div>
                     </label>
                   </div>
 
                   {optionKeys.length > 0 && (
-                    <div className="mt-3 space-y-2.5 border-t border-[#303036]/80 pt-3 pl-7">
+                    <div className="mt-3 space-y-2.5 border-t border-[var(--border-subtle)]/80 pt-3 pl-7">
                       {optionKeys.map((key) => {
                         const optDef: CatalogPatchOption = catalogOptMap.get(key) ?? {
                           key,
@@ -656,12 +675,12 @@ export function AppEditor({
                             <div>
                               <label
                                 htmlFor={`opt-${name}-${key}`}
-                                className="text-xs font-medium text-[#d4d4d8]"
+                                className="text-xs font-medium text-[var(--text-secondary)]"
                               >
                                 {optDef.title || optDef.key}
                               </label>
                               {optDef.description && (
-                                <p className="text-[11px] text-[#71717a]">{optDef.description}</p>
+                                <p className="text-[11px] text-[var(--text-tertiary)]">{optDef.description}</p>
                               )}
                             </div>
                             <div className="sm:col-span-2">

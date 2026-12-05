@@ -1,19 +1,52 @@
 @import "tailwindcss";
 
 :root {
-  --morphe-blue: #4a7fc8;
-  --morphe-teal: #20cfce;
+  --brand-blue: #1e5aa8;
+  --brand-teal: #00afae;
   --morphe-gradient: linear-gradient(135deg, #1e5aa8 0%, #00afae 100%);
+
+  --bg-page: #ffffff;
+  --bg-card: #fafafa;
+  --bg-elevated: #ffffff;
+  --bg-surface: #f4f4f5;
+  --bg-glass: rgba(255, 255, 255, 0.85);
+  --bg-control: rgba(0, 0, 0, 0.05);
+  --bg-hover: rgba(0, 0, 0, 0.03);
+
+  --border-subtle: #e4e4e7;
+  --border-hover: #d4d4d8;
+
+  --text-primary: #18181b;
+  --text-secondary: #52525b;
+  --text-tertiary: #71717a;
+}
+
+[data-theme="dark"] {
+  --brand-blue: #4a7fc8;
+  --brand-teal: #20cfce;
+  --morphe-gradient: linear-gradient(135deg, #1e5aa8 0%, #00afae 100%);
+
   --bg-page: #18181b;
   --bg-card: #1f1f23;
   --bg-elevated: #141417;
+  --bg-surface: #27272a;
+  --bg-glass: rgba(24, 24, 27, 0.9);
+  --bg-control: rgba(255, 255, 255, 0.06);
+  --bg-hover: rgba(255, 255, 255, 0.03);
+
   --border-subtle: #303036;
+  --border-hover: #3f3f46;
+
+  --text-primary: #fafafa;
+  --text-secondary: #d4d4d8;
+  --text-tertiary: #a1a1aa;
 }
 
 body {
   font-family: "Onest", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   background-color: var(--bg-page);
-  color: #fafafa;
+  color: var(--text-primary);
+  transition: background-color 150ms ease, color 150ms ease;
 }
 
 code,

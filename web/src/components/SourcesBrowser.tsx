@@ -140,11 +140,11 @@ export function SourcesBrowser({
 
   return (
     <div className="space-y-6">
-      <section className="rounded-2xl border border-[#303036] bg-[#1f1f23] p-6">
+      <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-lg font-semibold text-[#fafafa]">Community Patch Sources</h2>
-            <p className="text-sm text-[#a1a1aa]">
+            <h2 className="text-lg font-semibold text-[var(--text-primary)]">Community Patch Sources</h2>
+            <p className="text-sm text-[var(--text-tertiary)]">
               {catalog
                 ? `Indexed ${catalog.sources.length} source(s) • CLI ${catalog.cliVersion}`
                 : "No catalog.json loaded yet. Import catalog.json or run the Indexer workflow."}
@@ -154,14 +154,14 @@ export function SourcesBrowser({
           {catalog && catalog.sources.length > 0 && (
             <div className="flex flex-wrap items-center gap-2">
               <div className="relative">
-                <Search className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[#71717a]" />
+                <Search className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[var(--text-tertiary)]" />
                 <input
                   type="text"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search apps or bundles..."
                   aria-label="Search apps or bundles"
-                  className="w-52 rounded-full border border-[#303036] bg-[#141417] py-1.5 pr-3 pl-8 text-xs text-[#fafafa] placeholder:text-[#71717a] focus:border-[#20CFCE] focus:outline-none sm:w-64"
+                  className="w-52 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] py-1.5 pr-3 pl-8 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus:border-[var(--brand-teal)] focus:outline-none sm:w-64"
                 />
               </div>
 
@@ -171,8 +171,8 @@ export function SourcesBrowser({
                   onClick={() => setView("apps")}
                   className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition ${
                     view === "apps"
-                      ? "border-[#20CFCE]/50 bg-[#20CFCE]/15 text-[#20CFCE]"
-                      : "border-[#303036] bg-[#18181b] text-[#a1a1aa] hover:border-[#3f3f46] hover:text-[#fafafa]"
+                      ? "border-[var(--brand-teal)]/50 bg-[var(--brand-teal)]/15 text-[var(--brand-teal)]"
+                      : "border-[var(--border-subtle)] bg-[var(--bg-page)] text-[var(--text-tertiary)] hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]"
                   }`}
                 >
                   <LayoutGrid className="h-3.5 w-3.5" />
@@ -183,8 +183,8 @@ export function SourcesBrowser({
                   onClick={() => setView("bundles")}
                   className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition ${
                     view === "bundles"
-                      ? "border-[#20CFCE]/50 bg-[#20CFCE]/15 text-[#20CFCE]"
-                      : "border-[#303036] bg-[#18181b] text-[#a1a1aa] hover:border-[#3f3f46] hover:text-[#fafafa]"
+                      ? "border-[var(--brand-teal)]/50 bg-[var(--brand-teal)]/15 text-[var(--brand-teal)]"
+                      : "border-[var(--border-subtle)] bg-[var(--bg-page)] text-[var(--text-tertiary)] hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]"
                   }`}
                 >
                   <Package className="h-3.5 w-3.5" />
@@ -208,7 +208,7 @@ export function SourcesBrowser({
                   return (
                     <div
                       key={sourceKey}
-                      className="overflow-hidden rounded-xl border border-[#303036] bg-[#18181b] transition hover:border-[#3f3f46]"
+                      className="overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] transition hover:border-[var(--border-hover)]"
                     >
                       <div
                         role="button"
@@ -221,7 +221,7 @@ export function SourcesBrowser({
                           }
                         }}
                         aria-expanded={isExpanded}
-                        className="flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3.5 text-left transition hover:bg-white/[0.02]"
+                        className="flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3.5 text-left transition hover:bg-[var(--bg-hover)]"
                       >
                         <div className="flex min-w-0 items-center gap-3">
                           <BundleIcon
@@ -231,10 +231,10 @@ export function SourcesBrowser({
                           />
                           <div className="min-w-0">
                             <div className="flex flex-wrap items-center gap-2">
-                              <h3 className="truncate font-semibold text-[#fafafa]">
+                              <h3 className="truncate font-semibold text-[var(--text-primary)]">
                                 {source.name}
                               </h3>
-                              <span className="rounded-full bg-[#27272a] px-2.5 py-0.5 text-xs font-medium text-[#d4d4d8]">
+                              <span className="rounded-full bg-[var(--bg-surface)] px-2.5 py-0.5 text-xs font-medium text-[var(--text-secondary)]">
                                 {source.version || "latest"}
                               </span>
                               {source.prerelease && (
@@ -245,18 +245,18 @@ export function SourcesBrowser({
                             </div>
 
                             {source.description && (
-                              <p className="mt-0.5 line-clamp-2 text-xs text-[#d4d4d8]">
+                              <p className="mt-0.5 line-clamp-2 text-xs text-[var(--text-secondary)]">
                                 {source.description}
                               </p>
                             )}
 
-                            <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#a1a1aa]">
+                            <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[var(--text-tertiary)]">
                               <a
                                 href={href}
                                 target="_blank"
                                 rel="noreferrer"
                                 onClick={(e) => e.stopPropagation()}
-                                className="inline-flex items-center gap-1 text-[#20CFCE] hover:underline"
+                                className="inline-flex items-center gap-1 text-[var(--brand-teal)] hover:underline"
                               >
                                 <span className="truncate">{source.url}</span>
                                 <ExternalLink className="h-3 w-3 shrink-0" />
@@ -269,7 +269,7 @@ export function SourcesBrowser({
                           </div>
                         </div>
 
-                        <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-white/[0.06] px-2.5 py-1 text-xs font-medium text-[#d4d4d8]">
+                        <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[var(--bg-control)] px-2.5 py-1 text-xs font-medium text-[var(--text-secondary)]">
                           {isExpanded ? (
                             <>
                               Hide
@@ -285,14 +285,14 @@ export function SourcesBrowser({
                       </div>
 
                       {isExpanded && source.apps.length > 0 && (
-                        <div className="border-t border-[#303036] bg-[#141417]/60 p-4">
+                        <div className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
                           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
                             {source.apps.map((app) => (
                               <button
                                 key={app.packageName}
                                 type="button"
                                 onClick={() => onAddAppFromCatalog(source, app)}
-                                className="group flex items-center justify-between gap-3 rounded-xl border border-[#303036] bg-[#1f1f23] p-3 text-left transition hover:border-[#20CFCE]/60 hover:bg-[#232329]"
+                                className="group flex items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-3 text-left transition hover:border-[var(--brand-teal)]/60 hover:bg-[var(--bg-surface)]"
                                 title={`Add ${app.appName} (${app.packageName})`}
                               >
                                 <div className="flex min-w-0 items-center gap-3">
@@ -302,15 +302,15 @@ export function SourcesBrowser({
                                     size="md"
                                   />
                                   <div className="min-w-0">
-                                    <div className="truncate text-sm font-medium text-[#fafafa]">
+                                    <div className="truncate text-sm font-medium text-[var(--text-primary)]">
                                       {app.appName}
                                     </div>
-                                    <div className="truncate font-mono text-[11px] text-[#a1a1aa]">
+                                    <div className="truncate font-mono text-[11px] text-[var(--text-tertiary)]">
                                       {app.packageName}
                                     </div>
                                   </div>
                                 </div>
-                                <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#303036] bg-[#18181b] text-[#a1a1aa] transition group-hover:border-[#20CFCE]/60 group-hover:text-[#20CFCE]">
+                                <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-page)] text-[var(--text-tertiary)] transition group-hover:border-[var(--brand-teal)]/60 group-hover:text-[var(--brand-teal)]">
                                   <Plus className="h-3.5 w-3.5" />
                                 </span>
                               </button>
@@ -323,7 +323,7 @@ export function SourcesBrowser({
                 })}
               </div>
             ) : (
-              <div className="rounded-xl border border-dashed border-[#303036] bg-[#18181b]/60 p-6 text-center text-sm text-[#a1a1aa]">
+              <div className="rounded-xl border border-dashed border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 text-center text-sm text-[var(--text-tertiary)]">
                 No bundles match &ldquo;{query}&rdquo;.
               </div>
             )
@@ -334,7 +334,7 @@ export function SourcesBrowser({
                 return (
                   <div
                     key={item.packageName}
-                    className="flex flex-col justify-between gap-3 rounded-xl border border-[#303036] bg-[#18181b] p-3.5 transition hover:border-[#20CFCE]/50"
+                    className="flex flex-col justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] p-3.5 transition hover:border-[var(--brand-teal)]/50"
                   >
                     <div className="flex items-center justify-between gap-3">
                       <div className="flex min-w-0 items-center gap-3">
@@ -344,13 +344,13 @@ export function SourcesBrowser({
                           size="md"
                         />
                         <div className="min-w-0">
-                          <div className="truncate text-sm font-semibold text-[#fafafa]">
+                          <div className="truncate text-sm font-semibold text-[var(--text-primary)]">
                             {item.appName}
                           </div>
-                          <div className="truncate font-mono text-[11px] text-[#a1a1aa]">
+                          <div className="truncate font-mono text-[11px] text-[var(--text-tertiary)]">
                             {item.packageName}
                           </div>
-                          <div className="mt-0.5 text-[11px] text-[#71717a]">
+                          <div className="mt-0.5 text-[11px] text-[var(--text-tertiary)]">
                             {item.entries.length} bundle{item.entries.length === 1 ? "" : "s"}
                           </div>
                         </div>
@@ -359,20 +359,20 @@ export function SourcesBrowser({
                         type="button"
                         onClick={() => onAddAppFromCatalog(primary.source, primary.app)}
                         title={`Add ${item.appName} from ${primary.source.name}`}
-                        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#303036] bg-[#1f1f23] text-[#a1a1aa] transition hover:border-[#20CFCE]/60 hover:text-[#20CFCE]"
+                        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-tertiary)] transition hover:border-[var(--brand-teal)]/60 hover:text-[var(--brand-teal)]"
                       >
                         <Plus className="h-4 w-4" />
                       </button>
                     </div>
 
                     {item.entries.length > 1 && (
-                      <div className="flex flex-wrap gap-1.5 border-t border-[#303036] pt-2.5">
+                      <div className="flex flex-wrap gap-1.5 border-t border-[var(--border-subtle)] pt-2.5">
                         {item.entries.map(({ source, app }) => (
                           <button
                             key={`${source.id}-${source.prerelease}`}
                             type="button"
                             onClick={() => onAddAppFromCatalog(source, app)}
-                            className="inline-flex items-center gap-1 rounded-full border border-[#303036] bg-[#1f1f23] px-2 py-0.5 text-[11px] text-[#d4d4d8] transition hover:border-[#20CFCE]/60 hover:text-[#20CFCE]"
+                            className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2 py-0.5 text-[11px] text-[var(--text-secondary)] transition hover:border-[var(--brand-teal)]/60 hover:text-[var(--brand-teal)]"
                             title={`Add ${app.appName} using ${source.name}`}
                           >
                             <Plus className="h-2.5 w-2.5" />
@@ -386,73 +386,73 @@ export function SourcesBrowser({
               })}
             </div>
           ) : (
-            <div className="rounded-xl border border-dashed border-[#303036] bg-[#18181b]/60 p-6 text-center text-sm text-[#a1a1aa]">
+            <div className="rounded-xl border border-dashed border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 text-center text-sm text-[var(--text-tertiary)]">
               No apps match &ldquo;{query}&rdquo;.
             </div>
           )
         ) : (
-          <div className="rounded-xl border border-dashed border-[#303036] bg-[#18181b]/60 p-6 text-center text-sm text-[#a1a1aa]">
+          <div className="rounded-xl border border-dashed border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 text-center text-sm text-[var(--text-tertiary)]">
             No indexed sources available. Use the instructions or local{" "}
-            <code className="text-[#20CFCE]">options.json</code> tool below, or import{" "}
-            <code className="text-[#20CFCE]">catalog.json</code> from the header.
+            <code className="text-[var(--brand-teal)]">options.json</code> tool below, or import{" "}
+            <code className="text-[var(--brand-teal)]">catalog.json</code> from the header.
           </div>
         )}
       </section>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <section className="rounded-2xl border border-[#303036] bg-[#1f1f23] p-6">
-          <h3 className="flex items-center gap-2 text-base font-semibold text-[#fafafa]">
-            <Sparkles className="h-4 w-4 text-[#20CFCE]" />
+        <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6">
+          <h3 className="flex items-center gap-2 text-base font-semibold text-[var(--text-primary)]">
+            <Sparkles className="h-4 w-4 text-[var(--brand-teal)]" />
             Add Custom Patch Source
           </h3>
-          <p className="mt-1.5 text-sm text-[#a1a1aa]">
+          <p className="mt-1.5 text-sm text-[var(--text-tertiary)]">
             To index a third-party GitHub repo or patch bundle URL, run the{" "}
-            <strong className="text-[#fafafa]">Index Patch Catalog</strong> workflow in your fork:
+            <strong className="text-[var(--text-primary)]">Index Patch Catalog</strong> workflow in your fork:
           </p>
 
-          <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm text-[#d4d4d8]">
+          <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm text-[var(--text-secondary)]">
             <li>
               Open your fork&apos;s{" "}
-              <code className="rounded bg-[#141417] px-1.5 py-0.5 text-xs text-[#20CFCE]">
+              <code className="rounded bg-[var(--bg-elevated)] px-1.5 py-0.5 text-xs text-[var(--brand-teal)]">
                 index.yml
               </code>{" "}
               workflow under <strong>Actions</strong>.
             </li>
             <li>
               Click <strong>Run workflow</strong> and pass your repository or bundle URL in{" "}
-              <code className="rounded bg-[#141417] px-1.5 py-0.5 text-xs text-[#20CFCE]">
+              <code className="rounded bg-[var(--bg-elevated)] px-1.5 py-0.5 text-xs text-[var(--brand-teal)]">
                 source_url
               </code>{" "}
               (or add it to{" "}
-              <code className="rounded bg-[#141417] px-1.5 py-0.5 text-xs text-[#20CFCE]">
+              <code className="rounded bg-[var(--bg-elevated)] px-1.5 py-0.5 text-xs text-[var(--brand-teal)]">
                 sources.json
               </code>{" "}
               in your repo).
             </li>
             <li>
               Wait for the workflow to publish the updated{" "}
-              <code className="rounded bg-[#141417] px-1.5 py-0.5 text-xs text-[#20CFCE]">
+              <code className="rounded bg-[var(--bg-elevated)] px-1.5 py-0.5 text-xs text-[var(--brand-teal)]">
                 catalog.json
               </code>{" "}
               to GitHub Pages, then reload this page.
             </li>
           </ol>
 
-          <div className="mt-5 rounded-xl border border-[#303036] bg-[#18181b] p-3.5 text-xs text-[#d4d4d8]">
-            <div className="font-medium text-[#fafafa]">Quick link to your fork&apos;s workflow</div>
+          <div className="mt-5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] p-3.5 text-xs text-[var(--text-secondary)]">
+            <div className="font-medium text-[var(--text-primary)]">Quick link to your fork&apos;s workflow</div>
             <div className="mt-2 flex flex-wrap items-center gap-2">
               <input
                 type="text"
                 aria-label="Fork repository"
                 value={forkRepo}
                 onChange={(e) => setForkRepo(e.target.value)}
-                className="min-w-0 flex-1 rounded-lg border border-[#303036] bg-[#141417] px-2.5 py-1.5 text-xs text-[#fafafa] focus:border-[#20CFCE] focus:outline-none"
+                className="min-w-0 flex-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-1.5 text-xs text-[var(--text-primary)] focus:border-[var(--brand-teal)] focus:outline-none"
               />
               <a
                 href={dispatchUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1 rounded-lg bg-[#20CFCE]/15 px-3 py-1.5 text-xs font-medium text-[#20CFCE] transition hover:bg-[#20CFCE]/25"
+                className="inline-flex items-center gap-1 rounded-lg bg-[var(--brand-teal)]/15 px-3 py-1.5 text-xs font-medium text-[var(--brand-teal)] transition hover:bg-[var(--brand-teal)]/25"
               >
                 Open index.yml
                 <ExternalLink className="h-3 w-3" />
@@ -461,19 +461,19 @@ export function SourcesBrowser({
           </div>
         </section>
 
-        <section className="rounded-2xl border border-[#303036] bg-[#1f1f23] p-6">
-          <h3 className="flex items-center gap-2 text-base font-semibold text-[#fafafa]">
-            <FileUp className="h-4 w-4 text-[#20CFCE]" />
+        <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6">
+          <h3 className="flex items-center gap-2 text-base font-semibold text-[var(--text-primary)]">
+            <FileUp className="h-4 w-4 text-[var(--brand-teal)]" />
             Import Local options.json
           </h3>
-          <p className="mt-1.5 text-sm text-[#a1a1aa]">
-            Upload or paste an <code className="text-[#20CFCE]">options.json</code> generated by{" "}
-            <code className="text-[#d4d4d8]">morphe-desktop options-create</code>.
+          <p className="mt-1.5 text-sm text-[var(--text-tertiary)]">
+            Upload or paste an <code className="text-[var(--brand-teal)]">options.json</code> generated by{" "}
+            <code className="text-[var(--text-secondary)]">morphe-desktop options-create</code>.
           </p>
 
           <form onSubmit={handleApplyOptions} className="mt-4 space-y-3">
             <div className="flex flex-wrap items-center gap-3">
-              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#303036] bg-[#18181b] px-3 py-1.5 text-xs font-medium text-[#d4d4d8] transition hover:border-[#20CFCE]/60">
+              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition hover:border-[var(--brand-teal)]/60">
                 <FileUp className="h-3.5 w-3.5" />
                 Choose options.json file
                 <input
@@ -488,7 +488,7 @@ export function SourcesBrowser({
                 aria-label="Target app for options.json"
                 value={targetAppId}
                 onChange={(e) => setTargetAppId(e.target.value)}
-                className="rounded-lg border border-[#303036] bg-[#18181b] px-2.5 py-1.5 text-xs text-[#fafafa] focus:border-[#20CFCE] focus:outline-none"
+                className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] px-2.5 py-1.5 text-xs text-[var(--text-primary)] focus:border-[var(--brand-teal)] focus:outline-none"
               >
                 {apps.map((app) => (
                   <option key={app.id} value={app.id}>
@@ -506,14 +506,14 @@ export function SourcesBrowser({
                   value={newAppName}
                   onChange={(e) => setNewAppName(e.target.value)}
                   placeholder="App Name (e.g. YouTube)"
-                  className="rounded-lg border border-[#303036] bg-[#18181b] px-3 py-1.5 text-xs text-[#fafafa] focus:border-[#20CFCE] focus:outline-none"
+                  className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-1.5 text-xs text-[var(--text-primary)] focus:border-[var(--brand-teal)] focus:outline-none"
                 />
                 <input
                   type="text"
                   value={newPackageName}
                   onChange={(e) => setNewPackageName(e.target.value)}
                   placeholder="Package (e.g. com.google.android.youtube)"
-                  className="rounded-lg border border-[#303036] bg-[#18181b] px-3 py-1.5 text-xs text-[#fafafa] focus:border-[#20CFCE] focus:outline-none"
+                  className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-1.5 text-xs text-[var(--text-primary)] focus:border-[var(--brand-teal)] focus:outline-none"
                 />
               </div>
             )}
@@ -523,7 +523,7 @@ export function SourcesBrowser({
               value={optionsText}
               onChange={(e) => setOptionsText(e.target.value)}
               placeholder='Paste options.json content here: [{"meta": {...}, "patches": {...}}]'
-              className="w-full rounded-xl border border-[#303036] bg-[#141417] p-3 font-mono text-xs text-[#d4d4d8] focus:border-[#20CFCE] focus:outline-none"
+              className="w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3 font-mono text-xs text-[var(--text-secondary)] focus:border-[var(--brand-teal)] focus:outline-none"
             />
 
             <button
@@ -539,7 +539,7 @@ export function SourcesBrowser({
       {feedback && (
         <div
           role="status"
-          className="rounded-xl border border-[#20CFCE]/40 bg-[#20CFCE]/10 px-4 py-2.5 text-sm text-[#20CFCE]"
+          className="rounded-xl border border-[var(--brand-teal)]/40 bg-[var(--brand-teal)]/10 px-4 py-2.5 text-sm text-[var(--brand-teal)]"
         >
           {feedback}
         </div>

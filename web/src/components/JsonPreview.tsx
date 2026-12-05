@@ -28,40 +28,40 @@ export function JsonPreview({ config, selectedApp, optionsByAppId, catalog }: Js
 
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-      <section className="rounded-2xl border border-[#303036] bg-[#1f1f23] p-4">
+      <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-4">
         <div className="mb-3 flex items-center justify-between">
-          <h3 className="font-mono text-sm font-semibold text-[#fafafa]">config.json</h3>
+          <h3 className="font-mono text-sm font-semibold text-[var(--text-primary)]">config.json</h3>
           <button
             type="button"
             onClick={() => handleCopy(configText, "config")}
-            className="inline-flex items-center gap-1 rounded-full border border-[#303036] bg-[#18181b] px-3 py-1 text-xs font-medium text-[#d4d4d8] transition hover:border-[#20CFCE]/60 hover:text-[#fafafa]"
+            className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-1 text-xs font-medium text-[var(--text-secondary)] transition hover:border-[var(--brand-teal)]/60 hover:text-[var(--text-primary)]"
           >
             {copiedTarget === "config" ? (
-              <Check className="h-3.5 w-3.5 text-[#20CFCE]" />
+              <Check className="h-3.5 w-3.5 text-[var(--brand-teal)]" />
             ) : (
               <Copy className="h-3.5 w-3.5" />
             )}
             {copiedTarget === "config" ? "Copied" : "Copy"}
           </button>
         </div>
-        <pre className="max-h-[540px] overflow-auto rounded-xl border border-[#303036] bg-[#141417] p-3.5 font-mono text-xs text-[#d4d4d8]">
+        <pre className="max-h-[540px] overflow-auto rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3.5 font-mono text-xs text-[var(--text-secondary)]">
           {configText}
         </pre>
       </section>
 
-      <section className="rounded-2xl border border-[#303036] bg-[#1f1f23] p-4">
+      <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-4">
         <div className="mb-3 flex items-center justify-between">
-          <h3 className="font-mono text-sm font-semibold text-[#fafafa]">
+          <h3 className="font-mono text-sm font-semibold text-[var(--text-primary)]">
             {selectedApp ? selectedApp.optionsFile : "options/<app>.json"}
           </h3>
           {optionsText && (
             <button
               type="button"
               onClick={() => handleCopy(optionsText, "options")}
-              className="inline-flex items-center gap-1 rounded-full border border-[#303036] bg-[#18181b] px-3 py-1 text-xs font-medium text-[#d4d4d8] transition hover:border-[#20CFCE]/60 hover:text-[#fafafa]"
+              className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-page)] px-3 py-1 text-xs font-medium text-[var(--text-secondary)] transition hover:border-[var(--brand-teal)]/60 hover:text-[var(--text-primary)]"
             >
               {copiedTarget === "options" ? (
-                <Check className="h-3.5 w-3.5 text-[#20CFCE]" />
+                <Check className="h-3.5 w-3.5 text-[var(--brand-teal)]" />
               ) : (
                 <Copy className="h-3.5 w-3.5" />
               )}
@@ -70,11 +70,11 @@ export function JsonPreview({ config, selectedApp, optionsByAppId, catalog }: Js
           )}
         </div>
         {optionsText ? (
-          <pre className="max-h-[540px] overflow-auto rounded-xl border border-[#303036] bg-[#141417] p-3.5 font-mono text-xs text-[#d4d4d8]">
+          <pre className="max-h-[540px] overflow-auto rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3.5 font-mono text-xs text-[var(--text-secondary)]">
             {optionsText}
           </pre>
         ) : (
-          <div className="rounded-xl border border-dashed border-[#303036] bg-[#141417]/60 p-8 text-center text-sm text-[#a1a1aa]">
+          <div className="rounded-xl border border-dashed border-[var(--border-subtle)] bg-[var(--bg-surface)] p-8 text-center text-sm text-[var(--text-tertiary)]">
             Select or add an app to preview its options JSON.
           </div>
         )}
