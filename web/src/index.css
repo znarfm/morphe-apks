@@ -1,1 +1,23 @@
 @import "tailwindcss";
+
+:root {
+  --morphe-blue: #4a7fc8;
+  --morphe-teal: #20cfce;
+  --morphe-gradient: linear-gradient(135deg, #1e5aa8 0%, #00afae 100%);
+  --bg-page: #18181b;
+  --bg-card: #1f1f23;
+  --bg-elevated: #141417;
+  --border-subtle: #303036;
+}
+
+body {
+  font-family: "Onest", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-page);
+  color: #fafafa;
+}
+
+code,
+pre,
+.font-mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}

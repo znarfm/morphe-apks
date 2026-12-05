@@ -36,6 +36,7 @@ import { GlobalSettingsForm } from "./components/GlobalSettingsForm";
 import { SourcesBrowser } from "./components/SourcesBrowser";
 import { AppEditor } from "./components/AppEditor";
 import { JsonPreview } from "./components/JsonPreview";
+import { AppIcon, MorpheLogo } from "./components/Icons";
 
 type TabId = "apps" | "sources" | "global" | "preview";
 
@@ -45,7 +46,7 @@ export function App() {
   const [config, setConfig] = useState<MorpheConfig>(() => createDefaultConfig());
   const [optionsByAppId, setOptionsByAppId] = useState<Record<string, PatchBundle[]>>({});
   const [selectedAppId, setSelectedAppId] = useState<string | null>(null);
-  const [customSources, setCustomSources] = useState<CustomSource[]>([]);
+  const [customSources] = useState<CustomSource[]>([]);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
@@ -238,19 +239,6 @@ export function App() {
     });
   };
 
-  const handleAddCustomSource = (url: string, name?: string) => {
-    const id = slugifyAppId(name || url);
-    setCustomSources((prev) => [
-      ...prev,
-      {
-        id: `${id}-${prev.length + 1}`,
-        url,
-        name: name || url,
-        addedAt: new Date().toISOString(),
-      },
-    ]);
-  };
-
   const handleImportOptionsJson = (
     rawText: string,
     targetAppId: string,
@@ -314,25 +302,34 @@ export function App() {
   const enabledAppsCount = config.apps.filter((a) => a.enabled).length;
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100">
-      <header className="border-b border-slate-800 bg-slate-900/80 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6">
-          <div>
-            <h1 className="text-xl font-bold tracking-tight text-white">
-              Morphe APKs Configurator
-            </h1>
-            <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-slate-400">
-              <span className="rounded-full bg-slate-800 px-2.5 py-0.5 text-slate-200">
-                {catalog ? `Catalog: ${catalog.sources.length} source(s)` : "Catalog: not loaded"}
-              </span>
-              <span className="rounded-full bg-slate-800 px-2.5 py-0.5 text-slate-200">
-                Apps: {enabledAppsCount}/{config.apps.length} enabled
-              </span>
+    <div className="min-h-screen bg-[#18181b] text-[#fafafa]">
+      <header className="sticky top-0 z-20 border-b border-[#303036] bg-[#18181b]/85 backdrop-blur-md">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
+          <div className="flex items-center gap-3">
+            <MorpheLogo className="h-8 w-8 shrink-0" />
+            <div>
+              <div className="flex items-center gap-2">
+                <h1 className="text-lg font-bold tracking-tight text-[#fafafa]">
+                  Morphe
+                </h1>
+                <span className="rounded-full border border-[#303036] bg-[#1f1f23] px-2 py-0.5 text-[10px] font-semibold tracking-wider text-[#a1a1aa] uppercase">
+                  APKs
+                </span>
+              </div>
+              <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-[#a1a1aa]">
+                <span>
+                  {catalog ? `Catalog: ${catalog.sources.length} source(s)` : "Catalog: not loaded"}
+                </span>
+                <span>•</span>
+                <span>
+                  Apps: {enabledAppsCount}/{config.apps.length} enabled
+                </span>
+              </div>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-indigo-500">
+            <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#303036] bg-[#1f1f23] px-3 py-1.5 text-xs font-medium text-[#d4d4d8] transition hover:border-[#20CFCE]/60 hover:text-[#fafafa]">
               <FolderUp className="h-3.5 w-3.5" />
               Import catalog.json
               <input
@@ -343,7 +340,7 @@ export function App() {
               />
             </label>
 
-            <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-indigo-500">
+            <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#303036] bg-[#1f1f23] px-3 py-1.5 text-xs font-medium text-[#d4d4d8] transition hover:border-[#20CFCE]/60 hover:text-[#fafafa]">
               <FileJson className="h-3.5 w-3.5" />
               Import config / zip
               <input
@@ -357,7 +354,7 @@ export function App() {
             <button
               type="button"
               onClick={handleExportConfigOnly}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-indigo-500"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#303036] bg-[#1f1f23] px-3 py-1.5 text-xs font-medium text-[#d4d4d8] transition hover:border-[#20CFCE]/60 hover:text-[#fafafa]"
             >
               <Download className="h-3.5 w-3.5" />
               config.json
@@ -366,7 +363,7 @@ export function App() {
             <button
               type="button"
               onClick={handleExportZip}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-indigo-500"
+              className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#1E5AA8] to-[#00AFAE] px-4 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:opacity-90"
             >
               <Archive className="h-3.5 w-3.5" />
               Export morphe-config.zip
@@ -376,7 +373,7 @@ export function App() {
 
         <nav
           aria-label="Configurator sections"
-          className="mx-auto flex max-w-7xl gap-1 px-4 sm:px-6"
+          className="mx-auto flex max-w-7xl flex-wrap gap-2 px-4 pb-3 sm:px-6"
         >
           {(
             [
@@ -392,13 +389,13 @@ export function App() {
                 key={id}
                 type="button"
                 onClick={() => setActiveTab(id)}
-                className={`inline-flex items-center gap-2 border-b-2 px-3 py-2.5 text-sm font-medium transition ${
+                className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
                   isActive
-                    ? "border-indigo-500 text-indigo-300"
-                    : "border-transparent text-slate-400 hover:text-slate-200"
+                    ? "border-[#20CFCE]/50 bg-[#20CFCE]/15 text-[#20CFCE]"
+                    : "border-[#303036] bg-[#1f1f23] text-[#a1a1aa] hover:border-[#3f3f46] hover:text-[#fafafa]"
                 }`}
               >
-                <Icon className="h-4 w-4" />
+                <Icon className="h-3.5 w-3.5" />
                 {label}
               </button>
             );
@@ -410,7 +407,7 @@ export function App() {
         {statusMessage && (
           <div
             role="status"
-            className="mb-4 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-4 py-2 text-sm text-emerald-200"
+            className="mb-4 rounded-xl border border-[#20CFCE]/40 bg-[#20CFCE]/10 px-4 py-2 text-sm text-[#20CFCE]"
           >
             {statusMessage}
           </div>
@@ -418,7 +415,7 @@ export function App() {
         {errorMessage && (
           <div
             role="alert"
-            className="mb-4 rounded-lg border border-rose-500/40 bg-rose-500/10 px-4 py-2 text-sm text-rose-200"
+            className="mb-4 rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-2 text-sm text-rose-200"
           >
             {errorMessage}
           </div>
@@ -428,13 +425,13 @@ export function App() {
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             <aside className="space-y-3 lg:col-span-3">
               <div className="flex items-center justify-between">
-                <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                <h2 className="text-xs font-semibold tracking-wider text-[#a1a1aa] uppercase">
                   Configured Apps
                 </h2>
                 <button
                   type="button"
                   onClick={handleAddCustomApp}
-                  className="inline-flex items-center gap-1 rounded-md bg-indigo-600/20 px-2.5 py-1 text-xs font-medium text-indigo-300 hover:bg-indigo-600/30"
+                  className="inline-flex items-center gap-1 rounded-full bg-[#20CFCE]/15 px-2.5 py-1 text-xs font-medium text-[#20CFCE] transition hover:bg-[#20CFCE]/25"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   Add App
@@ -442,12 +439,13 @@ export function App() {
               </div>
 
               {config.apps.length === 0 ? (
-                <div className="rounded-xl border border-dashed border-slate-800 bg-slate-900/40 p-4 text-xs text-slate-400">
-                  No apps configured yet. Click <strong>Add App</strong> or pick one from{" "}
-                  <strong>Sources &amp; Catalog</strong>.
+                <div className="rounded-xl border border-dashed border-[#303036] bg-[#1f1f23]/60 p-4 text-xs text-[#a1a1aa]">
+                  No apps configured yet. Click <strong className="text-[#fafafa]">Add App</strong>{" "}
+                  or pick one from <strong className="text-[#fafafa]">Sources &amp; Catalog</strong>
+                  .
                 </div>
               ) : (
-                <ul className="space-y-1.5">
+                <ul className="space-y-2">
                   {config.apps.map((app) => {
                     const isSelected = selectedApp?.id === app.id;
                     return (
@@ -455,21 +453,28 @@ export function App() {
                         <button
                           type="button"
                           onClick={() => setSelectedAppId(app.id)}
-                          className={`flex w-full items-center justify-between rounded-lg border px-3 py-2.5 text-left text-sm transition ${
+                          className={`flex w-full items-center justify-between gap-2.5 rounded-xl border px-3 py-2.5 text-left text-sm transition ${
                             isSelected
-                              ? "border-indigo-500/60 bg-indigo-500/10 text-white"
-                              : "border-slate-800 bg-slate-900/60 text-slate-300 hover:border-slate-700"
+                              ? "border-[#20CFCE]/60 bg-[#20CFCE]/10 text-[#fafafa]"
+                              : "border-[#303036] bg-[#1f1f23] text-[#d4d4d8] hover:border-[#3f3f46]"
                           }`}
                         >
-                          <div className="min-w-0">
-                            <div className="truncate font-medium">{app.appName || app.id}</div>
-                            <div className="truncate font-mono text-[11px] text-slate-400">
-                              {app.packageName || "no package"}
+                          <div className="flex min-w-0 items-center gap-2.5">
+                            <AppIcon
+                              packageName={app.packageName}
+                              appName={app.appName || app.id}
+                              size="sm"
+                            />
+                            <div className="min-w-0">
+                              <div className="truncate font-medium">{app.appName || app.id}</div>
+                              <div className="truncate font-mono text-[11px] text-[#a1a1aa]">
+                                {app.packageName || "no package"}
+                              </div>
                             </div>
                           </div>
                           <span
-                            className={`ml-2 h-2 w-2 shrink-0 rounded-full ${
-                              app.enabled ? "bg-emerald-400" : "bg-slate-600"
+                            className={`ml-1 h-2 w-2 shrink-0 rounded-full ${
+                              app.enabled ? "bg-[#20CFCE]" : "bg-[#52525b]"
                             }`}
                             title={app.enabled ? "Enabled" : "Disabled"}
                           />
@@ -500,7 +505,7 @@ export function App() {
                   onRemoveApp={handleRemoveApp}
                 />
               ) : (
-                <div className="rounded-xl border border-dashed border-slate-800 bg-slate-900/40 p-10 text-center text-sm text-slate-400">
+                <div className="rounded-2xl border border-dashed border-[#303036] bg-[#1f1f23]/60 p-10 text-center text-sm text-[#a1a1aa]">
                   Select an app from the sidebar or add a new app to configure patches and APK
                   sources.
                 </div>
@@ -512,9 +517,7 @@ export function App() {
         {activeTab === "sources" && (
           <SourcesBrowser
             catalog={catalog}
-            customSources={customSources}
             apps={config.apps}
-            onAddCustomSource={handleAddCustomSource}
             onAddAppFromCatalog={handleAddAppFromCatalog}
             onImportOptionsJson={handleImportOptionsJson}
           />

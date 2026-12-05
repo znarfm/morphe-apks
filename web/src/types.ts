@@ -88,6 +88,7 @@ export interface CatalogSource {
   id: string;
   name: string;
   url: string;
+  description?: string | null;
   prerelease: boolean;
   version: string;
   apps: CatalogApp[];
