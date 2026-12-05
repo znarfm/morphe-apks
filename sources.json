@@ -27,6 +27,13 @@
       "repo": "Akash-Sriram/morphe-google-photos",
       "url": "https://github.com/Akash-Sriram/morphe-google-photos",
       "defaultPrerelease": false
+    },
+    {
+      "id": "morphe-patches",
+      "name": "Morphe Patches",
+      "repo": "rushiranpise/morphe-patches",
+      "url": "https://github.com/rushiranpise/morphe-patches",
+      "defaultPrerelease": false
     }
   ]
 }

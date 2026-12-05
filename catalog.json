@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T14:44:47.847Z",
+  "generatedAt": "2026-12-05T14:46:13.107Z",
   "cliVersion": "2.6.3",
   "sources": [
     {
@@ -5520,6 +5520,5235 @@
           "description": "",
           "compatiblePackages": [
             "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        }
+      ]
+    },
+    {
+      "id": "morphe-patches",
+      "name": "Morphe Patches",
+      "url": "https://github.com/rushiranpise/morphe-patches",
+      "prerelease": false,
+      "version": "v1.23.1",
+      "apps": [
+        {
+          "packageName": "com.aaenabler.app",
+          "appName": "Aaenabler",
+          "compatibleVersions": [
+            "v1.0.14"
+          ],
+          "recommendedVersion": "v1.0.14"
+        },
+        {
+          "packageName": "com.a0soft.gphone.acc.free",
+          "appName": "Acc",
+          "compatibleVersions": [
+            "5.22"
+          ],
+          "recommendedVersion": "5.22"
+        },
+        {
+          "packageName": "com.digibites.accubattery",
+          "appName": "Accubattery",
+          "compatibleVersions": [
+            "2.1.8"
+          ],
+          "recommendedVersion": "2.1.8"
+        },
+        {
+          "packageName": "com.accuweather.android",
+          "appName": "Accuweather",
+          "compatibleVersions": [
+            "21.1.15-3-rc"
+          ],
+          "recommendedVersion": "21.1.15-3-rc"
+        },
+        {
+          "packageName": "com.adguard.android",
+          "appName": "Adguard",
+          "compatibleVersions": [
+            "4.14.68"
+          ],
+          "recommendedVersion": "4.14.68"
+        },
+        {
+          "packageName": "com.rainbowmeteo.weather.rainbow.ai",
+          "appName": "Ai",
+          "compatibleVersions": [
+            "3.24.0"
+          ],
+          "recommendedVersion": "3.24.0"
+        },
+        {
+          "packageName": "com.finalwire.aida64",
+          "appName": "Aida64",
+          "compatibleVersions": [
+            "2.22"
+          ],
+          "recommendedVersion": "2.22"
+        },
+        {
+          "packageName": "com.feeperfect.airsend.android",
+          "appName": "Airsend",
+          "compatibleVersions": [
+            "6.10.0"
+          ],
+          "recommendedVersion": "6.10.0"
+        },
+        {
+          "packageName": "com.wolfram.android.alphapro",
+          "appName": "Alphapro",
+          "compatibleVersions": [
+            "1.0.8.20260601651"
+          ],
+          "recommendedVersion": "1.0.8.20260601651"
+        },
+        {
+          "packageName": "com.androholic.amoledpix",
+          "appName": "Amoledpix",
+          "compatibleVersions": [
+            "7.3"
+          ],
+          "recommendedVersion": "7.3"
+        },
+        {
+          "packageName": "com.gombosdev.ampere",
+          "appName": "Ampere",
+          "compatibleVersions": [
+            "v4.37.0"
+          ],
+          "recommendedVersion": "v4.37.0"
+        },
+        {
+          "packageName": "com.wellocution.androidapp",
+          "appName": "Androidapp",
+          "compatibleVersions": [
+            "4.6.6"
+          ],
+          "recommendedVersion": "4.6.6"
+        },
+        {
+          "packageName": "pro.vitalii.andropods",
+          "appName": "Andropods",
+          "compatibleVersions": [
+            "1.5.30"
+          ],
+          "recommendedVersion": "1.5.30"
+        },
+        {
+          "packageName": "dev.dworks.apps.anexplorer",
+          "appName": "Anexplorer",
+          "compatibleVersions": [
+            "6.0.6"
+          ],
+          "recommendedVersion": "6.0.6"
+        },
+        {
+          "packageName": "org.malwarebytes.antimalware",
+          "appName": "Antimalware",
+          "compatibleVersions": [
+            "5.27.0+564"
+          ],
+          "recommendedVersion": "5.27.0+564"
+        },
+        {
+          "packageName": "com.domobile.applockwatcher",
+          "appName": "Applockwatcher",
+          "compatibleVersions": [
+            "6.3.3"
+          ],
+          "recommendedVersion": "6.3.3"
+        },
+        {
+          "packageName": "com.kin.athena",
+          "appName": "Athena",
+          "compatibleVersions": [
+            "1.80"
+          ],
+          "recommendedVersion": "1.80"
+        },
+        {
+          "packageName": "com.inscode.autoclicker",
+          "appName": "Autoclicker",
+          "compatibleVersions": [
+            "7.1.6"
+          ],
+          "recommendedVersion": "7.1.6"
+        },
+        {
+          "packageName": "com.llamalab.automate",
+          "appName": "Automate",
+          "compatibleVersions": [
+            "1.53.2"
+          ],
+          "recommendedVersion": "1.53.2"
+        },
+        {
+          "packageName": "me.highest.aviate",
+          "appName": "Aviate",
+          "compatibleVersions": [
+            "1.1.0-beta.1"
+          ],
+          "recommendedVersion": "1.1.0-beta.1"
+        },
+        {
+          "packageName": "com.mk.awake",
+          "appName": "Awake",
+          "compatibleVersions": [
+            "1.10.3"
+          ],
+          "recommendedVersion": "1.10.3"
+        },
+        {
+          "packageName": "com.paget96.batteryguru",
+          "appName": "Batteryguru",
+          "compatibleVersions": [
+            "2.5.0.9"
+          ],
+          "recommendedVersion": "2.5.0.9"
+        },
+        {
+          "packageName": "it.mirko.beta",
+          "appName": "Beta",
+          "compatibleVersions": [
+            "0.11.0"
+          ],
+          "recommendedVersion": "0.11.0"
+        },
+        {
+          "packageName": "io.appground.blek",
+          "appName": "Blek",
+          "compatibleVersions": [
+            "6.23.1"
+          ],
+          "recommendedVersion": "6.23.1"
+        },
+        {
+          "packageName": "com.blockerhero",
+          "appName": "Blockerhero",
+          "compatibleVersions": [
+            "1.5.0"
+          ],
+          "recommendedVersion": "1.5.0"
+        },
+        {
+          "packageName": "game.puzzle.blockpuzzle",
+          "appName": "Blockpuzzle",
+          "compatibleVersions": [
+            "6.1"
+          ],
+          "recommendedVersion": "6.1"
+        },
+        {
+          "packageName": "eu.darken.bluemusic",
+          "appName": "Bluemusic",
+          "compatibleVersions": [
+            "3.5.0-rc0"
+          ],
+          "recommendedVersion": "3.5.0-rc0"
+        },
+        {
+          "packageName": "apps.automan.blurwallpaper",
+          "appName": "Blurwallpaper",
+          "compatibleVersions": [
+            "3.0.0"
+          ],
+          "recommendedVersion": "3.0.0"
+        },
+        {
+          "packageName": "club.boxbox.android",
+          "appName": "Boxbox",
+          "compatibleVersions": [
+            "5.4.17"
+          ],
+          "recommendedVersion": "5.4.17"
+        },
+        {
+          "packageName": "com.bubblesoft.android.bubbleupnp",
+          "appName": "Bubbleupnp",
+          "compatibleVersions": [
+            "4.6.7.1"
+          ],
+          "recommendedVersion": "4.6.7.1"
+        },
+        {
+          "packageName": "com.calimoto.calimoto",
+          "appName": "Calimoto",
+          "compatibleVersions": [
+            "2026.10.2"
+          ],
+          "recommendedVersion": "2026.10.2"
+        },
+        {
+          "packageName": "com.catalinagroup.callrecorder",
+          "appName": "Callrecorder",
+          "compatibleVersions": [
+            "2.4.281"
+          ],
+          "recommendedVersion": "2.4.281"
+        },
+        {
+          "packageName": "com.calm.android",
+          "appName": "Calm",
+          "compatibleVersions": [
+            "6.102"
+          ],
+          "recommendedVersion": "6.102"
+        },
+        {
+          "packageName": "com.funnmedia.calory",
+          "appName": "Calory",
+          "compatibleVersions": [
+            "3.9"
+          ],
+          "recommendedVersion": "3.9"
+        },
+        {
+          "packageName": "com.intsig.camscanner",
+          "appName": "Camscanner",
+          "compatibleVersions": [
+            "7.24.5.2608200000"
+          ],
+          "recommendedVersion": "7.24.5.2608200000"
+        },
+        {
+          "packageName": "eu.darken.capod",
+          "appName": "Capod",
+          "compatibleVersions": [
+            "5.2.5-rc0"
+          ],
+          "recommendedVersion": "5.2.5-rc0"
+        },
+        {
+          "packageName": "com.saldous.casetracker",
+          "appName": "Casetracker",
+          "compatibleVersions": [
+            "5.6.0"
+          ],
+          "recommendedVersion": "5.6.0"
+        },
+        {
+          "packageName": "cast.video.screenmirroring.casttotv",
+          "appName": "Casttotv",
+          "compatibleVersions": [
+            "2.5.4"
+          ],
+          "recommendedVersion": "2.5.4"
+        },
+        {
+          "packageName": "dev.km.android.chargemeter",
+          "appName": "Chargemeter",
+          "compatibleVersions": [
+            "3.0.1"
+          ],
+          "recommendedVersion": "3.0.1"
+        },
+        {
+          "packageName": "police.scanner.radio.broadcastify.citizen",
+          "appName": "Citizen",
+          "compatibleVersions": [
+            "1.29.0-260420093"
+          ],
+          "recommendedVersion": "1.29.0-260420093"
+        },
+        {
+          "packageName": "sp0n.citizen",
+          "appName": "Citizen",
+          "compatibleVersions": [
+            "0.1307.0"
+          ],
+          "recommendedVersion": "0.1307.0"
+        },
+        {
+          "packageName": "com.server.auditor.ssh.client",
+          "appName": "Client",
+          "compatibleVersions": [
+            "7.11.2"
+          ],
+          "recommendedVersion": "7.11.2"
+        },
+        {
+          "packageName": "com.clue.android",
+          "appName": "Clue",
+          "compatibleVersions": [
+            "275.0"
+          ],
+          "recommendedVersion": "275.0"
+        },
+        {
+          "packageName": "sensustech.universal.tv.remote.control",
+          "appName": "Control",
+          "compatibleVersions": [
+            "1.8.1"
+          ],
+          "recommendedVersion": "1.8.1"
+        },
+        {
+          "packageName": "com.recipebro.cookingbuddy",
+          "appName": "Cookingbuddy",
+          "compatibleVersions": [
+            "1.7.21"
+          ],
+          "recommendedVersion": "1.7.21"
+        },
+        {
+          "packageName": "me.gira.widget.countdown",
+          "appName": "Countdown",
+          "compatibleVersions": [
+            "3.2.0"
+          ],
+          "recommendedVersion": "3.2.0"
+        },
+        {
+          "packageName": "com.cpuid.cpu_z",
+          "appName": "Cpu Z",
+          "compatibleVersions": [
+            "1.60"
+          ],
+          "recommendedVersion": "1.60"
+        },
+        {
+          "packageName": "com.newsbreak.crimeradar",
+          "appName": "Crimeradar",
+          "compatibleVersions": [
+            "26.42.1"
+          ],
+          "recommendedVersion": "26.42.1"
+        },
+        {
+          "packageName": "com.nytimes.crossword",
+          "appName": "Crossword",
+          "compatibleVersions": [
+            "6.41.0"
+          ],
+          "recommendedVersion": "6.41.0"
+        },
+        {
+          "packageName": "com.jeffprod.cubesolver",
+          "appName": "Cubesolver",
+          "compatibleVersions": [
+            "5.1.0"
+          ],
+          "recommendedVersion": "5.1.0"
+        },
+        {
+          "packageName": "eu.toneiv.cursor",
+          "appName": "Cursor",
+          "compatibleVersions": [
+            "1.11.1"
+          ],
+          "recommendedVersion": "1.11.1"
+        },
+        {
+          "packageName": "sksa.aa.customapps",
+          "appName": "Customapps",
+          "compatibleVersions": [
+            "2.8.5"
+          ],
+          "recommendedVersion": "2.8.5"
+        },
+        {
+          "packageName": "com.alexandrucene.dayhistory",
+          "appName": "Dayhistory",
+          "compatibleVersions": [
+            "7.6.0"
+          ],
+          "recommendedVersion": "7.6.0"
+        },
+        {
+          "packageName": "com.storymatrix.drama",
+          "appName": "Drama",
+          "compatibleVersions": [
+            "5.8.1"
+          ],
+          "recommendedVersion": "5.8.1"
+        },
+        {
+          "packageName": "com.driverlicenseapp",
+          "appName": "Driverlicenseapp",
+          "compatibleVersions": [
+            "4.5.78"
+          ],
+          "recommendedVersion": "4.5.78"
+        },
+        {
+          "packageName": "com.meteoblue.droid",
+          "appName": "Droid",
+          "compatibleVersions": [
+            "Cirrus Uncinus 3.0.4"
+          ],
+          "recommendedVersion": "Cirrus Uncinus 3.0.4"
+        },
+        {
+          "packageName": "com.thetransitapp.droid",
+          "appName": "Droid",
+          "compatibleVersions": [
+            "6.3.5"
+          ],
+          "recommendedVersion": "6.3.5"
+        },
+        {
+          "packageName": "com.sumyapplications.bluetooth.earphone",
+          "appName": "Earphone",
+          "compatibleVersions": [
+            "8.32"
+          ],
+          "recommendedVersion": "8.32"
+        },
+        {
+          "packageName": "com.canva.editor",
+          "appName": "Editor",
+          "compatibleVersions": [
+            "2.377.0"
+          ],
+          "recommendedVersion": "2.377.0"
+        },
+        {
+          "packageName": "com.iudesk.android.photo.editor",
+          "appName": "Editor",
+          "compatibleVersions": [
+            "14.2"
+          ],
+          "recommendedVersion": "14.2"
+        },
+        {
+          "packageName": "com.mahersafadi.electron",
+          "appName": "Electron",
+          "compatibleVersions": [
+            "3.0.3"
+          ],
+          "recommendedVersion": "3.0.3"
+        },
+        {
+          "packageName": "com.eterno",
+          "appName": "Eterno",
+          "compatibleVersions": [
+            "34.0.4"
+          ],
+          "recommendedVersion": "34.0.4"
+        },
+        {
+          "packageName": "com.microsoft.office.excel",
+          "appName": "Excel",
+          "compatibleVersions": [
+            "16.0.20228.20090"
+          ],
+          "recommendedVersion": "16.0.20228.20090"
+        },
+        {
+          "packageName": "com.esuper.file.explorer",
+          "appName": "Explorer",
+          "compatibleVersions": [
+            "1.5.6.3"
+          ],
+          "recommendedVersion": "1.5.6.3"
+        },
+        {
+          "packageName": "com.guochao.faceshow",
+          "appName": "Faceshow",
+          "compatibleVersions": [
+            "3.2.97"
+          ],
+          "recommendedVersion": "3.2.97"
+        },
+        {
+          "packageName": "com.alphainventor.filemanager",
+          "appName": "Filemanager",
+          "compatibleVersions": [
+            "3.8.2"
+          ],
+          "recommendedVersion": "3.8.2"
+        },
+        {
+          "packageName": "com.rs.explorer.filemanager",
+          "appName": "Filemanager",
+          "compatibleVersions": [
+            "2.3.0.4"
+          ],
+          "recommendedVersion": "2.3.0.4"
+        },
+        {
+          "packageName": "je.fit",
+          "appName": "Fit",
+          "compatibleVersions": [
+            "17.6.0"
+          ],
+          "recommendedVersion": "17.6.0"
+        },
+        {
+          "packageName": "com.fitbod.fitbod",
+          "appName": "Fitbod",
+          "compatibleVersions": [
+            "8.33.0-0"
+          ],
+          "recommendedVersion": "8.33.0-0"
+        },
+        {
+          "packageName": "com.nutrition.technologies.Fitia",
+          "appName": "Fitia",
+          "compatibleVersions": [
+            "26.0.1"
+          ],
+          "recommendedVersion": "26.0.1"
+        },
+        {
+          "packageName": "women.workout.female.fitness",
+          "appName": "Fitness",
+          "compatibleVersions": [
+            "2.3.5"
+          ],
+          "recommendedVersion": "2.3.5"
+        },
+        {
+          "packageName": "com.flightradar24free",
+          "appName": "Flightradar24free",
+          "compatibleVersions": [
+            "11.13.0"
+          ],
+          "recommendedVersion": "11.13.0"
+        },
+        {
+          "packageName": "com.delphicoder.flud",
+          "appName": "Flud",
+          "compatibleVersions": [
+            "2.2.2"
+          ],
+          "recommendedVersion": "2.2.2"
+        },
+        {
+          "packageName": "com.kajda.fuelio",
+          "appName": "Fuelio",
+          "compatibleVersions": [
+            "10.3.4"
+          ],
+          "recommendedVersion": "10.3.4"
+        },
+        {
+          "packageName": "com.thegrizzlylabs.geniusscan.free",
+          "appName": "Geniusscan",
+          "compatibleVersions": [
+            "7.41.0"
+          ],
+          "recommendedVersion": "7.41.0"
+        },
+        {
+          "packageName": "com.toomics.global.google",
+          "appName": "Google",
+          "compatibleVersions": [
+            "1.6.9"
+          ],
+          "recommendedVersion": "1.6.9"
+        },
+        {
+          "packageName": "com.wavve.boating.gps",
+          "appName": "Gps",
+          "compatibleVersions": [
+            "5.7.8"
+          ],
+          "recommendedVersion": "5.7.8"
+        },
+        {
+          "packageName": "com.oasisfeng.greenify",
+          "appName": "Greenify",
+          "compatibleVersions": [
+            "5.1.1"
+          ],
+          "recommendedVersion": "5.1.1"
+        },
+        {
+          "packageName": "com.tafayor.hibernator",
+          "appName": "Hibernator",
+          "compatibleVersions": [
+            "2.57.0"
+          ],
+          "recommendedVersion": "2.57.0"
+        },
+        {
+          "packageName": "com.codium.hydrocoach",
+          "appName": "Hydrocoach",
+          "compatibleVersions": [
+            "6.0.3"
+          ],
+          "recommendedVersion": "6.0.3"
+        },
+        {
+          "packageName": "eu.duong.imagedatefixer",
+          "appName": "Imagedatefixer",
+          "compatibleVersions": [
+            "3.7.1"
+          ],
+          "recommendedVersion": "3.7.1"
+        },
+        {
+          "packageName": "com.changayaf.inmigreat",
+          "appName": "Inmigreat",
+          "compatibleVersions": [
+            "2.3.87"
+          ],
+          "recommendedVersion": "2.3.87"
+        },
+        {
+          "packageName": "app.simple.inure",
+          "appName": "Inure",
+          "compatibleVersions": [
+            "build107.3.0"
+          ],
+          "recommendedVersion": "build107.3.0"
+        },
+        {
+          "packageName": "com.blurams.ipc",
+          "appName": "Ipc",
+          "compatibleVersions": [
+            "5.1049.4.921"
+          ],
+          "recommendedVersion": "5.1049.4.921"
+        },
+        {
+          "packageName": "com.block.juggle",
+          "appName": "Juggle",
+          "compatibleVersions": [
+            "10.4.5"
+          ],
+          "recommendedVersion": "10.4.5"
+        },
+        {
+          "packageName": "no.mobitroll.kahoot.android",
+          "appName": "Kahoot",
+          "compatibleVersions": [
+            "6.6.7"
+          ],
+          "recommendedVersion": "6.6.7"
+        },
+        {
+          "packageName": "com.tafayor.killall",
+          "appName": "Killall",
+          "compatibleVersions": [
+            "1.58.0"
+          ],
+          "recommendedVersion": "1.58.0"
+        },
+        {
+          "packageName": "com.nexstreaming.app.kinemasterfree",
+          "appName": "Kinemasterfree",
+          "compatibleVersions": [
+            "8.1.13.36552.GP"
+          ],
+          "recommendedVersion": "8.1.13.36552.GP"
+        },
+        {
+          "packageName": "com.urbandroid.kinestop",
+          "appName": "Kinestop",
+          "compatibleVersions": [
+            "5.6"
+          ],
+          "recommendedVersion": "5.6"
+        },
+        {
+          "packageName": "de.komoot.android",
+          "appName": "Komoot",
+          "compatibleVersions": [
+            "2026.37.5"
+          ],
+          "recommendedVersion": "2026.37.5"
+        },
+        {
+          "packageName": "com.dywx.larkplayer",
+          "appName": "Larkplayer",
+          "compatibleVersions": [
+            "2026.12.5"
+          ],
+          "recommendedVersion": "2026.12.5"
+        },
+        {
+          "packageName": "com.teslacoilsw.launcher",
+          "appName": "Launcher",
+          "compatibleVersions": [
+            "8.8.8"
+          ],
+          "recommendedVersion": "8.8.8"
+        },
+        {
+          "packageName": "com.lawfully.lawfully_ai_tracker",
+          "appName": "Lawfully Ai Tracker",
+          "compatibleVersions": [
+            "6.8.2"
+          ],
+          "recommendedVersion": "6.8.2"
+        },
+        {
+          "packageName": "com.flightaware.android.liveFlightTracker",
+          "appName": "Live Flight Tracker",
+          "compatibleVersions": [
+            "5.16.3"
+          ],
+          "recommendedVersion": "5.16.3"
+        },
+        {
+          "packageName": "com.livescore",
+          "appName": "Livescore",
+          "compatibleVersions": [
+            "10.3.2"
+          ],
+          "recommendedVersion": "10.3.2"
+        },
+        {
+          "packageName": "com.arlosoft.macrodroid",
+          "appName": "Macrodroid",
+          "compatibleVersions": [
+            "5.66.9"
+          ],
+          "recommendedVersion": "5.66.9"
+        },
+        {
+          "packageName": "com.ace.ex.file.manager",
+          "appName": "Manager",
+          "compatibleVersions": [
+            "1.6.0.4"
+          ],
+          "recommendedVersion": "1.6.0.4"
+        },
+        {
+          "packageName": "jp.co.shueisha.mangaplus",
+          "appName": "Mangaplus",
+          "compatibleVersions": [
+            "2.7.0"
+          ],
+          "recommendedVersion": "2.7.0"
+        },
+        {
+          "packageName": "cz.seznam.mapy",
+          "appName": "Mapy",
+          "compatibleVersions": [
+            "26.8.0"
+          ],
+          "recommendedVersion": "26.8.0"
+        },
+        {
+          "packageName": "com.pryshedko.materialpods",
+          "appName": "Materialpods",
+          "compatibleVersions": [
+            "6.72"
+          ],
+          "recommendedVersion": "6.72"
+        },
+        {
+          "packageName": "com.glgjing.money.manager.bookkeeping.meow",
+          "appName": "Meow",
+          "compatibleVersions": [
+            "1.9.9"
+          ],
+          "recommendedVersion": "1.9.9"
+        },
+        {
+          "packageName": "org.telegram.messenger",
+          "appName": "Messenger",
+          "compatibleVersions": [
+            "12.10.1"
+          ],
+          "recommendedVersion": "12.10.1"
+        },
+        {
+          "packageName": "com.tecso.MigraConnect",
+          "appName": "Migra Connect",
+          "compatibleVersions": [
+            "2.8.4"
+          ],
+          "recommendedVersion": "2.8.4"
+        },
+        {
+          "packageName": "kha.prog.mikrotik",
+          "appName": "Mikrotik",
+          "compatibleVersions": [
+            "279"
+          ],
+          "recommendedVersion": "279"
+        },
+        {
+          "packageName": "com.mobond.mindicator",
+          "appName": "Mindicator",
+          "compatibleVersions": [
+            "18.0.365"
+          ],
+          "recommendedVersion": "18.0.365"
+        },
+        {
+          "packageName": "com.javiersantos.mlmanager",
+          "appName": "Mlmanager",
+          "compatibleVersions": [
+            "5.0"
+          ],
+          "recommendedVersion": "5.0"
+        },
+        {
+          "packageName": "com.anetcapture.mock",
+          "appName": "Mock",
+          "compatibleVersions": [
+            "2.5.2-ad_mob"
+          ],
+          "recommendedVersion": "2.5.2-ad_mob"
+        },
+        {
+          "packageName": "com.king.moja",
+          "appName": "Moja",
+          "compatibleVersions": [
+            "9.8"
+          ],
+          "recommendedVersion": "9.8"
+        },
+        {
+          "packageName": "com.klevico.monet",
+          "appName": "Monet",
+          "compatibleVersions": [
+            "v1.0.76"
+          ],
+          "recommendedVersion": "v1.0.76"
+        },
+        {
+          "packageName": "net.myanimelist.app",
+          "appName": "Myanimelist",
+          "compatibleVersions": [
+            "2.3.16"
+          ],
+          "recommendedVersion": "2.3.16"
+        },
+        {
+          "packageName": "eu.darken.myperm",
+          "appName": "Myperm",
+          "compatibleVersions": [
+            "2.2.2-rc0"
+          ],
+          "recommendedVersion": "2.2.2-rc0"
+        },
+        {
+          "packageName": "com.acmeaom.android.myradar",
+          "appName": "Myradar",
+          "compatibleVersions": [
+            "8.73.1"
+          ],
+          "recommendedVersion": "8.73.1"
+        },
+        {
+          "packageName": "com.tomtom.gplay.navapp",
+          "appName": "Navapp",
+          "compatibleVersions": [
+            "3.6.320"
+          ],
+          "recommendedVersion": "3.6.320"
+        },
+        {
+          "packageName": "eu.faircode.netguard",
+          "appName": "Netguard",
+          "compatibleVersions": [
+            "2.337"
+          ],
+          "recommendedVersion": "2.337"
+        },
+        {
+          "packageName": "cz.mroczis.netmonster",
+          "appName": "Netmonster",
+          "compatibleVersions": [
+            "5.0.2"
+          ],
+          "recommendedVersion": "5.0.2"
+        },
+        {
+          "packageName": "com.paget96.netspeedindicator",
+          "appName": "Netspeedindicator",
+          "compatibleVersions": [
+            "2.0"
+          ],
+          "recommendedVersion": "2.0"
+        },
+        {
+          "packageName": "com.opera.app.news",
+          "appName": "News",
+          "compatibleVersions": [
+            "14.4.2254.84848"
+          ],
+          "recommendedVersion": "14.4.2254.84848"
+        },
+        {
+          "packageName": "com.particlenews.newsbreak",
+          "appName": "Newsbreak",
+          "compatibleVersions": [
+            "26.43.0"
+          ],
+          "recommendedVersion": "26.43.0"
+        },
+        {
+          "packageName": "com.particlenews.newsbreaklite",
+          "appName": "Newsbreaklite",
+          "compatibleVersions": [
+            "26.39.0"
+          ],
+          "recommendedVersion": "26.39.0"
+        },
+        {
+          "packageName": "app.ninjavpn.android",
+          "appName": "Ninjavpn",
+          "compatibleVersions": [
+            "1.4.7"
+          ],
+          "recommendedVersion": "1.4.7"
+        },
+        {
+          "packageName": "homeworkout.homeworkouts.noequipment",
+          "appName": "Noequipment",
+          "compatibleVersions": [
+            "1.7.9"
+          ],
+          "recommendedVersion": "1.7.9"
+        },
+        {
+          "packageName": "com.socialnmobile.dictapps.notepad.color.note",
+          "appName": "Note",
+          "compatibleVersions": [
+            "4.8.8"
+          ],
+          "recommendedVersion": "4.8.8"
+        },
+        {
+          "packageName": "com.joincarbon.nutrition",
+          "appName": "Nutrition",
+          "compatibleVersions": [
+            "2.76.5966"
+          ],
+          "recommendedVersion": "2.76.5966"
+        },
+        {
+          "packageName": "com.kevinforeman.nzb360",
+          "appName": "Nzb360",
+          "compatibleVersions": [
+            "25.2.1"
+          ],
+          "recommendedVersion": "25.2.1"
+        },
+        {
+          "packageName": "ai.metaverselabs.obdandroid",
+          "appName": "Obdandroid",
+          "compatibleVersions": [
+            "4.9"
+          ],
+          "recommendedVersion": "4.9"
+        },
+        {
+          "packageName": "eu.darken.octi",
+          "appName": "Octi",
+          "compatibleVersions": [
+            "1.3.0-rc0"
+          ],
+          "recommendedVersion": "1.3.0-rc0"
+        },
+        {
+          "packageName": "com.otp.octopilauncher",
+          "appName": "Octopilauncher",
+          "compatibleVersions": [
+            "1.88"
+          ],
+          "recommendedVersion": "1.88"
+        },
+        {
+          "packageName": "com.mobisystems.office",
+          "appName": "Office",
+          "compatibleVersions": [
+            "16.5.60515"
+          ],
+          "recommendedVersion": "16.5.60515"
+        },
+        {
+          "packageName": "com.cloudflare.onedotonedotonedotone",
+          "appName": "Onedotonedotonedotone",
+          "compatibleVersions": [
+            "6.38.11"
+          ],
+          "recommendedVersion": "6.38.11"
+        },
+        {
+          "packageName": "com.facebook.orca",
+          "appName": "Orca",
+          "compatibleVersions": [
+            "576.0.0.47.92"
+          ],
+          "recommendedVersion": "576.0.0.47.92"
+        },
+        {
+          "packageName": "com.arjanvlek.oxygenupdater",
+          "appName": "Oxygenupdater",
+          "compatibleVersions": [
+            "7.1.0"
+          ],
+          "recommendedVersion": "7.1.0"
+        },
+        {
+          "packageName": "com.brightstripe.parcels",
+          "appName": "Parcels",
+          "compatibleVersions": [
+            "3.0.11"
+          ],
+          "recommendedVersion": "3.0.11"
+        },
+        {
+          "packageName": "fr.tramb.park4night",
+          "appName": "Park4night",
+          "compatibleVersions": [
+            "7.1.62"
+          ],
+          "recommendedVersion": "7.1.62"
+        },
+        {
+          "packageName": "proton.android.pass",
+          "appName": "Pass",
+          "compatibleVersions": [
+            "1.41.5"
+          ],
+          "recommendedVersion": "1.41.5"
+        },
+        {
+          "packageName": "alldocumentreader.office.viewer.filereader.pdfviewer",
+          "appName": "Pdfviewer",
+          "compatibleVersions": [
+            "3.2.4"
+          ],
+          "recommendedVersion": "3.2.4"
+        },
+        {
+          "packageName": "com.shexa.permissionmanager",
+          "appName": "Permissionmanager",
+          "compatibleVersions": [
+            "3.4.6.2"
+          ],
+          "recommendedVersion": "3.4.6.2"
+        },
+        {
+          "packageName": "com.google.android.apps.photos",
+          "appName": "Photos",
+          "compatibleVersions": [
+            "7.98.0.1001971222"
+          ],
+          "recommendedVersion": "7.98.0.1001971222"
+        },
+        {
+          "packageName": "verbosus.pialytic",
+          "appName": "Pialytic",
+          "compatibleVersions": [
+            "1.3.5"
+          ],
+          "recommendedVersion": "1.3.5"
+        },
+        {
+          "packageName": "eu.duong.picturemanager",
+          "appName": "Picturemanager",
+          "compatibleVersions": [
+            "8.30.3"
+          ],
+          "recommendedVersion": "8.30.3"
+        },
+        {
+          "packageName": "com.glority.picturemushroom",
+          "appName": "Picturemushroom",
+          "compatibleVersions": [
+            "2.9.31"
+          ],
+          "recommendedVersion": "2.9.31"
+        },
+        {
+          "packageName": "xyz.rtrvr.pillo",
+          "appName": "Pillo",
+          "compatibleVersions": [
+            "0.6.24"
+          ],
+          "recommendedVersion": "0.6.24"
+        },
+        {
+          "packageName": "com.pixel.al.pixelhabittracker",
+          "appName": "Pixelhabittracker",
+          "compatibleVersions": [
+            "2.5.0"
+          ],
+          "recommendedVersion": "2.5.0"
+        },
+        {
+          "packageName": "app.simple.inure.play",
+          "appName": "Play",
+          "compatibleVersions": [
+            "build107.2.1"
+          ],
+          "recommendedVersion": "build107.2.1"
+        },
+        {
+          "packageName": "org.hola.play",
+          "appName": "Play",
+          "compatibleVersions": [
+            "AARCH64_1.248.400"
+          ],
+          "recommendedVersion": "AARCH64_1.248.400"
+        },
+        {
+          "packageName": "org.telegram.plus",
+          "appName": "Plus",
+          "compatibleVersions": [
+            "12.10.1.1"
+          ],
+          "recommendedVersion": "12.10.1.1"
+        },
+        {
+          "packageName": "au.com.shiftyjelly.pocketcasts",
+          "appName": "Pocketcasts",
+          "compatibleVersions": [
+            "8.16"
+          ],
+          "recommendedVersion": "8.16"
+        },
+        {
+          "packageName": "ai.topicfinder.podcastdiscovery",
+          "appName": "Podcastdiscovery",
+          "compatibleVersions": [
+            "4.3.11"
+          ],
+          "recommendedVersion": "4.3.11"
+        },
+        {
+          "packageName": "net.podslink",
+          "appName": "Podslink",
+          "compatibleVersions": [
+            "1.4.0"
+          ],
+          "recommendedVersion": "1.4.0"
+        },
+        {
+          "packageName": "com.estrongs.android.pop",
+          "appName": "Pop",
+          "compatibleVersions": [
+            "4.4.3.7"
+          ],
+          "recommendedVersion": "4.4.3.7"
+        },
+        {
+          "packageName": "com.monect.portable",
+          "appName": "Portable",
+          "compatibleVersions": [
+            "8.3.5"
+          ],
+          "recommendedVersion": "8.3.5"
+        },
+        {
+          "packageName": "com.stealthcopter.portdroid",
+          "appName": "Portdroid",
+          "compatibleVersions": [
+            "1.0.7"
+          ],
+          "recommendedVersion": "1.0.7"
+        },
+        {
+          "packageName": "shareit.premium",
+          "appName": "Premium",
+          "compatibleVersions": [
+            "1.1.98"
+          ],
+          "recommendedVersion": "1.1.98"
+        },
+        {
+          "packageName": "mega.privacy.android.app",
+          "appName": "Privacy",
+          "compatibleVersions": [
+            "16.12(262370820)(dcdf0a7f27)"
+          ],
+          "recommendedVersion": "16.12(262370820)(dcdf0a7f27)"
+        },
+        {
+          "packageName": "com.parallel.space.pro",
+          "appName": "Pro",
+          "compatibleVersions": [
+            "4.0.9162"
+          ],
+          "recommendedVersion": "4.0.9162"
+        },
+        {
+          "packageName": "com.apkmirror.helper.prod",
+          "appName": "Prod",
+          "compatibleVersions": [
+            "2.0.3 (41-d04e542)"
+          ],
+          "recommendedVersion": "2.0.3 (41-d04e542)"
+        },
+        {
+          "packageName": "ch.protonvpn.android",
+          "appName": "Protonvpn",
+          "compatibleVersions": [
+            "5.19.78.0"
+          ],
+          "recommendedVersion": "5.19.78.0"
+        },
+        {
+          "packageName": "com.proxyman.proxymanandroid",
+          "appName": "Proxymanandroid",
+          "compatibleVersions": [
+            "1.21.0"
+          ],
+          "recommendedVersion": "1.21.0"
+        },
+        {
+          "packageName": "com.bluematter.qbitconnect",
+          "appName": "Qbitconnect",
+          "compatibleVersions": [
+            "2.0.6"
+          ],
+          "recommendedVersion": "2.0.6"
+        },
+        {
+          "packageName": "com.rarlab.rar",
+          "appName": "Rar",
+          "compatibleVersions": [
+            "7.23.build134"
+          ],
+          "recommendedVersion": "7.23.build134"
+        },
+        {
+          "packageName": "com.adobe.reader",
+          "appName": "Reader",
+          "compatibleVersions": [
+            "26.7.0.47169"
+          ],
+          "recommendedVersion": "26.7.0.47169"
+        },
+        {
+          "packageName": "com.citymapper.app.release",
+          "appName": "Release",
+          "compatibleVersions": [
+            "11.60"
+          ],
+          "recommendedVersion": "11.60"
+        },
+        {
+          "packageName": "com.curiouscompany.relink",
+          "appName": "Relink",
+          "compatibleVersions": [
+            "2.0.13"
+          ],
+          "recommendedVersion": "2.0.13"
+        },
+        {
+          "packageName": "torrent.search.revolutionv2",
+          "appName": "Revolutionv2",
+          "compatibleVersions": [
+            "2.3.3"
+          ],
+          "recommendedVersion": "2.3.3"
+        },
+        {
+          "packageName": "com.MojoFilterMediaLLC.RPGSoundSystem",
+          "appName": "RPGSound System",
+          "compatibleVersions": [
+            "3.1.17"
+          ],
+          "recommendedVersion": "3.1.17"
+        },
+        {
+          "packageName": "com.life360.android.safetymapd",
+          "appName": "Safetymapd",
+          "compatibleVersions": [
+            "26.31.6"
+          ],
+          "recommendedVersion": "26.31.6"
+        },
+        {
+          "packageName": "com.mtv.sai",
+          "appName": "Sai",
+          "compatibleVersions": [
+            "2.4.0"
+          ],
+          "recommendedVersion": "2.4.0"
+        },
+        {
+          "packageName": "com.adobe.scan.android",
+          "appName": "Scan",
+          "compatibleVersions": [
+            "26.08.01"
+          ],
+          "recommendedVersion": "26.08.01"
+        },
+        {
+          "packageName": "com.mindful.code.studio.toxly.scanner",
+          "appName": "Scanner",
+          "compatibleVersions": [
+            "1.20.1"
+          ],
+          "recommendedVersion": "1.20.1"
+        },
+        {
+          "packageName": "com.localaiapp.scoops",
+          "appName": "Scoops",
+          "compatibleVersions": [
+            "3.36.0"
+          ],
+          "recommendedVersion": "3.36.0"
+        },
+        {
+          "packageName": "com.onesports.score",
+          "appName": "Score",
+          "compatibleVersions": [
+            "4.2.7"
+          ],
+          "recommendedVersion": "4.2.7"
+        },
+        {
+          "packageName": "com.appostrophe.scrl",
+          "appName": "Scrl",
+          "compatibleVersions": [
+            "1.32.1"
+          ],
+          "recommendedVersion": "1.32.1"
+        },
+        {
+          "packageName": "eu.darken.sdmse",
+          "appName": "Sdmse",
+          "compatibleVersions": [
+            "2.0.3-rc0"
+          ],
+          "recommendedVersion": "2.0.3-rc0"
+        },
+        {
+          "packageName": "com.yablio.sendfilestotv",
+          "appName": "Sendfilestotv",
+          "compatibleVersions": [
+            "1.4.22"
+          ],
+          "recommendedVersion": "1.4.22"
+        },
+        {
+          "packageName": "com.amazon.mShop.android.shopping",
+          "appName": "Shopping",
+          "compatibleVersions": [
+            "32.19.0.100"
+          ],
+          "recommendedVersion": "32.19.0.100"
+        },
+        {
+          "packageName": "in.amazon.mShop.android.shopping",
+          "appName": "Shopping",
+          "compatibleVersions": [
+            "32.19.0.300"
+          ],
+          "recommendedVersion": "32.19.0.300"
+        },
+        {
+          "packageName": "com.blocking.sites",
+          "appName": "Sites",
+          "compatibleVersions": [
+            "4.0.19"
+          ],
+          "recommendedVersion": "4.0.19"
+        },
+        {
+          "packageName": "com.consumedbycode.slopes",
+          "appName": "Slopes",
+          "compatibleVersions": [
+            "2026.16"
+          ],
+          "recommendedVersion": "2026.16"
+        },
+        {
+          "packageName": "com.snow_forecast.snowforecast",
+          "appName": "Snowforecast",
+          "compatibleVersions": [
+            "8.0.8"
+          ],
+          "recommendedVersion": "8.0.8"
+        },
+        {
+          "packageName": "com.app.social_gamebox",
+          "appName": "Social Gamebox",
+          "compatibleVersions": [
+            "1.4.3"
+          ],
+          "recommendedVersion": "1.4.3"
+        },
+        {
+          "packageName": "com.sociallite.android",
+          "appName": "Sociallite",
+          "compatibleVersions": [
+            "2.0.0.59"
+          ],
+          "recommendedVersion": "2.0.0.59"
+        },
+        {
+          "packageName": "org.zwanoo.android.speedtest",
+          "appName": "Speedtest",
+          "compatibleVersions": [
+            "7.1.2"
+          ],
+          "recommendedVersion": "7.1.2"
+        },
+        {
+          "packageName": "com.nationaledtech.spinbrowser",
+          "appName": "Spinbrowser",
+          "compatibleVersions": [
+            "70.3.0"
+          ],
+          "recommendedVersion": "70.3.0"
+        },
+        {
+          "packageName": "com.Splitwise.SplitwiseMobile",
+          "appName": "Splitwise Mobile",
+          "compatibleVersions": [
+            "26.7.3"
+          ],
+          "recommendedVersion": "26.7.3"
+        },
+        {
+          "packageName": "com.spotangels.android",
+          "appName": "Spotangels",
+          "compatibleVersions": [
+            "15.2.2"
+          ],
+          "recommendedVersion": "15.2.2"
+        },
+        {
+          "packageName": "com.snowcorp.stickerly.android",
+          "appName": "Stickerly",
+          "compatibleVersions": [
+            "3.40.1"
+          ],
+          "recommendedVersion": "3.40.1"
+        },
+        {
+          "packageName": "com.marsvard.stickermakerforwhatsapp",
+          "appName": "Stickermakerforwhatsapp",
+          "compatibleVersions": [
+            "1.0.12-7"
+          ],
+          "recommendedVersion": "1.0.12-7"
+        },
+        {
+          "packageName": "com.strava",
+          "appName": "Strava",
+          "compatibleVersions": [
+            "480.15"
+          ],
+          "recommendedVersion": "480.15"
+        },
+        {
+          "packageName": "com.picsart.studio",
+          "appName": "Studio",
+          "compatibleVersions": [
+            "30.7.8"
+          ],
+          "recommendedVersion": "30.7.8"
+        },
+        {
+          "packageName": "com.psiphon3.subscription",
+          "appName": "Subscription",
+          "compatibleVersions": [
+            "486"
+          ],
+          "recommendedVersion": "486"
+        },
+        {
+          "packageName": "com.makeevapps.tagtracker",
+          "appName": "Tagtracker",
+          "compatibleVersions": [
+            "1.3.2"
+          ],
+          "recommendedVersion": "1.3.2"
+        },
+        {
+          "packageName": "increaseheightworkout.heightincreaseexercise.tallerexercise",
+          "appName": "Tallerexercise",
+          "compatibleVersions": [
+            "1.1.17"
+          ],
+          "recommendedVersion": "1.1.17"
+        },
+        {
+          "packageName": "com.microsoft.teams",
+          "appName": "Teams",
+          "compatibleVersions": [
+            "1416/1.0.0.2026152302"
+          ],
+          "recommendedVersion": "1416/1.0.0.2026152302"
+        },
+        {
+          "packageName": "com.theathletic",
+          "appName": "Theathletic",
+          "compatibleVersions": [
+            "13.153.0"
+          ],
+          "recommendedVersion": "13.153.0"
+        },
+        {
+          "packageName": "io.goodservice.theweekendest",
+          "appName": "Theweekendest",
+          "compatibleVersions": [
+            "1.2.10"
+          ],
+          "recommendedVersion": "1.2.10"
+        },
+        {
+          "packageName": "hd.uhd.live.wallpapers.topwallpapers",
+          "appName": "Topwallpapers",
+          "compatibleVersions": [
+            "7.0.1"
+          ],
+          "recommendedVersion": "7.0.1"
+        },
+        {
+          "packageName": "intelligems.torrdroid",
+          "appName": "Torrdroid",
+          "compatibleVersions": [
+            "2.0.3"
+          ],
+          "recommendedVersion": "2.0.3"
+        },
+        {
+          "packageName": "com.metalsoft.trackchecker_mobile",
+          "appName": "Trackchecker Mobile",
+          "compatibleVersions": [
+            "2.29.3"
+          ],
+          "recommendedVersion": "2.29.3"
+        },
+        {
+          "packageName": "com.budget.tracker_app",
+          "appName": "Tracker App",
+          "compatibleVersions": [
+            "6.7.2"
+          ],
+          "recommendedVersion": "6.7.2"
+        },
+        {
+          "packageName": "com.apple.trackerdetect",
+          "appName": "Trackerdetect",
+          "compatibleVersions": [
+            "1.2"
+          ],
+          "recommendedVersion": "1.2"
+        },
+        {
+          "packageName": "com.tranzmate",
+          "appName": "Tranzmate",
+          "compatibleVersions": [
+            "5.197.1.1801"
+          ],
+          "recommendedVersion": "5.197.1.1801"
+        },
+        {
+          "packageName": "com.truebill",
+          "appName": "Truebill",
+          "compatibleVersions": [
+            "13.15.0"
+          ],
+          "recommendedVersion": "13.15.0"
+        },
+        {
+          "packageName": "com.piksoft.turboscan.free",
+          "appName": "Turboscan",
+          "compatibleVersions": [
+            "1.7.3"
+          ],
+          "recommendedVersion": "1.7.3"
+        },
+        {
+          "packageName": "com.twtapp",
+          "appName": "Twtapp",
+          "compatibleVersions": [
+            "3.5.4"
+          ],
+          "recommendedVersion": "3.5.4"
+        },
+        {
+          "packageName": "eu.toneiv.ubktouch",
+          "appName": "Ubktouch",
+          "compatibleVersions": [
+            "1.17.11"
+          ],
+          "recommendedVersion": "1.17.11"
+        },
+        {
+          "packageName": "com.regasoftware.udisc",
+          "appName": "Udisc",
+          "compatibleVersions": [
+            "24.3.4"
+          ],
+          "recommendedVersion": "24.3.4"
+        },
+        {
+          "packageName": "com.uptodown",
+          "appName": "Uptodown",
+          "compatibleVersions": [
+            "7.37"
+          ],
+          "recommendedVersion": "7.37"
+        },
+        {
+          "packageName": "kha.prog.usbhotspot",
+          "appName": "Usbhotspot",
+          "compatibleVersions": [
+            "1.7"
+          ],
+          "recommendedVersion": "1.7"
+        },
+        {
+          "packageName": "com.playit.videoplayer",
+          "appName": "Videoplayer",
+          "compatibleVersions": [
+            "2.7.50.12"
+          ],
+          "recommendedVersion": "2.7.50.12"
+        },
+        {
+          "packageName": "com.vizmanga.android",
+          "appName": "Vizmanga",
+          "compatibleVersions": [
+            "4.14.6"
+          ],
+          "recommendedVersion": "4.14.6"
+        },
+        {
+          "packageName": "com.windscribe.vpn",
+          "appName": "Vpn",
+          "compatibleVersions": [
+            "4.3.2360"
+          ],
+          "recommendedVersion": "4.3.2360"
+        },
+        {
+          "packageName": "com.ilv.vradio",
+          "appName": "Vradio",
+          "compatibleVersions": [
+            "2.9.4"
+          ],
+          "recommendedVersion": "2.9.4"
+        },
+        {
+          "packageName": "com.vythera.vyxelapps",
+          "appName": "Vyxelapps",
+          "compatibleVersions": [
+            "1.0.7"
+          ],
+          "recommendedVersion": "1.0.7"
+        },
+        {
+          "packageName": "com.navitime.inbound.walk",
+          "appName": "Walk",
+          "compatibleVersions": [
+            "12.3.0"
+          ],
+          "recommendedVersion": "12.3.0"
+        },
+        {
+          "packageName": "com.jndapp.anime.depth.live.wallpaper",
+          "appName": "Wallpaper",
+          "compatibleVersions": [
+            "1.1.2"
+          ],
+          "recommendedVersion": "1.1.2"
+        },
+        {
+          "packageName": "com.jndapp.depth.live.wallpaper",
+          "appName": "Wallpaper",
+          "compatibleVersions": [
+            "2.1.07"
+          ],
+          "recommendedVersion": "2.1.07"
+        },
+        {
+          "packageName": "com.wallverse.wallpapers",
+          "appName": "Wallpapers",
+          "compatibleVersions": [
+            "4.2"
+          ],
+          "recommendedVersion": "4.2"
+        },
+        {
+          "packageName": "com.weather.Weather",
+          "appName": "Weather",
+          "compatibleVersions": [
+            "16.26.0"
+          ],
+          "recommendedVersion": "16.26.0"
+        },
+        {
+          "packageName": "mobi.lockdown.weather",
+          "appName": "Weather",
+          "compatibleVersions": [
+            "2.5.0-6"
+          ],
+          "recommendedVersion": "2.5.0-6"
+        },
+        {
+          "packageName": "com.weawow",
+          "appName": "Weawow",
+          "compatibleVersions": [
+            "7.1.9"
+          ],
+          "recommendedVersion": "7.1.9"
+        },
+        {
+          "packageName": "org.telegram.messenger.web",
+          "appName": "Web",
+          "compatibleVersions": [
+            "12.10.1"
+          ],
+          "recommendedVersion": "12.10.1"
+        },
+        {
+          "packageName": "com.remi.widget",
+          "appName": "Widget",
+          "compatibleVersions": [
+            "85.1.4"
+          ],
+          "recommendedVersion": "85.1.4"
+        },
+        {
+          "packageName": "com.jndapp.minimal.widgets",
+          "appName": "Widgets",
+          "compatibleVersions": [
+            "2.1.04"
+          ],
+          "recommendedVersion": "2.1.04"
+        },
+        {
+          "packageName": "com.windyty.android",
+          "appName": "Windyty",
+          "compatibleVersions": [
+            "51.0.1"
+          ],
+          "recommendedVersion": "51.0.1"
+        },
+        {
+          "packageName": "loseweightapp.loseweightappforwomen.womenworkoutathome",
+          "appName": "Womenworkoutathome",
+          "compatibleVersions": [
+            "2.4.0"
+          ],
+          "recommendedVersion": "2.4.0"
+        },
+        {
+          "packageName": "com.microsoft.office.word",
+          "appName": "Word",
+          "compatibleVersions": [
+            "16.0.20228.20090"
+          ],
+          "recommendedVersion": "16.0.20228.20090"
+        },
+        {
+          "packageName": "cn.danatech.xingseus",
+          "appName": "Xingseus",
+          "compatibleVersions": [
+            "5.38.0"
+          ],
+          "recommendedVersion": "5.38.0"
+        },
+        {
+          "packageName": "com.yatrirailways.yatri",
+          "appName": "Yatri",
+          "compatibleVersions": [
+            "5.0.6"
+          ],
+          "recommendedVersion": "5.0.6"
+        }
+      ],
+      "patches": [
+        {
+          "name": "AAAD Premium",
+          "description": "",
+          "compatiblePackages": [
+            "sksa.aa.customapps"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "AAAD Security Bypass",
+          "description": "",
+          "compatiblePackages": [
+            "sksa.aa.customapps"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.aaenabler.app"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Pro",
+          "description": "",
+          "compatiblePackages": [
+            "com.a0soft.gphone.acc.free"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.digibites.accubattery"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium+",
+          "description": "",
+          "compatiblePackages": [
+            "com.accuweather.android"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.ace.ex.file.manager"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Lifetime Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.adguard.android"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Pro",
+          "description": "",
+          "compatiblePackages": [
+            "com.adobe.reader"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.adobe.scan.android"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Remove ads",
+          "description": "",
+          "compatiblePackages": [
+            "com.finalwire.aida64"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.onesports.score"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "alldocumentreader.office.viewer.filereader.pdfviewer"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Dark mode",
+          "description": "",
+          "compatiblePackages": [
+            "com.amazon.mShop.android.shopping",
+            "in.amazon.mShop.android.shopping"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "amazonDarkMode",
+              "title": "amazonDarkMode",
+              "description": "Off / Follow system / Always on.",
+              "type": "String",
+              "default": "follow_system",
+              "values": [
+                {
+                  "label": "off",
+                  "value": "Off"
+                },
+                {
+                  "label": "follow_system",
+                  "value": "Follow system"
+                },
+                {
+                  "label": "on",
+                  "value": "Always on"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Disable video autoplay",
+          "description": "",
+          "compatiblePackages": [
+            "com.amazon.mShop.android.shopping",
+            "in.amazon.mShop.android.shopping"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide Rufus tab",
+          "description": "",
+          "compatiblePackages": [
+            "com.amazon.mShop.android.shopping",
+            "in.amazon.mShop.android.shopping"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Fix Amazon manifest conflicts",
+          "description": "",
+          "compatiblePackages": [
+            "com.amazon.mShop.android.shopping",
+            "in.amazon.mShop.android.shopping"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Disable search suggestions tracking",
+          "description": "",
+          "compatiblePackages": [
+            "com.amazon.mShop.android.shopping",
+            "in.amazon.mShop.android.shopping"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Open links in browser",
+          "description": "",
+          "compatiblePackages": [
+            "com.amazon.mShop.android.shopping",
+            "in.amazon.mShop.android.shopping"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Price history charts",
+          "description": "",
+          "compatiblePackages": [
+            "com.amazon.mShop.android.shopping",
+            "in.amazon.mShop.android.shopping"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "amazonPriceChartPeriod",
+              "title": "amazonPriceChartPeriod",
+              "description": "Default time range for the price history charts.",
+              "type": "String",
+              "default": "1y",
+              "values": [
+                {
+                  "label": "1m",
+                  "value": "1 month"
+                },
+                {
+                  "label": "6m",
+                  "value": "6 months"
+                },
+                {
+                  "label": "1y",
+                  "value": "1 year"
+                },
+                {
+                  "label": "3y",
+                  "value": "3 years"
+                },
+                {
+                  "label": "5y",
+                  "value": "5 years"
+                },
+                {
+                  "label": "all",
+                  "value": "All time"
+                }
+              ]
+            },
+            {
+              "key": "amazonPriceChartToggle",
+              "title": "amazonPriceChartToggle",
+              "description": "Add period buttons under each chart to switch views.",
+              "type": "String",
+              "default": true,
+              "values": []
+            },
+            {
+              "key": "amazonPriceChartTogglePeriods",
+              "title": "amazonPriceChartTogglePeriods",
+              "description": "Which periods appear in the toggle buttons.",
+              "type": "List",
+              "default": [
+                "1m",
+                "6m",
+                "1y",
+                "3y",
+                "5y",
+                "all"
+              ],
+              "values": [
+                {
+                  "label": "[1m]",
+                  "value": "1 month"
+                },
+                {
+                  "label": "[6m]",
+                  "value": "6 months"
+                },
+                {
+                  "label": "[1y]",
+                  "value": "1 year"
+                },
+                {
+                  "label": "[3y]",
+                  "value": "3 years"
+                },
+                {
+                  "label": "[5y]",
+                  "value": "5 years"
+                },
+                {
+                  "label": "[all]",
+                  "value": "All time"
+                }
+              ]
+            },
+            {
+              "key": "amazonKeepaSeries",
+              "title": "amazonKeepaSeries",
+              "description": "Which price series the Keepa chart shows.",
+              "type": "String",
+              "default": "all",
+              "values": [
+                {
+                  "label": "new",
+                  "value": "New only"
+                },
+                {
+                  "label": "new_used",
+                  "value": "New + Used"
+                },
+                {
+                  "label": "all",
+                  "value": "New + Used + Amazon"
+                }
+              ]
+            },
+            {
+              "key": "amazonCccChartType",
+              "title": "amazonCccChartType",
+              "description": "Which price lines the CCC chart shows.",
+              "type": "String",
+              "default": "new_used",
+              "values": [
+                {
+                  "label": "new_used",
+                  "value": "New + Used"
+                },
+                {
+                  "label": "new",
+                  "value": "New only"
+                },
+                {
+                  "label": "used",
+                  "value": "Used only"
+                }
+              ]
+            },
+            {
+              "key": "amazonCccHideZero",
+              "title": "amazonCccHideZero",
+              "description": "Omit flat zero-price segments on the CCC chart.",
+              "type": "String",
+              "default": false,
+              "values": []
+            },
+            {
+              "key": "amazonChartSize",
+              "title": "amazonChartSize",
+              "description": "Width of the CCC chart image (Keepa renders at a fixed size).",
+              "type": "String",
+              "default": "625",
+              "values": [
+                {
+                  "label": "500",
+                  "value": "Compact"
+                },
+                {
+                  "label": "625",
+                  "value": "Default"
+                },
+                {
+                  "label": "750",
+                  "value": "Large"
+                }
+              ]
+            },
+            {
+              "key": "amazonChartsCollapsed",
+              "title": "amazonChartsCollapsed",
+              "description": "Render the charts inside a collapsed section; tap to expand.",
+              "type": "String",
+              "default": true,
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "Remove ads",
+          "description": "",
+          "compatiblePackages": [
+            "com.amazon.mShop.android.shopping",
+            "in.amazon.mShop.android.shopping"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.androholic.amoledpix"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.gombosdev.ampere"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "pro.vitalii.andropods"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "dev.dworks.apps.anexplorer"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.jndapp.anime.depth.live.wallpaper"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Ultimate",
+          "description": "",
+          "compatiblePackages": [
+            "com.apkmirror.helper.prod"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock VIP",
+          "description": "",
+          "compatiblePackages": [
+            "com.domobile.applockwatcher"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.kin.athena"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Pro",
+          "description": "",
+          "compatiblePackages": [
+            "eu.toneiv.cursor"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.llamalab.automate"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Pro",
+          "description": "",
+          "compatiblePackages": [
+            "me.highest.aviate"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.mk.awake"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.paget96.batteryguru"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.sumyapplications.bluetooth.earphone"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "io.appground.blek"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock VIP",
+          "description": "",
+          "compatiblePackages": [
+            "com.block.juggle"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Lifetime",
+          "description": "",
+          "compatiblePackages": [
+            "com.blockerhero"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.blocking.sites"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Remove ads",
+          "description": "",
+          "compatiblePackages": [
+            "game.puzzle.blockpuzzle"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Pro",
+          "description": "",
+          "compatiblePackages": [
+            "eu.darken.bluemusic"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Cloud Service",
+          "description": "",
+          "compatiblePackages": [
+            "com.blurams.ipc"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "apps.automan.blurwallpaper"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.wellocution.androidapp"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Pro",
+          "description": "",
+          "compatiblePackages": [
+            "club.boxbox.android"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Licence",
+          "description": "",
+          "compatiblePackages": [
+            "com.bubblesoft.android.bubbleupnp"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock SVIP",
+          "description": "",
+          "compatiblePackages": [
+            "com.guochao.faceshow"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.calimoto.calimoto"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.catalinagroup.callrecorder"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.calm.android"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.funnmedia.calory"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Disable telemetry",
+          "description": "",
+          "compatiblePackages": [
+            "com.intsig.camscanner"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Yearly",
+          "description": "",
+          "compatiblePackages": [
+            "com.intsig.camscanner"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Remove Watermark",
+          "description": "",
+          "compatiblePackages": [
+            "com.canva.editor"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Pro",
+          "description": "",
+          "compatiblePackages": [
+            "eu.darken.capod"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.joincarbon.nutrition"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Pro",
+          "description": "",
+          "compatiblePackages": [
+            "com.saldous.casetracker"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Pro",
+          "description": "",
+          "compatiblePackages": [
+            "com.budget.tracker_app"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "cast.video.screenmirroring.casttotv"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "dev.km.android.chargemeter"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Pro",
+          "description": "",
+          "compatiblePackages": [
+            "sp0n.citizen"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Club",
+          "description": "",
+          "compatiblePackages": [
+            "com.citymapper.app.release"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Disable Analytics / Telemetry",
+          "description": "",
+          "compatiblePackages": [
+            "com.cloudflare.onedotonedotonedotone"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Disable SSL Pinning",
+          "description": "",
+          "compatiblePackages": [
+            "com.cloudflare.onedotonedotonedotone"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Spoof WARP+ Unlimited UI",
+          "description": "",
+          "compatiblePackages": [
+            "com.cloudflare.onedotonedotonedotone"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Plus",
+          "description": "",
+          "compatiblePackages": [
+            "com.clue.android"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.socialnmobile.dictapps.notepad.color.note"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "me.gira.widget.countdown"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.cpuid.cpu_z"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.newsbreak.crimeradar"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Remove Ads",
+          "description": "",
+          "compatiblePackages": [
+            "com.jeffprod.cubesolver"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Puzzles Unlock",
+          "description": "",
+          "compatiblePackages": [
+            "com.jeffprod.cubesolver"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.eterno"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.jndapp.depth.live.wallpaper"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Remove Ads",
+          "description": "",
+          "compatiblePackages": [
+            "com.king.moja"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Bypass Protections",
+          "description": "",
+          "compatiblePackages": [
+            "com.king.moja"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Remove Reward Service",
+          "description": "",
+          "compatiblePackages": [
+            "com.king.moja"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Membership",
+          "description": "",
+          "compatiblePackages": [
+            "com.storymatrix.drama"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.driverlicenseapp"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.mahersafadi.electron"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock VIP Lifetime",
+          "description": "",
+          "compatiblePackages": [
+            "com.estrongs.android.pop"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Excel",
+          "description": "",
+          "compatiblePackages": [
+            "com.microsoft.office.excel"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Disable Ads",
+          "description": "",
+          "compatiblePackages": [
+            "com.feeperfect.airsend.android"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.alphainventor.filemanager"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.fitbod.fitbod"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.nutrition.technologies.Fitia"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Ad-Free",
+          "description": "",
+          "compatiblePackages": [
+            "com.flightaware.android.liveFlightTracker"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Business Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.flightradar24free"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Remove Ads",
+          "description": "",
+          "compatiblePackages": [
+            "com.delphicoder.flud"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.kajda.fuelio"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Ultra",
+          "description": "",
+          "compatiblePackages": [
+            "com.thegrizzlylabs.geniusscan.free"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "AMOLED dark theme",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Change package name",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "googlePhotosPackageName",
+              "title": "googlePhotosPackageName",
+              "description": "Package name for the cloned Google Photos app.",
+              "type": "String",
+              "default": "app.morphe.android.apps.photos",
+              "values": []
+            },
+            {
+              "key": "googlePhotosAppName",
+              "title": "googlePhotosAppName",
+              "description": "Launcher name for the cloned Google Photos app.",
+              "type": "String",
+              "default": "Photos Morphe",
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "Custom branding",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": [
+            {
+              "key": "customIcon",
+              "title": "customIcon",
+              "description": "Folder containing a Morphe adaptive icon set.",
+              "type": "File",
+              "default": null,
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "Enable DCIM folders backup control",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Fix DCIM folder classification",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "GmsCore support",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Spoof features",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "googlePhotosSpoofProfile",
+              "title": "googlePhotosSpoofProfile",
+              "description": "Device profile used for Build fields and Pixel feature levels.",
+              "type": "File",
+              "default": "pixel_xl",
+              "values": [
+                {
+                  "label": "pixel_xl",
+                  "value": "Pixel XL - unlimited original quality"
+                },
+                {
+                  "label": "pixel",
+                  "value": "Pixel - unlimited original quality"
+                },
+                {
+                  "label": "pixel_2",
+                  "value": "Pixel 2 - storage saver"
+                },
+                {
+                  "label": "pixel_3_xl",
+                  "value": "Pixel 3 XL - storage saver"
+                },
+                {
+                  "label": "pixel_3a_xl",
+                  "value": "Pixel 3a XL - storage saver"
+                },
+                {
+                  "label": "pixel_4_xl",
+                  "value": "Pixel 4 XL - storage saver"
+                },
+                {
+                  "label": "pixel_4a",
+                  "value": "Pixel 4a - storage saver"
+                },
+                {
+                  "label": "pixel_5",
+                  "value": "Pixel 5 - storage saver"
+                },
+                {
+                  "label": "pixel_5a",
+                  "value": "Pixel 5a - storage saver"
+                },
+                {
+                  "label": "pixel_6_pro",
+                  "value": "Pixel 6 Pro - feature gates only"
+                },
+                {
+                  "label": "pixel_6a",
+                  "value": "Pixel 6a - feature gates only"
+                },
+                {
+                  "label": "pixel_7",
+                  "value": "Pixel 7 - feature gates only"
+                },
+                {
+                  "label": "pixel_7_pro",
+                  "value": "Pixel 7 Pro - feature gates only"
+                },
+                {
+                  "label": "pixel_7a",
+                  "value": "Pixel 7a - feature gates only"
+                },
+                {
+                  "label": "pixel_8",
+                  "value": "Pixel 8 - feature gates only"
+                },
+                {
+                  "label": "pixel_8_pro",
+                  "value": "Pixel 8 Pro - Video Boost"
+                },
+                {
+                  "label": "pixel_8a",
+                  "value": "Pixel 8a - feature gates only"
+                },
+                {
+                  "label": "pixel_9",
+                  "value": "Pixel 9 - AI editing"
+                },
+                {
+                  "label": "pixel_9_pro",
+                  "value": "Pixel 9 Pro - AI editing"
+                },
+                {
+                  "label": "pixel_9_pro_xl",
+                  "value": "Pixel 9 Pro XL - AI editing"
+                },
+                {
+                  "label": "pixel_9a",
+                  "value": "Pixel 9a - AI editing"
+                },
+                {
+                  "label": "pixel_10_pro_xl",
+                  "value": "Pixel 10 Pro XL - latest Pixel AI"
+                }
+              ]
+            },
+            {
+              "key": "googlePhotosAndroidVersion",
+              "title": "googlePhotosAndroidVersion",
+              "description": "Optionally spoof Build.VERSION fields. Follow profile uses the selected Pixel's matching Android version.",
+              "type": "String",
+              "default": "none",
+              "values": [
+                {
+                  "label": "none",
+                  "value": "Do not spoof Android version"
+                },
+                {
+                  "label": "follow_profile",
+                  "value": "Follow Pixel profile"
+                },
+                {
+                  "label": "nougat_7_1_2",
+                  "value": "Nougat 7.1.2"
+                },
+                {
+                  "label": "oreo_8_1_0",
+                  "value": "Oreo 8.1.0"
+                },
+                {
+                  "label": "pie_9_0",
+                  "value": "Pie 9.0"
+                },
+                {
+                  "label": "q_10_0",
+                  "value": "Q 10.0"
+                },
+                {
+                  "label": "r_11_0",
+                  "value": "R 11.0"
+                },
+                {
+                  "label": "s_12_0",
+                  "value": "S 12.0"
+                },
+                {
+                  "label": "android_13",
+                  "value": "Android 13"
+                },
+                {
+                  "label": "android_14",
+                  "value": "Android 14"
+                },
+                {
+                  "label": "android_15",
+                  "value": "Android 15"
+                },
+                {
+                  "label": "android_16",
+                  "value": "Android 16"
+                },
+                {
+                  "label": "android_17",
+                  "value": "Android 17"
+                }
+              ]
+            },
+            {
+              "key": "googlePhotosOverrideRomFeatureLevels",
+              "title": "googlePhotosOverrideRomFeatureLevels",
+              "description": "Force newer Pixel feature flags off when the selected profile should not have them.",
+              "type": "String",
+              "default": true,
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "Unlock Donation",
+          "description": "",
+          "compatiblePackages": [
+            "com.oasisfeng.greenify"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Pro",
+          "description": "",
+          "compatiblePackages": [
+            "com.tafayor.hibernator"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.alexandrucene.dayhistory"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "org.hola.play"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock premium",
+          "description": "",
+          "compatiblePackages": [
+            "loseweightapp.loseweightappforwomen.womenworkoutathome",
+            "increaseheightworkout.heightincreaseexercise.tallerexercise",
+            "homeworkout.homeworkouts.noequipment",
+            "women.workout.female.fitness"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock VIP",
+          "description": "",
+          "compatiblePackages": [
+            "com.anetcapture.mock"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Pro",
+          "description": "",
+          "compatiblePackages": [
+            "com.codium.hydrocoach"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "eu.duong.imagedatefixer"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Pro",
+          "description": "",
+          "compatiblePackages": [
+            "com.changayaf.inmigreat"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.inscode.autoclicker"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Inure — Unlock Full Version (GitHub)",
+          "description": "",
+          "compatiblePackages": [
+            "app.simple.inure"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Full Version",
+          "description": "",
+          "compatiblePackages": [
+            "app.simple.inure.play"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Elite",
+          "description": "",
+          "compatiblePackages": [
+            "je.fit"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Gold",
+          "description": "",
+          "compatiblePackages": [
+            "no.mobitroll.kahoot.android"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Pro",
+          "description": "",
+          "compatiblePackages": [
+            "com.tafayor.killall"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.nexstreaming.app.kinemasterfree"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock pro",
+          "description": "",
+          "compatiblePackages": [
+            "com.urbandroid.kinestop"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "de.komoot.android"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.dywx.larkplayer"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.lawfully.lawfully_ai_tracker"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Material You themed icon",
+          "description": "",
+          "compatiblePackages": [
+            "com.life360.android.safetymapd"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Platinum",
+          "description": "",
+          "compatiblePackages": [
+            "com.life360.android.safetymapd"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Remove ads",
+          "description": "",
+          "compatiblePackages": [
+            "com.livescore"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Pro",
+          "description": "",
+          "compatiblePackages": [
+            "com.arlosoft.macrodroid"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Ultimate",
+          "description": "",
+          "compatiblePackages": [
+            "org.malwarebytes.antimalware"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Deluxe",
+          "description": "",
+          "compatiblePackages": [
+            "jp.co.shueisha.mangaplus"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "cz.seznam.mapy"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.pryshedko.materialpods"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Pro",
+          "description": "",
+          "compatiblePackages": [
+            "mega.privacy.android.app"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock VIP",
+          "description": "",
+          "compatiblePackages": [
+            "com.glgjing.money.manager.bookkeeping.meow"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Enable chat heads",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide inbox ads",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide inbox stories and notes tray",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide inbox subtabs",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Disable typing indicator",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide Facebook buttons",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Open links externally",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Disable media transcoding",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Remove Meta AI",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Change package name",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "messengerPackageName",
+              "title": "messengerPackageName",
+              "description": "Package name for the cloned Messenger app.",
+              "type": "String",
+              "default": "app.morphe.messenger.orca",
+              "values": []
+            },
+            {
+              "key": "messengerAppName",
+              "title": "messengerAppName",
+              "description": "Launcher label for the cloned Messenger.",
+              "type": "String",
+              "default": "Messenger Morphe",
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "Spoof package version",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": [
+            {
+              "key": "messengerVersionCode",
+              "title": "messengerVersionCode",
+              "description": "The version code to set. Must be higher than the Play Store version to suppress updates. Defaults to the maximum value.",
+              "type": "String",
+              "default": "2147483647",
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "Allow screen capture",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Block screenshot detection",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.meteoblue.droid"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Enterprise",
+          "description": "",
+          "compatiblePackages": [
+            "com.tecso.MigraConnect"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Pro",
+          "description": "",
+          "compatiblePackages": [
+            "kha.prog.mikrotik"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Remove Ads",
+          "description": "",
+          "compatiblePackages": [
+            "com.mobond.mindicator"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.jndapp.minimal.widgets"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "it.mirko.beta"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Pro",
+          "description": "",
+          "compatiblePackages": [
+            "com.javiersantos.mlmanager"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.mobisystems.office"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.klevico.monet"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Supporter",
+          "description": "",
+          "compatiblePackages": [
+            "net.myanimelist.app"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Pro",
+          "description": "",
+          "compatiblePackages": [
+            "eu.darken.myperm"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.acmeaom.android.myradar"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.navitime.inbound.walk"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Pro",
+          "description": "",
+          "compatiblePackages": [
+            "eu.faircode.netguard"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "cz.mroczis.netmonster"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Pro",
+          "description": "",
+          "compatiblePackages": [
+            "com.paget96.netspeedindicator"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.particlenews.newsbreak"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.particlenews.newsbreaklite"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "app.ninjavpn.android"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Prime",
+          "description": "",
+          "compatiblePackages": [
+            "com.teslacoilsw.launcher"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock subscription",
+          "description": "",
+          "compatiblePackages": [
+            "com.nytimes.crossword"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock All Access",
+          "description": "",
+          "compatiblePackages": [
+            "com.kevinforeman.nzb360"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "ai.metaverselabs.obdandroid"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Pro",
+          "description": "",
+          "compatiblePackages": [
+            "eu.darken.octi"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Pro",
+          "description": "",
+          "compatiblePackages": [
+            "com.otp.octopilauncher"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Remove Ads",
+          "description": "",
+          "compatiblePackages": [
+            "com.opera.app.news"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Remove Ads",
+          "description": "",
+          "compatiblePackages": [
+            "com.arjanvlek.oxygenupdater"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Pro",
+          "description": "",
+          "compatiblePackages": [
+            "com.parallel.space.pro"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.brightstripe.parcels"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "fr.tramb.park4night"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.monect.portable"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.iudesk.android.photo.editor"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "verbosus.pialytic"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Remove Ads",
+          "description": "",
+          "compatiblePackages": [
+            "com.picsart.studio"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Remove Watermark",
+          "description": "",
+          "compatiblePackages": [
+            "com.picsart.studio"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.picsart.studio"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.glority.picturemushroom"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "cn.danatech.xingseus"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "xyz.rtrvr.pillo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock PRO",
+          "description": "",
+          "compatiblePackages": [
+            "com.pixel.al.pixelhabittracker"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock VIP",
+          "description": "",
+          "compatiblePackages": [
+            "com.playit.videoplayer"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.MojoFilterMediaLLC.RPGSoundSystem"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Patron",
+          "description": "",
+          "compatiblePackages": [
+            "au.com.shiftyjelly.pocketcasts"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "net.podslink"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Pro",
+          "description": "",
+          "compatiblePackages": [
+            "police.scanner.radio.broadcastify.citizen"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Pro",
+          "description": "",
+          "compatiblePackages": [
+            "com.stealthcopter.portdroid"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Unlimited Plan",
+          "description": "",
+          "compatiblePackages": [
+            "proton.android.pass"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock VPN Plus",
+          "description": "",
+          "compatiblePackages": [
+            "ch.protonvpn.android"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Lifetime",
+          "description": "",
+          "compatiblePackages": [
+            "com.proxyman.proxymanandroid"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.psiphon3.subscription"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Remove Ads",
+          "description": "",
+          "compatiblePackages": [
+            "com.bluematter.qbitconnect"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.rainbowmeteo.weather.rainbow.ai"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Pro",
+          "description": "",
+          "compatiblePackages": [
+            "com.rarlab.rar"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.recipebro.cookingbuddy"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.curiouscompany.relink"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "eu.duong.picturemanager"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.truebill"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.rs.explorer.filemanager"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.mtv.sai"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Drama Episodes",
+          "description": "",
+          "compatiblePackages": [
+            "com.localaiapp.scoops"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.appostrophe.scrl"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Pro",
+          "description": "",
+          "compatiblePackages": [
+            "eu.darken.sdmse"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Remove Ads",
+          "description": "",
+          "compatiblePackages": [
+            "com.yablio.sendfilestotv"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Server Auditor Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.server.auditor.ssh.client"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Disable PairIP license check",
+          "description": "",
+          "compatiblePackages": [],
+          "universal": true,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Provide Original app certificate",
+          "description": "",
+          "compatiblePackages": [],
+          "universal": true,
+          "enabledByDefault": false,
+          "options": [
+            {
+              "key": "originalApkPath",
+              "title": "originalApkPath",
+              "description": "Full path to the original APK or .apks bundle. Example: /sdcard/Download/Waze.apks",
+              "type": "File",
+              "default": null,
+              "values": []
+            },
+            {
+              "key": "manualCertSha1",
+              "title": "manualCertSha1",
+              "description": "40-char hex. Found on APKMirror under app signature info.",
+              "type": "String",
+              "default": null,
+              "values": []
+            },
+            {
+              "key": "manualCertSha256",
+              "title": "manualCertSha256",
+              "description": "64-char hex. Optional companion to SHA-1.",
+              "type": "String",
+              "default": null,
+              "values": []
+            },
+            {
+              "key": "manualCertBase64",
+              "title": "manualCertBase64",
+              "description": "Needed only for Signature spoof patch. Get it with: apksigner verify --print-certs original.apk",
+              "type": "String",
+              "default": null,
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "Spoof Widevine / DRM level",
+          "description": "",
+          "compatiblePackages": [],
+          "universal": true,
+          "enabledByDefault": false,
+          "options": [
+            {
+              "key": "securityLevel",
+              "title": "securityLevel",
+              "description": "L1 = hardware DRM (highest quality). L3 = software only. Default L1.",
+              "type": "String",
+              "default": "L1",
+              "values": [
+                {
+                  "label": "L1 (L1 (highest — hardware))",
+                  "value": "L1 (L1 (highest — hardware))"
+                },
+                {
+                  "label": "L2",
+                  "value": "L2"
+                },
+                {
+                  "label": "L3 (L3 (software only))",
+                  "value": "L3 (L3 (software only))"
+                }
+              ]
+            },
+            {
+              "key": "hdcpLevel",
+              "title": "hdcpLevel",
+              "description": "HDCP_V2_2 is required for 4K content on most streaming apps.",
+              "type": "String",
+              "default": "HDCP_V2_2",
+              "values": [
+                {
+                  "label": "HDCP_V2_2",
+                  "value": "HDCP 2.2"
+                },
+                {
+                  "label": "HDCP_V2_3",
+                  "value": "HDCP 2.3"
+                },
+                {
+                  "label": "HDCP_V1",
+                  "value": "HDCP 1.x"
+                },
+                {
+                  "label": "HDCP_LEVEL_NONE (None (disable))",
+                  "value": "HDCP_LEVEL_NONE (None (disable))"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Fix Firebase after re-signing",
+          "description": "",
+          "compatiblePackages": [],
+          "universal": true,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "GmsCore support (MicroG)",
+          "description": "",
+          "compatiblePackages": [],
+          "universal": true,
+          "enabledByDefault": false,
+          "options": [
+            {
+              "key": "gmsCoreVendor",
+              "title": "gmsCoreVendor",
+              "description": "Which MicroG / GmsCore app is installed on your device. Check your device's app list for \"MicroG\" or \"GmsCore\" if unsure — most users should leave this as the default.",
+              "type": "String",
+              "default": "app.revanced.android.gms",
+              "values": [
+                {
+                  "label": "app.revanced.android.gms (app.revanced.android.gms (default))",
+                  "value": "app.revanced.android.gms (app.revanced.android.gms (default))"
+                },
+                {
+                  "label": "app.morphe.android.gms",
+                  "value": "app.morphe.android.gms"
+                },
+                {
+                  "label": "app.morphe.manager",
+                  "value": "app.morphe.manager"
+                },
+                {
+                  "label": "app.revanced.manager",
+                  "value": "app.revanced.manager"
+                },
+                {
+                  "label": "app.rvx.manager",
+                  "value": "app.rvx.manager"
+                },
+                {
+                  "label": "com.google.android.gms",
+                  "value": "com.google.android.gms"
+                },
+                {
+                  "label": "org.microg.gms",
+                  "value": "org.microg.gms"
+                }
+              ]
+            },
+            {
+              "key": "mainActivityName",
+              "title": "mainActivityName",
+              "description": "The app's main Activity class name ending with a semicolon, e.g. /MainActivity; Used to inject the MicroG check at startup. Leave blank for auto-detection.",
+              "type": "String",
+              "default": null,
+              "values": []
+            },
+            {
+              "key": "packageName",
+              "title": "packageName",
+              "description": "Rename the app to this package name. Leave blank to keep the original. Must be a valid package name (e.g. com.example.myapp).",
+              "type": "String",
+              "default": null,
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "Spoof install source",
+          "description": "",
+          "compatiblePackages": [],
+          "universal": true,
+          "enabledByDefault": false,
+          "options": [
+            {
+              "key": "installerPackageName",
+              "title": "installerPackageName",
+              "description": "Most apps only check for the Google Play Store, so the default is usually correct. Pick from the list, or type any package name directly if your app checks for a different store.",
+              "type": "String",
+              "default": "com.android.vending",
+              "values": [
+                {
+                  "label": "com.android.vending",
+                  "value": "Google Play Store"
+                },
+                {
+                  "label": "com.sec.android.app.samsungapps",
+                  "value": "Samsung Galaxy Store"
+                },
+                {
+                  "label": "com.huawei.appmarket",
+                  "value": "Huawei AppGallery"
+                },
+                {
+                  "label": "com.amazon.venezia",
+                  "value": "Amazon Appstore"
+                },
+                {
+                  "label": "com.xiaomi.mipicks",
+                  "value": "Xiaomi GetApps"
+                },
+                {
+                  "label": "org.fdroid.fdroid",
+                  "value": "F-Droid"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Spoof app signature",
+          "description": "",
+          "compatiblePackages": [],
+          "universal": true,
+          "enabledByDefault": false,
+          "options": [
+            {
+              "key": "packageName",
+              "title": "packageName",
+              "description": "Leave blank — read automatically from the app. Only set this if you changed the app's package name and the patch is using the wrong one.",
+              "type": "String",
+              "default": null,
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "shareit.premium"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Pro",
+          "description": "",
+          "compatiblePackages": [
+            "com.shexa.permissionmanager"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.consumedbycode.slopes"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "ai.topicfinder.podcastdiscovery"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.snow_forecast.snowforecast"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.app.social_gamebox"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.sociallite.android"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Ad-Free",
+          "description": "",
+          "compatiblePackages": [
+            "org.zwanoo.android.speedtest"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock SPIN Plus",
+          "description": "",
+          "compatiblePackages": [
+            "com.nationaledtech.spinbrowser"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Pro",
+          "description": "",
+          "compatiblePackages": [
+            "com.Splitwise.SplitwiseMobile"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Plus",
+          "description": "",
+          "compatiblePackages": [
+            "com.spotangels.android"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Plus",
+          "description": "",
+          "compatiblePackages": [
+            "com.snowcorp.stickerly.android"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.marsvard.stickermakerforwhatsapp"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.strava"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Plus",
+          "description": "",
+          "compatiblePackages": [
+            "io.goodservice.theweekendest"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.esuper.file.explorer"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.makeevapps.tagtracker"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Teams",
+          "description": "",
+          "compatiblePackages": [
+            "com.microsoft.teams"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Privacy Enhancements",
+          "description": "",
+          "compatiblePackages": [
+            "com.microsoft.teams"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Disable analytics",
+          "description": "",
+          "compatiblePackages": [
+            "org.telegram.plus"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Disable auto-update",
+          "description": "",
+          "compatiblePackages": [
+            "org.telegram.messenger",
+            "org.telegram.messenger.web",
+            "org.telegram.plus"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Remove ads",
+          "description": "",
+          "compatiblePackages": [
+            "org.telegram.messenger",
+            "org.telegram.messenger.web",
+            "org.telegram.plus"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Anti-delete messages",
+          "description": "",
+          "compatiblePackages": [
+            "org.telegram.messenger",
+            "org.telegram.messenger.web",
+            "org.telegram.plus"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Anti-disappearing media",
+          "description": "",
+          "compatiblePackages": [
+            "org.telegram.messenger",
+            "org.telegram.messenger.web",
+            "org.telegram.plus"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Anti-screenshot notification",
+          "description": "",
+          "compatiblePackages": [
+            "org.telegram.messenger",
+            "org.telegram.messenger.web",
+            "org.telegram.plus"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Bypass channel restrictions",
+          "description": "",
+          "compatiblePackages": [
+            "org.telegram.messenger",
+            "org.telegram.messenger.web",
+            "org.telegram.plus"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Bypass content restrictions",
+          "description": "",
+          "compatiblePackages": [
+            "org.telegram.messenger",
+            "org.telegram.messenger.web",
+            "org.telegram.plus"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Disable channel switching",
+          "description": "",
+          "compatiblePackages": [
+            "org.telegram.messenger",
+            "org.telegram.messenger.web",
+            "org.telegram.plus"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Use normal paste",
+          "description": "",
+          "compatiblePackages": [
+            "org.telegram.messenger",
+            "org.telegram.messenger.web",
+            "org.telegram.plus"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Download speed boost",
+          "description": "",
+          "compatiblePackages": [
+            "org.telegram.messenger",
+            "org.telegram.messenger.web",
+            "org.telegram.plus"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Voice to music",
+          "description": "",
+          "compatiblePackages": [
+            "org.telegram.messenger",
+            "org.telegram.messenger.web",
+            "org.telegram.plus"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide typing indicator",
+          "description": "",
+          "compatiblePackages": [
+            "org.telegram.messenger",
+            "org.telegram.messenger.web",
+            "org.telegram.plus"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Bypass integrity check",
+          "description": "",
+          "compatiblePackages": [
+            "org.telegram.messenger",
+            "org.telegram.messenger.web",
+            "org.telegram.plus"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "org.telegram.messenger",
+            "org.telegram.messenger.web",
+            "org.telegram.plus"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.theathletic"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Royale",
+          "description": "",
+          "compatiblePackages": [
+            "com.thetransitapp.droid"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.weather.Weather"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "mobi.lockdown.weather"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.tomtom.gplay.navapp"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "vehicleType",
+              "title": "vehicleType",
+              "description": "Choose which premium path to unlock.",
+              "type": "String",
+              "default": "car",
+              "values": [
+                {
+                  "label": "car",
+                  "value": "Car"
+                },
+                {
+                  "label": "truck",
+                  "value": "Truck"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Remove ADS",
+          "description": "",
+          "compatiblePackages": [
+            "com.toomics.global.google"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "hd.uhd.live.wallpapers.topwallpapers"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Remove Ads",
+          "description": "",
+          "compatiblePackages": [
+            "intelligems.torrdroid"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Pro",
+          "description": "",
+          "compatiblePackages": [
+            "torrent.search.revolutionv2"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.mindful.code.studio.toxly.scanner"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Pro",
+          "description": "",
+          "compatiblePackages": [
+            "com.metalsoft.trackchecker_mobile"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Remove Sound Delay",
+          "description": "",
+          "compatiblePackages": [
+            "com.apple.trackerdetect"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Moovit+",
+          "description": "",
+          "compatiblePackages": [
+            "com.tranzmate"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Pro",
+          "description": "",
+          "compatiblePackages": [
+            "com.piksoft.turboscan.free"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Subscription",
+          "description": "",
+          "compatiblePackages": [
+            "com.twtapp"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Pro",
+          "description": "",
+          "compatiblePackages": [
+            "eu.toneiv.ubktouch"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Pro",
+          "description": "",
+          "compatiblePackages": [
+            "com.regasoftware.udisc"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "sensustech.universal.tv.remote.control"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Turbo",
+          "description": "",
+          "compatiblePackages": [
+            "com.uptodown"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Pro",
+          "description": "",
+          "compatiblePackages": [
+            "kha.prog.usbhotspot"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Remove Ads",
+          "description": "",
+          "compatiblePackages": [
+            "com.vizmanga.android"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.ilv.vradio"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.vythera.vyxelapps"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.wallverse.wallpapers"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.wavve.boating.gps"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock donation",
+          "description": "",
+          "compatiblePackages": [
+            "com.weawow"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.remi.widget"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.windscribe.vpn"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Premium",
+          "description": "",
+          "compatiblePackages": [
+            "com.windyty.android"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Professional",
+          "description": "",
+          "compatiblePackages": [
+            "com.wolfram.android.alphapro"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Word",
+          "description": "",
+          "compatiblePackages": [
+            "com.microsoft.office.word"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock VIP",
+          "description": "",
+          "compatiblePackages": [
+            "com.yatrirailways.yatri"
           ],
           "universal": false,
           "enabledByDefault": true,
