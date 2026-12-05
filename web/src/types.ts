@@ -1,5 +1,5 @@
-export type ArchOption = 'arm64-v8a' | 'armeabi-v7a' | 'x86_64' | 'x86' | 'all';
-export type BuildMode = 'apk' | 'module' | 'both';
+export type ArchOption = "arm64-v8a" | "armeabi-v7a" | "x86_64" | "x86" | "all";
+export type BuildMode = "apk" | "module" | "both";
 
 export interface ApkSources {
   apkmirror?: string;

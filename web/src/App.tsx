@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 import {
   Archive,
   Code2,
@@ -9,7 +9,7 @@ import {
   Plus,
   Settings,
   Smartphone,
-} from 'lucide-react';
+} from "lucide-react";
 import type {
   AppConfig,
   Catalog,
@@ -18,7 +18,7 @@ import type {
   CustomSource,
   MorpheConfig,
   PatchBundle,
-} from './types';
+} from "./types";
 import {
   buildOptionsForApp,
   createDefaultAppConfig,
@@ -31,21 +31,19 @@ import {
   normalizeConfig,
   normalizeOptionsFile,
   slugifyAppId,
-} from './lib/configIO';
-import { GlobalSettingsForm } from './components/GlobalSettingsForm';
-import { SourcesBrowser } from './components/SourcesBrowser';
-import { AppEditor } from './components/AppEditor';
-import { JsonPreview } from './components/JsonPreview';
+} from "./lib/configIO";
+import { GlobalSettingsForm } from "./components/GlobalSettingsForm";
+import { SourcesBrowser } from "./components/SourcesBrowser";
+import { AppEditor } from "./components/AppEditor";
+import { JsonPreview } from "./components/JsonPreview";
 
-type TabId = 'apps' | 'sources' | 'global' | 'preview';
+type TabId = "apps" | "sources" | "global" | "preview";
 
 export function App() {
-  const [activeTab, setActiveTab] = useState<TabId>('apps');
+  const [activeTab, setActiveTab] = useState<TabId>("apps");
   const [catalog, setCatalog] = useState<Catalog | null>(null);
   const [config, setConfig] = useState<MorpheConfig>(() => createDefaultConfig());
-  const [optionsByAppId, setOptionsByAppId] = useState<
-    Record<string, PatchBundle[]>
-  >({});
+  const [optionsByAppId, setOptionsByAppId] = useState<Record<string, PatchBundle[]>>({});
   const [selectedAppId, setSelectedAppId] = useState<string | null>(null);
   const [customSources, setCustomSources] = useState<CustomSource[]>([]);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
@@ -57,7 +55,7 @@ export function App() {
     async function loadRuntimeFiles() {
       // 1. Auto-load ./catalog.json
       try {
-        const res = await fetch('./catalog.json');
+        const res = await fetch("./catalog.json");
         if (res.ok) {
           const data = (await res.json()) as Catalog;
           if (!cancelled && data && Array.isArray(data.sources)) {
@@ -70,7 +68,7 @@ export function App() {
 
       // 2. Auto-load ./config.json + ./options/*.json
       try {
-        const res = await fetch('./config.json');
+        const res = await fetch("./config.json");
         if (!res.ok) return;
         const rawConfig = await res.json();
         const loadedConfig = normalizeConfig(rawConfig);
@@ -81,10 +79,7 @@ export function App() {
         const loadedOptions: Record<string, PatchBundle[]> = {};
         await Promise.all(
           loadedConfig.apps.map(async (app) => {
-            const relPath = (app.optionsFile || `options/${app.id}.json`).replace(
-              /^\.?\//,
-              '',
-            );
+            const relPath = (app.optionsFile || `options/${app.id}.json`).replace(/^\.?\//, "");
             try {
               const optRes = await fetch(`./${relPath}`);
               if (optRes.ok) {
@@ -104,14 +99,13 @@ export function App() {
       }
     }
 
-    loadRuntimeFiles();
+    void loadRuntimeFiles();
     return () => {
       cancelled = true;
     };
   }, []);
 
-  const selectedApp =
-    config.apps.find((a) => a.id === selectedAppId) ?? config.apps[0];
+  const selectedApp = config.apps.find((a) => a.id === selectedAppId) ?? config.apps[0];
 
   const notify = (msg: string) => {
     setErrorMessage(null);
@@ -123,42 +117,35 @@ export function App() {
     setErrorMessage(err instanceof Error ? err.message : fallback);
   };
 
-  const handleImportCatalogFile = async (
-    e: React.ChangeEvent<HTMLInputElement>,
-  ) => {
+  const handleImportCatalogFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    e.target.value = '';
+    e.target.value = "";
     if (!file) return;
     try {
       const parsed = JSON.parse(await file.text()) as Catalog;
       if (!parsed || !Array.isArray(parsed.sources)) {
-        throw new Error('Invalid catalog.json: missing sources array');
+        throw new Error("Invalid catalog.json: missing sources array");
       }
       setCatalog(parsed);
       notify(`Loaded catalog.json (${parsed.sources.length} source(s)).`);
     } catch (err) {
-      notifyError(err, 'Failed to import catalog.json');
+      notifyError(err, "Failed to import catalog.json");
     }
   };
 
-  const handleImportConfigOrZip = async (
-    e: React.ChangeEvent<HTMLInputElement>,
-  ) => {
+  const handleImportConfigOrZip = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    e.target.value = '';
+    e.target.value = "";
     if (!file) return;
 
     try {
-      if (file.name.toLowerCase().endsWith('.zip')) {
+      if (file.name.toLowerCase().endsWith(".zip")) {
         const { config: nextConfig, optionsByPath } = await importConfigZip(
           await file.arrayBuffer(),
         );
         const mappedOptions: Record<string, PatchBundle[]> = {};
         for (const app of nextConfig.apps) {
-          const cleanPath = (app.optionsFile || `options/${app.id}.json`).replace(
-            /^\.?\//,
-            '',
-          );
+          const cleanPath = (app.optionsFile || `options/${app.id}.json`).replace(/^\.?\//, "");
           if (optionsByPath[cleanPath]) {
             mappedOptions[app.id] = optionsByPath[cleanPath];
           }
@@ -174,7 +161,7 @@ export function App() {
         notify(`Imported ${file.name} (${nextConfig.apps.length} app(s)).`);
       }
     } catch (err) {
-      notifyError(err, 'Failed to import config');
+      notifyError(err, "Failed to import config");
     }
   };
 
@@ -190,7 +177,7 @@ export function App() {
     });
     setConfig((prev) => ({ ...prev, apps: [...prev.apps, newApp] }));
     setSelectedAppId(newApp.id);
-    setActiveTab('apps');
+    setActiveTab("apps");
   };
 
   const handleAddAppFromCatalog = (source: CatalogSource, app: CatalogApp) => {
@@ -206,14 +193,14 @@ export function App() {
       packageName: app.packageName,
       brand: config.defaultBrand,
       patchesSource: source.url,
-      patchesVersion: source.version || 'latest',
+      patchesVersion: source.version || "latest",
       prerelease: source.prerelease,
-      version: app.recommendedVersion || 'auto',
+      version: app.recommendedVersion || "auto",
       optionsFile: `options/${candidateId}.json`,
     });
     setConfig((prev) => ({ ...prev, apps: [...prev.apps, newApp] }));
     setSelectedAppId(newApp.id);
-    setActiveTab('apps');
+    setActiveTab("apps");
     notify(`Added ${newApp.appName} from ${source.name}.`);
   };
 
@@ -266,13 +253,13 @@ export function App() {
 
   const handleImportOptionsJson = (
     rawText: string,
-    targetAppId: string | 'new',
+    targetAppId: string,
     newAppName?: string,
     newPackageName?: string,
   ) => {
     const bundles = normalizeOptionsFile(JSON.parse(rawText));
-    if (targetAppId === 'new') {
-      const name = newAppName || 'Imported App';
+    if (targetAppId === "new") {
+      const name = newAppName || "Imported App";
       let baseId = slugifyAppId(name);
       let candidateId = baseId;
       let counter = 2;
@@ -282,7 +269,7 @@ export function App() {
       const newApp = createDefaultAppConfig({
         id: candidateId,
         appName: name,
-        packageName: newPackageName || '',
+        packageName: newPackageName || "",
         brand: config.defaultBrand,
         patchesSource: config.defaultPatchesSource,
         patchesVersion: config.defaultPatchesVersion,
@@ -291,12 +278,12 @@ export function App() {
       setConfig((prev) => ({ ...prev, apps: [...prev.apps, newApp] }));
       setOptionsByAppId((prev) => ({ ...prev, [newApp.id]: bundles }));
       setSelectedAppId(newApp.id);
-      setActiveTab('apps');
+      setActiveTab("apps");
       notify(`Created ${newApp.appName} with imported options.json.`);
     } else {
       setOptionsByAppId((prev) => ({ ...prev, [targetAppId]: bundles }));
       setSelectedAppId(targetAppId);
-      setActiveTab('apps');
+      setActiveTab("apps");
       notify(`Imported options.json into ${targetAppId}.`);
     }
   };
@@ -304,29 +291,23 @@ export function App() {
   const handleExportZip = async () => {
     try {
       const blob = await exportConfigZip(config, optionsByAppId, catalog);
-      downloadBlob(blob, 'morphe-config.zip');
-      notify('Exported morphe-config.zip.');
+      downloadBlob(blob, "morphe-config.zip");
+      notify("Exported morphe-config.zip.");
     } catch (err) {
-      notifyError(err, 'Failed to export morphe-config.zip');
+      notifyError(err, "Failed to export morphe-config.zip");
     }
   };
 
   const handleExportConfigOnly = () => {
     const json = exportConfigJson(config);
-    downloadBlob(
-      new Blob([json], { type: 'application/json' }),
-      'config.json',
-    );
-    notify('Exported config.json.');
+    downloadBlob(new Blob([json], { type: "application/json" }), "config.json");
+    notify("Exported config.json.");
   };
 
   const handleDownloadAppOptions = (app: AppConfig) => {
     const bundles = buildOptionsForApp(app, catalog, optionsByAppId[app.id]);
     const json = exportOptionsJson(bundles);
-    downloadBlob(
-      new Blob([json], { type: 'application/json' }),
-      `${app.id}.json`,
-    );
+    downloadBlob(new Blob([json], { type: "application/json" }), `${app.id}.json`);
     notify(`Exported ${app.id}.json.`);
   };
 
@@ -342,9 +323,7 @@ export function App() {
             </h1>
             <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-slate-400">
               <span className="rounded-full bg-slate-800 px-2.5 py-0.5 text-slate-200">
-                {catalog
-                  ? `Catalog: ${catalog.sources.length} source(s)`
-                  : 'Catalog: not loaded'}
+                {catalog ? `Catalog: ${catalog.sources.length} source(s)` : "Catalog: not loaded"}
               </span>
               <span className="rounded-full bg-slate-800 px-2.5 py-0.5 text-slate-200">
                 Apps: {enabledAppsCount}/{config.apps.length} enabled
@@ -401,10 +380,10 @@ export function App() {
         >
           {(
             [
-              { id: 'apps', label: 'Apps & Patches', icon: Smartphone },
-              { id: 'sources', label: 'Sources & Catalog', icon: Layers },
-              { id: 'global', label: 'Global Settings', icon: Settings },
-              { id: 'preview', label: 'JSON Preview', icon: Code2 },
+              { id: "apps", label: "Apps & Patches", icon: Smartphone },
+              { id: "sources", label: "Sources & Catalog", icon: Layers },
+              { id: "global", label: "Global Settings", icon: Settings },
+              { id: "preview", label: "JSON Preview", icon: Code2 },
             ] as const
           ).map(({ id, label, icon: Icon }) => {
             const isActive = activeTab === id;
@@ -415,8 +394,8 @@ export function App() {
                 onClick={() => setActiveTab(id)}
                 className={`inline-flex items-center gap-2 border-b-2 px-3 py-2.5 text-sm font-medium transition ${
                   isActive
-                    ? 'border-indigo-500 text-indigo-300'
-                    : 'border-transparent text-slate-400 hover:text-slate-200'
+                    ? "border-indigo-500 text-indigo-300"
+                    : "border-transparent text-slate-400 hover:text-slate-200"
                 }`}
               >
                 <Icon className="h-4 w-4" />
@@ -445,7 +424,7 @@ export function App() {
           </div>
         )}
 
-        {activeTab === 'apps' && (
+        {activeTab === "apps" && (
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             <aside className="space-y-3 lg:col-span-3">
               <div className="flex items-center justify-between">
@@ -464,8 +443,8 @@ export function App() {
 
               {config.apps.length === 0 ? (
                 <div className="rounded-xl border border-dashed border-slate-800 bg-slate-900/40 p-4 text-xs text-slate-400">
-                  No apps configured yet. Click <strong>Add App</strong> or pick
-                  one from <strong>Sources &amp; Catalog</strong>.
+                  No apps configured yet. Click <strong>Add App</strong> or pick one from{" "}
+                  <strong>Sources &amp; Catalog</strong>.
                 </div>
               ) : (
                 <ul className="space-y-1.5">
@@ -478,23 +457,21 @@ export function App() {
                           onClick={() => setSelectedAppId(app.id)}
                           className={`flex w-full items-center justify-between rounded-lg border px-3 py-2.5 text-left text-sm transition ${
                             isSelected
-                              ? 'border-indigo-500/60 bg-indigo-500/10 text-white'
-                              : 'border-slate-800 bg-slate-900/60 text-slate-300 hover:border-slate-700'
+                              ? "border-indigo-500/60 bg-indigo-500/10 text-white"
+                              : "border-slate-800 bg-slate-900/60 text-slate-300 hover:border-slate-700"
                           }`}
                         >
                           <div className="min-w-0">
-                            <div className="truncate font-medium">
-                              {app.appName || app.id}
-                            </div>
+                            <div className="truncate font-medium">{app.appName || app.id}</div>
                             <div className="truncate font-mono text-[11px] text-slate-400">
-                              {app.packageName || 'no package'}
+                              {app.packageName || "no package"}
                             </div>
                           </div>
                           <span
                             className={`ml-2 h-2 w-2 shrink-0 rounded-full ${
-                              app.enabled ? 'bg-emerald-400' : 'bg-slate-600'
+                              app.enabled ? "bg-emerald-400" : "bg-slate-600"
                             }`}
-                            title={app.enabled ? 'Enabled' : 'Disabled'}
+                            title={app.enabled ? "Enabled" : "Disabled"}
                           />
                         </button>
                       </li>
@@ -519,22 +496,20 @@ export function App() {
                     }))
                   }
                   onDownloadAppOptions={handleDownloadAppOptions}
-                  onImportAppOptions={(appId, rawText) =>
-                    handleImportOptionsJson(rawText, appId)
-                  }
+                  onImportAppOptions={(appId, rawText) => handleImportOptionsJson(rawText, appId)}
                   onRemoveApp={handleRemoveApp}
                 />
               ) : (
                 <div className="rounded-xl border border-dashed border-slate-800 bg-slate-900/40 p-10 text-center text-sm text-slate-400">
-                  Select an app from the sidebar or add a new app to configure
-                  patches and APK sources.
+                  Select an app from the sidebar or add a new app to configure patches and APK
+                  sources.
                 </div>
               )}
             </div>
           </div>
         )}
 
-        {activeTab === 'sources' && (
+        {activeTab === "sources" && (
           <SourcesBrowser
             catalog={catalog}
             customSources={customSources}
@@ -545,11 +520,9 @@ export function App() {
           />
         )}
 
-        {activeTab === 'global' && (
-          <GlobalSettingsForm config={config} onChange={setConfig} />
-        )}
+        {activeTab === "global" && <GlobalSettingsForm config={config} onChange={setConfig} />}
 
-        {activeTab === 'preview' && (
+        {activeTab === "preview" && (
           <JsonPreview
             config={config}
             selectedApp={selectedApp}

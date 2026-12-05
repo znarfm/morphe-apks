@@ -138,7 +138,7 @@ const sampleYoutubeOptions: PatchBundle[] = [
 
 function mockFetchWithFixtures() {
   return vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
-    const url = typeof input === "string" ? input : input.toString();
+    const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
     if (url.endsWith("/catalog.json") || url === "./catalog.json") {
       return new Response(JSON.stringify(sampleCatalog), { status: 200 });
     }
@@ -155,24 +155,19 @@ function mockFetchWithFixtures() {
 describe("Morphe APKs Web Configurator", () => {
   let capturedBlobs: Array<{ blob: Blob; filename: string }> = [];
 
-  const origCreateObjectURL = URL.createObjectURL;
-  const origRevokeObjectURL = URL.revokeObjectURL;
-
   beforeEach(() => {
     capturedBlobs = [];
-    URL.createObjectURL = vi.fn((obj: Blob | MediaSource) => {
+    vi.spyOn(URL, "createObjectURL").mockImplementation((obj: Blob | MediaSource) => {
       if (obj instanceof Blob) {
         capturedBlobs.push({ blob: obj, filename: "" });
       }
       return "blob:mock-url";
     });
-    URL.revokeObjectURL = vi.fn();
+    vi.spyOn(URL, "revokeObjectURL").mockImplementation(() => {});
     vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
   });
 
   afterEach(() => {
-    URL.createObjectURL = origCreateObjectURL;
-    URL.revokeObjectURL = origRevokeObjectURL;
     vi.restoreAllMocks();
   });
 

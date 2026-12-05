@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import { Download, FileUp, Search, Trash2 } from 'lucide-react';
+import { useMemo, useState } from "react";
+import { Download, FileUp, Search, Trash2 } from "lucide-react";
 import type {
   AppConfig,
   ArchOption,
@@ -8,14 +8,14 @@ import type {
   CatalogPatchOption,
   CustomSource,
   PatchBundle,
-} from '../types';
+} from "../types";
 import {
   findSourceForApp,
   getCompatiblePatches,
   getCompatibleVersions,
   getRecommendedVersion,
-} from '../lib/catalogHelpers';
-import { buildOptionsForApp } from '../lib/configIO';
+} from "../lib/catalogHelpers";
+import { buildOptionsForApp } from "../lib/configIO";
 
 interface AppEditorProps {
   app: AppConfig;
@@ -29,20 +29,14 @@ interface AppEditorProps {
   onRemoveApp: (appId: string) => void;
 }
 
-const ARCH_OPTIONS: ArchOption[] = [
-  'arm64-v8a',
-  'armeabi-v7a',
-  'x86_64',
-  'x86',
-  'all',
-];
+const ARCH_OPTIONS: ArchOption[] = ["arm64-v8a", "armeabi-v7a", "x86_64", "x86", "all"];
 
-const BUILD_MODES: BuildMode[] = ['apk', 'module', 'both'];
+const BUILD_MODES: BuildMode[] = ["apk", "module", "both"];
 
 function formatOptionValue(val: unknown): string {
-  if (val === null || val === undefined) return '';
-  if (typeof val === 'string') return val;
-  if (typeof val === 'number' || typeof val === 'boolean') return String(val);
+  if (val === null || val === undefined) return "";
+  if (typeof val === "string") return val;
+  if (typeof val === "number" || typeof val === "boolean") return String(val);
   return JSON.stringify(val);
 }
 
@@ -58,9 +52,9 @@ function OptionValueInput({
   onChange: (nextValue: unknown) => void;
 }) {
   const inputId = `opt-${patchName}-${option.key}`;
-  const lowerType = (option.type || 'String').toLowerCase();
+  const lowerType = (option.type || "String").toLowerCase();
 
-  if (lowerType.includes('boolean')) {
+  if (lowerType.includes("boolean")) {
     return (
       <label
         htmlFor={inputId}
@@ -73,7 +67,7 @@ function OptionValueInput({
           onChange={(e) => onChange(e.target.checked)}
           className="h-4 w-4 rounded border-slate-600 bg-slate-950 text-indigo-500 focus:ring-indigo-500"
         />
-        <span>{Boolean(value) ? 'true' : 'false'}</span>
+        <span>{value ? "true" : "false"}</span>
       </label>
     );
   }
@@ -83,9 +77,7 @@ function OptionValueInput({
     ((Array.isArray(option.values) && option.values.length > 0) ||
       (!Array.isArray(option.values) && Object.keys(option.values).length > 0))
   ) {
-    const entries: Array<{ label: string; val: unknown }> = Array.isArray(
-      option.values,
-    )
+    const entries: Array<{ label: string; val: unknown }> = Array.isArray(option.values)
       ? option.values.map((v) => ({ label: String(v), val: v }))
       : Object.entries(option.values).map(([k, v]) => ({
           label: `${k} (${String(v)})`,
@@ -100,21 +92,16 @@ function OptionValueInput({
         <select
           id={inputId}
           aria-label={option.title || option.key}
-          value={hasMatch ? currentStr : '__custom__'}
+          value={hasMatch ? currentStr : "__custom__"}
           onChange={(e) => {
-            if (e.target.value === '__custom__') return;
-            const found = entries.find(
-              (item) => formatOptionValue(item.val) === e.target.value,
-            );
+            if (e.target.value === "__custom__") return;
+            const found = entries.find((item) => formatOptionValue(item.val) === e.target.value);
             onChange(found ? found.val : e.target.value);
           }}
           className="rounded-md border border-slate-700 bg-slate-950 px-2.5 py-1.5 text-xs text-slate-100 focus:border-indigo-500 focus:outline-none"
         >
           {entries.map((entry) => (
-            <option
-              key={formatOptionValue(entry.val)}
-              value={formatOptionValue(entry.val)}
-            >
+            <option key={formatOptionValue(entry.val)} value={formatOptionValue(entry.val)}>
               {entry.label}
             </option>
           ))}
@@ -132,21 +119,21 @@ function OptionValueInput({
   }
 
   if (
-    lowerType === 'int' ||
-    lowerType === 'integer' ||
-    lowerType === 'long' ||
-    lowerType === 'float' ||
-    lowerType === 'double'
+    lowerType === "int" ||
+    lowerType === "integer" ||
+    lowerType === "long" ||
+    lowerType === "float" ||
+    lowerType === "double"
   ) {
     return (
       <input
         id={inputId}
         type="number"
-        step={lowerType === 'float' || lowerType === 'double' ? 'any' : '1'}
-        value={typeof value === 'number' ? value : value === '' ? '' : Number(value ?? 0)}
+        step={lowerType === "float" || lowerType === "double" ? "any" : "1"}
+        value={typeof value === "number" ? value : value === "" ? "" : Number(value ?? 0)}
         onChange={(e) => {
           const raw = e.target.value;
-          if (raw === '') {
+          if (raw === "") {
             onChange(null);
             return;
           }
@@ -158,7 +145,7 @@ function OptionValueInput({
     );
   }
 
-  if (lowerType.includes('list') || lowerType.includes('map')) {
+  if (lowerType.includes("list") || lowerType.includes("map")) {
     return (
       <input
         id={inputId}
@@ -200,7 +187,7 @@ export function AppEditor({
   onImportAppOptions,
   onRemoveApp,
 }: AppEditorProps) {
-  const [patchQuery, setPatchQuery] = useState('');
+  const [patchQuery, setPatchQuery] = useState("");
 
   const matchedSource = useMemo(
     () => findSourceForApp(catalog, app.patchesSource, app.prerelease),
@@ -240,10 +227,8 @@ export function AppEditor({
     return allNames
       .filter((name) => {
         if (!q) return true;
-        const desc = catalogByName.get(name)?.description ?? '';
-        return (
-          name.toLowerCase().includes(q) || desc.toLowerCase().includes(q)
-        );
+        const desc = catalogByName.get(name)?.description ?? "";
+        return name.toLowerCase().includes(q) || desc.toLowerCase().includes(q);
       })
       .map((name) => ({
         name,
@@ -256,17 +241,14 @@ export function AppEditor({
     onChangeApp({ ...app, [key]: value });
   };
 
-  const updateApkSource = (
-    provider: keyof AppConfig['apkSources'],
-    value: string,
-  ) => {
+  const updateApkSource = (provider: keyof AppConfig["apkSources"], value: string) => {
     const next = { ...app.apkSources };
     if (value.trim()) {
       next[provider] = value;
     } else {
       delete next[provider];
     }
-    updateField('apkSources', next);
+    updateField("apkSources", next);
   };
 
   const togglePatch = (patchName: string, enabled: boolean) => {
@@ -274,20 +256,13 @@ export function AppEditor({
       ...primaryBundle.patches,
       [patchName]: {
         enabled,
-        options: { ...(primaryBundle.patches[patchName]?.options ?? {}) },
+        options: { ...primaryBundle.patches[patchName]?.options },
       },
     };
-    onChangeOptions([
-      { ...primaryBundle, patches: nextPatches },
-      ...mergedBundles.slice(1),
-    ]);
+    onChangeOptions([{ ...primaryBundle, patches: nextPatches }, ...mergedBundles.slice(1)]);
   };
 
-  const updatePatchOption = (
-    patchName: string,
-    optionKey: string,
-    value: unknown,
-  ) => {
+  const updatePatchOption = (patchName: string, optionKey: string, value: unknown) => {
     const prevEntry = primaryBundle.patches[patchName] ?? {
       enabled: true,
       options: {},
@@ -302,10 +277,7 @@ export function AppEditor({
         },
       },
     };
-    onChangeOptions([
-      { ...primaryBundle, patches: nextPatches },
-      ...mergedBundles.slice(1),
-    ]);
+    onChangeOptions([{ ...primaryBundle, patches: nextPatches }, ...mergedBundles.slice(1)]);
   };
 
   const handleUploadOptions = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -313,7 +285,7 @@ export function AppEditor({
     if (!file) return;
     const text = await file.text();
     onImportAppOptions(app.id, text);
-    e.target.value = '';
+    e.target.value = "";
   };
 
   const sourceSuggestions = useMemo(() => {
@@ -324,7 +296,7 @@ export function AppEditor({
   }, [catalog, customSources]);
 
   const isCustomVersion =
-    app.version !== 'auto' &&
+    app.version !== "auto" &&
     compatibleVersions.length > 0 &&
     !compatibleVersions.includes(app.version);
 
@@ -338,12 +310,10 @@ export function AppEditor({
                 type="checkbox"
                 aria-label="Enable app"
                 checked={app.enabled}
-                onChange={(e) => updateField('enabled', e.target.checked)}
+                onChange={(e) => updateField("enabled", e.target.checked)}
                 className="h-4 w-4 rounded border-slate-600 bg-slate-950 text-indigo-500 focus:ring-indigo-500"
               />
-              <span className="text-lg font-semibold text-slate-100">
-                {app.appName || app.id}
-              </span>
+              <span className="text-lg font-semibold text-slate-100">{app.appName || app.id}</span>
             </label>
             {app.packageName && (
               <span className="rounded-md bg-slate-800 px-2 py-0.5 font-mono text-xs text-slate-300">
@@ -389,7 +359,7 @@ export function AppEditor({
             <input
               type="text"
               value={app.appName}
-              onChange={(e) => updateField('appName', e.target.value)}
+              onChange={(e) => updateField("appName", e.target.value)}
               className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 focus:border-indigo-500 focus:outline-none"
             />
           </label>
@@ -399,7 +369,7 @@ export function AppEditor({
             <input
               type="text"
               value={app.id}
-              onChange={(e) => updateField('id', e.target.value)}
+              onChange={(e) => updateField("id", e.target.value)}
               className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 font-mono text-sm text-slate-100 focus:border-indigo-500 focus:outline-none"
             />
           </label>
@@ -409,7 +379,7 @@ export function AppEditor({
             <input
               type="text"
               value={app.packageName}
-              onChange={(e) => updateField('packageName', e.target.value)}
+              onChange={(e) => updateField("packageName", e.target.value)}
               placeholder="com.google.android.youtube"
               className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 font-mono text-sm text-slate-100 focus:border-indigo-500 focus:outline-none"
             />
@@ -420,7 +390,7 @@ export function AppEditor({
             <input
               type="text"
               value={app.brand}
-              onChange={(e) => updateField('brand', e.target.value)}
+              onChange={(e) => updateField("brand", e.target.value)}
               className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 focus:border-indigo-500 focus:outline-none"
             />
           </label>
@@ -429,7 +399,7 @@ export function AppEditor({
             <span className="text-xs font-medium text-slate-300">Architecture</span>
             <select
               value={app.arch}
-              onChange={(e) => updateField('arch', e.target.value as ArchOption)}
+              onChange={(e) => updateField("arch", e.target.value as ArchOption)}
               className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 focus:border-indigo-500 focus:outline-none"
             >
               {ARCH_OPTIONS.map((arch) => (
@@ -444,9 +414,7 @@ export function AppEditor({
             <span className="text-xs font-medium text-slate-300">Build Mode</span>
             <select
               value={app.buildMode}
-              onChange={(e) =>
-                updateField('buildMode', e.target.value as BuildMode)
-              }
+              onChange={(e) => updateField("buildMode", e.target.value as BuildMode)}
               className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 focus:border-indigo-500 focus:outline-none"
             >
               {BUILD_MODES.map((mode) => (
@@ -458,14 +426,12 @@ export function AppEditor({
           </label>
 
           <label className="flex flex-col gap-1">
-            <span className="text-xs font-medium text-slate-300">
-              Patches Source
-            </span>
+            <span className="text-xs font-medium text-slate-300">Patches Source</span>
             <input
               type="text"
               list="patches-source-list"
               value={app.patchesSource}
-              onChange={(e) => updateField('patchesSource', e.target.value)}
+              onChange={(e) => updateField("patchesSource", e.target.value)}
               className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 focus:border-indigo-500 focus:outline-none"
             />
             <datalist id="patches-source-list">
@@ -476,13 +442,11 @@ export function AppEditor({
           </label>
 
           <label className="flex flex-col gap-1">
-            <span className="text-xs font-medium text-slate-300">
-              Patches Version
-            </span>
+            <span className="text-xs font-medium text-slate-300">Patches Version</span>
             <input
               type="text"
               value={app.patchesVersion}
-              onChange={(e) => updateField('patchesVersion', e.target.value)}
+              onChange={(e) => updateField("patchesVersion", e.target.value)}
               placeholder="latest"
               className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 focus:border-indigo-500 focus:outline-none"
             />
@@ -491,16 +455,16 @@ export function AppEditor({
           <label className="flex flex-col gap-1">
             <span className="text-xs font-medium text-slate-300">
               Target App Version
-              {recommendedVersion ? ` (recommended: ${recommendedVersion})` : ''}
+              {recommendedVersion ? ` (recommended: ${recommendedVersion})` : ""}
             </span>
             {compatibleVersions.length > 0 ? (
               <div className="flex gap-2">
                 <select
                   aria-label="Target App Version"
-                  value={isCustomVersion ? '__custom__' : app.version}
+                  value={isCustomVersion ? "__custom__" : app.version}
                   onChange={(e) => {
-                    if (e.target.value === '__custom__') return;
-                    updateField('version', e.target.value);
+                    if (e.target.value === "__custom__") return;
+                    updateField("version", e.target.value);
                   }}
                   className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 focus:border-indigo-500 focus:outline-none"
                 >
@@ -508,12 +472,10 @@ export function AppEditor({
                   {compatibleVersions.map((ver) => (
                     <option key={ver} value={ver}>
                       {ver}
-                      {ver === recommendedVersion ? ' (recommended)' : ''}
+                      {ver === recommendedVersion ? " (recommended)" : ""}
                     </option>
                   ))}
-                  {isCustomVersion && (
-                    <option value="__custom__">Custom ({app.version})</option>
-                  )}
+                  {isCustomVersion && <option value="__custom__">Custom ({app.version})</option>}
                 </select>
               </div>
             ) : (
@@ -521,7 +483,7 @@ export function AppEditor({
                 type="text"
                 aria-label="Target App Version"
                 value={app.version}
-                onChange={(e) => updateField('version', e.target.value)}
+                onChange={(e) => updateField("version", e.target.value)}
                 placeholder="auto"
                 className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 focus:border-indigo-500 focus:outline-none"
               />
@@ -533,7 +495,7 @@ export function AppEditor({
             <input
               type="text"
               value={app.optionsFile}
-              onChange={(e) => updateField('optionsFile', e.target.value)}
+              onChange={(e) => updateField("optionsFile", e.target.value)}
               className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 font-mono text-sm text-slate-100 focus:border-indigo-500 focus:outline-none"
             />
           </label>
@@ -543,12 +505,10 @@ export function AppEditor({
               <input
                 type="checkbox"
                 checked={app.prerelease}
-                onChange={(e) => updateField('prerelease', e.target.checked)}
+                onChange={(e) => updateField("prerelease", e.target.checked)}
                 className="h-4 w-4 rounded border-slate-600 bg-slate-950 text-indigo-500 focus:ring-indigo-500"
               />
-              <span className="text-sm text-slate-200">
-                Use prerelease patches
-              </span>
+              <span className="text-sm text-slate-200">Use prerelease patches</span>
             </label>
           </div>
         </div>
@@ -562,8 +522,8 @@ export function AppEditor({
               <span className="text-xs font-medium text-slate-300">APKMirror URL</span>
               <input
                 type="text"
-                value={app.apkSources.apkmirror ?? ''}
-                onChange={(e) => updateApkSource('apkmirror', e.target.value)}
+                value={app.apkSources.apkmirror ?? ""}
+                onChange={(e) => updateApkSource("apkmirror", e.target.value)}
                 placeholder="https://www.apkmirror.com/apk/..."
                 className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-sm text-slate-100 focus:border-indigo-500 focus:outline-none"
               />
@@ -573,8 +533,8 @@ export function AppEditor({
               <span className="text-xs font-medium text-slate-300">Uptodown URL</span>
               <input
                 type="text"
-                value={app.apkSources.uptodown ?? ''}
-                onChange={(e) => updateApkSource('uptodown', e.target.value)}
+                value={app.apkSources.uptodown ?? ""}
+                onChange={(e) => updateApkSource("uptodown", e.target.value)}
                 placeholder="https://youtube.en.uptodown.com/android"
                 className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-sm text-slate-100 focus:border-indigo-500 focus:outline-none"
               />
@@ -584,8 +544,8 @@ export function AppEditor({
               <span className="text-xs font-medium text-slate-300">Archive.org URL</span>
               <input
                 type="text"
-                value={app.apkSources.archive ?? ''}
-                onChange={(e) => updateApkSource('archive', e.target.value)}
+                value={app.apkSources.archive ?? ""}
+                onChange={(e) => updateApkSource("archive", e.target.value)}
                 placeholder="https://archive.org/download/..."
                 className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-sm text-slate-100 focus:border-indigo-500 focus:outline-none"
               />
@@ -595,8 +555,8 @@ export function AppEditor({
               <span className="text-xs font-medium text-slate-300">GitHub Repo / Asset</span>
               <input
                 type="text"
-                value={app.apkSources.github ?? ''}
-                onChange={(e) => updateApkSource('github', e.target.value)}
+                value={app.apkSources.github ?? ""}
+                onChange={(e) => updateApkSource("github", e.target.value)}
                 placeholder="owner/repo"
                 className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-sm text-slate-100 focus:border-indigo-500 focus:outline-none"
               />
@@ -612,7 +572,7 @@ export function AppEditor({
               Patches &amp; Options ({patchRows.length})
             </h3>
             <p className="text-xs text-slate-400">
-              Toggle patches and customize option values exported to{' '}
+              Toggle patches and customize option values exported to{" "}
               <code className="text-indigo-300">{app.optionsFile}</code>.
             </p>
           </div>
@@ -631,10 +591,10 @@ export function AppEditor({
 
         {patchRows.length === 0 ? (
           <div className="rounded-lg border border-dashed border-slate-700 bg-slate-950/40 p-6 text-center text-sm text-slate-400">
-            No patches found for this source/package in{' '}
-            <code className="text-indigo-300">catalog.json</code>. You can still
-            import an <code className="text-indigo-300">options.json</code> file
-            generated by <code className="text-slate-300">morphe-desktop</code>.
+            No patches found for this source/package in{" "}
+            <code className="text-indigo-300">catalog.json</code>. You can still import an{" "}
+            <code className="text-indigo-300">options.json</code> file generated by{" "}
+            <code className="text-slate-300">morphe-desktop</code>.
           </div>
         ) : (
           <div className="space-y-3">
@@ -645,15 +605,10 @@ export function AppEditor({
                   ...Object.keys(entry.options),
                 ]),
               );
-              const catalogOptMap = new Map(
-                (meta?.options ?? []).map((o) => [o.key, o]),
-              );
+              const catalogOptMap = new Map((meta?.options ?? []).map((o) => [o.key, o]));
 
               return (
-                <div
-                  key={name}
-                  className="rounded-lg border border-slate-800 bg-slate-950/70 p-4"
-                >
+                <div key={name} className="rounded-lg border border-slate-800 bg-slate-950/70 p-4">
                   <div className="flex items-start justify-between gap-3">
                     <label className="flex cursor-pointer items-start gap-3">
                       <input
@@ -664,9 +619,7 @@ export function AppEditor({
                       />
                       <div>
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-medium text-slate-100">
-                            {name}
-                          </span>
+                          <span className="font-medium text-slate-100">{name}</span>
                           {meta?.universal && (
                             <span className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] uppercase tracking-wider text-slate-300">
                               universal
@@ -674,9 +627,7 @@ export function AppEditor({
                           )}
                         </div>
                         {meta?.description && (
-                          <p className="mt-0.5 text-xs text-slate-400">
-                            {meta.description}
-                          </p>
+                          <p className="mt-0.5 text-xs text-slate-400">{meta.description}</p>
                         )}
                       </div>
                     </label>
@@ -685,20 +636,21 @@ export function AppEditor({
                   {optionKeys.length > 0 && (
                     <div className="mt-3 space-y-2.5 border-t border-slate-800/80 pt-3 pl-7">
                       {optionKeys.map((key) => {
-                        const optDef: CatalogPatchOption = catalogOptMap.get(
-                          key,
-                        ) ?? {
+                        const optDef: CatalogPatchOption = catalogOptMap.get(key) ?? {
                           key,
                           title: key,
                           type:
-                            typeof entry.options[key] === 'boolean'
-                              ? 'Boolean'
-                              : typeof entry.options[key] === 'number'
-                                ? 'Int'
-                                : 'String',
+                            typeof entry.options[key] === "boolean"
+                              ? "Boolean"
+                              : typeof entry.options[key] === "number"
+                                ? "Int"
+                                : "String",
                         };
                         return (
-                          <div key={key} className="grid grid-cols-1 gap-1 sm:grid-cols-3 sm:items-center">
+                          <div
+                            key={key}
+                            className="grid grid-cols-1 gap-1 sm:grid-cols-3 sm:items-center"
+                          >
                             <div>
                               <label
                                 htmlFor={`opt-${name}-${key}`}
@@ -707,9 +659,7 @@ export function AppEditor({
                                 {optDef.title || optDef.key}
                               </label>
                               {optDef.description && (
-                                <p className="text-[11px] text-slate-500">
-                                  {optDef.description}
-                                </p>
+                                <p className="text-[11px] text-slate-500">{optDef.description}</p>
                               )}
                             </div>
                             <div className="sm:col-span-2">
@@ -717,9 +667,7 @@ export function AppEditor({
                                 patchName={name}
                                 option={optDef}
                                 value={entry.options[key]}
-                                onChange={(nextVal) =>
-                                  updatePatchOption(name, key, nextVal)
-                                }
+                                onChange={(nextVal) => updatePatchOption(name, key, nextVal)}
                               />
                             </div>
                           </div>

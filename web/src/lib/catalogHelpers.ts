@@ -1,16 +1,11 @@
-import type {
-  Catalog,
-  CatalogPatch,
-  CatalogSource,
-  CompatiblePackageEntry,
-} from '../types';
+import type { Catalog, CatalogPatch, CatalogSource, CompatiblePackageEntry } from "../types";
 
 export function normalizeSourceSlug(value: string): string {
   return value
     .trim()
-    .replace(/^https?:\/\/github\.com\//i, '')
-    .replace(/\.git$/i, '')
-    .replace(/\/+$/, '')
+    .replace(/^https?:\/\/github\.com\//i, "")
+    .replace(/\.git$/i, "")
+    .replace(/\/+$/, "")
     .toLowerCase();
 }
 
@@ -40,11 +35,8 @@ export function findSourceForApp(
   );
 }
 
-function entryMatchesPackage(
-  entry: CompatiblePackageEntry,
-  packageName: string,
-): boolean {
-  if (typeof entry === 'string') {
+function entryMatchesPackage(entry: CompatiblePackageEntry, packageName: string): boolean {
+  if (typeof entry === "string") {
     return entry === packageName;
   }
   return entry.packageName === packageName;
@@ -60,8 +52,7 @@ export function getCompatiblePatches(
 
   return source.patches.filter(
     (patch) =>
-      patch.universal ||
-      patch.compatiblePackages.some((entry) => entryMatchesPackage(entry, pkg)),
+      patch.universal || patch.compatiblePackages.some((entry) => entryMatchesPackage(entry, pkg)),
   );
 }
 
@@ -86,11 +77,11 @@ export function getRecommendedVersion(
 export function buildForkDispatchUrl(repoOrUrl: string): string {
   const cleaned = repoOrUrl
     .trim()
-    .replace(/^https?:\/\/github\.com\//i, '')
-    .replace(/\.git$/i, '')
-    .replace(/\/+$/, '');
-  if (!cleaned || !cleaned.includes('/')) {
-    return 'https://github.com/MorpheApp/morphe-apks/actions/workflows/index.yml';
+    .replace(/^https?:\/\/github\.com\//i, "")
+    .replace(/\.git$/i, "")
+    .replace(/\/+$/, "");
+  if (!cleaned || !cleaned.includes("/")) {
+    return "https://github.com/MorpheApp/morphe-apks/actions/workflows/index.yml";
   }
   return `https://github.com/${cleaned}/actions/workflows/index.yml`;
 }

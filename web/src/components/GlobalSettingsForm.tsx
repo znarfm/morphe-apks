@@ -1,4 +1,4 @@
-import type { MorpheConfig } from '../types';
+import type { MorpheConfig } from "../types";
 
 interface GlobalSettingsFormProps {
   config: MorpheConfig;
@@ -18,7 +18,8 @@ export function GlobalSettingsForm({ config, onChange }: GlobalSettingsFormProps
       <div className="mb-6">
         <h2 className="text-lg font-semibold text-slate-100">Global Settings</h2>
         <p className="mt-1 text-sm text-slate-400">
-          Defaults applied across builds and apps in <code className="text-indigo-300">config.json</code>.
+          Defaults applied across builds and apps in{" "}
+          <code className="text-indigo-300">config.json</code>.
         </p>
       </div>
 
@@ -28,7 +29,7 @@ export function GlobalSettingsForm({ config, onChange }: GlobalSettingsFormProps
           <input
             type="text"
             value={config.cliSource}
-            onChange={(e) => update('cliSource', e.target.value)}
+            onChange={(e) => update("cliSource", e.target.value)}
             placeholder="MorpheApp/morphe-desktop"
             className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 focus:border-indigo-500 focus:outline-none"
           />
@@ -39,7 +40,7 @@ export function GlobalSettingsForm({ config, onChange }: GlobalSettingsFormProps
           <input
             type="text"
             value={config.cliVersion}
-            onChange={(e) => update('cliVersion', e.target.value)}
+            onChange={(e) => update("cliVersion", e.target.value)}
             placeholder="latest"
             className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 focus:border-indigo-500 focus:outline-none"
           />
@@ -50,7 +51,7 @@ export function GlobalSettingsForm({ config, onChange }: GlobalSettingsFormProps
           <input
             type="text"
             value={config.defaultPatchesSource}
-            onChange={(e) => update('defaultPatchesSource', e.target.value)}
+            onChange={(e) => update("defaultPatchesSource", e.target.value)}
             placeholder="MorpheApp/morphe-patches"
             className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 focus:border-indigo-500 focus:outline-none"
           />
@@ -61,7 +62,7 @@ export function GlobalSettingsForm({ config, onChange }: GlobalSettingsFormProps
           <input
             type="text"
             value={config.defaultPatchesVersion}
-            onChange={(e) => update('defaultPatchesVersion', e.target.value)}
+            onChange={(e) => update("defaultPatchesVersion", e.target.value)}
             placeholder="latest"
             className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 focus:border-indigo-500 focus:outline-none"
           />
@@ -72,16 +73,14 @@ export function GlobalSettingsForm({ config, onChange }: GlobalSettingsFormProps
           <input
             type="text"
             value={config.defaultBrand}
-            onChange={(e) => update('defaultBrand', e.target.value)}
+            onChange={(e) => update("defaultBrand", e.target.value)}
             placeholder="Morphe"
             className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 focus:border-indigo-500 focus:outline-none"
           />
         </label>
 
         <label className="flex flex-col gap-1.5">
-          <span className="text-sm font-medium text-slate-300">
-            Compression Level (1–9)
-          </span>
+          <span className="text-sm font-medium text-slate-300">Compression Level (1–9)</span>
           <input
             type="number"
             min={1}
@@ -92,7 +91,7 @@ export function GlobalSettingsForm({ config, onChange }: GlobalSettingsFormProps
               const clamped = Number.isFinite(parsed)
                 ? Math.min(9, Math.max(1, Math.round(parsed)))
                 : 9;
-              update('compressionLevel', clamped);
+              update("compressionLevel", clamped);
             }}
             className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-100 focus:border-indigo-500 focus:outline-none"
           />
@@ -104,7 +103,7 @@ export function GlobalSettingsForm({ config, onChange }: GlobalSettingsFormProps
           <input
             type="checkbox"
             checked={config.enableModuleUpdate}
-            onChange={(e) => update('enableModuleUpdate', e.target.checked)}
+            onChange={(e) => update("enableModuleUpdate", e.target.checked)}
             className="h-4 w-4 rounded border-slate-600 bg-slate-950 text-indigo-500 focus:ring-indigo-500"
           />
           <span className="text-sm font-medium text-slate-200">

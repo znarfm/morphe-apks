@@ -1,118 +1,110 @@
-import JSZip from 'jszip';
-import type {
-  AppConfig,
-  Catalog,
-  MorpheConfig,
-  PatchBundle,
-  PatchEntry,
-} from '../types';
-import { findSourceForApp, getCompatiblePatches } from './catalogHelpers';
+import JSZip from "jszip";
+import type { AppConfig, Catalog, MorpheConfig, PatchBundle, PatchEntry } from "../types";
+import { findSourceForApp, getCompatiblePatches } from "./catalogHelpers";
 
 export function slugifyAppId(name: string): string {
   const slug = name
     .trim()
     .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
-  return slug || 'app';
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  return slug || "app";
 }
 
 export function createDefaultConfig(): MorpheConfig {
   return {
     enableModuleUpdate: true,
     compressionLevel: 9,
-    cliSource: 'MorpheApp/morphe-desktop',
-    cliVersion: 'latest',
-    defaultPatchesSource: 'MorpheApp/morphe-patches',
-    defaultPatchesVersion: 'latest',
-    defaultBrand: 'Morphe',
+    cliSource: "MorpheApp/morphe-desktop",
+    cliVersion: "latest",
+    defaultPatchesSource: "MorpheApp/morphe-patches",
+    defaultPatchesVersion: "latest",
+    defaultBrand: "Morphe",
     apps: [],
   };
 }
 
-export function createDefaultAppConfig(
-  partial: Partial<AppConfig> = {},
-): AppConfig {
-  const appName = partial.appName ?? 'New App';
+export function createDefaultAppConfig(partial: Partial<AppConfig> = {}): AppConfig {
+  const appName = partial.appName ?? "New App";
   const id = partial.id ?? slugifyAppId(appName);
   return {
     id,
     enabled: partial.enabled ?? true,
     appName,
-    packageName: partial.packageName ?? '',
-    brand: partial.brand ?? 'Morphe',
-    arch: partial.arch ?? 'arm64-v8a',
-    buildMode: partial.buildMode ?? 'apk',
-    patchesSource: partial.patchesSource ?? 'MorpheApp/morphe-patches',
-    patchesVersion: partial.patchesVersion ?? 'latest',
+    packageName: partial.packageName ?? "",
+    brand: partial.brand ?? "Morphe",
+    arch: partial.arch ?? "arm64-v8a",
+    buildMode: partial.buildMode ?? "apk",
+    patchesSource: partial.patchesSource ?? "MorpheApp/morphe-patches",
+    patchesVersion: partial.patchesVersion ?? "latest",
     prerelease: partial.prerelease ?? false,
     optionsFile: partial.optionsFile ?? `options/${id}.json`,
-    version: partial.version ?? 'auto',
+    version: partial.version ?? "auto",
     apkSources: partial.apkSources ?? {},
   };
 }
 
 export function normalizeConfig(raw: unknown): MorpheConfig {
   const base = createDefaultConfig();
-  if (!raw || typeof raw !== 'object') {
-    throw new Error('Invalid config.json: expected an object');
+  if (!raw || typeof raw !== "object") {
+    throw new Error("Invalid config.json: expected an object");
   }
   const obj = raw as Record<string, unknown>;
   const appsRaw = Array.isArray(obj.apps) ? obj.apps : [];
   const apps: AppConfig[] = appsRaw
-    .filter((item): item is Record<string, unknown> => Boolean(item && typeof item === 'object'))
+    .filter((item): item is Record<string, unknown> => Boolean(item && typeof item === "object"))
     .map((item) => {
-      const appName = typeof item.appName === 'string' ? item.appName : 'App';
+      const appName = typeof item.appName === "string" ? item.appName : "App";
       const id =
-        typeof item.id === 'string' && item.id.trim()
-          ? item.id.trim()
-          : slugifyAppId(appName);
+        typeof item.id === "string" && item.id.trim() ? item.id.trim() : slugifyAppId(appName);
       const apkSourcesRaw =
-        item.apkSources && typeof item.apkSources === 'object'
+        item.apkSources && typeof item.apkSources === "object"
           ? (item.apkSources as Record<string, unknown>)
           : {};
       return createDefaultAppConfig({
         id,
-        enabled: typeof item.enabled === 'boolean' ? item.enabled : true,
+        enabled: typeof item.enabled === "boolean" ? item.enabled : true,
         appName,
-        packageName: typeof item.packageName === 'string' ? item.packageName : '',
+        packageName: typeof item.packageName === "string" ? item.packageName : "",
         brand:
-          typeof item.brand === 'string'
+          typeof item.brand === "string"
             ? item.brand
-            : typeof obj.defaultBrand === 'string'
+            : typeof obj.defaultBrand === "string"
               ? obj.defaultBrand
               : base.defaultBrand,
-        arch: (typeof item.arch === 'string' ? item.arch : 'arm64-v8a') as AppConfig['arch'],
-        buildMode: (typeof item.buildMode === 'string' ? item.buildMode : 'apk') as AppConfig['buildMode'],
+        arch: (typeof item.arch === "string" ? item.arch : "arm64-v8a") as AppConfig["arch"],
+        buildMode: (typeof item.buildMode === "string"
+          ? item.buildMode
+          : "apk") as AppConfig["buildMode"],
         patchesSource:
-          typeof item.patchesSource === 'string'
+          typeof item.patchesSource === "string"
             ? item.patchesSource
-            : typeof obj.defaultPatchesSource === 'string'
+            : typeof obj.defaultPatchesSource === "string"
               ? obj.defaultPatchesSource
               : base.defaultPatchesSource,
         patchesVersion:
-          typeof item.patchesVersion === 'string'
+          typeof item.patchesVersion === "string"
             ? item.patchesVersion
-            : typeof obj.defaultPatchesVersion === 'string'
+            : typeof obj.defaultPatchesVersion === "string"
               ? obj.defaultPatchesVersion
               : base.defaultPatchesVersion,
-        prerelease: typeof item.prerelease === 'boolean' ? item.prerelease : false,
+        prerelease: typeof item.prerelease === "boolean" ? item.prerelease : false,
         optionsFile:
-          typeof item.optionsFile === 'string' && item.optionsFile.trim()
+          typeof item.optionsFile === "string" && item.optionsFile.trim()
             ? item.optionsFile
             : `options/${id}.json`,
-        version: typeof item.version === 'string' ? item.version : 'auto',
+        version: typeof item.version === "string" ? item.version : "auto",
         apkSources: {
-          ...(typeof apkSourcesRaw.apkmirror === 'string' && apkSourcesRaw.apkmirror
+          ...(typeof apkSourcesRaw.apkmirror === "string" && apkSourcesRaw.apkmirror
             ? { apkmirror: apkSourcesRaw.apkmirror }
             : {}),
-          ...(typeof apkSourcesRaw.uptodown === 'string' && apkSourcesRaw.uptodown
+          ...(typeof apkSourcesRaw.uptodown === "string" && apkSourcesRaw.uptodown
             ? { uptodown: apkSourcesRaw.uptodown }
             : {}),
-          ...(typeof apkSourcesRaw.archive === 'string' && apkSourcesRaw.archive
+          ...(typeof apkSourcesRaw.archive === "string" && apkSourcesRaw.archive
             ? { archive: apkSourcesRaw.archive }
             : {}),
-          ...(typeof apkSourcesRaw.github === 'string' && apkSourcesRaw.github
+          ...(typeof apkSourcesRaw.github === "string" && apkSourcesRaw.github
             ? { github: apkSourcesRaw.github }
             : {}),
         },
@@ -121,81 +113,64 @@ export function normalizeConfig(raw: unknown): MorpheConfig {
 
   return {
     enableModuleUpdate:
-      typeof obj.enableModuleUpdate === 'boolean'
+      typeof obj.enableModuleUpdate === "boolean"
         ? obj.enableModuleUpdate
         : base.enableModuleUpdate,
     compressionLevel:
-      typeof obj.compressionLevel === 'number'
-        ? obj.compressionLevel
-        : base.compressionLevel,
-    cliSource: typeof obj.cliSource === 'string' ? obj.cliSource : base.cliSource,
-    cliVersion: typeof obj.cliVersion === 'string' ? obj.cliVersion : base.cliVersion,
+      typeof obj.compressionLevel === "number" ? obj.compressionLevel : base.compressionLevel,
+    cliSource: typeof obj.cliSource === "string" ? obj.cliSource : base.cliSource,
+    cliVersion: typeof obj.cliVersion === "string" ? obj.cliVersion : base.cliVersion,
     defaultPatchesSource:
-      typeof obj.defaultPatchesSource === 'string'
+      typeof obj.defaultPatchesSource === "string"
         ? obj.defaultPatchesSource
         : base.defaultPatchesSource,
     defaultPatchesVersion:
-      typeof obj.defaultPatchesVersion === 'string'
+      typeof obj.defaultPatchesVersion === "string"
         ? obj.defaultPatchesVersion
         : base.defaultPatchesVersion,
-    defaultBrand:
-      typeof obj.defaultBrand === 'string' ? obj.defaultBrand : base.defaultBrand,
+    defaultBrand: typeof obj.defaultBrand === "string" ? obj.defaultBrand : base.defaultBrand,
     apps,
   };
 }
 
 function normalizePatchBundle(raw: unknown, fallbackSource?: string): PatchBundle {
-  if (!raw || typeof raw !== 'object') {
-    throw new Error('Invalid patch bundle in options.json');
+  if (!raw || typeof raw !== "object") {
+    throw new Error("Invalid patch bundle in options.json");
   }
   const obj = raw as Record<string, unknown>;
   const patchesRaw =
-    obj.patches && typeof obj.patches === 'object'
-      ? (obj.patches as Record<string, unknown>)
-      : {};
+    obj.patches && typeof obj.patches === "object" ? (obj.patches as Record<string, unknown>) : {};
   const patches: Record<string, PatchEntry> = {};
 
   for (const [name, entryRaw] of Object.entries(patchesRaw)) {
-    if (!entryRaw || typeof entryRaw !== 'object') continue;
+    if (!entryRaw || typeof entryRaw !== "object") continue;
     const entry = entryRaw as Record<string, unknown>;
     const optionsRaw =
-      entry.options && typeof entry.options === 'object'
+      entry.options && typeof entry.options === "object"
         ? (entry.options as Record<string, unknown>)
         : {};
     patches[name] = {
-      enabled: typeof entry.enabled === 'boolean' ? entry.enabled : true,
+      enabled: typeof entry.enabled === "boolean" ? entry.enabled : true,
       options: { ...optionsRaw },
     };
   }
 
   const metaRaw =
-    obj.meta && typeof obj.meta === 'object'
-      ? (obj.meta as Record<string, unknown>)
-      : {};
+    obj.meta && typeof obj.meta === "object" ? (obj.meta as Record<string, unknown>) : {};
 
   return {
     meta: {
       created_at:
-        typeof metaRaw.created_at === 'string'
-          ? metaRaw.created_at
-          : new Date().toISOString(),
-      ...(typeof metaRaw.updated_at === 'string'
-        ? { updated_at: metaRaw.updated_at }
-        : {}),
-      source:
-        typeof metaRaw.source === 'string'
-          ? metaRaw.source
-          : fallbackSource ?? null,
-      ...(typeof metaRaw.sha256 === 'string' ? { sha256: metaRaw.sha256 } : {}),
+        typeof metaRaw.created_at === "string" ? metaRaw.created_at : new Date().toISOString(),
+      ...(typeof metaRaw.updated_at === "string" ? { updated_at: metaRaw.updated_at } : {}),
+      source: typeof metaRaw.source === "string" ? metaRaw.source : (fallbackSource ?? null),
+      ...(typeof metaRaw.sha256 === "string" ? { sha256: metaRaw.sha256 } : {}),
     },
     patches,
   };
 }
 
-export function normalizeOptionsFile(
-  raw: unknown,
-  fallbackSource?: string,
-): PatchBundle[] {
+export function normalizeOptionsFile(raw: unknown, fallbackSource?: string): PatchBundle[] {
   if (Array.isArray(raw)) {
     if (raw.length === 0) {
       return [
@@ -211,15 +186,15 @@ export function normalizeOptionsFile(
     return raw.map((item) => normalizePatchBundle(item, fallbackSource));
   }
 
-  if (raw && typeof raw === 'object') {
+  if (raw && typeof raw === "object") {
     const obj = raw as Record<string, unknown>;
-    if ('patches' in obj) {
+    if ("patches" in obj) {
       return [normalizePatchBundle(obj, fallbackSource)];
     }
   }
 
   throw new Error(
-    'Invalid options.json: expected an array of patch bundles or an object with a patches map',
+    "Invalid options.json: expected an array of patch bundles or an object with a patches map",
   );
 }
 
@@ -287,11 +262,11 @@ export function buildOptionsForApp(
 }
 
 export function exportConfigJson(config: MorpheConfig): string {
-  return JSON.stringify(config, null, 2) + '\n';
+  return JSON.stringify(config, null, 2) + "\n";
 }
 
 export function exportOptionsJson(bundles: PatchBundle[]): string {
-  return JSON.stringify(bundles, null, 2) + '\n';
+  return JSON.stringify(bundles, null, 2) + "\n";
 }
 
 export async function exportConfigZip(
@@ -300,40 +275,35 @@ export async function exportConfigZip(
   catalog: Catalog | null,
 ): Promise<Blob> {
   const zip = new JSZip();
-  zip.file('config.json', exportConfigJson(config));
+  zip.file("config.json", exportConfigJson(config));
 
   for (const app of config.apps) {
-    const cleanPath = (app.optionsFile || `options/${app.id}.json`).replace(
-      /^\.?\//,
-      '',
-    );
+    const cleanPath = (app.optionsFile || `options/${app.id}.json`).replace(/^\.?\//, "");
     const bundles = buildOptionsForApp(app, catalog, optionsByAppId[app.id]);
     zip.file(cleanPath, exportOptionsJson(bundles));
   }
 
-  return zip.generateAsync({ type: 'blob' });
+  return zip.generateAsync({ type: "blob" });
 }
 
-export async function importConfigZip(
-  data: ArrayBuffer | Blob | Uint8Array,
-): Promise<{
+export async function importConfigZip(data: ArrayBuffer | Blob | Uint8Array): Promise<{
   config: MorpheConfig;
   optionsByPath: Record<string, PatchBundle[]>;
 }> {
   const zip = await JSZip.loadAsync(data);
-  const configEntry = zip.file('config.json');
+  const configEntry = zip.file("config.json");
   if (!configEntry) {
-    throw new Error('Archive does not contain config.json');
+    throw new Error("Archive does not contain config.json");
   }
-  const configText = await configEntry.async('string');
+  const configText = await configEntry.async("string");
   const config = normalizeConfig(JSON.parse(configText));
 
   const optionsByPath: Record<string, PatchBundle[]> = {};
   const entries = Object.entries(zip.files);
   for (const [path, file] of entries) {
     if (file.dir) continue;
-    if (path.startsWith('options/') && path.endsWith('.json')) {
-      const content = await file.async('string');
+    if (path.startsWith("options/") && path.endsWith(".json")) {
+      const content = await file.async("string");
       optionsByPath[path] = normalizeOptionsFile(JSON.parse(content), path);
     }
   }
@@ -343,7 +313,7 @@ export async function importConfigZip(
 
 export function downloadBlob(blob: Blob, filename: string): void {
   const url = URL.createObjectURL(blob);
-  const anchor = document.createElement('a');
+  const anchor = document.createElement("a");
   anchor.href = url;
   anchor.download = filename;
   document.body.appendChild(anchor);

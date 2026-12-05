@@ -1,6 +1,37 @@
-import { defineConfig, lazyPlugins } from "vite-plus";
+import fs from "node:fs";
+import path from "node:path";
+import { defineConfig, lazyPlugins, type Plugin } from "vite-plus";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
+
+function serveRootDataFiles(): Plugin {
+  const repoRoot = path.resolve(import.meta.dirname, "..");
+  return {
+    name: "serve-root-data-files",
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const urlPath = (req.url ?? "").split("?")[0];
+        if (
+          urlPath === "/catalog.json" ||
+          urlPath === "/config.json" ||
+          urlPath.startsWith("/options/")
+        ) {
+          const target = path.resolve(repoRoot, urlPath.slice(1));
+          if (
+            target.startsWith(repoRoot) &&
+            fs.existsSync(target) &&
+            fs.statSync(target).isFile()
+          ) {
+            res.setHeader("Content-Type", "application/json; charset=utf-8");
+            fs.createReadStream(target).pipe(res);
+            return;
+          }
+        }
+        next();
+      });
+    },
+  };
+}
 
 export default defineConfig({
   fmt: {},
@@ -17,5 +48,5 @@ export default defineConfig({
     clearMocks: false,
   },
   base: "./",
-  plugins: lazyPlugins(() => [react(), tailwindcss()]),
+  plugins: lazyPlugins(() => [react(), tailwindcss(), serveRootDataFiles()]),
 });

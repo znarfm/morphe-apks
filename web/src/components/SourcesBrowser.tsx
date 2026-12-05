@@ -1,13 +1,7 @@
-import { useState } from 'react';
-import { ExternalLink, FileUp, Plus, Sparkles } from 'lucide-react';
-import type {
-  AppConfig,
-  Catalog,
-  CatalogApp,
-  CatalogSource,
-  CustomSource,
-} from '../types';
-import { buildForkDispatchUrl } from '../lib/catalogHelpers';
+import { useState } from "react";
+import { ExternalLink, FileUp, Plus, Sparkles } from "lucide-react";
+import type { AppConfig, Catalog, CatalogApp, CatalogSource, CustomSource } from "../types";
+import { buildForkDispatchUrl } from "../lib/catalogHelpers";
 
 interface SourcesBrowserProps {
   catalog: Catalog | null;
@@ -17,7 +11,7 @@ interface SourcesBrowserProps {
   onAddAppFromCatalog: (source: CatalogSource, app: CatalogApp) => void;
   onImportOptionsJson: (
     rawText: string,
-    targetAppId: string | 'new',
+    targetAppId: string,
     newAppName?: string,
     newPackageName?: string,
   ) => void;
@@ -31,13 +25,13 @@ export function SourcesBrowser({
   onAddAppFromCatalog,
   onImportOptionsJson,
 }: SourcesBrowserProps) {
-  const [sourceUrl, setSourceUrl] = useState('');
-  const [sourceName, setSourceName] = useState('');
-  const [forkRepo, setForkRepo] = useState('MorpheApp/morphe-apks');
-  const [optionsText, setOptionsText] = useState('');
-  const [targetAppId, setTargetAppId] = useState<string>(apps[0]?.id ?? 'new');
-  const [newAppName, setNewAppName] = useState('');
-  const [newPackageName, setNewPackageName] = useState('');
+  const [sourceUrl, setSourceUrl] = useState("");
+  const [sourceName, setSourceName] = useState("");
+  const [forkRepo, setForkRepo] = useState("MorpheApp/morphe-apks");
+  const [optionsText, setOptionsText] = useState("");
+  const [targetAppId, setTargetAppId] = useState<string>(apps[0]?.id ?? "new");
+  const [newAppName, setNewAppName] = useState("");
+  const [newPackageName, setNewPackageName] = useState("");
   const [feedback, setFeedback] = useState<string | null>(null);
 
   const handleAddSource = (e: React.FormEvent) => {
@@ -45,8 +39,8 @@ export function SourcesBrowser({
     const trimmed = sourceUrl.trim();
     if (!trimmed) return;
     onAddCustomSource(trimmed, sourceName.trim() || undefined);
-    setSourceUrl('');
-    setSourceName('');
+    setSourceUrl("");
+    setSourceName("");
     setFeedback(`Added custom source "${trimmed}".`);
   };
 
@@ -55,7 +49,7 @@ export function SourcesBrowser({
     if (!file) return;
     const text = await file.text();
     setOptionsText(text);
-    e.target.value = '';
+    e.target.value = "";
   };
 
   const handleApplyOptions = (e: React.FormEvent) => {
@@ -68,12 +62,10 @@ export function SourcesBrowser({
         newAppName.trim() || undefined,
         newPackageName.trim() || undefined,
       );
-      setOptionsText('');
-      setFeedback('Imported options.json successfully.');
+      setOptionsText("");
+      setFeedback("Imported options.json successfully.");
     } catch (err) {
-      setFeedback(
-        err instanceof Error ? err.message : 'Failed to parse options.json',
-      );
+      setFeedback(err instanceof Error ? err.message : "Failed to parse options.json");
     }
   };
 
@@ -84,13 +76,11 @@ export function SourcesBrowser({
       <section className="rounded-xl border border-slate-800 bg-slate-900/70 p-6">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-lg font-semibold text-slate-100">
-              Community Patch Sources
-            </h2>
+            <h2 className="text-lg font-semibold text-slate-100">Community Patch Sources</h2>
             <p className="text-sm text-slate-400">
               {catalog
                 ? `Indexed ${catalog.sources.length} source(s) • CLI ${catalog.cliVersion}`
-                : 'No catalog.json loaded yet. Import catalog.json or run the Indexer workflow.'}
+                : "No catalog.json loaded yet. Import catalog.json or run the Indexer workflow."}
             </p>
           </div>
         </div>
@@ -105,14 +95,12 @@ export function SourcesBrowser({
                 <div>
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <h3 className="font-semibold text-slate-100">
-                        {source.name}
-                      </h3>
+                      <h3 className="font-semibold text-slate-100">{source.name}</h3>
                       <p className="text-xs text-slate-400">{source.url}</p>
                     </div>
                     <div className="flex items-center gap-1.5">
                       <span className="rounded-full bg-slate-800 px-2.5 py-0.5 text-xs text-slate-300">
-                        {source.version || 'latest'}
+                        {source.version || "latest"}
                       </span>
                       {source.prerelease && (
                         <span className="rounded-full bg-amber-500/20 px-2.5 py-0.5 text-xs text-amber-300">
@@ -148,8 +136,8 @@ export function SourcesBrowser({
           </div>
         ) : (
           <div className="rounded-lg border border-dashed border-slate-700 bg-slate-950/40 p-6 text-center text-sm text-slate-400">
-            No indexed sources available. Use the custom source or local{' '}
-            <code className="text-indigo-300">options.json</code> tools below, or import{' '}
+            No indexed sources available. Use the custom source or local{" "}
+            <code className="text-indigo-300">options.json</code> tools below, or import{" "}
             <code className="text-indigo-300">catalog.json</code> from the header.
           </div>
         )}
@@ -162,15 +150,13 @@ export function SourcesBrowser({
             Add Custom Patch Source
           </h3>
           <p className="mt-1 text-sm text-slate-400">
-            Add a third-party GitHub repo or patch bundle URL, and trigger your fork&apos;s{' '}
+            Add a third-party GitHub repo or patch bundle URL, and trigger your fork&apos;s{" "}
             <code className="text-indigo-300">index.yml</code> workflow to index its patches.
           </p>
 
           <form onSubmit={handleAddSource} className="mt-4 space-y-3">
             <label className="block">
-              <span className="text-xs font-medium text-slate-300">
-                Source Repo or Bundle URL
-              </span>
+              <span className="text-xs font-medium text-slate-300">Source Repo or Bundle URL</span>
               <input
                 type="text"
                 value={sourceUrl}
@@ -180,9 +166,7 @@ export function SourcesBrowser({
               />
             </label>
             <label className="block">
-              <span className="text-xs font-medium text-slate-300">
-                Display Name (optional)
-              </span>
+              <span className="text-xs font-medium text-slate-300">Display Name (optional)</span>
               <input
                 type="text"
                 value={sourceName}
@@ -222,8 +206,9 @@ export function SourcesBrowser({
               Index via GitHub Actions (workflow_dispatch)
             </div>
             <p className="mt-1 text-slate-400">
-              Enter your fork (<code className="text-slate-300">owner/morphe-apks</code>) and run{' '}
-              <strong>Index Patch Catalog</strong> with <code className="text-indigo-300">source_url</code>:
+              Enter your fork (<code className="text-slate-300">owner/morphe-apks</code>) and run{" "}
+              <strong>Index Patch Catalog</strong> with{" "}
+              <code className="text-indigo-300">source_url</code>:
             </p>
             <div className="mt-2 flex flex-wrap items-center gap-2">
               <input
@@ -252,7 +237,7 @@ export function SourcesBrowser({
             Import Local options.json
           </h3>
           <p className="mt-1 text-sm text-slate-400">
-            Upload or paste an <code className="text-indigo-300">options.json</code> generated by{' '}
+            Upload or paste an <code className="text-indigo-300">options.json</code> generated by{" "}
             <code className="text-slate-300">morphe-desktop options-create</code>.
           </p>
 
@@ -284,7 +269,7 @@ export function SourcesBrowser({
               </select>
             </div>
 
-            {targetAppId === 'new' && (
+            {targetAppId === "new" && (
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 <input
                   type="text"
