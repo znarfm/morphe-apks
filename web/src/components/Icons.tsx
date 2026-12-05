@@ -2,6 +2,43 @@ import { useState } from "react";
 import { Package } from "lucide-react";
 import { getBundleAvatarInfo, getPlayStoreIconUrl } from "../lib/icons";
 
+export function MorpheMark({ className = "h-6 w-6" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="70 95 372 325"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient
+          id="morpheMarkGrad"
+          x1="83"
+          y1="216"
+          x2="429"
+          y2="216"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop offset="0" stopColor="#4A7FC8" />
+          <stop offset="1" stopColor="#20CFCE" />
+        </linearGradient>
+      </defs>
+      <path
+        d="M123,140 c-21,0 -39,17 -40,38 v192 c1,21 19,38 40,38 21,0 39,-17 40,-38 V178 c-1,-21 -19,-38 -40,-38 z"
+        fill="#4A7FC8"
+      />
+      <path
+        d="M349,285 v85 c1,21 19,38 40,38 21,0 39,-17 40,-38 V182 c-11,-14 -74,63 -80,103 z"
+        fill="#20CFCE"
+      />
+      <path
+        d="M127,108 c-34,0 -44,25 -44,40 v54 c30,-33 75,27 80,33 28,32 44,87 93,89 48,-2 67,-56 93,-89 0,0 45,-74 80,-80 0,-28 -11,-47 -44,-47 -34,0 -58,50 -75,72 -17,22 -25,46 -54,46 -29,0 -38,-25 -54,-46 -17,-22 -41,-72 -75,-72 z"
+        fill="url(#morpheMarkGrad)"
+      />
+    </svg>
+  );
+}
+
 export function MorpheLogo({ className = "h-7 w-7" }: { className?: string }) {
   return (
     <svg
@@ -67,7 +104,7 @@ export function AppIcon({ packageName, appName, size = "md" }: AppIconProps) {
         alt=""
         loading="lazy"
         onError={() => setFailedUrl(url)}
-        className={`${SIZE_CLASSES[size]} shrink-0 bg-[#141417] object-cover ring-1 ring-white/10`}
+        className={`${SIZE_CLASSES[size]} shrink-0 bg-[var(--bg-elevated)] object-cover ring-1 ring-white/10`}
       />
     );
   }
@@ -75,7 +112,7 @@ export function AppIcon({ packageName, appName, size = "md" }: AppIconProps) {
   const initial = (appName || packageName || "?").trim().charAt(0).toUpperCase();
   return (
     <span
-      className={`${SIZE_CLASSES[size]} inline-flex shrink-0 items-center justify-center bg-[#27272a] font-semibold text-[#a1a1aa] ring-1 ring-white/10`}
+      className={`${SIZE_CLASSES[size]} inline-flex shrink-0 items-center justify-center bg-[var(--bg-surface)] font-semibold text-[var(--text-tertiary)] ring-1 ring-white/10`}
       aria-hidden="true"
     >
       {initial || <Package className="h-4 w-4" />}
@@ -113,7 +150,7 @@ export function BundleIcon({ sourceUrl, name, className = "h-9 w-9" }: BundleIco
             setStage("none");
           }
         }}
-        className={`${className} shrink-0 rounded-lg bg-[#141417] object-cover ring-1 ring-white/10`}
+        className={`${className} shrink-0 rounded-lg bg-[var(--bg-elevated)] object-cover ring-1 ring-white/10`}
       />
     );
   }
@@ -121,7 +158,7 @@ export function BundleIcon({ sourceUrl, name, className = "h-9 w-9" }: BundleIco
   const initial = (name || sourceUrl || "P").trim().charAt(0).toUpperCase();
   return (
     <span
-      className={`${className} inline-flex shrink-0 items-center justify-center rounded-lg bg-[#27272a] text-sm font-semibold text-[#20CFCE] ring-1 ring-white/10`}
+      className={`${className} inline-flex shrink-0 items-center justify-center rounded-lg bg-[var(--bg-surface)] text-sm font-semibold text-[var(--brand-teal)] ring-1 ring-white/10`}
       aria-hidden="true"
     >
       {initial}
