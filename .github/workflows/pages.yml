@@ -27,23 +27,22 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - name: Set up Vite+
+        uses: voidzero-dev/setup-vp@v1.22.0
         with:
           node-version: "22"
+          cache: true
 
       - name: Install dependencies
         working-directory: web
-        run: |
-          if [ -f package-lock.json ]; then
-            npm ci
-          else
-            npm install
-          fi
+        run: vp install --frozen-lockfile
 
-      - name: Build web configurator
+      - name: Check, test, and build web configurator
         working-directory: web
-        run: npm run build
+        run: |
+          vp check
+          vp test
+          vp build
 
       - name: Copy runtime catalog, config, and options
         run: |
