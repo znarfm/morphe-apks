@@ -9,6 +9,7 @@ import { deflateRawSync } from "node:zlib";
 import {
   buildSourceCatalog,
   compareVersionsDesc,
+  mapWithConcurrency,
   normalizeSourceInput,
   parseListPatches,
   parseListVersions,
@@ -272,4 +273,29 @@ test("buildSourceCatalog prefers bundleName over source.name", () => {
     optionsJsonText: optionsSample,
   });
   assert.equal(entry.name, "Rushi's Morphe Patches");
+});
+
+test("compareVersionsDesc orders stable releases ahead of prereleases", () => {
+  const sorted = ["2.5.0-dev.1", "2.5.0", "2.5.0-dev.2", "2.4.9"].sort(compareVersionsDesc);
+  assert.deepEqual(sorted, ["2.5.0", "2.5.0-dev.2", "2.5.0-dev.1", "2.4.9"]);
+});
+
+test("parseListVersions strips multiline logger prefixes", () => {
+  const map = parseListVersions(
+    "[2026-12-05 12:00:00.000] [INFO] Morphe data root: /tmp/data\n" +
+      "[2026-12-05 12:00:00.100] [INFO] Loading patches...\n" +
+      "[2026-12-05 12:00:00.200] [INFO] Package name: com.example.app\n" +
+      "Most common compatible versions:\n" +
+      "\t1.2.3\n"
+  );
+  assert.deepEqual(map.get("com.example.app"), ["1.2.3"]);
+});
+
+test("mapWithConcurrency preserves input order", async () => {
+  const delays = [30, 5, 20, 1];
+  const out = await mapWithConcurrency(delays, 2, async (ms, idx) => {
+    await new Promise((r) => setTimeout(r, ms));
+    return `${idx}:${ms}`;
+  });
+  assert.deepEqual(out, ["0:30", "1:5", "2:20", "3:1"]);
 });
