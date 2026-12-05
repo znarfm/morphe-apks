@@ -12,7 +12,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import type { AppConfig, Catalog, CatalogApp, CatalogSource } from "../types";
-import { buildForkDispatchUrl } from "../lib/catalogHelpers";
+import { aggregateCatalogApps, buildForkDispatchUrl } from "../lib/catalogHelpers";
 import { getBundleAvatarInfo } from "../lib/icons";
 import { AppIcon, BundleIcon } from "./Icons";
 
@@ -37,12 +37,6 @@ function toClickableUrl(raw: string): string {
     return `https://github.com/${trimmed}`;
   }
   return trimmed;
-}
-
-interface AggregatedApp {
-  packageName: string;
-  appName: string;
-  entries: Array<{ source: CatalogSource; app: CatalogApp }>;
 }
 
 export function SourcesBrowser({
@@ -79,32 +73,10 @@ export function SourcesBrowser({
     );
   }, [catalog, normalizedQuery]);
 
-  const aggregatedApps = useMemo<AggregatedApp[]>(() => {
-    if (!catalog) return [];
-    const byPkg = new Map<string, AggregatedApp>();
-    for (const source of catalog.sources) {
-      for (const app of source.apps) {
-        const existing = byPkg.get(app.packageName);
-        if (existing) {
-          existing.entries.push({ source, app });
-        } else {
-          byPkg.set(app.packageName, {
-            packageName: app.packageName,
-            appName: app.appName,
-            entries: [{ source, app }],
-          });
-        }
-      }
-    }
-    const list = Array.from(byPkg.values()).sort((a, b) => a.appName.localeCompare(b.appName));
-    if (!normalizedQuery) return list;
-    return list.filter(
-      (item) =>
-        item.appName.toLowerCase().includes(normalizedQuery) ||
-        item.packageName.toLowerCase().includes(normalizedQuery) ||
-        item.entries.some((e) => e.source.name.toLowerCase().includes(normalizedQuery)),
-    );
-  }, [catalog, normalizedQuery]);
+  const aggregatedApps = useMemo(
+    () => aggregateCatalogApps(catalog, normalizedQuery),
+    [catalog, normalizedQuery],
+  );
 
   const toggleSource = (key: string, defaultExpanded: boolean) => {
     setExpandedSources((prev) => ({

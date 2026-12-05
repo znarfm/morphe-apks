@@ -33,9 +33,14 @@ function serveRootDataFiles(): Plugin {
   };
 }
 
+const IGNORE_PATTERNS = [".agents/**", ".claude/**", "skills-lock.json"];
+
 export default defineConfig({
-  fmt: {},
+  fmt: {
+    ignorePatterns: IGNORE_PATTERNS,
+  },
   lint: {
+    ignorePatterns: IGNORE_PATTERNS,
     jsPlugins: [{ name: "vite-plus", specifier: "vite-plus/oxlint-plugin" }],
     rules: { "vite-plus/prefer-vite-plus-imports": "error" },
     options: { typeAware: true, typeCheck: true },

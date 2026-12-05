@@ -2,44 +2,7 @@ import { useState } from "react";
 import { Package } from "lucide-react";
 import { getBundleAvatarInfo, getPlayStoreIconUrl } from "../lib/icons";
 
-export function MorpheMark({ className = "h-6 w-6" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="70 95 372 325"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-      aria-hidden="true"
-    >
-      <defs>
-        <linearGradient
-          id="morpheMarkGrad"
-          x1="83"
-          y1="216"
-          x2="429"
-          y2="216"
-          gradientUnits="userSpaceOnUse"
-        >
-          <stop offset="0" stopColor="#4A7FC8" />
-          <stop offset="1" stopColor="#20CFCE" />
-        </linearGradient>
-      </defs>
-      <path
-        d="M123,140 c-21,0 -39,17 -40,38 v192 c1,21 19,38 40,38 21,0 39,-17 40,-38 V178 c-1,-21 -19,-38 -40,-38 z"
-        fill="#4A7FC8"
-      />
-      <path
-        d="M349,285 v85 c1,21 19,38 40,38 21,0 39,-17 40,-38 V182 c-11,-14 -74,63 -80,103 z"
-        fill="#20CFCE"
-      />
-      <path
-        d="M127,108 c-34,0 -44,25 -44,40 v54 c30,-33 75,27 80,33 28,32 44,87 93,89 48,-2 67,-56 93,-89 0,0 45,-74 80,-80 0,-28 -11,-47 -44,-47 -34,0 -58,50 -75,72 -17,22 -25,46 -54,46 -29,0 -38,-25 -54,-46 -17,-22 -41,-72 -75,-72 z"
-        fill="url(#morpheMarkGrad)"
-      />
-    </svg>
-  );
-}
-
-export function MorpheLogo({ className = "h-7 w-7" }: { className?: string }) {
+function MorpheLogo({ className = "h-7 w-7" }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 512 512"

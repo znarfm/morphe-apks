@@ -261,6 +261,24 @@ export function buildOptionsForApp(
   return [primaryBundle, ...extraBundles];
 }
 
+export function resolveOptionsPath(app: Pick<AppConfig, "id" | "optionsFile">): string {
+  return (app.optionsFile || `options/${app.id}.json`).replace(/^\.?\//, "");
+}
+
+export function createUniqueAppId(
+  baseName: string,
+  existingApps: ReadonlyArray<Pick<AppConfig, "id">>,
+): string {
+  const baseId = slugifyAppId(baseName);
+  let candidateId = baseId;
+  let counter = 2;
+  while (existingApps.some((a) => a.id === candidateId)) {
+    candidateId = `${baseId}-${counter}`;
+    counter += 1;
+  }
+  return candidateId;
+}
+
 export function exportConfigJson(config: MorpheConfig): string {
   return JSON.stringify(config, null, 2) + "\n";
 }
@@ -278,7 +296,7 @@ export async function exportConfigZip(
   zip.file("config.json", exportConfigJson(config));
 
   for (const app of config.apps) {
-    const cleanPath = (app.optionsFile || `options/${app.id}.json`).replace(/^\.?\//, "");
+    const cleanPath = resolveOptionsPath(app);
     const bundles = buildOptionsForApp(app, catalog, optionsByAppId[app.id]);
     zip.file(cleanPath, exportOptionsJson(bundles));
   }

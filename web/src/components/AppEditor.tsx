@@ -6,7 +6,6 @@ import type {
   BuildMode,
   Catalog,
   CatalogPatchOption,
-  CustomSource,
   PatchBundle,
 } from "../types";
 import {
@@ -14,6 +13,7 @@ import {
   getCompatiblePatches,
   getCompatibleVersions,
   getRecommendedVersion,
+  normalizeRepoSlug,
 } from "../lib/catalogHelpers";
 import { buildOptionsForApp } from "../lib/configIO";
 import { AppIcon } from "./Icons";
@@ -21,7 +21,6 @@ import { AppIcon } from "./Icons";
 interface AppEditorProps {
   app: AppConfig;
   catalog: Catalog | null;
-  customSources: CustomSource[];
   optionsBundles: PatchBundle[] | undefined;
   onChangeApp: (updated: AppConfig) => void;
   onChangeOptions: (bundles: PatchBundle[]) => void;
@@ -180,7 +179,6 @@ function OptionValueInput({
 export function AppEditor({
   app,
   catalog,
-  customSources,
   optionsBundles,
   onChangeApp,
   onChangeOptions,
@@ -291,11 +289,6 @@ export function AppEditor({
 
   const sourceOptions = useMemo(() => {
     const bySlug = new Map<string, string>();
-    const toSlug = (raw: string) => {
-      const trimmed = raw.trim().replace(/\/+$/, "");
-      const m = trimmed.match(/^https?:\/\/github\.com\/([^/]+\/[^/]+?)(?:\.git)?$/i);
-      return m ? m[1] : trimmed;
-    };
     const pkg = app.packageName.trim();
     const allSources = catalog?.sources ?? [];
     const matchingSources = pkg
@@ -304,23 +297,17 @@ export function AppEditor({
     const sourcesToShow = matchingSources.length > 0 ? matchingSources : allSources;
 
     sourcesToShow.forEach((s) => {
-      const slug = toSlug(s.url);
+      const slug = normalizeRepoSlug(s.url);
       if (!bySlug.has(slug)) {
         bySlug.set(slug, `${s.name} (${slug})`);
       }
     });
-    customSources.forEach((s) => {
-      const slug = toSlug(s.url);
-      if (!bySlug.has(slug)) {
-        bySlug.set(slug, `${s.name} (${slug})`);
-      }
-    });
-    const currentSlug = toSlug(app.patchesSource);
+    const currentSlug = normalizeRepoSlug(app.patchesSource);
     if (currentSlug && !bySlug.has(currentSlug)) {
       bySlug.set(currentSlug, currentSlug);
     }
     return Array.from(bySlug.entries()).map(([value, label]) => ({ value, label }));
-  }, [catalog, customSources, app.patchesSource, app.packageName]);
+  }, [catalog, app.patchesSource, app.packageName]);
 
   const isCustomVersion =
     app.version !== "auto" &&
