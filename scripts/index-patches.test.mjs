@@ -1,8 +1,10 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
+import { deflateRawSync } from "node:zlib";
 
 import {
   buildSourceCatalog,
@@ -10,8 +12,10 @@ import {
   normalizeSourceInput,
   parseListPatches,
   parseListVersions,
+  parseManifest,
   parseOptionsJson,
   parsePossibleValue,
+  readBundleManifest,
   resolveAppName,
   validateCatalogSchema,
 } from "./index-patches.mjs";
@@ -184,4 +188,88 @@ test("parsePossibleValue splits label and key", () => {
 test("validateCatalogSchema reports missing required fields", () => {
   const errors = validateCatalogSchema({ sources: [{}] });
   assert.ok(errors.length > 0);
+});
+
+function createMinimalZip(entryName, content, compress = true) {
+  const nameBuf = Buffer.from(entryName, "utf8");
+  const rawBuf = Buffer.from(content, "utf8");
+  const dataBuf = compress ? deflateRawSync(rawBuf) : rawBuf;
+  const method = compress ? 8 : 0;
+
+  const localHeader = Buffer.alloc(30 + nameBuf.length);
+  localHeader.writeUInt32LE(0x04034b50, 0);
+  localHeader.writeUInt16LE(20, 4);
+  localHeader.writeUInt16LE(method, 8);
+  localHeader.writeUInt32LE(dataBuf.length, 18);
+  localHeader.writeUInt32LE(rawBuf.length, 22);
+  localHeader.writeUInt16LE(nameBuf.length, 26);
+  nameBuf.copy(localHeader, 30);
+
+  const cdHeader = Buffer.alloc(46 + nameBuf.length);
+  cdHeader.writeUInt32LE(0x02014b50, 0);
+  cdHeader.writeUInt16LE(20, 4);
+  cdHeader.writeUInt16LE(20, 6);
+  cdHeader.writeUInt16LE(method, 10);
+  cdHeader.writeUInt32LE(dataBuf.length, 20);
+  cdHeader.writeUInt32LE(rawBuf.length, 24);
+  cdHeader.writeUInt16LE(nameBuf.length, 28);
+  cdHeader.writeUInt32LE(0, 42);
+  nameBuf.copy(cdHeader, 46);
+
+  const cdOffset = localHeader.length + dataBuf.length;
+  const eocd = Buffer.alloc(22);
+  eocd.writeUInt32LE(0x06054b50, 0);
+  eocd.writeUInt16LE(1, 8);
+  eocd.writeUInt16LE(1, 10);
+  eocd.writeUInt32LE(cdHeader.length, 12);
+  eocd.writeUInt32LE(cdOffset, 16);
+
+  return Buffer.concat([localHeader, dataBuf, cdHeader, eocd]);
+}
+
+test("parseManifest unfolds continuation lines and parses headers", () => {
+  const manifest = parseManifest(
+    "Manifest-Version: 1.0\r\nName: Rushi\r\n  Patches\r\nVersion: 1.2.3\r\nDescription: Test\r\n"
+  );
+  assert.equal(manifest.name, "Rushi Patches");
+  assert.equal(manifest.version, "1.2.3");
+  assert.equal(manifest.description, "Test");
+});
+
+test("readBundleManifest extracts Name and Version from .mpp zip archive", () => {
+  const dir = mkdtempSync(join(tmpdir(), "morphe-manifest-test-"));
+  try {
+    const mppPath = join(dir, "test.mpp");
+    const zipBuf = createMinimalZip(
+      "META-INF/MANIFEST.MF",
+      "Manifest-Version: 1.0\r\nName: Custom Bundle Name\r\nVersion: 3.1.4\r\n"
+    );
+    writeFileSync(mppPath, zipBuf);
+
+    assert.deepEqual(readBundleManifest(mppPath), {
+      name: "Custom Bundle Name",
+      version: "3.1.4",
+      description: null,
+    });
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("buildSourceCatalog prefers bundleName over source.name", () => {
+  const source = {
+    id: "morphe-patches",
+    name: "Morphe Patches",
+    url: "https://github.com/rushiranpise/morphe-patches",
+  };
+  const entry = buildSourceCatalog({
+    source,
+    bundleName: "Rushi's Morphe Patches",
+    prerelease: false,
+    version: "v1.0.0",
+    patchesText: patchesSample,
+    versionsText: versionsSample,
+    optionsJsonText: optionsSample,
+  });
+  assert.equal(entry.name, "Rushi's Morphe Patches");
 });
