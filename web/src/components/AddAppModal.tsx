@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { LayoutGrid, Package, Plus, Search, X } from "lucide-react";
 import type { Catalog, CatalogApp, CatalogSource } from "../types";
 import { aggregateCatalogApps } from "../lib/catalogHelpers";
@@ -21,7 +21,39 @@ export function AddAppModal({
 }: AddAppModalProps) {
   const [view, setView] = useState<PickerView>("apps");
   const [query, setQuery] = useState("");
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
   const normalizedQuery = query.trim().toLowerCase();
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    if (!dialog.open) {
+      if (typeof dialog.showModal === "function") {
+        dialog.showModal();
+      } else {
+        dialog.setAttribute("open", "");
+      }
+    }
+
+    if (typeof HTMLDialogElement !== "undefined" && !("closedBy" in HTMLDialogElement.prototype)) {
+      const handleBackdropClick = (event: MouseEvent) => {
+        if (event.target !== dialog) return;
+        const rect = dialog.getBoundingClientRect();
+        const isDialogContent =
+          rect.top <= event.clientY &&
+          event.clientY <= rect.top + rect.height &&
+          rect.left <= event.clientX &&
+          event.clientX <= rect.left + rect.width;
+        if (!isDialogContent) {
+          dialog.close();
+        }
+      };
+      dialog.addEventListener("click", handleBackdropClick);
+      return () => dialog.removeEventListener("click", handleBackdropClick);
+    }
+  }, []);
 
   const aggregatedApps = useMemo(
     () => aggregateCatalogApps(catalog, normalizedQuery),
@@ -49,20 +81,19 @@ export function AddAppModal({
   }, [catalog, normalizedQuery]);
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Add App"
-      onClick={onClose}
+    <dialog
+      ref={dialogRef}
+      {...({ closedby: "any" } as Record<string, string>)}
+      aria-labelledby={titleId}
+      onClose={onClose}
+      className="app-modal m-auto max-h-[82vh] w-[calc(100%-2rem)] max-w-3xl overflow-hidden rounded-2xl border border-(--border-subtle) bg-(--bg-card) p-0 text-(--text-primary) shadow-2xl"
     >
-      <div
-        className="flex max-h-[82vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-(--border-subtle) bg-(--bg-card) shadow-2xl"
-        onClick={(e) => e.stopPropagation()}
-      >
+      <div className="flex max-h-[82vh] flex-col overflow-hidden">
         <div className="flex items-center justify-between gap-3 border-b border-(--border-subtle) px-5 py-4">
           <div>
-            <h2 className="text-base font-semibold text-(--text-primary)">Add App</h2>
+            <h2 id={titleId} className="text-base font-semibold text-(--text-primary)">
+              Add App
+            </h2>
             <p className="text-xs text-(--text-tertiary)">
               Pick an app from indexed patch bundles or create a blank custom entry.
             </p>
@@ -261,6 +292,6 @@ export function AddAppModal({
           </button>
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }

@@ -31,18 +31,43 @@ import { AddAppModal } from "./components/AddAppModal";
 import { AppIcon } from "./components/Icons";
 
 type TabId = "apps" | "sources" | "global" | "preview";
-type ThemeMode = "dark" | "light";
+type ColorScheme = "dark" | "light";
+type ColorSchemeOverride = ColorScheme | null;
 
-function getInitialTheme(): ThemeMode {
-  if (typeof document !== "undefined") {
-    const attr = document.documentElement.dataset.theme;
-    if (attr === "light" || attr === "dark") return attr;
+const COLOR_SCHEME_STORAGE_KEY = "color-scheme";
+
+function getSystemScheme(): ColorScheme {
+  if (typeof window !== "undefined" && typeof window.matchMedia === "function") {
+    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   }
   return "dark";
 }
 
+function getInitialOverride(): ColorSchemeOverride {
+  try {
+    const saved = localStorage.getItem(COLOR_SCHEME_STORAGE_KEY);
+    if (saved === "light" || saved === "dark") return saved;
+  } catch {
+    // Ignore storage errors
+  }
+  return null;
+}
+
+function syncColorSchemeMeta(override: ColorSchemeOverride): void {
+  if (typeof document === "undefined") return;
+  let meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
+  if (!meta) {
+    meta = document.createElement("meta");
+    meta.name = "color-scheme";
+    document.head.appendChild(meta);
+  }
+  meta.content = override ?? "light dark";
+}
+
 function App() {
-  const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
+  const [schemeOverride, setSchemeOverride] = useState<ColorSchemeOverride>(getInitialOverride);
+  const [systemScheme, setSystemScheme] = useState<ColorScheme>(getSystemScheme);
+  const theme: ColorScheme = schemeOverride ?? systemScheme;
   const [activeTab, setActiveTab] = useState<TabId>("apps");
   const [catalog, setCatalog] = useState<Catalog | null>(null);
   const [config, setConfig] = useState<MorpheConfig>(() => createDefaultConfig());
@@ -51,30 +76,52 @@ function App() {
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [showAddAppModal, setShowAddAppModal] = useState(false);
-  const [showFileMenu, setShowFileMenu] = useState(false);
-  const fileMenuRef = useRef<HTMLDivElement>(null);
+  const fileMenuPopoverRef = useRef<HTMLDivElement>(null);
+
+  const hideFileMenu = () => {
+    fileMenuPopoverRef.current?.hidePopover?.();
+  };
 
   useEffect(() => {
-    if (!showFileMenu) return;
-    const handleClickOutside = (e: MouseEvent) => {
-      if (fileMenuRef.current && !fileMenuRef.current.contains(e.target as Node)) {
-        setShowFileMenu(false);
+    syncColorSchemeMeta(schemeOverride);
+  }, [schemeOverride]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const mq =
+      typeof window.matchMedia === "function"
+        ? window.matchMedia("(prefers-color-scheme: dark)")
+        : null;
+    const handleMediaChange = (e: MediaQueryListEvent) => {
+      setSystemScheme(e.matches ? "dark" : "light");
+    };
+    const handleStorage = (e: StorageEvent) => {
+      if (e.key === COLOR_SCHEME_STORAGE_KEY) {
+        setSchemeOverride(e.newValue === "light" || e.newValue === "dark" ? e.newValue : null);
       }
     };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, [showFileMenu]);
+    mq?.addEventListener("change", handleMediaChange);
+    window.addEventListener("storage", handleStorage);
+    return () => {
+      mq?.removeEventListener("change", handleMediaChange);
+      window.removeEventListener("storage", handleStorage);
+    };
+  }, []);
 
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme;
+  const toggleTheme = () => {
+    const target: ColorScheme = theme === "dark" ? "light" : "dark";
+    const nextOverride: ColorSchemeOverride = target === systemScheme ? null : target;
+    setSchemeOverride(nextOverride);
     try {
-      localStorage.setItem("morphe-theme", theme);
+      if (nextOverride) {
+        localStorage.setItem(COLOR_SCHEME_STORAGE_KEY, nextOverride);
+      } else {
+        localStorage.removeItem(COLOR_SCHEME_STORAGE_KEY);
+      }
     } catch {
       // Ignore storage errors
     }
-  }, [theme]);
-
-  const toggleTheme = () => setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+  };
 
   useEffect(() => {
     let cancelled = false;
@@ -386,11 +433,10 @@ function App() {
             </button>
 
             <div className="flex items-center gap-2">
-              <div className="relative" ref={fileMenuRef}>
+              <div className="relative">
                 <button
                   type="button"
-                  onClick={() => setShowFileMenu((prev) => !prev)}
-                  aria-expanded={showFileMenu}
+                  popoverTarget="file-menu-popover"
                   className="inline-flex items-center gap-1.5 rounded-full border border-(--border-subtle) bg-(--bg-card) px-3.5 py-1.5 text-xs font-medium text-(--text-secondary) transition hover:border-(--border-hover) hover:text-(--text-primary)"
                 >
                   <FileJson className="size-3.5" />
@@ -398,72 +444,75 @@ function App() {
                   <ChevronDown className="size-3.5" />
                 </button>
 
-                {showFileMenu && (
-                  <div className="absolute right-0 mt-2 w-72 overflow-hidden rounded-xl border border-(--border-subtle) bg-(--bg-card) p-1.5 shadow-xl">
-                    <label className="flex cursor-pointer items-start gap-2.5 rounded-lg px-3 py-2 text-left transition hover:bg-(--bg-hover)">
-                      <FileJson className="mt-0.5 size-4 shrink-0 text-(--brand-teal)" />
-                      <div>
-                        <div className="text-xs font-medium text-(--text-primary)">
-                          Import config / zip
-                        </div>
-                        <div className="text-[11px] text-(--text-tertiary)">
-                          Load an existing config.json or morphe-config.zip
-                        </div>
+                <div
+                  id="file-menu-popover"
+                  ref={fileMenuPopoverRef}
+                  popover="auto"
+                  className="file-menu-popover w-72 overflow-hidden rounded-xl border border-(--border-subtle) bg-(--bg-card) p-1.5 text-(--text-primary) shadow-xl"
+                >
+                  <label className="flex cursor-pointer items-start gap-2.5 rounded-lg px-3 py-2 text-left transition hover:bg-(--bg-hover)">
+                    <FileJson className="mt-0.5 size-4 shrink-0 text-(--brand-teal)" />
+                    <div>
+                      <div className="text-xs font-medium text-(--text-primary)">
+                        Import config / zip
                       </div>
-                      <input
-                        type="file"
-                        accept=".json,.zip,application/json,application/zip"
-                        onChange={(e) => {
-                          setShowFileMenu(false);
-                          void handleImportConfigOrZip(e);
-                        }}
-                        className="hidden"
-                      />
-                    </label>
-
-                    <label className="flex cursor-pointer items-start gap-2.5 rounded-lg px-3 py-2 text-left transition hover:bg-(--bg-hover)">
-                      <FolderUp className="mt-0.5 size-4 shrink-0 text-(--brand-teal)" />
-                      <div>
-                        <div className="text-xs font-medium text-(--text-primary)">
-                          Import catalog.json
-                        </div>
-                        <div className="text-[11px] text-(--text-tertiary)">
-                          Load a custom indexed patch catalog
-                        </div>
+                      <div className="text-[11px] text-(--text-tertiary)">
+                        Load an existing config.json or morphe-config.zip
                       </div>
-                      <input
-                        type="file"
-                        accept=".json,application/json"
-                        onChange={(e) => {
-                          setShowFileMenu(false);
-                          void handleImportCatalogFile(e);
-                        }}
-                        className="hidden"
-                      />
-                    </label>
-
-                    <div className="my-1 border-t border-(--border-subtle)" />
-
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setShowFileMenu(false);
-                        handleExportConfigOnly();
+                    </div>
+                    <input
+                      type="file"
+                      accept=".json,.zip,application/json,application/zip"
+                      onChange={(e) => {
+                        hideFileMenu();
+                        void handleImportConfigOrZip(e);
                       }}
-                      className="flex w-full items-start gap-2.5 rounded-lg px-3 py-2 text-left transition hover:bg-(--bg-hover)"
-                    >
-                      <Download className="mt-0.5 size-4 shrink-0 text-(--text-secondary)" />
-                      <div>
-                        <div className="text-xs font-medium text-(--text-primary)">
-                          Download config.json
-                        </div>
-                        <div className="text-[11px] text-(--text-tertiary)">
-                          Export config.json without options/*.json
-                        </div>
+                      className="hidden"
+                    />
+                  </label>
+
+                  <label className="flex cursor-pointer items-start gap-2.5 rounded-lg px-3 py-2 text-left transition hover:bg-(--bg-hover)">
+                    <FolderUp className="mt-0.5 size-4 shrink-0 text-(--brand-teal)" />
+                    <div>
+                      <div className="text-xs font-medium text-(--text-primary)">
+                        Import catalog.json
                       </div>
-                    </button>
-                  </div>
-                )}
+                      <div className="text-[11px] text-(--text-tertiary)">
+                        Load a custom indexed patch catalog
+                      </div>
+                    </div>
+                    <input
+                      type="file"
+                      accept=".json,application/json"
+                      onChange={(e) => {
+                        hideFileMenu();
+                        void handleImportCatalogFile(e);
+                      }}
+                      className="hidden"
+                    />
+                  </label>
+
+                  <div className="my-1 border-t border-(--border-subtle)" />
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      hideFileMenu();
+                      handleExportConfigOnly();
+                    }}
+                    className="flex w-full items-start gap-2.5 rounded-lg px-3 py-2 text-left transition hover:bg-(--bg-hover)"
+                  >
+                    <Download className="mt-0.5 size-4 shrink-0 text-(--text-secondary)" />
+                    <div>
+                      <div className="text-xs font-medium text-(--text-primary)">
+                        Download config.json
+                      </div>
+                      <div className="text-[11px] text-(--text-tertiary)">
+                        Export config.json without options/*.json
+                      </div>
+                    </div>
+                  </button>
+                </div>
               </div>
 
               <button
