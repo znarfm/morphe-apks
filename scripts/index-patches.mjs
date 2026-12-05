@@ -1,11 +1,14 @@
 #!/usr/bin/env node
 
-import { execFileSync } from "node:child_process";
+import { execFile } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { promisify } from "node:util";
 import { inflateRawSync } from "node:zlib";
+
+const execFileAsync = promisify(execFile);
 
 const KNOWN_APP_NAMES = {
   "com.google.android.youtube": "YouTube",
@@ -46,26 +49,52 @@ export function resolveAppName(packageName, providedName = null) {
     .join(" ");
 }
 
-/**
- * Compare two version strings descending (newest first).
- */
-export function compareVersionsDesc(a, b) {
-  const partsA = String(a).replace(/^v/i, "").split(/[.\-_+]/);
-  const partsB = String(b).replace(/^v/i, "").split(/[.\-_+]/);
+function compareSegmentsDesc(partsA, partsB) {
   const len = Math.max(partsA.length, partsB.length);
   for (let i = 0; i < len; i++) {
     const segA = partsA[i] ?? "0";
     const segB = partsB[i] ?? "0";
     const numA = Number(segA);
     const numB = Number(segB);
-    const bothNumeric = Number.isFinite(numA) && Number.isFinite(numB) && /^\d+$/.test(segA) && /^\d+$/.test(segB);
-    if (bothNumeric) {
+    const isNumA = Number.isFinite(numA) && /^\d+$/.test(segA);
+    const isNumB = Number.isFinite(numB) && /^\d+$/.test(segB);
+    if (isNumA && isNumB) {
       if (numA !== numB) return numB - numA;
+    } else if (isNumA !== isNumB) {
+      // Semver: numeric identifiers have lower precedence than non-numeric identifiers
+      return isNumA ? 1 : -1;
     } else if (segA !== segB) {
       return segB.localeCompare(segA);
     }
   }
   return 0;
+}
+
+function splitVersionParts(raw) {
+  const withoutBuild = String(raw).replace(/^v/i, "").split("+")[0];
+  const dashIdx = withoutBuild.indexOf("-");
+  if (dashIdx === -1) {
+    return { core: withoutBuild.split(/[._]/), pre: null };
+  }
+  return {
+    core: withoutBuild.slice(0, dashIdx).split(/[._]/),
+    pre: withoutBuild.slice(dashIdx + 1).split(/[._-]/),
+  };
+}
+
+/**
+ * Compare two version strings descending (newest first).
+ * Treats stable releases as newer than prereleases of the same core version.
+ */
+export function compareVersionsDesc(a, b) {
+  const verA = splitVersionParts(a);
+  const verB = splitVersionParts(b);
+  const coreCmp = compareSegmentsDesc(verA.core, verB.core);
+  if (coreCmp !== 0) return coreCmp;
+  if (verA.pre === null && verB.pre === null) return 0;
+  if (verA.pre === null) return -1;
+  if (verB.pre === null) return 1;
+  return compareSegmentsDesc(verA.pre, verB.pre);
 }
 
 function stripLoggerPrefix(line) {
@@ -132,10 +161,7 @@ function coerceOptionDefault(rawValue, type) {
 export function parseListPatches(text) {
   if (!text || !text.trim()) return [];
 
-  const lines = text.replace(/\r\n/g, "\n").split("\n");
-  if (lines.length > 0) {
-    lines[0] = stripLoggerPrefix(lines[0]);
-  }
+  const lines = text.replace(/\r\n/g, "\n").split("\n").map(stripLoggerPrefix);
 
   const patches = [];
   let current = null;
@@ -334,7 +360,7 @@ export function parseListVersions(text) {
   let inVersions = false;
 
   for (let i = 0; i < lines.length; i++) {
-    const rawLine = i === 0 ? stripLoggerPrefix(lines[i]) : lines[i];
+    const rawLine = stripLoggerPrefix(lines[i]);
     const trimmed = rawLine.trim();
     if (!trimmed) continue;
 
@@ -775,13 +801,19 @@ async function findOrDownloadJar(explicitJar) {
     return resolve(cwdFiles.sort(compareVersionsDesc)[0]);
   }
   const cacheDir = join(process.cwd(), ".cache", "morphe-desktop");
-  if (existsSync(cacheDir)) {
-    const cached = readdirSync(cacheDir).filter((f) => /^morphe-desktop-.*-all\.jar$/.test(f));
-    if (cached.length > 0) {
-      return join(cacheDir, cached.sort(compareVersionsDesc)[0]);
+  try {
+    return await resolveLatestMorpheJar(cacheDir);
+  } catch (err) {
+    if (existsSync(cacheDir)) {
+      const cached = readdirSync(cacheDir).filter((f) => /^morphe-desktop-.*-all\.jar$/.test(f));
+      if (cached.length > 0) {
+        const fallback = join(cacheDir, cached.sort(compareVersionsDesc)[0]);
+        console.error(`Warning: failed to check latest morphe-desktop JAR (${err.message}); using cached ${basename(fallback)}`);
+        return fallback;
+      }
     }
+    throw err;
   }
-  return resolveLatestMorpheJar(cacheDir);
 }
 
 async function resolveSourceVersion(url, prerelease) {
@@ -806,12 +838,106 @@ async function resolveSourceVersion(url, prerelease) {
   return null;
 }
 
-function runJar(jarPath, args, envOverrides = {}) {
-  return execFileSync("java", ["-jar", jarPath, ...args], {
+async function runJar(jarPath, args, envOverrides = {}) {
+  const { stdout } = await execFileAsync("java", ["-jar", jarPath, ...args], {
     encoding: "utf8",
     maxBuffer: 32 * 1024 * 1024,
     env: { ...process.env, ...envOverrides },
   });
+  return stdout;
+}
+
+export async function mapWithConcurrency(items, concurrency, fn) {
+  const results = new Array(items.length);
+  let nextIndex = 0;
+  const workerCount = Math.min(concurrency, items.length);
+  await Promise.all(
+    Array.from({ length: workerCount }, async () => {
+      while (nextIndex < items.length) {
+        const currentIndex = nextIndex++;
+        results[currentIndex] = await fn(items[currentIndex], currentIndex);
+      }
+    })
+  );
+  return results;
+}
+
+function loadPreviousCatalogMap(outFile) {
+  const byId = new Map();
+  const byUrl = new Map();
+  if (!existsSync(outFile)) return { byId, byUrl };
+  try {
+    const existing = JSON.parse(readFileSync(outFile, "utf8"));
+    for (const src of existing?.sources ?? []) {
+      if (src?.id) byId.set(src.id, src);
+      if (src?.url) byUrl.set(src.url.replace(/\/+$/, "").toLowerCase(), src);
+    }
+  } catch (err) {
+    console.error(`Warning: could not read existing catalog at ${outFile}: ${err.message}`);
+  }
+  return { byId, byUrl };
+}
+
+async function indexSingleSource({ source, jarPath, workDir, forcePrerelease }) {
+  const usePrerelease = Boolean(forcePrerelease || source.defaultPrerelease);
+  const prereleaseFlag = usePrerelease ? ["--prerelease"] : [];
+  const patchesOut = join(workDir, `${source.id}-patches.txt`);
+  const optionsOut = join(workDir, `${source.id}-options.json`);
+  const dataDir = join(workDir, "data", source.id);
+  mkdirSync(dataDir, { recursive: true });
+  const jarEnv = { MORPHE_DATA_DIR: dataDir };
+
+  console.error(`Indexing ${source.name} (${source.url})...`);
+  await runJar(jarPath, [
+    "list-patches",
+    "--patches",
+    source.url,
+    "-p",
+    "-v",
+    "-o",
+    "-d",
+    "--out",
+    patchesOut,
+    ...prereleaseFlag,
+  ], jarEnv);
+
+  const versionsText = await runJar(jarPath, [
+    "list-versions",
+    "--patches",
+    source.url,
+    ...prereleaseFlag,
+  ], jarEnv);
+
+  await runJar(jarPath, [
+    "options-create",
+    "--patches",
+    source.url,
+    "-o",
+    optionsOut,
+    ...prereleaseFlag,
+  ], jarEnv);
+
+  const patchesText = readFileSync(patchesOut, "utf8");
+  const optionsJsonText = existsSync(optionsOut) ? readFileSync(optionsOut, "utf8") : null;
+  const preferredFileName = extractOptionsMetaSource(optionsJsonText);
+  const bundleFile = findBundleFileForSource(source.url, dataDir, preferredFileName);
+  const manifest = bundleFile ? readBundleManifest(bundleFile) : null;
+  const bundleName = manifest?.name?.trim() || null;
+
+  const version = (await resolveSourceVersion(source.url, usePrerelease)) ?? manifest?.version ?? null;
+
+  return {
+    bundleName,
+    entry: buildSourceCatalog({
+      source,
+      bundleName,
+      prerelease: usePrerelease,
+      version,
+      patchesText,
+      versionsText,
+      optionsJsonText,
+    }),
+  };
 }
 
 function parseCliArgs(argv) {
@@ -853,9 +979,11 @@ async function main() {
   }
 
   const sourcesFile = resolve(opts.sourcesPath);
+  const outFile = resolve(opts.outPath);
   const rawSources = JSON.parse(readFileSync(sourcesFile, "utf8"));
   const sourcesList = Array.isArray(rawSources) ? rawSources : rawSources.sources ?? [];
   let sourcesDirty = false;
+  let addedSourceUrl = null;
 
   if (opts.addSource) {
     const newEntry = normalizeSourceInput(opts.addSource);
@@ -877,6 +1005,7 @@ async function main() {
       }
       sourcesList.push(newEntry);
       sourcesDirty = true;
+      addedSourceUrl = newEntry.url.toLowerCase();
       console.error(`Added source ${newEntry.id} (${newEntry.url}) to ${opts.sourcesPath}`);
     } else {
       console.error(`Source already exists in ${opts.sourcesPath}: ${newEntry.url}`);
@@ -884,79 +1013,38 @@ async function main() {
   }
 
   const jarPath = await findOrDownloadJar(opts.jarPath);
-  const versionOutput = runJar(jarPath, ["--version"]).trim();
+  const versionOutput = (await runJar(jarPath, ["--version"])).trim();
   const cliVersionMatch = versionOutput.match(/v?(\d+\.\d+\.\d+(?:[-+][^\s]+)?)/);
   const cliVersion = cliVersionMatch ? cliVersionMatch[1] : versionOutput || null;
 
+  const previousCatalog = loadPreviousCatalogMap(outFile);
   const workDir = mkdtempSync(join(tmpdir(), "morphe-index-"));
   try {
-    const indexedSources = [];
-    for (const source of sourcesList) {
-      const usePrerelease = Boolean(opts.prerelease || source.defaultPrerelease);
-      const prereleaseFlag = usePrerelease ? ["--prerelease"] : [];
-      const patchesOut = join(workDir, `${source.id}-patches.txt`);
-      const optionsOut = join(workDir, `${source.id}-options.json`);
-      const dataDir = join(workDir, "data", source.id);
-      mkdirSync(dataDir, { recursive: true });
-      const jarEnv = { MORPHE_DATA_DIR: dataDir };
-
-      console.error(`Indexing ${source.name} (${source.url})...`);
-      runJar(jarPath, [
-        "list-patches",
-        "--patches",
-        source.url,
-        "-p",
-        "-v",
-        "-o",
-        "-d",
-        "--out",
-        patchesOut,
-        ...prereleaseFlag,
-      ], jarEnv);
-
-      const versionsText = runJar(jarPath, [
-        "list-versions",
-        "--patches",
-        source.url,
-        ...prereleaseFlag,
-      ], jarEnv);
-
-      runJar(jarPath, [
-        "options-create",
-        "--patches",
-        source.url,
-        "-o",
-        optionsOut,
-        ...prereleaseFlag,
-      ], jarEnv);
-
-      const patchesText = readFileSync(patchesOut, "utf8");
-      const optionsJsonText = existsSync(optionsOut) ? readFileSync(optionsOut, "utf8") : null;
-      const preferredFileName = extractOptionsMetaSource(optionsJsonText);
-      const bundleFile = findBundleFileForSource(source.url, dataDir, preferredFileName);
-      const manifest = bundleFile ? readBundleManifest(bundleFile) : null;
-      const bundleName = manifest?.name?.trim() || null;
-
-      if (bundleName && bundleName !== source.name) {
-        console.error(`Resolved bundle name for ${source.id}: "${bundleName}" (was "${source.name}")`);
-        source.name = bundleName;
-        sourcesDirty = true;
-      }
-
-      const version = (await resolveSourceVersion(source.url, usePrerelease)) ?? manifest?.version ?? null;
-
-      indexedSources.push(
-        buildSourceCatalog({
+    const indexedSources = await mapWithConcurrency(sourcesList, 4, async (source) => {
+      const normalizedUrl = source.url.replace(/\/+$/, "").toLowerCase();
+      const isNewlyAdded = addedSourceUrl !== null && normalizedUrl === addedSourceUrl;
+      try {
+        const { bundleName, entry } = await indexSingleSource({
           source,
-          bundleName,
-          prerelease: usePrerelease,
-          version,
-          patchesText,
-          versionsText,
-          optionsJsonText,
-        })
-      );
-    }
+          jarPath,
+          workDir,
+          forcePrerelease: opts.prerelease,
+        });
+        if (bundleName && bundleName !== source.name) {
+          console.error(`Resolved bundle name for ${source.id}: "${bundleName}" (was "${source.name}")`);
+          source.name = bundleName;
+          sourcesDirty = true;
+        }
+        return entry;
+      } catch (err) {
+        const fallback = previousCatalog.byId.get(source.id) ?? previousCatalog.byUrl.get(normalizedUrl);
+        if (!isNewlyAdded && fallback) {
+          console.error(`Warning: failed to index ${source.id} (${err.message}); keeping previous catalog entry.`);
+          return fallback;
+        }
+        throw err;
+      }
+    });
 
     if (sourcesDirty) {
       const updated = Array.isArray(rawSources) ? sourcesList : { ...rawSources, sources: sourcesList };
@@ -975,7 +1063,6 @@ async function main() {
       throw new Error(`Generated catalog failed schema validation:\n${errors.join("\n")}`);
     }
 
-    const outFile = resolve(opts.outPath);
     mkdirSync(dirname(outFile), { recursive: true });
     writeFileSync(outFile, JSON.stringify(catalog, null, 2) + "\n");
     console.error(`Wrote ${opts.outPath} (${indexedSources.length} sources).`);
