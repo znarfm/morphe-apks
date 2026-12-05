@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T14:23:47.572Z",
+  "generatedAt": "2026-12-05T14:34:20.317Z",
   "cliVersion": "2.6.3",
   "sources": [
     {
@@ -4472,6 +4472,961 @@
               "values": []
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "loki-patches",
+      "name": "Loki Patches",
+      "url": "https://github.com/lokesh-sparrow/loki-patches",
+      "prerelease": false,
+      "version": "v3.8.0",
+      "apps": [
+        {
+          "packageName": "com.dv.adm",
+          "appName": "Adm",
+          "compatibleVersions": [
+            "14.0.43"
+          ],
+          "recommendedVersion": "14.0.43"
+        },
+        {
+          "packageName": "com.openai.chatgpt",
+          "appName": "Chatgpt",
+          "compatibleVersions": [
+            "1.2026.328"
+          ],
+          "recommendedVersion": "1.2026.328"
+        },
+        {
+          "packageName": "com.cv.docscanner",
+          "appName": "Docscanner",
+          "compatibleVersions": [
+            "6.9.14",
+            "6.9.9"
+          ],
+          "recommendedVersion": "6.9.9"
+        },
+        {
+          "packageName": "com.imo.android.imoimhd",
+          "appName": "Imoimhd",
+          "compatibleVersions": [
+            "2026.10.1048"
+          ],
+          "recommendedVersion": "2026.10.1048"
+        },
+        {
+          "packageName": "com.google.android.inputmethod.latin",
+          "appName": "Latin",
+          "compatibleVersions": [
+            "18.6.10.1002251336-release-arm64-v8a"
+          ],
+          "recommendedVersion": "18.6.10.1002251336-release-arm64-v8a"
+        },
+        {
+          "packageName": "com.linkedin.android",
+          "appName": "Linkedin",
+          "compatibleVersions": [
+            "4.1.1276",
+            "4.1.1272"
+          ],
+          "recommendedVersion": "4.1.1272"
+        },
+        {
+          "packageName": "idm.internet.download.manager",
+          "appName": "Manager",
+          "compatibleVersions": [
+            "20.0"
+          ],
+          "recommendedVersion": "20.0"
+        },
+        {
+          "packageName": "com.google.android.apps.photos",
+          "appName": "Photos",
+          "compatibleVersions": [
+            "8.2.1.1030128190",
+            "8.1.0.1023737660"
+          ],
+          "recommendedVersion": "8.1.0.1023737660"
+        },
+        {
+          "packageName": "com.mxtech.videoplayer.pro",
+          "appName": "Pro",
+          "compatibleVersions": [
+            "1.93.4"
+          ],
+          "recommendedVersion": "1.93.4"
+        },
+        {
+          "packageName": "com.Splitwise.SplitwiseMobile",
+          "appName": "Splitwise Mobile",
+          "compatibleVersions": [
+            "26.11.1"
+          ],
+          "recommendedVersion": "26.11.1"
+        },
+        {
+          "packageName": "net.dinglisch.android.taskerm",
+          "appName": "Taskerm",
+          "compatibleVersions": [
+            "6.7.8"
+          ],
+          "recommendedVersion": "6.7.8"
+        },
+        {
+          "packageName": "com.metalsoft.trackchecker_mobile",
+          "appName": "Trackchecker Mobile",
+          "compatibleVersions": [
+            "2.30.7"
+          ],
+          "recommendedVersion": "2.30.7"
+        },
+        {
+          "packageName": "com.truecaller",
+          "appName": "Truecaller",
+          "compatibleVersions": [
+            "26.46.7",
+            "26.45.5"
+          ],
+          "recommendedVersion": "26.45.5"
+        }
+      ],
+      "patches": [
+        {
+          "name": "Remove ads (ADM)",
+          "description": "",
+          "compatiblePackages": [
+            "com.dv.adm"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide ads (ChatGPT)",
+          "description": "",
+          "compatiblePackages": [
+            "com.openai.chatgpt"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide follow-up suggestions (ChatGPT)",
+          "description": "",
+          "compatiblePackages": [
+            "com.openai.chatgpt"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Hide upgrade prompts (ChatGPT)",
+          "description": "",
+          "compatiblePackages": [
+            "com.openai.chatgpt"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Temporary chats by default (ChatGPT)",
+          "description": "",
+          "compatiblePackages": [
+            "com.openai.chatgpt"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Copy answers as plain text (ChatGPT)",
+          "description": "",
+          "compatiblePackages": [
+            "com.openai.chatgpt"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Open links in your browser (ChatGPT)",
+          "description": "",
+          "compatiblePackages": [
+            "com.openai.chatgpt"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Export chats as Markdown (ChatGPT)",
+          "description": "",
+          "compatiblePackages": [
+            "com.openai.chatgpt"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "GmsCore support (ChatGPT)",
+          "description": "",
+          "compatiblePackages": [
+            "com.openai.chatgpt"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Remove telemetry (ChatGPT)",
+          "description": "",
+          "compatiblePackages": [
+            "com.openai.chatgpt"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide ads (Doc Scanner)",
+          "description": "",
+          "compatiblePackages": [
+            "com.cv.docscanner"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Allow clone",
+          "description": "",
+          "compatiblePackages": [
+            "com.cv.docscanner"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Declutter",
+          "description": "",
+          "compatiblePackages": [
+            "com.cv.docscanner"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Enable premium features (Doc Scanner)",
+          "description": "",
+          "compatiblePackages": [
+            "com.cv.docscanner"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "GmsCore support (Doc Scanner)",
+          "description": "",
+          "compatiblePackages": [
+            "com.cv.docscanner"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Install next to the original (Gboard)",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.inputmethod.latin"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "gboardAppName",
+              "title": "gboardAppName",
+              "description": "The name the patched copy shows in the keyboard picker and the app list.",
+              "type": "String",
+              "default": "Gboard (Loki)",
+              "values": []
+            },
+            {
+              "key": "gboardShowIcon",
+              "title": "gboardShowIcon",
+              "description": "Puts the copy in the app list with its own icon, next to the Gboard that came with the phone. Off by default: it is still chosen in Settings, System, Languages and input.",
+              "type": "File",
+              "default": false,
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "Pixel features (Gboard)",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.inputmethod.latin"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Pixel look (Gboard)",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.inputmethod.latin"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Clipboard history (Gboard)",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.inputmethod.latin"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Incognito (Gboard)",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.inputmethod.latin"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Signature check (Gboard)",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.inputmethod.latin"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Rambler auto-stop (Gboard)",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.inputmethod.latin"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Only real camera photos count as Camera",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Install next to the original (Google Photos)",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "GmsCore support (Google Photos)",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlimited backup (Pixel XL)",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Remove ads (1DM)",
+          "description": "",
+          "compatiblePackages": [
+            "idm.internet.download.manager"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Remove 1DM+ promotions",
+          "description": "",
+          "compatiblePackages": [
+            "idm.internet.download.manager"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Rename to IDM+",
+          "description": "",
+          "compatiblePackages": [
+            "idm.internet.download.manager"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Remove ads (IMO)",
+          "description": "",
+          "compatiblePackages": [
+            "com.imo.android.imoimhd"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide emoji suggestions (IMO)",
+          "description": "",
+          "compatiblePackages": [
+            "com.imo.android.imoimhd"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide voice rooms tab (IMO)",
+          "description": "",
+          "compatiblePackages": [
+            "com.imo.android.imoimhd"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Allow story recording during calls (IMO)",
+          "description": "",
+          "compatiblePackages": [
+            "com.imo.android.imoimhd"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Allow sending apps (IMO)",
+          "description": "",
+          "compatiblePackages": [
+            "com.imo.android.imoimhd"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide Premium on Me page (IMO)",
+          "description": "",
+          "compatiblePackages": [
+            "com.imo.android.imoimhd"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Disappearing messages (IMO)",
+          "description": "",
+          "compatiblePackages": [
+            "com.imo.android.imoimhd"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Allow screenshots (IMO)",
+          "description": "",
+          "compatiblePackages": [
+            "com.imo.android.imoimhd"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Spoof signature (IMO)",
+          "description": "",
+          "compatiblePackages": [
+            "com.imo.android.imoimhd"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide ads",
+          "description": "",
+          "compatiblePackages": [
+            "com.linkedin.android"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Download media",
+          "description": "",
+          "compatiblePackages": [
+            "com.linkedin.android"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Copy text",
+          "description": "",
+          "compatiblePackages": [
+            "com.linkedin.android"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Disable double-tap like",
+          "description": "",
+          "compatiblePackages": [
+            "com.linkedin.android"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Disable screenshot share sheet",
+          "description": "",
+          "compatiblePackages": [
+            "com.linkedin.android"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Expand posts",
+          "description": "",
+          "compatiblePackages": [
+            "com.linkedin.android"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide suggested posts",
+          "description": "",
+          "compatiblePackages": [
+            "com.linkedin.android"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide promoted jobs",
+          "description": "",
+          "compatiblePackages": [
+            "com.linkedin.android"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Feed filters",
+          "description": "",
+          "compatiblePackages": [
+            "com.linkedin.android"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide Premium upsells",
+          "description": "",
+          "compatiblePackages": [
+            "com.linkedin.android"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide bottom tabs",
+          "description": "",
+          "compatiblePackages": [
+            "com.linkedin.android"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Keep feed on reopen",
+          "description": "",
+          "compatiblePackages": [
+            "com.linkedin.android"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Post menu items",
+          "description": "",
+          "compatiblePackages": [
+            "com.linkedin.android"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Swipe between feeds",
+          "description": "",
+          "compatiblePackages": [
+            "com.linkedin.android"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Tap to hide in viewers",
+          "description": "",
+          "compatiblePackages": [
+            "com.linkedin.android"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Open links directly",
+          "description": "",
+          "compatiblePackages": [
+            "com.linkedin.android"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Sanitize share links",
+          "description": "",
+          "compatiblePackages": [
+            "com.linkedin.android"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Messaging",
+          "description": "",
+          "compatiblePackages": [
+            "com.linkedin.android"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "GmsCore support (LinkedIn)",
+          "description": "",
+          "compatiblePackages": [
+            "com.linkedin.android"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Dark app icon",
+          "description": "",
+          "compatiblePackages": [
+            "com.linkedin.android"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Remove gaps and dividers",
+          "description": "",
+          "compatiblePackages": [
+            "com.linkedin.android"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Material You",
+          "description": "",
+          "compatiblePackages": [
+            "com.linkedin.android"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "AMOLED black bars",
+          "description": "",
+          "compatiblePackages": [
+            "com.linkedin.android"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Anonymous profile viewing",
+          "description": "",
+          "compatiblePackages": [
+            "com.linkedin.android"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Block tracking",
+          "description": "",
+          "compatiblePackages": [
+            "com.linkedin.android"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Change package name",
+          "description": "",
+          "compatiblePackages": [],
+          "universal": true,
+          "enabledByDefault": false,
+          "options": [
+            {
+              "key": "suffix",
+              "title": "suffix",
+              "description": "Appended to the original package name. Must start with a dot.",
+              "type": "String",
+              "default": ".loki",
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "Remove ads and trackers",
+          "description": "",
+          "compatiblePackages": [],
+          "universal": true,
+          "enabledByDefault": false,
+          "options": [
+            {
+              "key": "ads",
+              "title": "ads",
+              "description": "Stops the ad SDKs from starting and from loading ads: Google AdMob, AppLovin MAX, Unity Ads, Pangle, Meta Audience Network, InMobi, ironSource, Vungle, Mintegral, myTarget and BIGO.",
+              "type": "String",
+              "default": true,
+              "values": []
+            },
+            {
+              "key": "analytics",
+              "title": "analytics",
+              "description": "Turns off Firebase Analytics and Crashlytics, the Facebook SDK, AppMetrica, AppsFlyer and the Play install referrer, when the app has them.",
+              "type": "String",
+              "default": true,
+              "values": []
+            },
+            {
+              "key": "advertisingId",
+              "title": "advertisingId",
+              "description": "Removes the advertising ID permissions so no SDK can read the device's advertising ID.",
+              "type": "String",
+              "default": true,
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "All codecs",
+          "description": "",
+          "compatiblePackages": [
+            "com.mxtech.videoplayer.pro"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "codecFilePath",
+              "title": "codecFilePath",
+              "description": "Optional. Leave empty and the codec is downloaded while patching from USBhost's MX_FFmpeg release and checked against its SHA-256. Pick mx_aio.zip or a libffmpeg.mx.so only to patch offline or to use a different pack.",
+              "type": "File",
+              "default": null,
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "GmsCore support (MX Player Pro)",
+          "description": "",
+          "compatiblePackages": [
+            "com.mxtech.videoplayer.pro"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Skip license check",
+          "description": "",
+          "compatiblePackages": [
+            "com.mxtech.videoplayer.pro"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide Pro ads and upsells",
+          "description": "",
+          "compatiblePackages": [
+            "com.Splitwise.SplitwiseMobile"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Enable premium features (Splitwise)",
+          "description": "",
+          "compatiblePackages": [
+            "com.Splitwise.SplitwiseMobile"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Remove analytics and crash reporting",
+          "description": "",
+          "compatiblePackages": [
+            "com.Splitwise.SplitwiseMobile"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "AMOLED black (Splitwise)",
+          "description": "",
+          "compatiblePackages": [
+            "com.Splitwise.SplitwiseMobile"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "GmsCore support (Splitwise)",
+          "description": "",
+          "compatiblePackages": [
+            "com.Splitwise.SplitwiseMobile"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Unlock Tasker",
+          "description": "",
+          "compatiblePackages": [
+            "net.dinglisch.android.taskerm"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Remove ads (TrackChecker)",
+          "description": "",
+          "compatiblePackages": [
+            "com.metalsoft.trackchecker_mobile"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide ads (Truecaller)",
+          "description": "",
+          "compatiblePackages": [
+            "com.truecaller"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Enable premium features (Truecaller)",
+          "description": "",
+          "compatiblePackages": [
+            "com.truecaller"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "GmsCore support (Truecaller)",
+          "description": "",
+          "compatiblePackages": [
+            "com.truecaller"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
         }
       ]
     }
