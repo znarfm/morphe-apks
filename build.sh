@@ -16,7 +16,8 @@ Usage: $0 [options] [config.json]
 Options:
   clean                  Remove temp/, build/, and build.md
   --validate [file]      Validate config.json and referenced options/*.json without downloading APKs
-  --config-update [file] Check for patch updates against build.md and output filtered config JSON
+  --config-update [file] Check for app/patch/config updates against state.json (or build.md) and output filtered config JSON
+  --app <id>             Build only the specified app id from config.json
   -h, --help             Show this help message
 EOF
 }
@@ -33,6 +34,7 @@ fi
 
 MODE="build"
 CONFIG_FILE="config.json"
+FILTER_APP_ID=""
 
 while [ $# -gt 0 ]; do
 	case "$1" in
@@ -43,6 +45,11 @@ while [ $# -gt 0 ]; do
 		--config-update)
 			MODE="config-update"
 			shift
+			;;
+		--app)
+			[ $# -ge 2 ] || abort "--app requires an app id"
+			FILTER_APP_ID="$2"
+			shift 2
 			;;
 		-*)
 			abort "Unknown option: $1"
@@ -202,6 +209,7 @@ zip --version >/dev/null || abort "\`zip\` is not installed. install it with 'ap
 set_prebuilts
 
 : >build.md
+echo '{"apps":{}}' >build-state.json
 if [ "$ENABLE_MODULE_UPDATE" = "true" ] && [ -z "${GITHUB_REPOSITORY-}" ]; then
 	pr "You are building locally. Module updates will not be enabled."
 	ENABLE_MODULE_UPDATE=false
@@ -220,6 +228,7 @@ for ((i = 0; i < APP_COUNT; i++)); do
 
 	declare -A app_args=()
 	app_id=$(jq -r '.id' <<<"$APP_JSON")
+	if [ -n "$FILTER_APP_ID" ] && [ "$app_id" != "$FILTER_APP_ID" ]; then continue; fi
 	patches_src=$(jq -r --arg d "$DEF_PATCHES_SRC" '.patchesSource // $d' <<<"$APP_JSON")
 	patches_ver=$(jq -r --arg d "$DEF_PATCHES_VER" '.patchesVersion // $d' <<<"$APP_JSON")
 	cli_src=$(jq -r --arg d "$DEF_CLI_SRC" '.cliSource // $d' <<<"$APP_JSON")
@@ -268,6 +277,7 @@ for ((i = 0; i < APP_COUNT; i++)); do
 		fi
 	done
 
+	LAST_BUILT_VERSION=""
 	if [ "${app_args[arch]}" = "both" ]; then
 		app_args[arch]="arm64-v8a"
 		module_prop_name_b=${app_args[module_prop_name]}
@@ -278,11 +288,27 @@ for ((i = 0; i < APP_COUNT; i++)); do
 		app_args[module_prop_name]="${module_prop_name_b}-arm"
 		build_morphe "$(declare -p app_args)"
 	else
-		local arch_short="${ARCH_SHORT[${app_args[arch]}]:-}"
+		arch_short="${ARCH_SHORT[${app_args[arch]}]:-}"
 		if [ -n "$arch_short" ]; then
 			app_args[module_prop_name]="${app_args[module_prop_name]}-${arch_short}"
 		fi
 		build_morphe "$(declare -p app_args)"
+	fi
+
+	if [ -n "$LAST_BUILT_VERSION" ]; then
+		patches_tag_built="${patches_jar##*/patches-}"
+		patches_tag_built="v${patches_tag_built%.mpp}"
+		cfg_hash=$(app_config_hash "$CONFIG_JSON" "$APP_JSON")
+		tmp_state=$(mktemp)
+		jq \
+			--arg id "$app_id" \
+			--arg ps "$patches_src" \
+			--arg pt "$patches_tag_built" \
+			--arg av "$LAST_BUILT_VERSION" \
+			--arg ch "$cfg_hash" \
+			'.apps[$id] = { patchesSource: $ps, patchesTag: $pt, appVersion: $av, configHash: $ch }' \
+			build-state.json >"$tmp_state"
+		mv -f "$tmp_state" build-state.json
 	fi
 done
 

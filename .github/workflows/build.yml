@@ -1,24 +1,46 @@
-name: Build Modules
+name: Build
+
 on:
   workflow_call:
+    inputs:
+      app_ids:
+        description: "JSON array of app IDs to build (optional; auto-detected when omitted)"
+        required: false
+        type: string
+        default: ""
+      force_rebuild:
+        description: "Rebuild all enabled apps even if no updates are detected"
+        required: false
+        type: boolean
+        default: false
   workflow_dispatch:
+    inputs:
+      force_rebuild:
+        description: "Rebuild all enabled apps even if no updates are detected"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build
+  cancel-in-progress: false
 
 jobs:
-  run:
-    permissions: write-all
+  plan:
     runs-on: ubuntu-latest
+    outputs:
+      app_ids: ${{ steps.resolve.outputs.APP_IDS }}
+      has_apps: ${{ steps.resolve.outputs.HAS_APPS }}
+      next_ver_code: ${{ steps.next_ver_code.outputs.NEXT_VER_CODE }}
     steps:
-      - uses: actions/setup-java@v5
-        with:
-          distribution: "zulu"
-          java-version: "21"
-
       - name: Checkout
         uses: actions/checkout@v6
         with:
           token: ${{ secrets.GH_TOKEN || secrets.GITHUB_TOKEN }}
           fetch-depth: 0
-          submodules: true
 
       - name: Check alternative repo env
         env:
@@ -44,26 +66,110 @@ jobs:
           if [ -z "$TAG" ]; then TAG=0; fi
           echo "NEXT_VER_CODE=$((TAG + 1))" >> "$GITHUB_OUTPUT"
 
-      - name: Build modules/APKs
+      - name: Resolve apps to build
+        id: resolve
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INPUT_APP_IDS: ${{ inputs.app_ids }}
+          FORCE_REBUILD: ${{ inputs.force_rebuild }}
+        run: |
+          if [ -n "$INPUT_APP_IDS" ]; then
+            APP_IDS="$INPUT_APP_IDS"
+          elif [ "$FORCE_REBUILD" = "true" ]; then
+            APP_IDS=$(jq -c '[.apps[] | select((.enabled // true) == true) | .id]' config.json)
+          else
+            git checkout origin/update -- state.json 2>/dev/null || true
+            git checkout origin/update -- build.md 2>/dev/null || true
+            if [ -f state.json ] || [ -f build.md ]; then
+              UPDATE_CFG=$(bash ./build.sh --config-update config.json)
+              if [ -n "$UPDATE_CFG" ]; then
+                APP_IDS=$(jq -c '[.apps[].id]' <<<"$UPDATE_CFG")
+              else
+                APP_IDS='[]'
+              fi
+            else
+              APP_IDS=$(jq -c '[.apps[] | select((.enabled // true) == true) | .id]' config.json)
+            fi
+          fi
+          COUNT=$(jq 'length' <<<"$APP_IDS")
+          echo "APP_IDS=${APP_IDS}" >> "$GITHUB_OUTPUT"
+          if [ "$COUNT" -gt 0 ]; then
+            echo "HAS_APPS=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "HAS_APPS=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  build:
+    needs: plan
+    if: needs.plan.outputs.has_apps == 'true'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        app_id: ${{ fromJson(needs.plan.outputs.app_ids) }}
+    steps:
+      - name: Set up Java 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          token: ${{ secrets.GH_TOKEN || secrets.GITHUB_TOKEN }}
+          submodules: true
+
+      - name: Build ${{ matrix.app_id }}
         env:
           GH_TOKEN: ${{ secrets.GH_TOKEN_ALT || secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ vars.REPO_ALT || github.repository }}
-          NEXT_VER_CODE: ${{ steps.next_ver_code.outputs.NEXT_VER_CODE }}
+          NEXT_VER_CODE: ${{ needs.plan.outputs.next_ver_code }}
         run: |
-          CFG=config.json
-          if git checkout origin/update build.md; then
-            echo "Updating config"
-            UPDATE_CFG=$(bash ./build.sh --config-update config.json)
-            if [ -n "$UPDATE_CFG" ]; then
-              echo "$UPDATE_CFG" > config.updated.json
-              CFG=config.updated.json
-            fi
-          fi
-          bash ./build.sh "$CFG"
+          bash ./build.sh --app "${{ matrix.app_id }}" config.json
+          mkdir -p "dist"
+          cp -f build/* dist/
+          cp -f build.md "dist/build-${{ matrix.app_id }}.md"
+          cp -f build-state.json "dist/state-${{ matrix.app_id }}.json"
 
-      - name: Get output
-        id: get_output
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-${{ matrix.app_id }}
+          path: dist/
+          retention-days: 1
+
+  release:
+    needs: [plan, build]
+    if: always() && needs.plan.outputs.has_apps == 'true' && (needs.build.result == 'success' || needs.build.result == 'failure')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          token: ${{ secrets.GH_TOKEN || secrets.GITHUB_TOKEN }}
+          fetch-depth: 0
+
+      - name: Download build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+
+      - name: Prepare release notes and files
+        id: prepare
         run: |
+          shopt -s nullglob
+          FILES=(artifacts/*.apk artifacts/*.zip)
+          if [ "${#FILES[@]}" -eq 0 ]; then
+            echo "::error::No built APK or module files found."
+            exit 1
+          fi
+          : > build.md
+          for f in artifacts/build-*.md; do
+            cat "$f" >> build.md
+            echo "" >> build.md
+          done
           DELIM="$(openssl rand -hex 8)"
           echo "BUILD_LOG<<${DELIM}" >> "$GITHUB_OUTPUT"
           cat build.md >> "$GITHUB_OUTPUT"
@@ -74,55 +180,67 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GH_TOKEN_ALT || secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ vars.REPO_ALT || github.repository }}
-          TAG: ${{ steps.next_ver_code.outputs.NEXT_VER_CODE }}
-          BODY: ${{ steps.get_output.outputs.BUILD_LOG }}
+          TAG: ${{ needs.plan.outputs.next_ver_code }}
+          BODY: ${{ steps.prepare.outputs.BUILD_LOG }}
         run: |
-          ls -lh ./build/*
+          shopt -s nullglob
+          FILES=(artifacts/*.apk artifacts/*.zip)
+          ls -lh "${FILES[@]}"
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release edit "$TAG" --title "Release" --notes "$BODY"
-            gh release upload "$TAG" ./build/* --clobber
+            gh release upload "$TAG" "${FILES[@]}" --clobber
           else
-            gh release create "$TAG" ./build/* --title "Release" --notes "$BODY"
+            gh release create "$TAG" "${FILES[@]}" --title "Release" --notes "$BODY"
           fi
 
-      - name: Update modules changelog and update json
-        id: update_config
+      - name: Update changelog, state, and module json
+        env:
+          RELEASE_REPO: ${{ vars.REPO_ALT || github.repository }}
         run: |
           git checkout -f update || git switch --discard-changes --orphan update
           cp -f build.tmp build.md
+
+          if [ ! -f state.json ] || ! jq -e '.apps | type == "object"' state.json >/dev/null 2>&1; then
+            echo '{"apps":{}}' > state.json
+          fi
+          shopt -s nullglob
+          for sf in artifacts/state-*.json; do
+            tmp_state=$(mktemp)
+            jq -s '.[0].apps * .[1].apps | { apps: . }' state.json "$sf" > "$tmp_state"
+            mv -f "$tmp_state" state.json
+          done
+
           get_update_json() {
             echo "{
             \"version\": \"$1\",
-            \"versionCode\": ${{ steps.next_ver_code.outputs.NEXT_VER_CODE }},
+            \"versionCode\": ${{ needs.plan.outputs.next_ver_code }},
             \"zipUrl\": \"$2\",
             \"changelog\": \"https://raw.githubusercontent.com/$GITHUB_REPOSITORY/update/build.md\"
           }"
           }
 
-          cd build || { echo "build folder not found"; exit 1; }
-          for OUTPUT in *module*.zip; do
-            [ "$OUTPUT" = "*module*.zip" ] && continue
-            ZIP_S=$(unzip -p "$OUTPUT" module.prop)
+          for OUTPUT_PATH in artifacts/*module*.zip; do
+            OUTPUT=$(basename "$OUTPUT_PATH")
+            ZIP_S=$(unzip -p "$OUTPUT_PATH" module.prop)
             if ! UPDATE_JSON=$(echo "$ZIP_S" | grep updateJson); then continue; fi
             UPDATE_JSON="${UPDATE_JSON##*/}"
             VER=$(echo "$ZIP_S" | grep version=)
             VER="${VER##*=}"
-            DLURL="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/${{ steps.next_ver_code.outputs.NEXT_VER_CODE }}/${OUTPUT}"
-            get_update_json "$VER" "$DLURL" >"../$UPDATE_JSON"
+            DLURL="$GITHUB_SERVER_URL/$RELEASE_REPO/releases/download/${{ needs.plan.outputs.next_ver_code }}/${OUTPUT}"
+            get_update_json "$VER" "$DLURL" > "$UPDATE_JSON"
           done
-          cd ..
 
-          find . -name "*-update.json" | grep . || : >dummy-update.json
+          find . -maxdepth 1 -name "*-update.json" | grep . || : > dummy-update.json
 
-      - name: Commit module json changes
+      - name: Commit update branch changes
         run: |
           git config user.name "${{ github.repository_owner }}"
           git config user.email "${{ github.repository_owner_id }}+${{ github.repository_owner }}@users.noreply.github.com"
 
-          git add build.md *-update.json
+          git add build.md state.json *-update.json
 
           if ! git diff --cached --quiet; then
-            git commit -m "Bump version ${{ steps.next_ver_code.outputs.NEXT_VER_CODE }}"
+            git commit -m "Bump version ${{ needs.plan.outputs.next_ver_code }}"
             git push origin HEAD:update
           else
             echo "no changes!"

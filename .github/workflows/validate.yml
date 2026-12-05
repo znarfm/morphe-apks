@@ -1,0 +1,48 @@
+name: Validate
+
+on:
+  pull_request:
+    paths:
+      - "config.json"
+      - "options/**"
+      - "build.sh"
+      - "utils.sh"
+      - "scripts/**"
+      - ".github/workflows/**"
+  push:
+    branches: ["main"]
+    paths:
+      - "config.json"
+      - "options/**"
+      - "build.sh"
+      - "utils.sh"
+      - "scripts/**"
+      - ".github/workflows/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check shell syntax
+        run: bash -n build.sh utils.sh
+
+      - name: Validate config.json and options
+        run: bash ./build.sh --validate config.json
+
+      - name: Run indexer tests
+        run: node --test scripts/index-patches.test.mjs
