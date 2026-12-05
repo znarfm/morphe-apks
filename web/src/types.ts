@@ -1,0 +1,108 @@
+export type ArchOption = "arm64-v8a" | "armeabi-v7a" | "x86_64" | "x86" | "all";
+export type BuildMode = "apk" | "module" | "both";
+
+export interface ApkSources {
+  apkmirror?: string;
+  uptodown?: string;
+  archive?: string;
+  github?: string;
+}
+
+export interface AppConfig {
+  id: string;
+  enabled: boolean;
+  appName: string;
+  packageName: string;
+  brand: string;
+  arch: ArchOption;
+  buildMode: BuildMode;
+  patchesSource: string;
+  patchesVersion: string;
+  prerelease: boolean;
+  optionsFile: string;
+  version: string;
+  apkSources: ApkSources;
+}
+
+export interface MorpheConfig {
+  enableModuleUpdate: boolean;
+  compressionLevel: number;
+  cliSource: string;
+  cliVersion: string;
+  defaultPatchesSource: string;
+  defaultPatchesVersion: string;
+  defaultBrand: string;
+  apps: AppConfig[];
+}
+
+export interface PatchBundleMeta {
+  created_at?: string | null;
+  updated_at?: string | null;
+  source?: string | null;
+  sha256?: string | null;
+}
+
+export interface PatchEntry {
+  enabled: boolean;
+  options: Record<string, unknown>;
+}
+
+export interface PatchBundle {
+  meta?: PatchBundleMeta;
+  patches: Record<string, PatchEntry>;
+}
+
+export interface CatalogPatchOption {
+  key: string;
+  title?: string | null;
+  description?: string | null;
+  type: string;
+  default?: unknown;
+  values?: Record<string, unknown> | unknown[] | null;
+}
+
+export type CompatiblePackageEntry =
+  | string
+  | {
+      packageName: string;
+      versions?: string[];
+    };
+
+export interface CatalogPatch {
+  name: string;
+  description?: string | null;
+  compatiblePackages: CompatiblePackageEntry[];
+  universal: boolean;
+  enabledByDefault: boolean;
+  options: CatalogPatchOption[];
+}
+
+export interface CatalogApp {
+  packageName: string;
+  appName: string;
+  compatibleVersions: string[];
+  recommendedVersion?: string | null;
+}
+
+export interface CatalogSource {
+  id: string;
+  name: string;
+  url: string;
+  prerelease: boolean;
+  version: string;
+  apps: CatalogApp[];
+  patches: CatalogPatch[];
+}
+
+export interface Catalog {
+  generatedAt: string;
+  cliVersion: string;
+  sources: CatalogSource[];
+}
+
+export interface CustomSource {
+  id: string;
+  url: string;
+  name: string;
+  addedAt: string;
+}

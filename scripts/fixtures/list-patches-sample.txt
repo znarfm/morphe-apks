@@ -1,0 +1,61 @@
+Index: 0
+Name: Hide ads
+Description: Removes general ads from YouTube.
+Enabled: true
+Options:
+	Title: Hide general ads
+	Description: Hide ads on home feed and search.
+	Required: false
+	Key: hideGeneralAds
+	Default: true
+	Type: Boolean
+
+	Title: Ad block mode
+	Description: Select ad blocking aggressiveness.
+	Required: true
+	Key: adBlockMode
+	Default: standard
+	Possible values:
+		Standard (standard)
+		Strict (strict)
+	Type: String
+Compatible packages:
+	Package name: com.google.android.youtube
+	Form factor: Mobile
+	Compatible versions:
+		20.14.43
+		20.13.41
+	Version codes:
+		20.14.43: ARM64_V8A=1552701120
+
+Index: 1
+Name: Custom branding
+Description: Changes the app name and icon.
+Enabled: false
+Options:
+	Title: App name
+	Description: Custom app name to display.
+	Required: false
+	Key: customName
+	Default: YouTube Morphe
+	Type: String
+
+	Title: Retry count
+	Required: false
+	Key: retryCount
+	Default: 3
+	Type: Int
+Compatible packages:
+	Package name: com.google.android.youtube
+	Compatible versions:
+		20.14.43
+	Package name: com.google.android.apps.youtube.music
+	Compatible versions:
+		8.05.51
+
+Index: 2
+Name: Spoof client
+Description: Spoofs client info to prevent playback issues.
+Enabled: true
+Compatible packages:
+	Package name: (universal)

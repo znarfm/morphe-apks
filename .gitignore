@@ -1,0 +1,16 @@
+*.apk
+*.zip
+/temp
+/build
+/test*
+/logs
+build.md
+cmpr
+*-temporary-files
+morphe-data/
+node_modules/
+.pnpm-store/
+/web/dist/
+*.tsbuildinfo
+.morphe-cache/
+morphe-desktop-*.jar
