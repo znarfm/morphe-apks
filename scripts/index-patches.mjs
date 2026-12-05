@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join, resolve } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { inflateRawSync } from "node:zlib";
 
 const KNOWN_APP_NAMES = {
   "com.google.android.youtube": "YouTube",
@@ -388,10 +389,148 @@ export function parseOptionsJson(jsonText) {
 }
 
 /**
+ * Parse a JAR/MPP META-INF/MANIFEST.MF string into a lowercase-keyed map.
+ * Handles CRLF and RFC822-style continuation lines (leading single space).
+ */
+export function parseManifest(manifestText) {
+  if (!manifestText || !manifestText.trim()) return {};
+  const unfolded = manifestText
+    .replace(/\r\n/g, "\n")
+    .replace(/\r/g, "\n")
+    .replace(/\n /g, "");
+  const headers = {};
+  for (const line of unfolded.split("\n")) {
+    const colonIdx = line.indexOf(":");
+    if (colonIdx <= 0) continue;
+    const key = line.slice(0, colonIdx).trim().toLowerCase();
+    const value = line.slice(colonIdx + 1).trim();
+    if (key && !(key in headers)) {
+      headers[key] = value;
+    }
+  }
+  return headers;
+}
+
+/**
+ * Read a UTF-8 text entry from a ZIP/JAR/MPP archive using Central Directory metadata.
+ */
+export function readZipEntryText(zipPath, entryName) {
+  const buf = readFileSync(zipPath);
+  const minEocd = Math.max(0, buf.length - 65557);
+  let eocdOffset = -1;
+  for (let i = buf.length - 22; i >= minEocd; i--) {
+    if (buf.readUInt32LE(i) === 0x06054b50) {
+      eocdOffset = i;
+      break;
+    }
+  }
+  if (eocdOffset === -1) return null;
+
+  const cdSize = buf.readUInt32LE(eocdOffset + 12);
+  const cdOffset = buf.readUInt32LE(eocdOffset + 16);
+  const cdEnd = cdOffset + cdSize;
+  let offset = cdOffset;
+
+  while (offset + 46 <= cdEnd && offset + 46 <= buf.length) {
+    if (buf.readUInt32LE(offset) !== 0x02014b50) break;
+    const method = buf.readUInt16LE(offset + 10);
+    const compressedSize = buf.readUInt32LE(offset + 20);
+    const fileNameLen = buf.readUInt16LE(offset + 28);
+    const extraLen = buf.readUInt16LE(offset + 30);
+    const commentLen = buf.readUInt16LE(offset + 32);
+    const localHeaderOffset = buf.readUInt32LE(offset + 42);
+    const fileName = buf.toString("utf8", offset + 46, offset + 46 + fileNameLen);
+
+    if (fileName === entryName) {
+      if (buf.readUInt32LE(localHeaderOffset) !== 0x04034b50) return null;
+      const localNameLen = buf.readUInt16LE(localHeaderOffset + 26);
+      const localExtraLen = buf.readUInt16LE(localHeaderOffset + 28);
+      const dataStart = localHeaderOffset + 30 + localNameLen + localExtraLen;
+      const compressed = buf.subarray(dataStart, dataStart + compressedSize);
+      if (method === 0) return compressed.toString("utf8");
+      if (method === 8) return inflateRawSync(compressed).toString("utf8");
+      throw new Error(`Unsupported ZIP compression method ${method} for ${entryName}`);
+    }
+
+    offset += 46 + fileNameLen + extraLen + commentLen;
+  }
+
+  return null;
+}
+
+/**
+ * Extract bundle metadata (name, version, description) from a .mpp or .jar file's manifest.
+ */
+export function readBundleManifest(bundlePath) {
+  if (!bundlePath || !existsSync(bundlePath)) return null;
+  const manifestText = readZipEntryText(bundlePath, "META-INF/MANIFEST.MF");
+  if (!manifestText) return null;
+  const headers = parseManifest(manifestText);
+  return {
+    name: headers.name || null,
+    version: headers.version || null,
+    description: headers.description || null,
+  };
+}
+
+function collectBundleFiles(dir) {
+  if (!existsSync(dir)) return [];
+  const results = [];
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const fullPath = join(dir, entry.name);
+    if (entry.isDirectory()) {
+      results.push(...collectBundleFiles(fullPath));
+    } else if (entry.isFile()) {
+      const lower = entry.name.toLowerCase();
+      if (
+        (lower.endsWith(".mpp") || lower.endsWith(".jar")) &&
+        !lower.endsWith("-sources.mpp") &&
+        !lower.endsWith("-javadoc.mpp")
+      ) {
+        results.push(fullPath);
+      }
+    }
+  }
+  return results;
+}
+
+function findBundleFileForSource(sourceUrl, dataDir, preferredFileName = null) {
+  try {
+    const resolvedLocal = resolve(sourceUrl);
+    if (existsSync(resolvedLocal) && statSync(resolvedLocal).isFile()) {
+      return resolvedLocal;
+    }
+  } catch {
+    // Ignore invalid path errors for URLs
+  }
+
+  const candidates = collectBundleFiles(join(dataDir, "patches"));
+  if (candidates.length === 0) return null;
+  if (preferredFileName) {
+    const exact = candidates.find((p) => basename(p) === preferredFileName);
+    if (exact) return exact;
+  }
+  return candidates.sort((a, b) => statSync(b).mtimeMs - statSync(a).mtimeMs)[0];
+}
+
+function extractOptionsMetaSource(optionsJsonText) {
+  if (!optionsJsonText || !optionsJsonText.trim()) return null;
+  try {
+    const parsed = JSON.parse(optionsJsonText);
+    const first = Array.isArray(parsed) ? parsed[0] : parsed;
+    const src = first?.meta?.source;
+    return typeof src === "string" && src.trim() ? src.trim() : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
  * Combine parsed list-patches, list-versions, and options-create outputs into a source catalog entry.
  */
 export function buildSourceCatalog({
   source,
+  bundleName = null,
   prerelease,
   version,
   patchesText,
@@ -467,9 +606,11 @@ export function buildSourceCatalog({
     })
     .sort((a, b) => a.appName.localeCompare(b.appName));
 
+  const resolvedName = (bundleName && bundleName.trim()) || source.name;
+
   return {
     id: source.id,
-    name: source.name,
+    name: resolvedName,
     url: source.url,
     prerelease: Boolean(prerelease),
     version: version ?? null,
@@ -631,13 +772,13 @@ async function findOrDownloadJar(explicitJar) {
   }
   const cwdFiles = readdirSync(process.cwd()).filter((f) => /^morphe-desktop-.*-all\.jar$/.test(f));
   if (cwdFiles.length > 0) {
-    return resolve(cwdFiles.sort().pop());
+    return resolve(cwdFiles.sort(compareVersionsDesc)[0]);
   }
   const cacheDir = join(process.cwd(), ".cache", "morphe-desktop");
   if (existsSync(cacheDir)) {
     const cached = readdirSync(cacheDir).filter((f) => /^morphe-desktop-.*-all\.jar$/.test(f));
     if (cached.length > 0) {
-      return join(cacheDir, cached.sort().pop());
+      return join(cacheDir, cached.sort(compareVersionsDesc)[0]);
     }
   }
   return resolveLatestMorpheJar(cacheDir);
@@ -665,10 +806,11 @@ async function resolveSourceVersion(url, prerelease) {
   return null;
 }
 
-function runJar(jarPath, args) {
+function runJar(jarPath, args, envOverrides = {}) {
   return execFileSync("java", ["-jar", jarPath, ...args], {
     encoding: "utf8",
     maxBuffer: 32 * 1024 * 1024,
+    env: { ...process.env, ...envOverrides },
   });
 }
 
@@ -683,10 +825,17 @@ function parseCliArgs(argv) {
   };
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
-    if (arg === "--sources" && argv[i + 1]) opts.sourcesPath = argv[++i];
-    else if (arg === "--out" && argv[i + 1]) opts.outPath = argv[++i];
-    else if (arg === "--jar" && argv[i + 1]) opts.jarPath = argv[++i];
-    else if (arg === "--add-source" && argv[i + 1]) opts.addSource = argv[++i];
+    if (arg === "--sources" || arg === "--out" || arg === "--jar" || arg === "--add-source") {
+      const val = argv[i + 1];
+      if (!val || val.startsWith("-")) {
+        throw new Error(`Missing value for ${arg}`);
+      }
+      if (arg === "--sources") opts.sourcesPath = val;
+      else if (arg === "--out") opts.outPath = val;
+      else if (arg === "--jar") opts.jarPath = val;
+      else if (arg === "--add-source") opts.addSource = val;
+      i++;
+    }
     else if (arg === "--prerelease") opts.prerelease = true;
     else if (arg === "-h" || arg === "--help") opts.help = true;
     else throw new Error(`Unknown argument: ${arg}`);
@@ -706,16 +855,28 @@ async function main() {
   const sourcesFile = resolve(opts.sourcesPath);
   const rawSources = JSON.parse(readFileSync(sourcesFile, "utf8"));
   const sourcesList = Array.isArray(rawSources) ? rawSources : rawSources.sources ?? [];
+  let sourcesDirty = false;
 
   if (opts.addSource) {
     const newEntry = normalizeSourceInput(opts.addSource);
     const exists = sourcesList.some(
-      (s) => s.url.replace(/\/+$/, "").toLowerCase() === newEntry.url.toLowerCase() || s.id === newEntry.id
+      (s) => s.url.replace(/\/+$/, "").toLowerCase() === newEntry.url.toLowerCase()
     );
     if (!exists) {
+      const existingIds = new Set(sourcesList.map((s) => s.id));
+      if (existingIds.has(newEntry.id)) {
+        const baseId = newEntry.repo
+          ? newEntry.repo.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "")
+          : newEntry.id;
+        let candidate = baseId;
+        let counter = 2;
+        while (existingIds.has(candidate)) {
+          candidate = `${baseId}-${counter++}`;
+        }
+        newEntry.id = candidate;
+      }
       sourcesList.push(newEntry);
-      const updated = Array.isArray(rawSources) ? sourcesList : { ...rawSources, sources: sourcesList };
-      writeFileSync(sourcesFile, JSON.stringify(updated, null, 2) + "\n");
+      sourcesDirty = true;
       console.error(`Added source ${newEntry.id} (${newEntry.url}) to ${opts.sourcesPath}`);
     } else {
       console.error(`Source already exists in ${opts.sourcesPath}: ${newEntry.url}`);
@@ -735,6 +896,9 @@ async function main() {
       const prereleaseFlag = usePrerelease ? ["--prerelease"] : [];
       const patchesOut = join(workDir, `${source.id}-patches.txt`);
       const optionsOut = join(workDir, `${source.id}-options.json`);
+      const dataDir = join(workDir, "data", source.id);
+      mkdirSync(dataDir, { recursive: true });
+      const jarEnv = { MORPHE_DATA_DIR: dataDir };
 
       console.error(`Indexing ${source.name} (${source.url})...`);
       runJar(jarPath, [
@@ -748,14 +912,14 @@ async function main() {
         "--out",
         patchesOut,
         ...prereleaseFlag,
-      ]);
+      ], jarEnv);
 
       const versionsText = runJar(jarPath, [
         "list-versions",
         "--patches",
         source.url,
         ...prereleaseFlag,
-      ]);
+      ], jarEnv);
 
       runJar(jarPath, [
         "options-create",
@@ -764,15 +928,27 @@ async function main() {
         "-o",
         optionsOut,
         ...prereleaseFlag,
-      ]);
+      ], jarEnv);
 
       const patchesText = readFileSync(patchesOut, "utf8");
       const optionsJsonText = existsSync(optionsOut) ? readFileSync(optionsOut, "utf8") : null;
-      const version = await resolveSourceVersion(source.url, usePrerelease);
+      const preferredFileName = extractOptionsMetaSource(optionsJsonText);
+      const bundleFile = findBundleFileForSource(source.url, dataDir, preferredFileName);
+      const manifest = bundleFile ? readBundleManifest(bundleFile) : null;
+      const bundleName = manifest?.name?.trim() || null;
+
+      if (bundleName && bundleName !== source.name) {
+        console.error(`Resolved bundle name for ${source.id}: "${bundleName}" (was "${source.name}")`);
+        source.name = bundleName;
+        sourcesDirty = true;
+      }
+
+      const version = (await resolveSourceVersion(source.url, usePrerelease)) ?? manifest?.version ?? null;
 
       indexedSources.push(
         buildSourceCatalog({
           source,
+          bundleName,
           prerelease: usePrerelease,
           version,
           patchesText,
@@ -780,6 +956,12 @@ async function main() {
           optionsJsonText,
         })
       );
+    }
+
+    if (sourcesDirty) {
+      const updated = Array.isArray(rawSources) ? sourcesList : { ...rawSources, sources: sourcesList };
+      writeFileSync(sourcesFile, JSON.stringify(updated, null, 2) + "\n");
+      console.error(`Updated ${opts.sourcesPath}`);
     }
 
     const catalog = {
