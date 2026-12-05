@@ -252,7 +252,7 @@ describe("Morphe APKs Web Configurator", () => {
     expect(exportedOptions[0].patches["Hide ads"].enabled).toBe(false);
   });
 
-  it("adds a custom source URL and imports local options.json into a new app", async () => {
+  it("shows custom source instructions and imports local options.json into a new app", async () => {
     mockFetchWithFixtures();
     const user = userEvent.setup();
     render(<App />);
@@ -263,16 +263,8 @@ describe("Morphe APKs Web Configurator", () => {
 
     await user.click(screen.getByRole("button", { name: /Sources & Catalog/i }));
 
-    // Add custom source URL and verify workflow_dispatch link
-    await user.type(
-      screen.getByLabelText(/Source Repo or Bundle URL/i),
-      "https://github.com/example/my-patches",
-    );
-    await user.click(screen.getByRole("button", { name: /Add Custom Source/i }));
-
-    expect(
-      screen.getAllByText("https://github.com/example/my-patches").length,
-    ).toBeGreaterThanOrEqual(1);
+    // Verify custom source instructions and workflow_dispatch link (no form)
+    expect(screen.queryByLabelText(/Source Repo or Bundle URL/i)).not.toBeInTheDocument();
     const dispatchLink = screen.getByRole("link", { name: /Open index\.yml/i });
     expect(dispatchLink).toHaveAttribute(
       "href",
