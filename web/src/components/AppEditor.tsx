@@ -296,7 +296,14 @@ export function AppEditor({
       const m = trimmed.match(/^https?:\/\/github\.com\/([^/]+\/[^/]+?)(?:\.git)?$/i);
       return m ? m[1] : trimmed;
     };
-    catalog?.sources.forEach((s) => {
+    const pkg = app.packageName.trim();
+    const allSources = catalog?.sources ?? [];
+    const matchingSources = pkg
+      ? allSources.filter((s) => s.apps.some((a) => a.packageName === pkg))
+      : allSources;
+    const sourcesToShow = matchingSources.length > 0 ? matchingSources : allSources;
+
+    sourcesToShow.forEach((s) => {
       const slug = toSlug(s.url);
       if (!bySlug.has(slug)) {
         bySlug.set(slug, `${s.name} (${slug})`);
@@ -313,7 +320,7 @@ export function AppEditor({
       bySlug.set(currentSlug, currentSlug);
     }
     return Array.from(bySlug.entries()).map(([value, label]) => ({ value, label }));
-  }, [catalog, customSources, app.patchesSource]);
+  }, [catalog, customSources, app.patchesSource, app.packageName]);
 
   const isCustomVersion =
     app.version !== "auto" &&
