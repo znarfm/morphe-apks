@@ -16,19 +16,19 @@ export function GlobalSettingsForm({ config, onChange }: GlobalSettingsFormProps
   return (
     <section
       aria-label="Global settings"
-      className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6"
+      className="rounded-2xl border border-(--border-subtle) bg-(--bg-card) p-6"
     >
       <div className="mb-6">
-        <h2 className="text-lg font-semibold text-[var(--text-primary)]">Global Settings</h2>
-        <p className="mt-1 text-sm text-[var(--text-tertiary)]">
+        <h2 className="text-lg font-semibold text-(--text-primary)">Global Settings</h2>
+        <p className="mt-1 text-sm text-(--text-tertiary)">
           Defaults applied across builds and apps in{" "}
-          <code className="text-[var(--brand-teal)]">config.json</code>.
+          <code className="text-(--brand-teal)">config.json</code>.
         </p>
       </div>
 
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         <label className="flex flex-col gap-1.5">
-          <span className="text-sm font-medium text-[var(--text-secondary)]">CLI Source</span>
+          <span className="text-sm font-medium text-(--text-secondary)">CLI Source</span>
           <input
             type="text"
             value={config.cliSource}
@@ -39,7 +39,7 @@ export function GlobalSettingsForm({ config, onChange }: GlobalSettingsFormProps
         </label>
 
         <label className="flex flex-col gap-1.5">
-          <span className="text-sm font-medium text-[var(--text-secondary)]">CLI Version</span>
+          <span className="text-sm font-medium text-(--text-secondary)">CLI Version</span>
           <input
             type="text"
             value={config.cliVersion}
@@ -50,7 +50,9 @@ export function GlobalSettingsForm({ config, onChange }: GlobalSettingsFormProps
         </label>
 
         <label className="flex flex-col gap-1.5">
-          <span className="text-sm font-medium text-[var(--text-secondary)]">Default Patches Source</span>
+          <span className="text-sm font-medium text-(--text-secondary)">
+            Default Patches Source
+          </span>
           <input
             type="text"
             value={config.defaultPatchesSource}
@@ -61,7 +63,9 @@ export function GlobalSettingsForm({ config, onChange }: GlobalSettingsFormProps
         </label>
 
         <label className="flex flex-col gap-1.5">
-          <span className="text-sm font-medium text-[var(--text-secondary)]">Default Patches Version</span>
+          <span className="text-sm font-medium text-(--text-secondary)">
+            Default Patches Version
+          </span>
           <input
             type="text"
             value={config.defaultPatchesVersion}
@@ -72,7 +76,7 @@ export function GlobalSettingsForm({ config, onChange }: GlobalSettingsFormProps
         </label>
 
         <label className="flex flex-col gap-1.5">
-          <span className="text-sm font-medium text-[var(--text-secondary)]">Default Brand</span>
+          <span className="text-sm font-medium text-(--text-secondary)">Default Brand</span>
           <input
             type="text"
             value={config.defaultBrand}
@@ -83,7 +87,9 @@ export function GlobalSettingsForm({ config, onChange }: GlobalSettingsFormProps
         </label>
 
         <label className="flex flex-col gap-1.5">
-          <span className="text-sm font-medium text-[var(--text-secondary)]">Compression Level (1–9)</span>
+          <span className="text-sm font-medium text-(--text-secondary)">
+            Compression Level (1–9)
+          </span>
           <input
             type="number"
             min={1}
@@ -101,15 +107,15 @@ export function GlobalSettingsForm({ config, onChange }: GlobalSettingsFormProps
         </label>
       </div>
 
-      <div className="mt-6 border-t border-[var(--border-subtle)] pt-5">
+      <div className="mt-6 border-t border-(--border-subtle) pt-5">
         <label className="inline-flex cursor-pointer items-center gap-3">
           <input
             type="checkbox"
             checked={config.enableModuleUpdate}
             onChange={(e) => update("enableModuleUpdate", e.target.checked)}
-            className="h-4 w-4 rounded border-[var(--border-subtle)] bg-[var(--bg-elevated)] accent-[var(--brand-teal)]"
+            className="size-4 rounded-sm border-(--border-subtle) bg-(--bg-elevated) accent-(--brand-teal)"
           />
-          <span className="text-sm font-medium text-[var(--text-secondary)]">
+          <span className="text-sm font-medium text-(--text-secondary)">
             Enable Magisk/KernelSU module update JSON generation
           </span>
         </label>

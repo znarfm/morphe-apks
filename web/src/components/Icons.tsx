@@ -67,7 +67,7 @@ export function AppIcon({ packageName, appName, size = "md" }: AppIconProps) {
         alt=""
         loading="lazy"
         onError={() => setFailedUrl(url)}
-        className={`${SIZE_CLASSES[size]} shrink-0 bg-[var(--bg-elevated)] object-cover ring-1 ring-white/10`}
+        className={`${SIZE_CLASSES[size]} shrink-0 bg-(--bg-elevated) object-cover ring-1 ring-white/10`}
       />
     );
   }
@@ -75,10 +75,10 @@ export function AppIcon({ packageName, appName, size = "md" }: AppIconProps) {
   const initial = (appName || packageName || "?").trim().charAt(0).toUpperCase();
   return (
     <span
-      className={`${SIZE_CLASSES[size]} inline-flex shrink-0 items-center justify-center bg-[var(--bg-surface)] font-semibold text-[var(--text-tertiary)] ring-1 ring-white/10`}
+      className={`${SIZE_CLASSES[size]} inline-flex shrink-0 items-center justify-center bg-(--bg-surface) font-semibold text-(--text-tertiary) ring-1 ring-white/10`}
       aria-hidden="true"
     >
-      {initial || <Package className="h-4 w-4" />}
+      {initial || <Package className="size-4" />}
     </span>
   );
 }
@@ -113,7 +113,7 @@ export function BundleIcon({ sourceUrl, name, className = "h-9 w-9" }: BundleIco
             setStage("none");
           }
         }}
-        className={`${className} shrink-0 rounded-lg bg-[var(--bg-elevated)] object-cover ring-1 ring-white/10`}
+        className={`${className} shrink-0 rounded-lg bg-(--bg-elevated) object-cover ring-1 ring-white/10`}
       />
     );
   }
@@ -121,7 +121,7 @@ export function BundleIcon({ sourceUrl, name, className = "h-9 w-9" }: BundleIco
   const initial = (name || sourceUrl || "P").trim().charAt(0).toUpperCase();
   return (
     <span
-      className={`${className} inline-flex shrink-0 items-center justify-center rounded-lg bg-[var(--bg-surface)] text-sm font-semibold text-[var(--brand-teal)] ring-1 ring-white/10`}
+      className={`${className} inline-flex shrink-0 items-center justify-center rounded-lg bg-(--bg-surface) text-sm font-semibold text-(--brand-teal) ring-1 ring-white/10`}
       aria-hidden="true"
     >
       {initial}

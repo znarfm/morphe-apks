@@ -61,10 +61,7 @@ export function getBundleAvatarInfo(sourceUrl?: string | null): BundleAvatarInfo
     const host = parsed.hostname.toLowerCase();
     const segments = parsed.pathname.split("/").filter(Boolean);
 
-    if (
-      (host === "github.com" || host === "raw.githubusercontent.com") &&
-      segments.length >= 1
-    ) {
+    if ((host === "github.com" || host === "raw.githubusercontent.com") && segments.length >= 1) {
       const owner = segments[0];
       if (owner.toLowerCase() === "morpheapp") {
         isMorpheOfficial = true;

@@ -1,4 +1,10 @@
-import type { Catalog, CatalogApp, CatalogPatch, CatalogSource, CompatiblePackageEntry } from "../types";
+import type {
+  Catalog,
+  CatalogApp,
+  CatalogPatch,
+  CatalogSource,
+  CompatiblePackageEntry,
+} from "../types";
 
 export function normalizeRepoSlug(value: string): string {
   return value
@@ -91,10 +97,7 @@ export interface AggregatedCatalogApp {
   entries: Array<{ source: CatalogSource; app: CatalogApp }>;
 }
 
-export function aggregateCatalogApps(
-  catalog: Catalog | null,
-  query = "",
-): AggregatedCatalogApp[] {
+export function aggregateCatalogApps(catalog: Catalog | null, query = ""): AggregatedCatalogApp[] {
   if (!catalog) return [];
   const byPkg = new Map<string, AggregatedCatalogApp>();
 
