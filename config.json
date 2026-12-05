@@ -23,8 +23,7 @@
       "apkSources": {
         "apkmirror": "https://www.apkmirror.com/apk/google-inc/youtube",
         "uptodown": "https://youtube.en.uptodown.com/android",
-        "archive": "https://archive.org/download/jhc-apks/apks/com.google.android.youtube",
-        "github": ""
+        "archive": "https://archive.org/download/jhc-apks/apks/com.google.android.youtube"
       }
     },
     {
@@ -43,8 +42,7 @@
       "apkSources": {
         "apkmirror": "https://www.apkmirror.com/apk/google-inc/youtube-music",
         "uptodown": "https://youtube-music.en.uptodown.com/android",
-        "archive": "https://archive.org/download/jhc-apks/apks/com.google.android.apps.youtube.music",
-        "github": ""
+        "archive": "https://archive.org/download/jhc-apks/apks/com.google.android.apps.youtube.music"
       }
     },
     {
@@ -60,52 +58,46 @@
       "prerelease": false,
       "optionsFile": "options/reddit-morphe-patches.json",
       "version": "auto",
-      "apkmirrorDpi": "nodpi anydpi 120-640dpi",
       "apkSources": {
         "apkmirror": "https://www.apkmirror.com/apk/redditinc/reddit/",
         "uptodown": "https://reddit-official-app.en.uptodown.com/android",
-        "archive": "https://archive.org/download/jhc-apks/apks/com.reddit.frontpage",
-        "github": ""
+        "archive": "https://archive.org/download/jhc-apks/apks/com.reddit.frontpage"
       }
     },
     {
-      "id": "google-photos",
-      "enabled": false,
-      "appName": "GPhotos",
+      "id": "photos-morphe-google-photos",
+      "enabled": true,
+      "appName": "Photos",
       "packageName": "com.google.android.apps.photos",
       "brand": "Morphe",
       "arch": "arm64-v8a",
       "buildMode": "apk",
-      "patchesSource": "RookieEnough/De-ReVanced",
+      "patchesSource": "Akash-Sriram/morphe-google-photos",
       "patchesVersion": "latest",
       "prerelease": false,
-      "optionsFile": "options/google-photos-de-revanced.json",
+      "optionsFile": "options/photos-morphe-google-photos.json",
       "version": "auto",
       "apkSources": {
         "apkmirror": "https://www.apkmirror.com/apk/google-inc/photos/",
-        "uptodown": "https://google-photos.en.uptodown.com/android",
         "archive": "https://archive.org/download/jhc-apks/apks/com.google.android.apps.photos",
-        "github": ""
+        "uptodown": "https://google-photos.en.uptodown.com/android"
       }
     },
     {
-      "id": "strava",
-      "enabled": false,
+      "id": "strava-morphe-patches",
+      "enabled": true,
       "appName": "Strava",
       "packageName": "com.strava",
       "brand": "Morphe",
       "arch": "arm64-v8a",
       "buildMode": "apk",
-      "patchesSource": "RookieEnough/De-ReVanced",
+      "patchesSource": "rushiranpise/morphe-patches",
       "patchesVersion": "latest",
       "prerelease": false,
-      "optionsFile": "options/strava-de-revanced.json",
+      "optionsFile": "options/strava-morphe-patches.json",
       "version": "auto",
       "apkSources": {
-        "apkmirror": "",
-        "uptodown": "https://strava.en.uptodown.com/android/download",
-        "archive": "",
-        "github": "https://github.com/znarfm/apks/releases/tag/com.strava"
+        "uptodown": "https://strava.en.uptodown.com/android"
       }
     }
   ]

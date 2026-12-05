@@ -1,11 +1,312 @@
 [
   {
     "meta": {
+      "created_at": "2026-12-05T17:00:23.229Z",
+      "updated_at": "2026-12-05T17:05:00.721Z",
       "source": "MorpheApp/morphe-patches"
     },
     "patches": {
+      "Clone app": {
+        "enabled": false,
+        "options": {
+          "packageName": "Default",
+          "updatePermissions": true,
+          "updateProviders": true
+        }
+      },
+      "Change installer source": {
+        "enabled": false,
+        "options": {
+          "packageInstallerName": "Google Play"
+        }
+      },
+      "Override certificate pinning": {
+        "enabled": false,
+        "options": {}
+      },
+      "Spoof signature": {
+        "enabled": true,
+        "options": {}
+      },
+      "Disable Play Store updates": {
+        "enabled": false,
+        "options": {}
+      },
+      "Hide ads": {
+        "enabled": true,
+        "options": {}
+      },
+      "Disable audio ducking": {
+        "enabled": true,
+        "options": {}
+      },
+      "No automatic mix": {
+        "enabled": true,
+        "options": {}
+      },
+      "Crossfade": {
+        "enabled": true,
+        "options": {}
+      },
+      "Remove viewer discretion dialog": {
+        "enabled": true,
+        "options": {}
+      },
+      "Discord Rich Presence": {
+        "enabled": true,
+        "options": {}
+      },
+      "Disable dislike redirection": {
+        "enabled": true,
+        "options": {}
+      },
+      "Downloads": {
+        "enabled": true,
+        "options": {}
+      },
+      "Jam queue sharing": {
+        "enabled": true,
+        "options": {}
+      },
+      "Queue likes filter": {
+        "enabled": true,
+        "options": {}
+      },
+      "A-B loop": {
+        "enabled": true,
+        "options": {}
+      },
+      "Pause when muted": {
+        "enabled": true,
+        "options": {}
+      },
+      "Playlist track tap action": {
+        "enabled": true,
+        "options": {}
+      },
+      "Remember repeat state": {
+        "enabled": true,
+        "options": {}
+      },
+      "Remember shuffle state": {
+        "enabled": true,
+        "options": {}
+      },
+      "Scrobbling": {
+        "enabled": true,
+        "options": {}
+      },
+      "Sonos Cast": {
+        "enabled": true,
+        "options": {}
+      },
+      "SoundProof": {
+        "enabled": true,
+        "options": {}
+      },
+      "Disable swipe to change track": {
+        "enabled": true,
+        "options": {}
+      },
+      "Apple Music animated artwork": {
+        "enabled": true,
+        "options": {}
+      },
       "Custom branding": {
-        "enabled": false
+        "enabled": false,
+        "options": {
+          "customName": null,
+          "customIcon": null,
+          "appIcon": "Original"
+        }
+      },
+      "Change header": {
+        "enabled": true,
+        "options": {
+          "custom": null
+        }
+      },
+      "Hide music action buttons": {
+        "enabled": true,
+        "options": {}
+      },
+      "Navigation bar": {
+        "enabled": true,
+        "options": {}
+      },
+      "Disable auto captions": {
+        "enabled": true,
+        "options": {}
+      },
+      "Custom font": {
+        "enabled": true,
+        "options": {}
+      },
+      "Glass menus": {
+        "enabled": true,
+        "options": {}
+      },
+      "Hide flyout menu components": {
+        "enabled": true,
+        "options": {}
+      },
+      "Hide layout components": {
+        "enabled": true,
+        "options": {}
+      },
+      "Settings menu filter": {
+        "enabled": true,
+        "options": {}
+      },
+      "Third-party lyrics": {
+        "enabled": true,
+        "options": {}
+      },
+      "Change miniplayer color": {
+        "enabled": true,
+        "options": {}
+      },
+      "Enable forced miniplayer": {
+        "enabled": true,
+        "options": {}
+      },
+      "Enable swipe to dismiss miniplayer": {
+        "enabled": true,
+        "options": {}
+      },
+      "Miniplayer previous and next buttons": {
+        "enabled": true,
+        "options": {}
+      },
+      "Force portrait orientation": {
+        "enabled": true,
+        "options": {}
+      },
+      "Playlist tags": {
+        "enabled": true,
+        "options": {}
+      },
+      "Return YouTube Dislike": {
+        "enabled": true,
+        "options": {}
+      },
+      "SponsorBlock": {
+        "enabled": true,
+        "options": {}
+      },
+      "Change start page": {
+        "enabled": true,
+        "options": {}
+      },
+      "Theme": {
+        "enabled": true,
+        "options": {
+          "darkThemeColor": "in-app"
+        }
+      },
+      "Play album songs": {
+        "enabled": true,
+        "options": {}
+      },
+      "Android Auto": {
+        "enabled": true,
+        "options": {}
+      },
+      "Android Auto third-party apps": {
+        "enabled": true,
+        "options": {}
+      },
+      "Enable exclusive audio playback": {
+        "enabled": true,
+        "options": {}
+      },
+      "Enable audio/video switch": {
+        "enabled": true,
+        "options": {}
+      },
+      "Remove background playback restrictions": {
+        "enabled": true,
+        "options": {}
+      },
+      "Enable debugging": {
+        "enabled": true,
+        "options": {}
+      },
+      "Check watch history domain name resolution": {
+        "enabled": true,
+        "options": {}
+      },
+      "GmsCore support": {
+        "enabled": true,
+        "options": {}
+      },
+      "Media notification controls": {
+        "enabled": true,
+        "options": {}
+      },
+      "Open other music player links": {
+        "enabled": true,
+        "options": {}
+      },
+      "PoToken provider": {
+        "enabled": true,
+        "options": {}
+      },
+      "Sanitize sharing links": {
+        "enabled": true,
+        "options": {}
+      },
+      "Network proxy": {
+        "enabled": false,
+        "options": {}
+      },
+      "Disable QUIC protocol": {
+        "enabled": true,
+        "options": {}
+      },
+      "App refresh rate": {
+        "enabled": true,
+        "options": {}
+      },
+      "Open system share sheet": {
+        "enabled": true,
+        "options": {}
+      },
+      "Spoof video streams": {
+        "enabled": true,
+        "options": {}
+      },
+      "Spoof app version": {
+        "enabled": true,
+        "options": {}
+      },
+      "Disable DRC audio": {
+        "enabled": true,
+        "options": {}
+      },
+      "Force original audio": {
+        "enabled": true,
+        "options": {}
+      },
+      "Skip silence": {
+        "enabled": true,
+        "options": {}
+      },
+      "Smart loudness control": {
+        "enabled": true,
+        "options": {}
+      },
+      "Video effects": {
+        "enabled": true,
+        "options": {}
+      },
+      "Remember video quality": {
+        "enabled": true,
+        "options": {}
+      },
+      "Playback speed": {
+        "enabled": true,
+        "options": {}
       }
     }
   }

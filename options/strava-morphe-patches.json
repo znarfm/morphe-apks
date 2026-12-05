@@ -1,0 +1,59 @@
+[
+  {
+    "meta": {
+      "created_at": "2026-12-05T17:04:07.693Z",
+      "updated_at": "2026-12-05T17:05:00.721Z",
+      "source": "https://github.com/rushiranpise/morphe-patches"
+    },
+    "patches": {
+      "Disable PairIP license check": {
+        "enabled": false,
+        "options": {}
+      },
+      "Provide Original app certificate": {
+        "enabled": false,
+        "options": {
+          "originalApkPath": null,
+          "manualCertSha1": null,
+          "manualCertSha256": null,
+          "manualCertBase64": null
+        }
+      },
+      "Spoof Widevine / DRM level": {
+        "enabled": false,
+        "options": {
+          "securityLevel": "L1",
+          "hdcpLevel": "HDCP_V2_2"
+        }
+      },
+      "Fix Firebase after re-signing": {
+        "enabled": false,
+        "options": {}
+      },
+      "GmsCore support (MicroG)": {
+        "enabled": true,
+        "options": {
+          "gmsCoreVendor": "app.revanced.android.gms (app.revanced.android.gms (default))",
+          "mainActivityName": null,
+          "packageName": null
+        }
+      },
+      "Spoof install source": {
+        "enabled": false,
+        "options": {
+          "installerPackageName": "com.android.vending"
+        }
+      },
+      "Spoof app signature": {
+        "enabled": false,
+        "options": {
+          "packageName": null
+        }
+      },
+      "Unlock Premium": {
+        "enabled": true,
+        "options": {}
+      }
+    }
+  }
+]

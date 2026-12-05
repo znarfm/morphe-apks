@@ -1,8 +1,371 @@
 [
   {
     "meta": {
+      "created_at": "2026-12-05T17:00:23.229Z",
+      "updated_at": "2026-12-05T17:05:00.721Z",
       "source": "MorpheApp/morphe-patches"
     },
-    "patches": {}
+    "patches": {
+      "Clone app": {
+        "enabled": false,
+        "options": {
+          "packageName": "Default",
+          "updatePermissions": true,
+          "updateProviders": true
+        }
+      },
+      "Change installer source": {
+        "enabled": false,
+        "options": {
+          "packageInstallerName": "Google Play"
+        }
+      },
+      "Override certificate pinning": {
+        "enabled": false,
+        "options": {}
+      },
+      "Spoof signature": {
+        "enabled": true,
+        "options": {}
+      },
+      "Disable Play Store updates": {
+        "enabled": false,
+        "options": {}
+      },
+      "Hide ads": {
+        "enabled": true,
+        "options": {}
+      },
+      "Custom font": {
+        "enabled": true,
+        "options": {}
+      },
+      "Finer text size": {
+        "enabled": true,
+        "options": {}
+      },
+      "Force system font": {
+        "enabled": true,
+        "options": {}
+      },
+      "Hide Answers preview": {
+        "enabled": true,
+        "options": {}
+      },
+      "Hide Ask button": {
+        "enabled": true,
+        "options": {}
+      },
+      "AutoModerator comments": {
+        "enabled": true,
+        "options": {}
+      },
+      "Feed auto-scroll": {
+        "enabled": true,
+        "options": {}
+      },
+      "High quality avatars": {
+        "enabled": true,
+        "options": {}
+      },
+      "Disable refresh on back to exit": {
+        "enabled": true,
+        "options": {}
+      },
+      "Disable bottom bar auto-hide": {
+        "enabled": true,
+        "options": {}
+      },
+      "High-contrast navigation buttons": {
+        "enabled": true,
+        "options": {}
+      },
+      "Custom branding name for Reddit": {
+        "enabled": false,
+        "options": {
+          "appName": "Default"
+        }
+      },
+      "Collapse all comments": {
+        "enabled": true,
+        "options": {}
+      },
+      "Hide comment flairs and badges": {
+        "enabled": true,
+        "options": {}
+      },
+      "Colorize comment indent lines": {
+        "enabled": true,
+        "options": {}
+      },
+      "Hide communities shelf": {
+        "enabled": true,
+        "options": {}
+      },
+      "Hide community highlights": {
+        "enabled": true,
+        "options": {}
+      },
+      "Hide community menu badge": {
+        "enabled": true,
+        "options": {}
+      },
+      "Content-type filter": {
+        "enabled": true,
+        "options": {}
+      },
+      "Copy text": {
+        "enabled": true,
+        "options": {}
+      },
+      "Double-tap to upvote": {
+        "enabled": true,
+        "options": {}
+      },
+      "Comment emoji reply": {
+        "enabled": true,
+        "options": {}
+      },
+      "Keep feed position": {
+        "enabled": true,
+        "options": {}
+      },
+      "Flair filters": {
+        "enabled": true,
+        "options": {}
+      },
+      "Show flairs in home feed": {
+        "enabled": true,
+        "options": {}
+      },
+      "Full width feed media": {
+        "enabled": true,
+        "options": {}
+      },
+      "Customize navigation bar": {
+        "enabled": true,
+        "options": {}
+      },
+      "Always show Hide": {
+        "enabled": true,
+        "options": {}
+      },
+      "Hide interactive posts": {
+        "enabled": true,
+        "options": {}
+      },
+      "Keyword filters": {
+        "enabled": true,
+        "options": {}
+      },
+      "Feed media max height": {
+        "enabled": true,
+        "options": {}
+      },
+      "Hide media viewer components": {
+        "enabled": true,
+        "options": {}
+      },
+      "Keep media viewer in subreddit": {
+        "enabled": true,
+        "options": {}
+      },
+      "Media viewer black background": {
+        "enabled": true,
+        "options": {}
+      },
+      "Media viewer fade": {
+        "enabled": true,
+        "options": {}
+      },
+      "Swipe up for comments": {
+        "enabled": true,
+        "options": {}
+      },
+      "Disable modern home": {
+        "enabled": true,
+        "options": {}
+      },
+      "Hide home tabs": {
+        "enabled": true,
+        "options": {}
+      },
+      "Home feed tabs": {
+        "enabled": true,
+        "options": {}
+      },
+      "Hide navigation buttons": {
+        "enabled": true,
+        "options": {}
+      },
+      "Hide People also search for section": {
+        "enabled": true,
+        "options": {}
+      },
+      "Video playback speed": {
+        "enabled": true,
+        "options": {}
+      },
+      "Customize post layout": {
+        "enabled": true,
+        "options": {}
+      },
+      "Hide post buttons": {
+        "enabled": true,
+        "options": {}
+      },
+      "Disable post detail swipe": {
+        "enabled": true,
+        "options": {}
+      },
+      "Search hidden profiles": {
+        "enabled": true,
+        "options": {}
+      },
+      "Post quick buttons": {
+        "enabled": true,
+        "options": {}
+      },
+      "Hide Related Posts section": {
+        "enabled": true,
+        "options": {}
+      },
+      "Full-screen reply": {
+        "enabled": true,
+        "options": {}
+      },
+      "Disable screenshot popup": {
+        "enabled": true,
+        "options": {}
+      },
+      "Hide Reddit search": {
+        "enabled": false,
+        "options": {}
+      },
+      "Custom Feeds sidebar row": {
+        "enabled": true,
+        "options": {}
+      },
+      "Hide sidebar components": {
+        "enabled": true,
+        "options": {}
+      },
+      "Settings in sidebar": {
+        "enabled": true,
+        "options": {}
+      },
+      "Post side panel": {
+        "enabled": true,
+        "options": {}
+      },
+      "Immersive mode": {
+        "enabled": true,
+        "options": {}
+      },
+      "See-through status bar": {
+        "enabled": true,
+        "options": {}
+      },
+      "Remove subreddit dialog": {
+        "enabled": true,
+        "options": {}
+      },
+      "Hide suspension banner": {
+        "enabled": true,
+        "options": {}
+      },
+      "Tablet grid feed": {
+        "enabled": true,
+        "options": {}
+      },
+      "Theme": {
+        "enabled": true,
+        "options": {}
+      },
+      "Hide Trending shelves": {
+        "enabled": true,
+        "options": {}
+      },
+      "Video picture-in-picture": {
+        "enabled": true,
+        "options": {}
+      },
+      "Default video quality": {
+        "enabled": true,
+        "options": {}
+      },
+      "Hide Videos for you shelf": {
+        "enabled": true,
+        "options": {}
+      },
+      "App icon": {
+        "enabled": true,
+        "options": {}
+      },
+      "Disable home feed auto-refresh": {
+        "enabled": true,
+        "options": {}
+      },
+      "Remember collapsed comments": {
+        "enabled": true,
+        "options": {}
+      },
+      "Enable debugging": {
+        "enabled": true,
+        "options": {}
+      },
+      "Download all from gallery": {
+        "enabled": true,
+        "options": {}
+      },
+      "Download location": {
+        "enabled": true,
+        "options": {}
+      },
+      "Start as guest": {
+        "enabled": true,
+        "options": {}
+      },
+      "Open links directly": {
+        "enabled": true,
+        "options": {}
+      },
+      "Open links externally": {
+        "enabled": true,
+        "options": {}
+      },
+      "Sanitize sharing links": {
+        "enabled": true,
+        "options": {}
+      },
+      "Private browsing mode": {
+        "enabled": true,
+        "options": {}
+      },
+      "Redgifs audio": {
+        "enabled": true,
+        "options": {}
+      },
+      "Share post content": {
+        "enabled": true,
+        "options": {}
+      },
+      "Open system share sheet": {
+        "enabled": true,
+        "options": {}
+      },
+      "Disable trackers": {
+        "enabled": true,
+        "options": {}
+      },
+      "Fix NSFW warnings and unintended reveals": {
+        "enabled": true,
+        "options": {}
+      },
+      "Permanently disable NSFW content": {
+        "enabled": true,
+        "options": {}
+      }
+    }
   }
 ]
