@@ -156,10 +156,11 @@ validate_config() {
 			abort "Invalid includeStock '$include_stock' for '$app_id': only 'merged', 'split', or 'disable' is allowed"
 		fi
 
-		local has_src
+		local has_src pkg_name_cfg
 		has_src=$(jq -r '(.apkSources // {}) | to_entries | map(select((.key == "apkmirror" or .key == "uptodown" or .key == "archive" or .key == "github") and (.value | type == "string") and (.value | length > 0))) | length' <<<"$app_json")
-		if [ "$has_src" -eq 0 ]; then
-			abort "App '$app_id' must define at least one non-empty URL in apkSources (apkmirror, uptodown, archive, github)"
+		pkg_name_cfg=$(jq -r '.packageName // ""' <<<"$app_json")
+		if [ "$has_src" -eq 0 ] && [ -z "$pkg_name_cfg" ]; then
+			abort "App '$app_id' must define either packageName (for apkget fallback) or at least one non-empty URL in apkSources (apkmirror, uptodown, archive, github)"
 		fi
 
 		opt_file=$(jq -r '.optionsFile // empty' <<<"$app_json")

@@ -266,6 +266,18 @@ resolve_latest_stock_ver() {
 			fi
 		fi
 	done
+	local pkg_name
+	pkg_name=$(jq -r '.packageName // ""' <<<"$app_json")
+	if [ -n "$pkg_name" ]; then
+		pkgvers=$(apkget_list_vers "$pkg_name" 2>/dev/null || true)
+		if [ -n "$pkgvers" ]; then
+			ver=$(get_highest_ver <<<"$pkgvers" || head -1 <<<"$pkgvers")
+			if [ -n "$ver" ]; then
+				echo "$ver"
+				return 0
+			fi
+		fi
+	fi
 	return 1
 }
 
@@ -430,6 +442,85 @@ merge_splits() {
 	fi
 	rm -f "${output}.idsig" "${output}-unsigned"
 	return 0
+}
+
+# -------------------- apkget --------------------
+ensure_apkget() {
+	APKGET="${TEMP_DIR}/apkget"
+	if [ -x "$APKGET" ]; then
+		return 0
+	fi
+	if command -v apkget >/dev/null 2>&1; then
+		APKGET=$(command -v apkget)
+		return 0
+	fi
+	local os arch asset_suffix resp dlurl tmpzip
+	os=$(uname -s | tr '[:upper:]' '[:lower:]')
+	[ "$os" = "darwin" ] && os="macos"
+	arch=$(uname -m)
+	case "$arch" in
+		x86_64|amd64) arch="amd64" ;;
+		aarch64|arm64) arch="arm64" ;;
+		armv7*) arch="arm" ;;
+		*) epr "Unsupported arch for apkget: $arch"; return 1 ;;
+	esac
+	asset_suffix="_${os}_${arch}.zip"
+	pr "Downloading apkget (${os}/${arch})" >&2
+	resp=$(gh_req "https://api.github.com/repos/igolaizola/apkget/releases/latest" -) || return 1
+	dlurl=$(jq -e -r --arg s "$asset_suffix" '.assets[] | select(.name | endswith($s)) | .browser_download_url' <<<"$resp" | head -1) || return 1
+	tmpzip="${TEMP_DIR}/apkget.zip"
+	gh_dl "$tmpzip" "$dlurl" >/dev/null || return 1
+	unzip -o -j "$tmpzip" "apkget" -d "$TEMP_DIR" >/dev/null 2>&1 || { rm -f "$tmpzip"; return 1; }
+	rm -f "$tmpzip"
+	chmod +x "$APKGET"
+	return 0
+}
+
+apkget_list_vers() {
+	local pkg_name=$1
+	ensure_apkget || return 1
+	local out
+	out=$("$APKGET" list "$pkg_name" 2>/dev/null) || return 1
+	jq -r '.[] | .versions[]?' <<<"$out" 2>/dev/null
+}
+
+dl_apkget() {
+	local pkg_name=$1 version=$2 output=$3
+	if [ -f "${output}.apkm" ]; then
+		merge_splits "${output}.apkm" "$output"
+		return $?
+	fi
+	ensure_apkget || return 1
+	local dl_dir="${TEMP_DIR}/apkget-dl-$$"
+	rm -rf "$dl_dir"
+	mkdir -p "$dl_dir"
+	local args=(-output "$dl_dir")
+	if [ -n "$version" ]; then
+		args+=(-version "$version")
+	fi
+	args+=("$pkg_name")
+	if ! "$APKGET" "${args[@]}" >/dev/null; then
+		rm -rf "$dl_dir"
+		return 1
+	fi
+	local downloaded
+	downloaded=$(find "$dl_dir" -maxdepth 1 -type f \( -name '*.apk' -o -name '*.xapk' -o -name '*.apkm' -o -name '*.apks' \) | head -1)
+	if [ -z "$downloaded" ]; then
+		rm -rf "$dl_dir"
+		return 1
+	fi
+	local ext="${downloaded##*.}"
+	ext="${ext,,}"
+	if [ "$ext" = "apk" ]; then
+		mv -f "$downloaded" "$output"
+		rm -rf "$dl_dir"
+		return 0
+	else
+		mv -f "$downloaded" "${output}.apkm"
+		rm -rf "$dl_dir"
+		merge_splits "${output}.apkm" "$output"
+		return $?
+	fi
 }
 
 # -------------------- apkmirror --------------------
@@ -822,14 +913,25 @@ build_morphe() {
 	fi
 
 	if [ "$get_latest_ver" = "true" ]; then
-		if ! isoneof "$dl_from" "${tried_dl[@]}"; then
-			if ! get_"${dl_from}"_resp "${args[${dl_from}_dlurl]}"; then
-				abort "ERROR: Could not get '${app_id}' from '${dl_from}'"
+		local pkgvers=""
+		if [ -n "$dl_from" ]; then
+			if ! isoneof "$dl_from" "${tried_dl[@]}"; then
+				if get_"${dl_from}"_resp "${args[${dl_from}_dlurl]}"; then
+					pkgvers=$(get_"${dl_from}"_vers)
+				else
+					epr "ERROR: Could not get '${app_id}' from '${dl_from}'"
+				fi
+			else
+				pkgvers=$(get_"${dl_from}"_vers)
 			fi
 		fi
-		local pkgvers
-		pkgvers=$(get_"${dl_from}"_vers)
-		version=$(get_highest_ver <<<"$pkgvers") || version=$(head -1 <<<"$pkgvers")
+		if [ -z "$pkgvers" ]; then
+			pr "Resolving latest version for '${app_id}' (${pkg_name}) via apkget"
+			pkgvers=$(apkget_list_vers "$pkg_name" || true)
+		fi
+		if [ -n "$pkgvers" ]; then
+			version=$(get_highest_ver <<<"$pkgvers") || version=$(head -1 <<<"$pkgvers")
+		fi
 	fi
 
 	if [ -z "$version" ]; then
@@ -865,6 +967,12 @@ build_morphe() {
 			fi
 			break
 		done
+		if [ ! -f "$stock_apk" ]; then
+			pr "Downloading '${app_id}' (${pkg_name} @ ${version}) via apkget fallback"
+			if ! dl_apkget "$pkg_name" "$version" "$stock_apk"; then
+				epr "ERROR: apkget fallback failed for '${app_id}' (${pkg_name} @ ${version})"
+			fi
+		fi
 		if [ ! -f "$stock_apk" ]; then
 			epr "Stock apk not found ($stock_apk)"
 			return 0
