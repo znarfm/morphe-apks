@@ -22,6 +22,7 @@ import {
 import { buildOptionsForApp } from "../lib/configIO";
 import { AppIcon } from "./Icons";
 import { ConfirmDialog } from "./ConfirmDialog";
+import { FieldHelp } from "./FieldHelp";
 import { SelectMenu } from "./SelectMenu";
 
 interface AppEditorProps {
@@ -558,7 +559,13 @@ export function AppEditor({
           </label>
 
           <label className="flex flex-col gap-1">
-            <span className="text-xs font-medium text-(--text-secondary)">App ID</span>
+            <span className="inline-flex items-center gap-1 text-xs font-medium text-(--text-secondary)">
+              App ID
+              <FieldHelp
+                label="App ID"
+                text="Unique slug used for output filenames, release tags, and the default options file name."
+              />
+            </span>
             <input
               type="text"
               value={app.id}
@@ -568,7 +575,13 @@ export function AppEditor({
           </label>
 
           <label className="flex flex-col gap-1">
-            <span className="text-xs font-medium text-(--text-secondary)">Package Name</span>
+            <span className="inline-flex items-center gap-1 text-xs font-medium text-(--text-secondary)">
+              Package Name
+              <FieldHelp
+                label="Package Name"
+                text="Android package identifier used to match compatible patches and fetch stock APKs."
+              />
+            </span>
             <input
               type="text"
               value={app.packageName}
@@ -579,7 +592,13 @@ export function AppEditor({
           </label>
 
           <label className="flex flex-col gap-1">
-            <span className="text-xs font-medium text-(--text-secondary)">Brand</span>
+            <span className="inline-flex items-center gap-1 text-xs font-medium text-(--text-secondary)">
+              Brand
+              <FieldHelp
+                label="Brand"
+                text="Prefix added to built APK and Magisk module names (e.g. Morphe -> youtube-morphe.apk)."
+              />
+            </span>
             <input
               type="text"
               value={app.brand}
@@ -589,7 +608,13 @@ export function AppEditor({
           </label>
 
           <div className="flex flex-col gap-1">
-            <span className="text-xs font-medium text-(--text-secondary)">Architecture</span>
+            <span className="inline-flex items-center gap-1 text-xs font-medium text-(--text-secondary)">
+              Architecture
+              <FieldHelp
+                label="Architecture"
+                text="Target CPU ABI: arm64-v8a for modern 64-bit phones, armeabi-v7a for older 32-bit devices, or both/all."
+              />
+            </span>
             <SelectMenu
               ariaLabel="Architecture"
               value={app.arch}
@@ -599,7 +624,13 @@ export function AppEditor({
           </div>
 
           <div className="flex flex-col gap-1">
-            <span className="text-xs font-medium text-(--text-secondary)">Build Mode</span>
+            <span className="inline-flex items-center gap-1 text-xs font-medium text-(--text-secondary)">
+              Build Mode
+              <FieldHelp
+                label="Build Mode"
+                text="apk for standard non-root install, module for Magisk/KernelSU root module, or both."
+              />
+            </span>
             <SelectMenu
               ariaLabel="Build Mode"
               value={app.buildMode}
@@ -609,10 +640,16 @@ export function AppEditor({
           </div>
 
           <div className="flex flex-col gap-1">
-            <span className="text-xs font-medium text-(--text-secondary)">
-              Target App Version
-              {recommendedVersion ? ` (recommended: ${recommendedVersion})` : ""}
-              {fellBackToPrimary ? " — no common version, using primary" : ""}
+            <span className="inline-flex flex-wrap items-center gap-1 text-xs font-medium text-(--text-secondary)">
+              <span>
+                Target App Version
+                {recommendedVersion ? ` (recommended: ${recommendedVersion})` : ""}
+                {fellBackToPrimary ? " — no common version, using primary" : ""}
+              </span>
+              <FieldHelp
+                label="Target App Version"
+                text="Stock app version to download and patch. Leave on auto to pick the latest version compatible with your patch sources."
+              />
             </span>
             {compatibleVersions.length > 0 ? (
               <SelectMenu
@@ -646,7 +683,13 @@ export function AppEditor({
           </div>
 
           <label className="flex flex-col gap-1">
-            <span className="text-xs font-medium text-(--text-secondary)">Options File</span>
+            <span className="inline-flex items-center gap-1 text-xs font-medium text-(--text-secondary)">
+              Options File
+              <FieldHelp
+                label="Options File"
+                text="JSON file inside options/ where this app's enabled patches and option values are saved."
+              />
+            </span>
             <div className="flex items-center overflow-hidden rounded-lg border border-(--border-subtle) bg-(--bg-elevated) focus-within:border-(--brand-teal)">
               <span
                 className="shrink-0 border-r border-(--border-subtle) bg-(--bg-surface) px-2.5 py-2 font-mono text-xs text-(--text-tertiary) select-none"
@@ -757,9 +800,15 @@ export function AppEditor({
         </div>
 
         <div className="mt-5 border-t border-(--border-subtle) pt-4">
-          <h3 className="mb-3 text-xs font-semibold tracking-wider text-(--text-tertiary) uppercase">
-            APK Download Sources
-          </h3>
+          <div className="mb-3">
+            <h3 className="text-xs font-semibold tracking-wider text-(--text-tertiary) uppercase">
+              APK Download Sources
+            </h3>
+            <p className="mt-0.5 text-xs text-(--text-tertiary)">
+              Optional — if left blank, the builder automatically falls back to{" "}
+              <code className="text-(--brand-teal)">apkget</code>.
+            </p>
+          </div>
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
             <label className="flex flex-col gap-1">
               <span className="text-xs font-medium text-(--text-secondary)">APKMirror URL</span>
