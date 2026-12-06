@@ -308,7 +308,10 @@ function App() {
   };
 
   const handleRemoveApp = (appId: string) => {
-    const removed = config.apps.find((a) => a.id === appId);
+    const removedIndex = config.apps.findIndex((a) => a.id === appId);
+    const removedApp = removedIndex >= 0 ? config.apps[removedIndex] : undefined;
+    const removedOptions = optionsByAppId[appId];
+
     setConfig((prev) => {
       const remaining = prev.apps.filter((a) => a.id !== appId);
       if (selectedApp?.id === appId) {
@@ -321,7 +324,27 @@ function App() {
       delete next[appId];
       return next;
     });
-    notify(`Removed ${removed?.appName || appId}.`);
+
+    toast.success(`Removed ${removedApp?.appName || appId}.`, {
+      action: removedApp
+        ? {
+            label: "Undo",
+            onClick: () => {
+              setConfig((prev) => {
+                if (prev.apps.some((a) => a.id === removedApp.id)) return prev;
+                const nextApps = [...prev.apps];
+                nextApps.splice(Math.min(removedIndex, nextApps.length), 0, removedApp);
+                return { ...prev, apps: nextApps };
+              });
+              if (removedOptions) {
+                setOptionsByAppId((prev) => ({ ...prev, [removedApp.id]: removedOptions }));
+              }
+              setSelectedAppId(removedApp.id);
+              toast.success(`Restored ${removedApp.appName || removedApp.id}.`);
+            },
+          }
+        : undefined,
+    });
   };
 
   const handleImportOptionsJson = (
@@ -546,11 +569,11 @@ function App() {
       </header>
 
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6">
-        <div className="mb-5 flex flex-wrap items-center gap-2 text-xs text-(--text-tertiary)">
-          <span className="rounded-full border border-(--border-subtle) bg-(--bg-card) px-2.5 py-0.5 text-(--text-secondary)">
+        <div className="mb-5 grid grid-cols-2 gap-2 text-xs text-(--text-tertiary) sm:flex sm:flex-wrap sm:items-center">
+          <span className="truncate rounded-full border border-(--border-subtle) bg-(--bg-card) px-2.5 py-1 text-center text-(--text-secondary) sm:py-0.5 sm:text-left">
             {catalog ? `Catalog: ${catalog.sources.length} source(s)` : "Catalog: not loaded"}
           </span>
-          <span className="rounded-full border border-(--border-subtle) bg-(--bg-card) px-2.5 py-0.5 text-(--text-secondary)">
+          <span className="truncate rounded-full border border-(--border-subtle) bg-(--bg-card) px-2.5 py-1 text-center text-(--text-secondary) sm:py-0.5 sm:text-left">
             Apps: {enabledAppsCount}/{config.apps.length} enabled
           </span>
         </div>
