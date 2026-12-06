@@ -30,6 +30,7 @@
   --text-warning: light-dark(#b45309, #fcd34d);
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 
   --scrollbar-thumb: light-dark(rgba(24, 24, 27, 0.45), rgba(250, 250, 250, 0.42));
   --scrollbar-thumb-hover: light-dark(rgba(24, 24, 27, 0.65), rgba(250, 250, 250, 0.62));
@@ -114,13 +115,13 @@ button,
   button:not(:disabled),
   [role="button"] {
     transition-property: transform, background-color, border-color, color, opacity;
-    transition-duration: 120ms;
+    transition-duration: 160ms;
     transition-timing-function: var(--ease-out);
   }
 
   button:not(:disabled):active,
   [role="button"]:active {
-    transform: scale(0.98);
+    transform: scale(0.97);
   }
 }
 
@@ -162,6 +163,37 @@ dialog.app-modal:modal {
     opacity: 0;
     transform: scale(0.96);
   }
+}
+
+@media (max-width: 639px) {
+  dialog.app-modal:modal {
+    margin: auto 0 0 0;
+    width: 100%;
+    max-width: 100%;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    border-bottom-width: 0;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    transform: translateY(0);
+    transition:
+      opacity 220ms var(--ease-drawer),
+      transform 320ms var(--ease-drawer),
+      overlay 320ms allow-discrete,
+      display 320ms allow-discrete;
+  }
+
+  @starting-style {
+    dialog.app-modal:modal {
+      opacity: 1;
+      transform: translateY(100%);
+    }
+  }
+}
+
+.sheet-handle {
+  touch-action: pan-x;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 dialog.app-modal::backdrop {

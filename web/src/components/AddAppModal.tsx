@@ -3,6 +3,7 @@ import { LayoutGrid, Package, Plus, Search, X } from "lucide-react";
 import type { Catalog, CatalogApp, CatalogSource } from "../types";
 import { aggregateCatalogApps } from "../lib/catalogHelpers";
 import { AppIcon, BundleIcon } from "./Icons";
+import { useSheetSwipe } from "../lib/useSheetSwipe";
 
 interface AddAppModalProps {
   catalog: Catalog | null;
@@ -24,6 +25,7 @@ export function AddAppModal({
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const normalizedQuery = query.trim().toLowerCase();
+  const swipeHandlers = useSheetSwipe(dialogRef, onClose);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -89,7 +91,17 @@ export function AddAppModal({
       className="app-modal m-auto max-h-[82dvh] w-[calc(100%-1rem)] max-w-3xl overflow-hidden rounded-2xl border border-(--border-subtle) bg-(--bg-card) p-0 text-(--text-primary) shadow-2xl sm:w-[calc(100%-2rem)]"
     >
       <div className="flex max-h-[82dvh] flex-col overflow-hidden">
-        <div className="flex items-center justify-between gap-3 border-b border-(--border-subtle) px-5 py-4">
+        <div
+          {...swipeHandlers}
+          className="sheet-handle flex shrink-0 justify-center pt-3 pb-1 sm:hidden"
+          aria-hidden="true"
+        >
+          <div className="h-1 w-10 rounded-full bg-(--border-hover)" />
+        </div>
+        <div
+          {...swipeHandlers}
+          className="sheet-handle flex items-center justify-between gap-3 border-b border-(--border-subtle) px-5 py-3 sm:py-4"
+        >
           <div>
             <h2 id={titleId} className="text-base font-semibold text-(--text-primary)">
               Add App
