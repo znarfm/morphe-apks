@@ -16,8 +16,8 @@ Options:
 	Key: adBlockMode
 	Default: standard
 	Possible values:
-		Standard (standard)
-		Strict (strict)
+		standard (Standard)
+		strict (Strict)
 	Type: String
 Compatible packages:
 	Package name: com.google.android.youtube

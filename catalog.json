@@ -98,24 +98,24 @@
               "default": "com.android.vending",
               "values": [
                 {
-                  "label": "com.android.vending",
-                  "value": "Google Play"
+                  "label": "Google Play",
+                  "value": "com.android.vending"
                 },
                 {
-                  "label": "com.sec.android.app.samsungapps",
-                  "value": "Samsung Galaxy Store"
+                  "label": "Samsung Galaxy Store",
+                  "value": "com.sec.android.app.samsungapps"
                 },
                 {
-                  "label": "com.amazon.venezia",
-                  "value": "Amazon Appstore"
+                  "label": "Amazon Appstore",
+                  "value": "com.amazon.venezia"
                 },
                 {
-                  "label": "com.huawei.appmarket",
-                  "value": "Huawei AppGallery"
+                  "label": "Huawei AppGallery",
+                  "value": "com.huawei.appmarket"
                 },
                 {
-                  "label": "com.xiaomi.mipicks",
-                  "value": "Xiaomi GetApps"
+                  "label": "Xiaomi GetApps",
+                  "value": "com.xiaomi.mipicks"
                 }
               ]
             }
@@ -378,36 +378,36 @@
               "default": null,
               "values": [
                 {
-                  "label": "null",
-                  "value": "Automatic"
+                  "label": "Automatic",
+                  "value": "null"
                 },
                 {
-                  "label": "original",
-                  "value": "Original"
+                  "label": "Original",
+                  "value": "original"
                 },
                 {
-                  "label": "black",
-                  "value": "Black"
+                  "label": "Black",
+                  "value": "black"
                 },
                 {
-                  "label": "dark",
-                  "value": "Dark"
+                  "label": "Dark",
+                  "value": "dark"
                 },
                 {
-                  "label": "light",
-                  "value": "Light"
+                  "label": "Light",
+                  "value": "light"
                 },
                 {
-                  "label": "play",
-                  "value": "Play"
+                  "label": "Play",
+                  "value": "play"
                 },
                 {
-                  "label": "play_black",
-                  "value": "Play black"
+                  "label": "Play black",
+                  "value": "play_black"
                 },
                 {
-                  "label": "custom",
-                  "value": "Custom"
+                  "label": "Custom",
+                  "value": "custom"
                 }
               ]
             }
@@ -629,64 +629,64 @@
               "default": "in-app",
               "values": [
                 {
-                  "label": "in-app",
-                  "value": "Change in the app"
+                  "label": "Change in the app",
+                  "value": "in-app"
                 },
                 {
-                  "label": "@android:color/black",
-                  "value": "Pure black"
+                  "label": "Pure black",
+                  "value": "@android:color/black"
                 },
                 {
-                  "label": "@android:color/system_neutral1_900 (Material You (Neutral))",
-                  "value": "@android:color/system_neutral1_900 (Material You (Neutral))"
+                  "label": "Material You (Neutral)",
+                  "value": "@android:color/system_neutral1_900"
                 },
                 {
-                  "label": "@android:color/system_accent1_800 (Material You (Primary))",
-                  "value": "@android:color/system_accent1_800 (Material You (Primary))"
+                  "label": "Material You (Primary)",
+                  "value": "@android:color/system_accent1_800"
                 },
                 {
-                  "label": "@android:color/system_accent2_800 (Material You (Secondary))",
-                  "value": "@android:color/system_accent2_800 (Material You (Secondary))"
+                  "label": "Material You (Secondary)",
+                  "value": "@android:color/system_accent2_800"
                 },
                 {
-                  "label": "@android:color/system_accent3_800 (Material You (Tertiary))",
-                  "value": "@android:color/system_accent3_800 (Material You (Tertiary))"
+                  "label": "Material You (Tertiary)",
+                  "value": "@android:color/system_accent3_800"
                 },
                 {
-                  "label": "#0F0F0F",
-                  "value": "Modern YouTube"
+                  "label": "Modern YouTube",
+                  "value": "#0F0F0F"
                 },
                 {
-                  "label": "#212121",
-                  "value": "Classic YouTube"
+                  "label": "Classic YouTube",
+                  "value": "#212121"
                 },
                 {
-                  "label": "#181825 (Catppuccin (Mocha))",
-                  "value": "#181825 (Catppuccin (Mocha))"
+                  "label": "Catppuccin (Mocha)",
+                  "value": "#181825"
                 },
                 {
-                  "label": "#290025",
-                  "value": "Dark pink"
+                  "label": "Dark pink",
+                  "value": "#290025"
                 },
                 {
-                  "label": "#001029",
-                  "value": "Dark blue"
+                  "label": "Dark blue",
+                  "value": "#001029"
                 },
                 {
-                  "label": "#002905",
-                  "value": "Dark green"
+                  "label": "Dark green",
+                  "value": "#002905"
                 },
                 {
-                  "label": "#282900",
-                  "value": "Dark yellow"
+                  "label": "Dark yellow",
+                  "value": "#282900"
                 },
                 {
-                  "label": "#291800",
-                  "value": "Dark orange"
+                  "label": "Dark orange",
+                  "value": "#291800"
                 },
                 {
-                  "label": "#290000",
-                  "value": "Dark red"
+                  "label": "Dark red",
+                  "value": "#290000"
                 }
               ]
             }
@@ -1089,8 +1089,8 @@
               "default": "Reddit Morphe",
               "values": [
                 {
-                  "label": "Reddit Morphe",
-                  "value": "Default"
+                  "label": "Default",
+                  "value": "Reddit Morphe"
                 }
               ]
             }
@@ -2179,36 +2179,36 @@
               "default": null,
               "values": [
                 {
-                  "label": "null",
-                  "value": "Automatic"
+                  "label": "Automatic",
+                  "value": "null"
                 },
                 {
-                  "label": "original",
-                  "value": "Original"
+                  "label": "Original",
+                  "value": "original"
                 },
                 {
-                  "label": "black",
-                  "value": "Black"
+                  "label": "Black",
+                  "value": "black"
                 },
                 {
-                  "label": "dark",
-                  "value": "Dark"
+                  "label": "Dark",
+                  "value": "dark"
                 },
                 {
-                  "label": "light",
-                  "value": "Light"
+                  "label": "Light",
+                  "value": "light"
                 },
                 {
-                  "label": "play",
-                  "value": "Play"
+                  "label": "Play",
+                  "value": "play"
                 },
                 {
-                  "label": "play_black",
-                  "value": "Play black"
+                  "label": "Play black",
+                  "value": "play_black"
                 },
                 {
-                  "label": "custom",
-                  "value": "Custom"
+                  "label": "Custom",
+                  "value": "custom"
                 }
               ]
             }
@@ -2912,64 +2912,64 @@
               "default": "in-app",
               "values": [
                 {
-                  "label": "in-app",
-                  "value": "Change in the app"
+                  "label": "Change in the app",
+                  "value": "in-app"
                 },
                 {
-                  "label": "@android:color/black",
-                  "value": "Pure black"
+                  "label": "Pure black",
+                  "value": "@android:color/black"
                 },
                 {
-                  "label": "@android:color/system_neutral1_900 (Material You (Neutral))",
-                  "value": "@android:color/system_neutral1_900 (Material You (Neutral))"
+                  "label": "Material You (Neutral)",
+                  "value": "@android:color/system_neutral1_900"
                 },
                 {
-                  "label": "@android:color/system_accent1_800 (Material You (Primary))",
-                  "value": "@android:color/system_accent1_800 (Material You (Primary))"
+                  "label": "Material You (Primary)",
+                  "value": "@android:color/system_accent1_800"
                 },
                 {
-                  "label": "@android:color/system_accent2_800 (Material You (Secondary))",
-                  "value": "@android:color/system_accent2_800 (Material You (Secondary))"
+                  "label": "Material You (Secondary)",
+                  "value": "@android:color/system_accent2_800"
                 },
                 {
-                  "label": "@android:color/system_accent3_800 (Material You (Tertiary))",
-                  "value": "@android:color/system_accent3_800 (Material You (Tertiary))"
+                  "label": "Material You (Tertiary)",
+                  "value": "@android:color/system_accent3_800"
                 },
                 {
-                  "label": "#0F0F0F",
-                  "value": "Modern YouTube"
+                  "label": "Modern YouTube",
+                  "value": "#0F0F0F"
                 },
                 {
-                  "label": "#212121",
-                  "value": "Classic YouTube"
+                  "label": "Classic YouTube",
+                  "value": "#212121"
                 },
                 {
-                  "label": "#181825 (Catppuccin (Mocha))",
-                  "value": "#181825 (Catppuccin (Mocha))"
+                  "label": "Catppuccin (Mocha)",
+                  "value": "#181825"
                 },
                 {
-                  "label": "#290025",
-                  "value": "Dark pink"
+                  "label": "Dark pink",
+                  "value": "#290025"
                 },
                 {
-                  "label": "#001029",
-                  "value": "Dark blue"
+                  "label": "Dark blue",
+                  "value": "#001029"
                 },
                 {
-                  "label": "#002905",
-                  "value": "Dark green"
+                  "label": "Dark green",
+                  "value": "#002905"
                 },
                 {
-                  "label": "#282900",
-                  "value": "Dark yellow"
+                  "label": "Dark yellow",
+                  "value": "#282900"
                 },
                 {
-                  "label": "#291800",
-                  "value": "Dark orange"
+                  "label": "Dark orange",
+                  "value": "#291800"
                 },
                 {
-                  "label": "#290000",
-                  "value": "Dark red"
+                  "label": "Dark red",
+                  "value": "#290000"
                 }
               ]
             },
@@ -2981,56 +2981,56 @@
               "default": "in-app",
               "values": [
                 {
-                  "label": "in-app",
-                  "value": "Change in the app"
+                  "label": "Change in the app",
+                  "value": "in-app"
                 },
                 {
-                  "label": "@android:color/white",
-                  "value": "White"
+                  "label": "White",
+                  "value": "@android:color/white"
                 },
                 {
-                  "label": "@android:color/system_neutral1_100 (Material You (Neutral))",
-                  "value": "@android:color/system_neutral1_100 (Material You (Neutral))"
+                  "label": "Material You (Neutral)",
+                  "value": "@android:color/system_neutral1_100"
                 },
                 {
-                  "label": "@android:color/system_accent1_200 (Material You (Primary))",
-                  "value": "@android:color/system_accent1_200 (Material You (Primary))"
+                  "label": "Material You (Primary)",
+                  "value": "@android:color/system_accent1_200"
                 },
                 {
-                  "label": "@android:color/system_accent2_200 (Material You (Secondary))",
-                  "value": "@android:color/system_accent2_200 (Material You (Secondary))"
+                  "label": "Material You (Secondary)",
+                  "value": "@android:color/system_accent2_200"
                 },
                 {
-                  "label": "@android:color/system_accent3_200 (Material You (Tertiary))",
-                  "value": "@android:color/system_accent3_200 (Material You (Tertiary))"
+                  "label": "Material You (Tertiary)",
+                  "value": "@android:color/system_accent3_200"
                 },
                 {
-                  "label": "#E6E9EF (Catppuccin (Latte))",
-                  "value": "#E6E9EF (Catppuccin (Latte))"
+                  "label": "Catppuccin (Latte)",
+                  "value": "#E6E9EF"
                 },
                 {
-                  "label": "#FCCFF3",
-                  "value": "Light pink"
+                  "label": "Light pink",
+                  "value": "#FCCFF3"
                 },
                 {
-                  "label": "#D1E0FF",
-                  "value": "Light blue"
+                  "label": "Light blue",
+                  "value": "#D1E0FF"
                 },
                 {
-                  "label": "#CCFFCC",
-                  "value": "Light green"
+                  "label": "Light green",
+                  "value": "#CCFFCC"
                 },
                 {
-                  "label": "#FDFFCC",
-                  "value": "Light yellow"
+                  "label": "Light yellow",
+                  "value": "#FDFFCC"
                 },
                 {
-                  "label": "#FFE6CC",
-                  "value": "Light orange"
+                  "label": "Light orange",
+                  "value": "#FFE6CC"
                 },
                 {
-                  "label": "#FFD6D6",
-                  "value": "Light red"
+                  "label": "Light red",
+                  "value": "#FFD6D6"
                 }
               ]
             }
@@ -4385,16 +4385,16 @@
               "default": "app.morphe.android.apps.photos",
               "values": [
                 {
-                  "label": "app.morphe.android.apps.photos",
-                  "value": "Morphe default"
+                  "label": "Morphe default",
+                  "value": "app.morphe.android.apps.photos"
                 },
                 {
-                  "label": "com.google.android.apps.photos",
-                  "value": "Official package"
+                  "label": "Official package",
+                  "value": "com.google.android.apps.photos"
                 },
                 {
-                  "label": "app.morphe.android.apps.photos.clone",
-                  "value": "Clone variant"
+                  "label": "Clone variant",
+                  "value": "app.morphe.android.apps.photos.clone"
                 }
               ]
             },
@@ -6413,16 +6413,16 @@
               "default": "follow_system",
               "values": [
                 {
-                  "label": "off",
-                  "value": "Off"
+                  "label": "Off",
+                  "value": "off"
                 },
                 {
-                  "label": "follow_system",
-                  "value": "Follow system"
+                  "label": "Follow system",
+                  "value": "follow_system"
                 },
                 {
-                  "label": "on",
-                  "value": "Always on"
+                  "label": "Always on",
+                  "value": "on"
                 }
               ]
             }
@@ -6501,28 +6501,28 @@
               "default": "1y",
               "values": [
                 {
-                  "label": "1m",
-                  "value": "1 month"
+                  "label": "1 month",
+                  "value": "1m"
                 },
                 {
-                  "label": "6m",
-                  "value": "6 months"
+                  "label": "6 months",
+                  "value": "6m"
                 },
                 {
-                  "label": "1y",
-                  "value": "1 year"
+                  "label": "1 year",
+                  "value": "1y"
                 },
                 {
-                  "label": "3y",
-                  "value": "3 years"
+                  "label": "3 years",
+                  "value": "3y"
                 },
                 {
-                  "label": "5y",
-                  "value": "5 years"
+                  "label": "5 years",
+                  "value": "5y"
                 },
                 {
-                  "label": "all",
-                  "value": "All time"
+                  "label": "All time",
+                  "value": "all"
                 }
               ]
             },
@@ -6549,28 +6549,28 @@
               ],
               "values": [
                 {
-                  "label": "[1m]",
-                  "value": "1 month"
+                  "label": "1 month",
+                  "value": "[1m]"
                 },
                 {
-                  "label": "[6m]",
-                  "value": "6 months"
+                  "label": "6 months",
+                  "value": "[6m]"
                 },
                 {
-                  "label": "[1y]",
-                  "value": "1 year"
+                  "label": "1 year",
+                  "value": "[1y]"
                 },
                 {
-                  "label": "[3y]",
-                  "value": "3 years"
+                  "label": "3 years",
+                  "value": "[3y]"
                 },
                 {
-                  "label": "[5y]",
-                  "value": "5 years"
+                  "label": "5 years",
+                  "value": "[5y]"
                 },
                 {
-                  "label": "[all]",
-                  "value": "All time"
+                  "label": "All time",
+                  "value": "[all]"
                 }
               ]
             },
@@ -6582,16 +6582,16 @@
               "default": "all",
               "values": [
                 {
-                  "label": "new",
-                  "value": "New only"
+                  "label": "New only",
+                  "value": "new"
                 },
                 {
-                  "label": "new_used",
-                  "value": "New + Used"
+                  "label": "New + Used",
+                  "value": "new_used"
                 },
                 {
-                  "label": "all",
-                  "value": "New + Used + Amazon"
+                  "label": "New + Used + Amazon",
+                  "value": "all"
                 }
               ]
             },
@@ -6603,16 +6603,16 @@
               "default": "new_used",
               "values": [
                 {
-                  "label": "new_used",
-                  "value": "New + Used"
+                  "label": "New + Used",
+                  "value": "new_used"
                 },
                 {
-                  "label": "new",
-                  "value": "New only"
+                  "label": "New only",
+                  "value": "new"
                 },
                 {
-                  "label": "used",
-                  "value": "Used only"
+                  "label": "Used only",
+                  "value": "used"
                 }
               ]
             },
@@ -6632,16 +6632,16 @@
               "default": "625",
               "values": [
                 {
-                  "label": "500",
-                  "value": "Compact"
+                  "label": "Compact",
+                  "value": "500"
                 },
                 {
-                  "label": "625",
-                  "value": "Default"
+                  "label": "Default",
+                  "value": "625"
                 },
                 {
-                  "label": "750",
-                  "value": "Large"
+                  "label": "Large",
+                  "value": "750"
                 }
               ]
             },
@@ -7469,92 +7469,92 @@
               "default": "pixel_xl",
               "values": [
                 {
-                  "label": "pixel_xl",
-                  "value": "Pixel XL - unlimited original quality"
+                  "label": "Pixel XL - unlimited original quality",
+                  "value": "pixel_xl"
                 },
                 {
-                  "label": "pixel",
-                  "value": "Pixel - unlimited original quality"
+                  "label": "Pixel - unlimited original quality",
+                  "value": "pixel"
                 },
                 {
-                  "label": "pixel_2",
-                  "value": "Pixel 2 - storage saver"
+                  "label": "Pixel 2 - storage saver",
+                  "value": "pixel_2"
                 },
                 {
-                  "label": "pixel_3_xl",
-                  "value": "Pixel 3 XL - storage saver"
+                  "label": "Pixel 3 XL - storage saver",
+                  "value": "pixel_3_xl"
                 },
                 {
-                  "label": "pixel_3a_xl",
-                  "value": "Pixel 3a XL - storage saver"
+                  "label": "Pixel 3a XL - storage saver",
+                  "value": "pixel_3a_xl"
                 },
                 {
-                  "label": "pixel_4_xl",
-                  "value": "Pixel 4 XL - storage saver"
+                  "label": "Pixel 4 XL - storage saver",
+                  "value": "pixel_4_xl"
                 },
                 {
-                  "label": "pixel_4a",
-                  "value": "Pixel 4a - storage saver"
+                  "label": "Pixel 4a - storage saver",
+                  "value": "pixel_4a"
                 },
                 {
-                  "label": "pixel_5",
-                  "value": "Pixel 5 - storage saver"
+                  "label": "Pixel 5 - storage saver",
+                  "value": "pixel_5"
                 },
                 {
-                  "label": "pixel_5a",
-                  "value": "Pixel 5a - storage saver"
+                  "label": "Pixel 5a - storage saver",
+                  "value": "pixel_5a"
                 },
                 {
-                  "label": "pixel_6_pro",
-                  "value": "Pixel 6 Pro - feature gates only"
+                  "label": "Pixel 6 Pro - feature gates only",
+                  "value": "pixel_6_pro"
                 },
                 {
-                  "label": "pixel_6a",
-                  "value": "Pixel 6a - feature gates only"
+                  "label": "Pixel 6a - feature gates only",
+                  "value": "pixel_6a"
                 },
                 {
-                  "label": "pixel_7",
-                  "value": "Pixel 7 - feature gates only"
+                  "label": "Pixel 7 - feature gates only",
+                  "value": "pixel_7"
                 },
                 {
-                  "label": "pixel_7_pro",
-                  "value": "Pixel 7 Pro - feature gates only"
+                  "label": "Pixel 7 Pro - feature gates only",
+                  "value": "pixel_7_pro"
                 },
                 {
-                  "label": "pixel_7a",
-                  "value": "Pixel 7a - feature gates only"
+                  "label": "Pixel 7a - feature gates only",
+                  "value": "pixel_7a"
                 },
                 {
-                  "label": "pixel_8",
-                  "value": "Pixel 8 - feature gates only"
+                  "label": "Pixel 8 - feature gates only",
+                  "value": "pixel_8"
                 },
                 {
-                  "label": "pixel_8_pro",
-                  "value": "Pixel 8 Pro - Video Boost"
+                  "label": "Pixel 8 Pro - Video Boost",
+                  "value": "pixel_8_pro"
                 },
                 {
-                  "label": "pixel_8a",
-                  "value": "Pixel 8a - feature gates only"
+                  "label": "Pixel 8a - feature gates only",
+                  "value": "pixel_8a"
                 },
                 {
-                  "label": "pixel_9",
-                  "value": "Pixel 9 - AI editing"
+                  "label": "Pixel 9 - AI editing",
+                  "value": "pixel_9"
                 },
                 {
-                  "label": "pixel_9_pro",
-                  "value": "Pixel 9 Pro - AI editing"
+                  "label": "Pixel 9 Pro - AI editing",
+                  "value": "pixel_9_pro"
                 },
                 {
-                  "label": "pixel_9_pro_xl",
-                  "value": "Pixel 9 Pro XL - AI editing"
+                  "label": "Pixel 9 Pro XL - AI editing",
+                  "value": "pixel_9_pro_xl"
                 },
                 {
-                  "label": "pixel_9a",
-                  "value": "Pixel 9a - AI editing"
+                  "label": "Pixel 9a - AI editing",
+                  "value": "pixel_9a"
                 },
                 {
-                  "label": "pixel_10_pro_xl",
-                  "value": "Pixel 10 Pro XL - latest Pixel AI"
+                  "label": "Pixel 10 Pro XL - latest Pixel AI",
+                  "value": "pixel_10_pro_xl"
                 }
               ]
             },
@@ -7566,56 +7566,56 @@
               "default": "none",
               "values": [
                 {
-                  "label": "none",
-                  "value": "Do not spoof Android version"
+                  "label": "Do not spoof Android version",
+                  "value": "none"
                 },
                 {
-                  "label": "follow_profile",
-                  "value": "Follow Pixel profile"
+                  "label": "Follow Pixel profile",
+                  "value": "follow_profile"
                 },
                 {
-                  "label": "nougat_7_1_2",
-                  "value": "Nougat 7.1.2"
+                  "label": "Nougat 7.1.2",
+                  "value": "nougat_7_1_2"
                 },
                 {
-                  "label": "oreo_8_1_0",
-                  "value": "Oreo 8.1.0"
+                  "label": "Oreo 8.1.0",
+                  "value": "oreo_8_1_0"
                 },
                 {
-                  "label": "pie_9_0",
-                  "value": "Pie 9.0"
+                  "label": "Pie 9.0",
+                  "value": "pie_9_0"
                 },
                 {
-                  "label": "q_10_0",
-                  "value": "Q 10.0"
+                  "label": "Q 10.0",
+                  "value": "q_10_0"
                 },
                 {
-                  "label": "r_11_0",
-                  "value": "R 11.0"
+                  "label": "R 11.0",
+                  "value": "r_11_0"
                 },
                 {
-                  "label": "s_12_0",
-                  "value": "S 12.0"
+                  "label": "S 12.0",
+                  "value": "s_12_0"
                 },
                 {
-                  "label": "android_13",
-                  "value": "Android 13"
+                  "label": "Android 13",
+                  "value": "android_13"
                 },
                 {
-                  "label": "android_14",
-                  "value": "Android 14"
+                  "label": "Android 14",
+                  "value": "android_14"
                 },
                 {
-                  "label": "android_15",
-                  "value": "Android 15"
+                  "label": "Android 15",
+                  "value": "android_15"
                 },
                 {
-                  "label": "android_16",
-                  "value": "Android 16"
+                  "label": "Android 16",
+                  "value": "android_16"
                 },
                 {
-                  "label": "android_17",
-                  "value": "Android 17"
+                  "label": "Android 17",
+                  "value": "android_17"
                 }
               ]
             },
@@ -8792,16 +8792,16 @@
               "default": "L1",
               "values": [
                 {
-                  "label": "L1 (L1 (highest — hardware))",
-                  "value": "L1 (L1 (highest — hardware))"
+                  "label": "L1 (highest — hardware)",
+                  "value": "L1"
                 },
                 {
                   "label": "L2",
                   "value": "L2"
                 },
                 {
-                  "label": "L3 (L3 (software only))",
-                  "value": "L3 (L3 (software only))"
+                  "label": "L3 (software only)",
+                  "value": "L3"
                 }
               ]
             },
@@ -8813,20 +8813,20 @@
               "default": "HDCP_V2_2",
               "values": [
                 {
-                  "label": "HDCP_V2_2",
-                  "value": "HDCP 2.2"
+                  "label": "HDCP 2.2",
+                  "value": "HDCP_V2_2"
                 },
                 {
-                  "label": "HDCP_V2_3",
-                  "value": "HDCP 2.3"
+                  "label": "HDCP 2.3",
+                  "value": "HDCP_V2_3"
                 },
                 {
-                  "label": "HDCP_V1",
-                  "value": "HDCP 1.x"
+                  "label": "HDCP 1.x",
+                  "value": "HDCP_V1"
                 },
                 {
-                  "label": "HDCP_LEVEL_NONE (None (disable))",
-                  "value": "HDCP_LEVEL_NONE (None (disable))"
+                  "label": "None (disable)",
+                  "value": "HDCP_LEVEL_NONE"
                 }
               ]
             }
@@ -8855,8 +8855,8 @@
               "default": "app.revanced.android.gms",
               "values": [
                 {
-                  "label": "app.revanced.android.gms (app.revanced.android.gms (default))",
-                  "value": "app.revanced.android.gms (app.revanced.android.gms (default))"
+                  "label": "app.revanced.android.gms (default)",
+                  "value": "app.revanced.android.gms"
                 },
                 {
                   "label": "app.morphe.android.gms",
@@ -8917,28 +8917,28 @@
               "default": "com.android.vending",
               "values": [
                 {
-                  "label": "com.android.vending",
-                  "value": "Google Play Store"
+                  "label": "Google Play Store",
+                  "value": "com.android.vending"
                 },
                 {
-                  "label": "com.sec.android.app.samsungapps",
-                  "value": "Samsung Galaxy Store"
+                  "label": "Samsung Galaxy Store",
+                  "value": "com.sec.android.app.samsungapps"
                 },
                 {
-                  "label": "com.huawei.appmarket",
-                  "value": "Huawei AppGallery"
+                  "label": "Huawei AppGallery",
+                  "value": "com.huawei.appmarket"
                 },
                 {
-                  "label": "com.amazon.venezia",
-                  "value": "Amazon Appstore"
+                  "label": "Amazon Appstore",
+                  "value": "com.amazon.venezia"
                 },
                 {
-                  "label": "com.xiaomi.mipicks",
-                  "value": "Xiaomi GetApps"
+                  "label": "Xiaomi GetApps",
+                  "value": "com.xiaomi.mipicks"
                 },
                 {
-                  "label": "org.fdroid.fdroid",
-                  "value": "F-Droid"
+                  "label": "F-Droid",
+                  "value": "org.fdroid.fdroid"
                 }
               ]
             }
@@ -9386,12 +9386,12 @@
               "default": "car",
               "values": [
                 {
-                  "label": "car",
-                  "value": "Car"
+                  "label": "Car",
+                  "value": "car"
                 },
                 {
-                  "label": "truck",
-                  "value": "Truck"
+                  "label": "Truck",
+                  "value": "truck"
                 }
               ]
             }

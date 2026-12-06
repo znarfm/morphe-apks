@@ -10,7 +10,7 @@
         "enabled": true,
         "options": {
           "app-name": "Morphe Google Photos",
-          "package-name": "Morphe default",
+          "package-name": "app.morphe.android.apps.photos",
           "change-icon": true
         }
       },

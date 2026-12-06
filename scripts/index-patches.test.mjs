@@ -175,11 +175,18 @@ test("compareVersionsDesc sorts semantic versions newest first", () => {
   assert.deepEqual(sorted, ["20.14.43", "20.14.5", "20.13.41"]);
 });
 
-test("parsePossibleValue splits label and key", () => {
-  assert.deepEqual(parsePossibleValue("Dark Theme (dark)"), {
-    label: "Dark Theme",
-    value: "dark",
+test("parsePossibleValue splits value and label", () => {
+  assert.deepEqual(parsePossibleValue("app.morphe.android.apps.photos (Morphe default)"), {
+    label: "Morphe default",
+    value: "app.morphe.android.apps.photos",
   });
+  assert.deepEqual(
+    parsePossibleValue("@android:color/system_neutral1_900 (Material You (Neutral))"),
+    {
+      label: "Material You (Neutral)",
+      value: "@android:color/system_neutral1_900",
+    },
+  );
   assert.deepEqual(parsePossibleValue("plain"), {
     label: "plain",
     value: "plain",
