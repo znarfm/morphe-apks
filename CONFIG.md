@@ -25,13 +25,13 @@
 | `packageName` | string | `""` | Android package name (auto-detected from APK source if omitted). |
 | `brand` | string | `defaultBrand` | Brand name override for this app. |
 | `arch` | string | `"all"` | Target architecture: `"arm64-v8a"`, `"armeabi-v7a"`, `"arm-v7a"`, `"x86_64"`, `"x86"`, `"all"`, or `"both"`. |
-| `buildMode` | string | `"apk"` | Build output mode: `"apk"`, `"module"`, or `"both"`. |
+| `buildMode` | string | `"apk"` | Build output mode: `"apk"`, `"module"`, or `"both"`. In `"apk"`-only mode, split bundles (`.xapk`/`.apkm`/`.apks`) are passed directly to `morphe-desktop` without merging via APKEditor. |
 | `patchesSource` | string | `defaultPatchesSource` | GitHub repository for this app's `.mpp` patch bundle. |
 | `patchesVersion` | string | `defaultPatchesVersion` | `"latest"`, `"dev"`, or a specific release tag. |
 | `prerelease` | boolean | `false` | Fetch dev/pre-release patch bundles and pass `--prerelease` to `morphe-desktop`. |
 | `optionsFile` | string | `""` | Path to per-app options JSON file (e.g. `"options/youtube-morphe.json"`). |
 | `version` | string | `"auto"` | `"auto"`, `"experimental"`, `"latest"`, or an explicit version string (e.g. `"20.40.45"`). |
-| `apkSources` | object | *(required)* | Download URLs: `{ "apkmirror": "...", "uptodown": "...", "archive": "...", "github": "..." }`. At least one non-empty URL is required. |
+| `apkSources` | object | `{}` | Optional download URLs: `{ "apkmirror": "...", "uptodown": "...", "archive": "...", "github": "..." }`. Tried first in priority order; if omitted or all fail, falls back to `apkget` using `packageName` (at least one of `apkSources` or `packageName` is required). |
 | `apkmirrorDpi` | string | `""` | Space-separated DPI preferences for APKMirror (e.g. `"nodpi anydpi 120-640dpi"`). |
 | `includeStock` | string | `"merged"` | For `module` mode: `"merged"`, `"split"`, or `"disable"`. |
 | `modulePropName` | string | `"<id>-morphe"` | Base `id` in `module.prop`. |

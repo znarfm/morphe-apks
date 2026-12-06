@@ -449,6 +449,19 @@ merge_splits() {
 }
 
 # -------------------- apkget --------------------
+APKGET_VERSION="${APKGET_VERSION:-v1.1.0}"
+
+find_stock_bundle() {
+	local base=$1 ext
+	for ext in apkm xapk apks; do
+		if [ -f "${base}.${ext}" ]; then
+			echo "${base}.${ext}"
+			return 0
+		fi
+	done
+	return 1
+}
+
 ensure_apkget() {
 	APKGET="${TEMP_DIR}/apkget"
 	if [ -x "$APKGET" ]; then
@@ -458,7 +471,7 @@ ensure_apkget() {
 		APKGET=$(command -v apkget)
 		return 0
 	fi
-	local os arch asset_suffix resp dlurl tmpzip
+	local os arch asset_suffix rel_url resp dlurl tmpzip
 	os=$(uname -s | tr '[:upper:]' '[:lower:]')
 	[ "$os" = "darwin" ] && os="macos"
 	arch=$(uname -m)
@@ -469,8 +482,13 @@ ensure_apkget() {
 		*) epr "Unsupported arch for apkget: $arch"; return 1 ;;
 	esac
 	asset_suffix="_${os}_${arch}.zip"
-	pr "Downloading apkget (${os}/${arch})" >&2
-	resp=$(gh_req "https://api.github.com/repos/igolaizola/apkget/releases/latest" -) || return 1
+	if [ "$APKGET_VERSION" = "latest" ]; then
+		rel_url="https://api.github.com/repos/igolaizola/apkget/releases/latest"
+	else
+		rel_url="https://api.github.com/repos/igolaizola/apkget/releases/tags/${APKGET_VERSION}"
+	fi
+	pr "Downloading apkget ${APKGET_VERSION} (${os}/${arch})" >&2
+	resp=$(gh_req "$rel_url" -) || return 1
 	dlurl=$(jq -e -r --arg s "$asset_suffix" '.assets[] | select(.name | endswith($s)) | .browser_download_url' <<<"$resp" | head -1) || return 1
 	tmpzip="${TEMP_DIR}/apkget.zip"
 	gh_dl "$tmpzip" "$dlurl" >/dev/null || return 1
@@ -490,8 +508,9 @@ apkget_list_vers() {
 
 dl_apkget() {
 	local pkg_name=$1 version=$2 output=$3
-	if [ -f "${output}.apkm" ]; then
-		merge_splits "${output}.apkm" "$output"
+	local existing_bundle
+	if existing_bundle=$(find_stock_bundle "$output"); then
+		merge_splits "$existing_bundle" "$output"
 		return $?
 	fi
 	ensure_apkget || return 1
@@ -520,9 +539,9 @@ dl_apkget() {
 		rm -rf "$dl_dir"
 		return 0
 	else
-		mv -f "$downloaded" "${output}.apkm"
+		mv -f "$downloaded" "${output}.${ext}"
 		rm -rf "$dl_dir"
-		merge_splits "${output}.apkm" "$output"
+		merge_splits "${output}.${ext}" "$output"
 		return $?
 	fi
 }
@@ -958,7 +977,9 @@ build_morphe() {
 	if [ "$mode_arg" = "apk" ]; then
 		SKIP_MERGE_SPLITS=true
 	fi
-	if [ ! -f "$stock_apk" ] && { [ "$SKIP_MERGE_SPLITS" = "false" ] || [ ! -f "${stock_apk}.apkm" ]; }; then
+	local stock_bundle=""
+	stock_bundle=$(find_stock_bundle "$stock_apk" || true)
+	if [ ! -f "$stock_apk" ] && { [ "$SKIP_MERGE_SPLITS" = "false" ] || [ -z "$stock_bundle" ]; }; then
 		local dl_p
 		for dl_p in "${DL_SRCS[@]}"; do
 			if [ -z "${args[${dl_p}_dlurl]}" ]; then continue; fi
@@ -975,28 +996,30 @@ build_morphe() {
 			fi
 			break
 		done
-		if [ ! -f "$stock_apk" ] && [ ! -f "${stock_apk}.apkm" ]; then
+		stock_bundle=$(find_stock_bundle "$stock_apk" || true)
+		if [ ! -f "$stock_apk" ] && [ -z "$stock_bundle" ]; then
 			pr "Downloading '${app_id}' (${pkg_name} @ ${version}) via apkget fallback"
 			if ! dl_apkget "$pkg_name" "$version" "$stock_apk"; then
 				epr "ERROR: apkget fallback failed for '${app_id}' (${pkg_name} @ ${version})"
 			fi
+			stock_bundle=$(find_stock_bundle "$stock_apk" || true)
 		fi
-		if [ ! -f "$stock_apk" ] && [ ! -f "${stock_apk}.apkm" ]; then
+		if [ ! -f "$stock_apk" ] && [ -z "$stock_bundle" ]; then
 			epr "Stock apk not found ($stock_apk)"
 			return 0
 		fi
 	fi
 
 	local patch_input="$stock_apk"
-	if [ ! -f "$patch_input" ] && [ -f "${stock_apk}.apkm" ]; then
-		patch_input="${stock_apk}.apkm"
+	if [ ! -f "$patch_input" ] && [ -n "$stock_bundle" ]; then
+		patch_input="$stock_bundle"
 	fi
 
 	local sig_op sig_target="$patch_input" sig_tmp=""
-	if [ -f "${stock_apk}.apkm" ]; then
+	if [ -n "$stock_bundle" ]; then
 		sig_tmp="${stock_apk}-zip"
 		rm -rf "$sig_tmp"
-		unzip -j "${stock_apk}.apkm" -d "$sig_tmp" >/dev/null
+		unzip -j "$stock_bundle" -d "$sig_tmp" >/dev/null
 		if [ -f "${sig_tmp}/base.apk" ]; then
 			sig_target="${sig_tmp}/base.apk"
 		elif [ -f "${sig_tmp}/${pkg_name}.apk" ]; then
