@@ -165,22 +165,25 @@ jobs:
             echo "::error::No built APK or module files found."
             exit 1
           fi
+          git show origin/update:state.json > merged-state.json 2>/dev/null || echo '{"apps":{}}' > merged-state.json
+          if ! jq -e '.apps | type == "object"' merged-state.json >/dev/null 2>&1; then
+            echo '{"apps":{}}' > merged-state.json
+          fi
+          for sf in artifacts/state-*.json; do
+            tmp_state=$(mktemp)
+            jq -s '.[0].apps * .[1].apps | { apps: . }' merged-state.json "$sf" > "$tmp_state"
+            mv -f "$tmp_state" merged-state.json
+          done
+
+          ZIPS=(artifacts/*.zip)
           {
             echo "### Built Apps"
-            for sf in artifacts/state-*.json; do
-              jq -r '.apps | to_entries[] | "- **\(.key)**: `\(.value.appVersion)` (`\(.value.patchesSource)` `\(.value.patchesTag)`)"' "$sf"
-            done | sort
+            echo "| App | Version | Patches |"
+            echo "| --- | --- | --- |"
+            jq -r '.apps | to_entries | sort_by(.key)[] | "| **\(.key)** | `\(.value.appVersion)` | `\(.value.patchesSource)` [`\(.value.patchesTag)`](https://github.com/\(.value.patchesSource)/releases/tag/\(.value.patchesTag)) |"' merged-state.json
 
             echo ""
-            echo "### Patches & CLI"
             awk '
-              /^Patches:/ {
-                p = $0; sub(/[[:space:]]+$/, "", p)
-                getline nextline
-                sub(/[[:space:]]+$/, "", nextline)
-                line = (nextline ~ /^\[Changelog\]/) ? p " (" nextline ")" : p
-                if (!seen[line]++) print line "  "
-              }
               /^CLI:/ {
                 c = $0; sub(/[[:space:]]+$/, "", c)
                 if (!seen[c]++) print c "  "
@@ -190,9 +193,12 @@ jobs:
             echo ""
             echo "---"
             echo "Install [MicroG-RE](https://github.com/MorpheApp/MicroG-RE/) for non-root YouTube and YT Music APKs  "
-            echo "Use [zygisk-detach](https://github.com/j-hc/zygisk-detach) to detach YouTube and YT Music modules from Play Store  "
+            if [ "${#ZIPS[@]}" -gt 0 ]; then
+              echo "Use [zygisk-detach](https://github.com/j-hc/zygisk-detach) to detach YouTube and YT Music modules from Play Store  "
+            fi
             echo "Built with [morphe-apks](https://github.com/${GITHUB_REPOSITORY})"
           } > build.md
+          rm -f merged-state.json
           DELIM="$(openssl rand -hex 8)"
           echo "BUILD_LOG<<${DELIM}" >> "$GITHUB_OUTPUT"
           cat build.md >> "$GITHUB_OUTPUT"
