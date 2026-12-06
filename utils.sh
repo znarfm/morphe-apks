@@ -932,6 +932,7 @@ build_morphe() {
 		if [ "$build_mode" = "apk" ]; then
 			mv -f "$patched_apk" "$apk_output"
 			LAST_BUILT_VERSION="$version"
+			LAST_BUILT_FILE="$(basename "$apk_output")"
 			pr "Built ${app_id} (non-root): '${apk_output}'"
 			continue
 		fi
@@ -977,6 +978,9 @@ build_morphe() {
 		zip -"$COMPRESSION_LEVEL" -FSqr "${CWD}/${BUILD_DIR}/${module_output}" .
 		popd >/dev/null || :
 		LAST_BUILT_VERSION="$version"
+		if [ -z "${LAST_BUILT_FILE-}" ]; then
+			LAST_BUILT_FILE="$module_output"
+		fi
 		pr "Built ${app_id} (root): '${BUILD_DIR}/${module_output}'"
 	done
 }

@@ -282,6 +282,7 @@ for ((i = 0; i < APP_COUNT; i++)); do
 	done
 
 	LAST_BUILT_VERSION=""
+	LAST_BUILT_FILE=""
 	if [ "${app_args[arch]}" = "both" ]; then
 		app_args[arch]="arm64-v8a"
 		module_prop_name_b=${app_args[module_prop_name]}
@@ -310,7 +311,9 @@ for ((i = 0; i < APP_COUNT; i++)); do
 			--arg pt "$patches_tag_built" \
 			--arg av "$LAST_BUILT_VERSION" \
 			--arg ch "$cfg_hash" \
-			'.apps[$id] = { patchesSource: $ps, patchesTag: $pt, appVersion: $av, configHash: $ch }' \
+			--arg af "$LAST_BUILT_FILE" \
+			--arg rt "${NEXT_VER_CODE:-}" \
+			'.apps[$id] = { patchesSource: $ps, patchesTag: $pt, appVersion: $av, configHash: $ch, apkFile: $af, releaseTag: $rt }' \
 			build-state.json >"$tmp_state"
 		mv -f "$tmp_state" build-state.json
 	fi
