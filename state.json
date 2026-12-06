@@ -1,0 +1,44 @@
+{
+  "apps": {
+    "photos-morphe-google-photos": {
+      "patchesSource": "Akash-Sriram/morphe-google-photos",
+      "patchesTag": "v1.19.0",
+      "appVersion": "8.0.0.1011730683",
+      "configHash": "50452859fac7ba46aeafa945056a6a948220739d957e7ebb009b13e21357573d",
+      "apkFile": "photos-morphe-v8.0.0.1011730683-arm64-v8a.apk",
+      "releaseTag": "1"
+    },
+    "reddit-morphe": {
+      "patchesSource": "MorpheApp/morphe-patches",
+      "patchesTag": "v2.5.0",
+      "appVersion": "2026.40.0",
+      "configHash": "c4121987a9c4a07cfbb9db33210d3a8d5e267e4959aee961bbdc66e4ba3ba79c",
+      "apkFile": "reddit-morphe-v2026.40.0-arm64-v8a.apk",
+      "releaseTag": "1"
+    },
+    "strava-morphe-patches": {
+      "patchesSource": "rushiranpise/morphe-patches",
+      "patchesTag": "v1.23.1",
+      "appVersion": "480.15",
+      "configHash": "67c72b118211e83c49b2f3801414ec0f1bc9ec517e0b7a2bb8ad376a1f220eee",
+      "apkFile": "strava-morphe-v480.15-arm64-v8a.apk",
+      "releaseTag": "1"
+    },
+    "youtube-morphe": {
+      "patchesSource": "MorpheApp/morphe-patches",
+      "patchesTag": "v2.5.0",
+      "appVersion": "21.35.448",
+      "configHash": "a2d626658212a361f3ee6aaddb675a361c9b4319efaa2e81972c5ab5fb2e6b26",
+      "apkFile": "youtube-morphe-v21.35.448-arm64-v8a.apk",
+      "releaseTag": "1"
+    },
+    "yt-music-morphe": {
+      "patchesSource": "MorpheApp/morphe-patches",
+      "patchesTag": "v2.5.0",
+      "appVersion": "9.35.54",
+      "configHash": "f423bb97c6cd7dd063df27f9322fd0cdc130d821cb3a02a66cbf966efd514d9f",
+      "apkFile": "yt-music-morphe-v9.35.54-arm64-v8a.apk",
+      "releaseTag": "1"
+    }
+  }
+}
