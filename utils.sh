@@ -423,6 +423,10 @@ get_patch_last_supported_ver() {
 
 merge_splits() {
 	local bundle=$1 output=$2
+	if [ "${SKIP_MERGE_SPLITS:-false}" = "true" ]; then
+		pr "Skipping split merge (passing bundle directly to CLI)"
+		return 0
+	fi
 	pr "Merging splits"
 	if [ ! -f "$TEMP_DIR/apkeditor.jar" ]; then
 		local resp dlurl
@@ -950,7 +954,11 @@ build_morphe() {
 	local version_f=${version// /}
 	version_f=${version_f#v}
 	local stock_apk="${TEMP_DIR}/${pkg_name}-${version_f}-${arch_f}.apk"
-	if [ ! -f "$stock_apk" ]; then
+	local SKIP_MERGE_SPLITS=false
+	if [ "$mode_arg" = "apk" ]; then
+		SKIP_MERGE_SPLITS=true
+	fi
+	if [ ! -f "$stock_apk" ] && { [ "$SKIP_MERGE_SPLITS" = "false" ] || [ ! -f "${stock_apk}.apkm" ]; }; then
 		local dl_p
 		for dl_p in "${DL_SRCS[@]}"; do
 			if [ -z "${args[${dl_p}_dlurl]}" ]; then continue; fi
@@ -967,24 +975,35 @@ build_morphe() {
 			fi
 			break
 		done
-		if [ ! -f "$stock_apk" ]; then
+		if [ ! -f "$stock_apk" ] && [ ! -f "${stock_apk}.apkm" ]; then
 			pr "Downloading '${app_id}' (${pkg_name} @ ${version}) via apkget fallback"
 			if ! dl_apkget "$pkg_name" "$version" "$stock_apk"; then
 				epr "ERROR: apkget fallback failed for '${app_id}' (${pkg_name} @ ${version})"
 			fi
 		fi
-		if [ ! -f "$stock_apk" ]; then
+		if [ ! -f "$stock_apk" ] && [ ! -f "${stock_apk}.apkm" ]; then
 			epr "Stock apk not found ($stock_apk)"
 			return 0
 		fi
 	fi
 
-	local sig_op sig_target="$stock_apk" sig_tmp=""
+	local patch_input="$stock_apk"
+	if [ ! -f "$patch_input" ] && [ -f "${stock_apk}.apkm" ]; then
+		patch_input="${stock_apk}.apkm"
+	fi
+
+	local sig_op sig_target="$patch_input" sig_tmp=""
 	if [ -f "${stock_apk}.apkm" ]; then
 		sig_tmp="${stock_apk}-zip"
 		rm -rf "$sig_tmp"
 		unzip -j "${stock_apk}.apkm" -d "$sig_tmp" >/dev/null
-		sig_target="${sig_tmp}/base.apk"
+		if [ -f "${sig_tmp}/base.apk" ]; then
+			sig_target="${sig_tmp}/base.apk"
+		elif [ -f "${sig_tmp}/${pkg_name}.apk" ]; then
+			sig_target="${sig_tmp}/${pkg_name}.apk"
+		else
+			sig_target=$(find "$sig_tmp" -maxdepth 1 -type f -name '*.apk' | head -1)
+		fi
 	fi
 	if ! sig_op=$(check_sig "$sig_target" "$pkg_name" 2>&1); then
 		epr "Not building $app_id, apk signature mismatch '$sig_target': $sig_op"
@@ -1033,7 +1052,7 @@ build_morphe() {
 		fi
 
 		local apk_output="${BUILD_DIR}/${app_name_l}-${brand_f}-v${version_f}-${arch_f}.apk"
-		if ! patch_apk "$stock_apk" "$patched_apk" "$cli_jar" "$patches_jar" "${patcher_args[@]}"; then
+		if ! patch_apk "$patch_input" "$patched_apk" "$cli_jar" "$patches_jar" "${patcher_args[@]}"; then
 			epr "Building '${app_id}' failed!"
 			return 0
 		fi
