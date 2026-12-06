@@ -481,35 +481,35 @@ export function AppEditor({
   return (
     <div className="space-y-6">
       <section className="rounded-2xl border border-(--border-subtle) bg-(--bg-card) p-6">
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-(--border-subtle) pb-4">
-          <div className="flex min-w-0 flex-wrap items-center gap-3">
+        <div className="mb-5 flex flex-col gap-3 border-b border-(--border-subtle) pb-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex min-w-0 flex-1 items-center gap-3">
             <AppIcon packageName={app.packageName} appName={app.appName || app.id} size="lg" />
-            <label className="inline-flex min-w-0 cursor-pointer items-center gap-2">
-              <input
-                type="checkbox"
-                aria-label="Enable app"
-                checked={app.enabled}
-                onChange={(e) => updateField("enabled", e.target.checked)}
-                className="size-4 shrink-0 rounded-sm border-(--border-hover) bg-(--bg-elevated) accent-(--brand-teal)"
-              />
-              <span className="truncate text-lg font-semibold text-(--text-primary)">
-                {app.appName || app.id}
-              </span>
-            </label>
-            {app.packageName && (
-              <span
-                title={app.packageName}
-                className="max-w-full truncate rounded-md bg-(--bg-surface) px-2 py-0.5 font-mono text-xs text-(--text-secondary)"
+            <div className="min-w-0 flex-1">
+              <label className="inline-flex max-w-full cursor-pointer items-center gap-2">
+                <input
+                  type="checkbox"
+                  aria-label="Enable app"
+                  checked={app.enabled}
+                  onChange={(e) => updateField("enabled", e.target.checked)}
+                  className="size-4 shrink-0 rounded-sm border-(--border-hover) bg-(--bg-elevated) accent-(--brand-teal)"
+                />
+                <span className="truncate text-lg/tight font-semibold text-(--text-primary)">
+                  {app.appName || app.id}
+                </span>
+              </label>
+              <p
+                title={app.packageName || undefined}
+                className="mt-0.5 truncate font-mono text-xs text-(--text-tertiary)"
               >
-                {app.packageName}
-              </span>
-            )}
+                {app.packageName || "\u00A0"}
+              </p>
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex shrink-0 flex-wrap items-center gap-2">
             <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-(--border-subtle) bg-(--bg-elevated) px-3 py-1.5 text-xs font-medium text-(--text-primary) focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-(--brand-teal) hover:border-(--brand-teal)/60">
               <FileUp className="size-3.5" />
-              Import options.json
+              Import options
               <input
                 type="file"
                 accept=".json,application/json"
@@ -520,10 +520,11 @@ export function AppEditor({
             <button
               type="button"
               onClick={() => onDownloadAppOptions(app)}
+              title={`Download ${app.id}.json`}
               className="inline-flex items-center gap-1.5 rounded-lg border border-(--border-subtle) bg-(--bg-elevated) px-3 py-1.5 text-xs font-medium text-(--text-primary) hover:border-(--brand-teal)/60"
             >
               <Download className="size-3.5" />
-              Download {app.id}.json
+              Export options
             </button>
             <button
               type="button"
@@ -846,7 +847,11 @@ export function AppEditor({
         </div>
 
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-(--border-subtle) bg-(--bg-page) p-2.5">
-          <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Patch filter">
+          <div
+            className="flex flex-wrap items-center gap-1.5"
+            role="group"
+            aria-label="Patch filter"
+          >
             {(
               [
                 ["all", "All"],
@@ -971,12 +976,12 @@ export function AppEditor({
                             {name}
                           </span>
                           {appSources.length > 1 && (
-                            <span className="shrink-0 whitespace-nowrap rounded-sm bg-(--brand-teal)/15 px-1.5 py-0.5 text-[10px] font-medium text-(--brand-teal)">
+                            <span className="shrink-0 rounded-sm bg-(--brand-teal)/15 px-1.5 py-0.5 text-[10px] font-medium whitespace-nowrap text-(--brand-teal)">
                               {sourceLabel}
                             </span>
                           )}
                           {meta?.universal && (
-                            <span className="shrink-0 whitespace-nowrap rounded-sm bg-(--bg-surface) px-1.5 py-0.5 text-[10px] tracking-wider text-(--text-secondary) uppercase">
+                            <span className="shrink-0 rounded-sm bg-(--bg-surface) px-1.5 py-0.5 text-[10px] tracking-wider whitespace-nowrap text-(--text-secondary) uppercase">
                               universal
                             </span>
                           )}

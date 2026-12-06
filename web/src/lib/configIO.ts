@@ -87,9 +87,8 @@ export function normalizeConfig(raw: unknown): MorpheConfig {
       const parsedSources: PatchSourceConfig[] | undefined =
         Array.isArray(item.patchesSources) && item.patchesSources.length > 0
           ? item.patchesSources
-              .filter(
-                (entry): entry is Record<string, unknown> =>
-                  Boolean(entry && typeof entry === "object"),
+              .filter((entry): entry is Record<string, unknown> =>
+                Boolean(entry && typeof entry === "object"),
               )
               .map((entry) => ({
                 source:
