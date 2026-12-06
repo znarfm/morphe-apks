@@ -1,6 +1,6 @@
-import { useEffect, useId, useRef } from "react";
+import { useId } from "react";
 import { AlertTriangle, X } from "lucide-react";
-import { useSheetSwipe } from "../lib/useSheetSwipe";
+import { ModalSheet } from "./ModalSheet";
 
 interface ConfirmDialogProps {
   title: string;
@@ -21,57 +21,16 @@ export function ConfirmDialog({
   onConfirm,
   onCancel,
 }: ConfirmDialogProps) {
-  const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const descId = useId();
-  const swipeHandlers = useSheetSwipe(dialogRef, onCancel);
-
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-
-    if (!dialog.open) {
-      if (typeof dialog.showModal === "function") {
-        dialog.showModal();
-      } else {
-        dialog.setAttribute("open", "");
-      }
-    }
-
-    if (typeof HTMLDialogElement !== "undefined" && !("closedBy" in HTMLDialogElement.prototype)) {
-      const handleBackdropClick = (event: MouseEvent) => {
-        if (event.target !== dialog) return;
-        const rect = dialog.getBoundingClientRect();
-        const inside =
-          rect.top <= event.clientY &&
-          event.clientY <= rect.top + rect.height &&
-          rect.left <= event.clientX &&
-          event.clientX <= rect.left + rect.width;
-        if (!inside) {
-          dialog.close();
-        }
-      };
-      dialog.addEventListener("click", handleBackdropClick);
-      return () => dialog.removeEventListener("click", handleBackdropClick);
-    }
-  }, []);
 
   return (
-    <dialog
-      ref={dialogRef}
-      {...({ closedby: "any" } as Record<string, string>)}
-      aria-labelledby={titleId}
-      aria-describedby={descId}
+    <ModalSheet
       onClose={onCancel}
-      className="app-modal m-auto w-[calc(100%-2rem)] max-w-md overflow-hidden rounded-2xl border border-(--border-subtle) bg-(--bg-card) p-0 text-(--text-primary) shadow-2xl"
+      labelledBy={titleId}
+      describedBy={descId}
+      className="w-[calc(100%-2rem)] max-w-md"
     >
-      <div
-        {...swipeHandlers}
-        className="sheet-handle flex justify-center pt-3 pb-1 sm:hidden"
-        aria-hidden="true"
-      >
-        <div className="h-1 w-10 rounded-full bg-(--border-hover)" />
-      </div>
       <div className="p-5 pt-3 sm:pt-5">
         <div className="flex items-start gap-3">
           {destructive && (
@@ -118,6 +77,6 @@ export function ConfirmDialog({
           </button>
         </div>
       </div>
-    </dialog>
+    </ModalSheet>
   );
 }

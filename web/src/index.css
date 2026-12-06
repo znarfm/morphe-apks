@@ -252,21 +252,6 @@ dialog.app-modal::backdrop {
   }
 }
 
-.status-banner {
-  opacity: 1;
-  transform: translateY(0);
-  transition:
-    opacity 180ms var(--ease-out),
-    transform 180ms var(--ease-out);
-}
-
-@starting-style {
-  .status-banner {
-    opacity: 0;
-    transform: translateY(-6px);
-  }
-}
-
 .patch-options-enter {
   opacity: 1;
   transform: translateY(0);
@@ -302,7 +287,6 @@ dialog.app-modal::backdrop {
   }
 
   .select-menu-popover,
-  .status-banner,
   .patch-options-enter {
     transform: none;
     transition: opacity 100ms ease-out;

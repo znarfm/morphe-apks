@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ExternalLink, FileUp, Sparkles } from "lucide-react";
+import { toast } from "sonner";
 import type { AppConfig, Catalog, CatalogApp, CatalogSource } from "../types";
 import { buildForkDispatchUrl } from "../lib/catalogHelpers";
 import { CatalogPickerControls, CatalogPickerList } from "./CatalogPicker";
@@ -31,7 +32,6 @@ export function SourcesBrowser({
   const [targetAppId, setTargetAppId] = useState<string>(apps[0]?.id ?? "new");
   const [newAppName, setNewAppName] = useState("");
   const [newPackageName, setNewPackageName] = useState("");
-  const [feedback, setFeedback] = useState<string | null>(null);
 
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -52,9 +52,8 @@ export function SourcesBrowser({
         newPackageName.trim() || undefined,
       );
       setOptionsText("");
-      setFeedback("Imported options.json successfully.");
     } catch (err) {
-      setFeedback(err instanceof Error ? err.message : "Failed to parse options.json");
+      toast.error(err instanceof Error ? err.message : "Failed to parse options.json");
     }
   };
 
@@ -262,15 +261,6 @@ export function SourcesBrowser({
           </form>
         </section>
       </div>
-
-      {feedback && (
-        <div
-          role="status"
-          className="rounded-xl border border-(--brand-teal)/40 bg-(--brand-teal)/10 px-4 py-2.5 text-sm text-(--brand-teal)"
-        >
-          {feedback}
-        </div>
-      )}
     </div>
   );
 }

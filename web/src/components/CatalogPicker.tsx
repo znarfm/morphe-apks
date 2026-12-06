@@ -161,8 +161,8 @@ export function CatalogPickerList({
       <div className="rounded-xl border border-dashed border-(--border-subtle) bg-(--bg-surface) p-6 text-center text-sm text-(--text-tertiary)">
         {emptyCatalogMessage ?? (
           <>
-            No catalog loaded yet. Import{" "}
-            <code className="text-(--brand-teal)">catalog.json</code> from the header.
+            No catalog loaded yet. Import <code className="text-(--brand-teal)">catalog.json</code>{" "}
+            from the header.
           </>
         )}
       </div>
