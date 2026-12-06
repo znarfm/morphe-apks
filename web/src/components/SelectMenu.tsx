@@ -1,0 +1,211 @@
+import { Check, ChevronDown } from "lucide-react";
+import { useEffect, useId, useRef, useState } from "react";
+
+export interface SelectOption {
+  value: string;
+  label: string;
+  description?: string;
+  disabled?: boolean;
+}
+
+interface SelectMenuProps {
+  value: string;
+  options: SelectOption[];
+  onChange: (value: string) => void;
+  ariaLabel?: string;
+  id?: string;
+  size?: "sm" | "md";
+  placeholder?: string;
+  className?: string;
+  menuAlign?: "left" | "right";
+  menuMinWidth?: "trigger" | "auto";
+}
+
+export function SelectMenu({
+  value,
+  options,
+  onChange,
+  ariaLabel,
+  id,
+  size = "md",
+  placeholder = "Select…",
+  className = "",
+  menuAlign = "left",
+  menuMinWidth = "trigger",
+}: SelectMenuProps) {
+  const [open, setOpen] = useState(false);
+  const [openUpward, setOpenUpward] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(-1);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+  const generatedId = useId();
+  const listboxId = `${id ?? generatedId}-listbox`;
+
+  const selectedOption = options.find((opt) => opt.value === value);
+
+  const openMenu = () => {
+    if (triggerRef.current) {
+      const rect = triggerRef.current.getBoundingClientRect();
+      const spaceBelow = window.innerHeight - rect.bottom;
+      setOpenUpward(spaceBelow < 240 && rect.top > spaceBelow);
+    }
+    const idx = options.findIndex((opt) => opt.value === value && !opt.disabled);
+    setActiveIndex(idx >= 0 ? idx : options.findIndex((opt) => !opt.disabled));
+    setOpen(true);
+  };
+
+  const closeMenu = (restoreFocus = false) => {
+    setOpen(false);
+    if (restoreFocus) {
+      triggerRef.current?.focus();
+    }
+  };
+
+  useEffect(() => {
+    if (!open) return;
+
+    const handlePointerDown = (event: PointerEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) {
+        setOpen(false);
+      }
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeMenu(true);
+      }
+    };
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [open]);
+
+  useEffect(() => {
+    if (!open || activeIndex < 0) return;
+    const item = listRef.current?.children[activeIndex] as HTMLElement | undefined;
+    item?.scrollIntoView?.({ block: "nearest" });
+  }, [open, activeIndex]);
+
+  const moveActive = (delta: number) => {
+    if (options.length === 0) return;
+    let next = activeIndex;
+    for (let step = 0; step < options.length; step++) {
+      next = (next + delta + options.length) % options.length;
+      if (!options[next]?.disabled) {
+        setActiveIndex(next);
+        return;
+      }
+    }
+  };
+
+  const handleTriggerKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>) => {
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      if (!open) openMenu();
+      else moveActive(1);
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault();
+      if (!open) openMenu();
+      else moveActive(-1);
+    } else if (event.key === "Enter" || event.key === " ") {
+      if (open && activeIndex >= 0 && options[activeIndex] && !options[activeIndex].disabled) {
+        event.preventDefault();
+        onChange(options[activeIndex].value);
+        closeMenu(true);
+      }
+    }
+  };
+
+  const sizeClasses =
+    size === "sm"
+      ? "rounded-md px-2.5 py-1.5 text-xs gap-1.5"
+      : "rounded-lg px-3 py-2 text-sm gap-2";
+
+  const alignClasses = menuAlign === "right" ? "right-0" : "left-0";
+  const widthClasses =
+    menuMinWidth === "trigger"
+      ? "min-w-full max-w-[calc(100vw-2rem)]"
+      : "min-w-[11rem] w-max max-w-[calc(100vw-2rem)]";
+
+  return (
+    <div ref={rootRef} className={`relative ${className}`}>
+      <button
+        ref={triggerRef}
+        id={id}
+        type="button"
+        role="combobox"
+        aria-label={ariaLabel}
+        aria-expanded={open}
+        aria-haspopup="listbox"
+        aria-controls={open ? listboxId : undefined}
+        onClick={() => (open ? closeMenu() : openMenu())}
+        onKeyDown={handleTriggerKeyDown}
+        className={`flex w-full items-center justify-between border border-(--border-subtle) bg-(--bg-elevated) text-left text-(--text-primary) transition hover:border-(--border-hover) focus:border-(--brand-teal) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal) ${sizeClasses}`}
+      >
+        <span className="min-w-0 truncate">{selectedOption?.label ?? placeholder}</span>
+        <ChevronDown
+          className={`size-3.5 shrink-0 text-(--text-tertiary) transition-transform duration-150 ${
+            open ? "rotate-180 text-(--brand-teal)" : ""
+          }`}
+        />
+      </button>
+
+      {open && (
+        <div
+          ref={listRef}
+          id={listboxId}
+          role="listbox"
+          aria-label={ariaLabel}
+          className={`select-menu-popover absolute z-30 max-h-60 overflow-y-auto overscroll-contain rounded-xl border border-(--border-subtle) bg-(--bg-card) p-1.5 text-(--text-primary) shadow-xl ${alignClasses} ${widthClasses} ${
+            openUpward ? "bottom-full mb-1.5 origin-bottom" : "top-full mt-1.5 origin-top"
+          }`}
+        >
+          {options.map((opt, idx) => {
+            const isSelected = opt.value === value;
+            const isActive = idx === activeIndex;
+            return (
+              <button
+                key={opt.value}
+                type="button"
+                role="option"
+                aria-selected={isSelected}
+                disabled={opt.disabled}
+                onMouseEnter={() => setActiveIndex(idx)}
+                onClick={() => {
+                  if (opt.disabled) return;
+                  onChange(opt.value);
+                  closeMenu(true);
+                }}
+                className={`flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-left transition ${
+                  size === "sm" ? "text-xs" : "text-sm"
+                } ${
+                  isSelected
+                    ? "bg-(--brand-teal)/10 font-medium text-(--brand-teal)"
+                    : isActive
+                      ? "bg-(--bg-hover) text-(--text-primary)"
+                      : "text-(--text-primary) hover:bg-(--bg-hover)"
+                } disabled:cursor-not-allowed disabled:opacity-40`}
+              >
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate">{opt.label}</span>
+                  {opt.description && (
+                    <span className="block truncate text-[11px] font-normal text-(--text-tertiary)">
+                      {opt.description}
+                    </span>
+                  )}
+                </span>
+                {isSelected && <Check className="size-3.5 shrink-0 text-(--brand-teal)" />}
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}

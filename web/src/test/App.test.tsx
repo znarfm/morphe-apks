@@ -197,9 +197,12 @@ describe("Morphe APKs Web Configurator", () => {
     });
 
     // Edit app settings: buildMode -> both, arch -> all, version -> 19.47.53
-    await user.selectOptions(screen.getByLabelText("Build Mode"), "both");
-    await user.selectOptions(screen.getByLabelText("Architecture"), "all");
-    await user.selectOptions(screen.getByLabelText("Target App Version"), "19.47.53");
+    await user.click(screen.getByRole("combobox", { name: "Build Mode" }));
+    await user.click(screen.getByRole("option", { name: "both" }));
+    await user.click(screen.getByRole("combobox", { name: "Architecture" }));
+    await user.click(screen.getByRole("option", { name: "all" }));
+    await user.click(screen.getByRole("combobox", { name: "Target App Version" }));
+    await user.click(screen.getByRole("option", { name: /^19\.47\.53/ }));
 
     // Edit patch option: appName -> "My YouTube"
     const appNameOptInput = screen.getByLabelText("App Name", {
@@ -272,7 +275,8 @@ describe("Morphe APKs Web Configurator", () => {
     );
 
     // Import local options.json as a new app
-    await user.selectOptions(screen.getByLabelText("Target app for options.json"), "new");
+    await user.click(screen.getByRole("combobox", { name: "Target app for options.json" }));
+    await user.click(screen.getByRole("option", { name: "+ Create new app entry" }));
     await user.type(screen.getByPlaceholderText(/App Name/i), "Music");
     await user.type(
       screen.getByPlaceholderText(/Package/i),
