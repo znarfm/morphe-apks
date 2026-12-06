@@ -165,11 +165,34 @@ jobs:
             echo "::error::No built APK or module files found."
             exit 1
           fi
-          : > build.md
-          for f in artifacts/build-*.md; do
-            cat "$f" >> build.md
-            echo "" >> build.md
-          done
+          {
+            echo "### Built Apps"
+            for sf in artifacts/state-*.json; do
+              jq -r '.apps | to_entries[] | "- **\(.key)**: `\(.value.appVersion)` (`\(.value.patchesSource)` `\(.value.patchesTag)`)"' "$sf"
+            done | sort
+
+            echo ""
+            echo "### Patches & CLI"
+            awk '
+              /^Patches:/ {
+                p = $0; sub(/[[:space:]]+$/, "", p)
+                getline nextline
+                sub(/[[:space:]]+$/, "", nextline)
+                line = (nextline ~ /^\[Changelog\]/) ? p " (" nextline ")" : p
+                if (!seen[line]++) print line "  "
+              }
+              /^CLI:/ {
+                c = $0; sub(/[[:space:]]+$/, "", c)
+                if (!seen[c]++) print c "  "
+              }
+            ' artifacts/build-*.md
+
+            echo ""
+            echo "---"
+            echo "Install [MicroG-RE](https://github.com/MorpheApp/MicroG-RE/) for non-root YouTube and YT Music APKs  "
+            echo "Use [zygisk-detach](https://github.com/j-hc/zygisk-detach) to detach YouTube and YT Music modules from Play Store  "
+            echo "Built with [morphe-apks](https://github.com/${GITHUB_REPOSITORY})"
+          } > build.md
           DELIM="$(openssl rand -hex 8)"
           echo "BUILD_LOG<<${DELIM}" >> "$GITHUB_OUTPUT"
           cat build.md >> "$GITHUB_OUTPUT"
