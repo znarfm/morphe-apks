@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T15:19:09.381Z",
+  "generatedAt": "2026-12-06T13:08:23.203Z",
   "cliVersion": "2.6.3",
   "sources": [
     {
@@ -3393,7 +3393,7 @@
       "name": "Loki Patches",
       "url": "https://github.com/lokesh-sparrow/loki-patches",
       "prerelease": false,
-      "version": "v3.8.0",
+      "version": "v3.8.1",
       "apps": [
         {
           "packageName": "com.dv.adm",
@@ -3407,6 +3407,7 @@
           "packageName": "com.openai.chatgpt",
           "appName": "Chatgpt",
           "compatibleVersions": [
+            "1.2026.335",
             "1.2026.328"
           ],
           "recommendedVersion": "1.2026.328"
@@ -3415,10 +3416,10 @@
           "packageName": "com.cv.docscanner",
           "appName": "Docscanner",
           "compatibleVersions": [
-            "6.9.14",
-            "6.9.9"
+            "6.9.16",
+            "6.9.14"
           ],
-          "recommendedVersion": "6.9.9"
+          "recommendedVersion": "6.9.14"
         },
         {
           "packageName": "com.imo.android.imoimhd",
@@ -3432,6 +3433,7 @@
           "packageName": "com.google.android.inputmethod.latin",
           "appName": "Latin",
           "compatibleVersions": [
+            "18.8.3.1022711984-release-arm64-v8a",
             "18.6.10.1002251336-release-arm64-v8a"
           ],
           "recommendedVersion": "18.6.10.1002251336-release-arm64-v8a"
@@ -3440,10 +3442,10 @@
           "packageName": "com.linkedin.android",
           "appName": "Linkedin",
           "compatibleVersions": [
-            "4.1.1276",
-            "4.1.1272"
+            "4.1.1280",
+            "4.1.1276"
           ],
-          "recommendedVersion": "4.1.1272"
+          "recommendedVersion": "4.1.1276"
         },
         {
           "packageName": "idm.internet.download.manager",
@@ -3457,10 +3459,10 @@
           "packageName": "com.google.android.apps.photos",
           "appName": "Photos",
           "compatibleVersions": [
-            "8.2.1.1030128190",
-            "8.1.0.1023737660"
+            "8.2.1.1030356022",
+            "8.2.1.1030128190"
           ],
-          "recommendedVersion": "8.1.0.1023737660"
+          "recommendedVersion": "8.2.1.1030128190"
         },
         {
           "packageName": "com.mxtech.videoplayer.pro",
@@ -3474,9 +3476,9 @@
           "packageName": "com.Splitwise.SplitwiseMobile",
           "appName": "Splitwise Mobile",
           "compatibleVersions": [
-            "26.11.1"
+            "26.11.3"
           ],
-          "recommendedVersion": "26.11.1"
+          "recommendedVersion": "26.11.3"
         },
         {
           "packageName": "net.dinglisch.android.taskerm",
@@ -3498,10 +3500,10 @@
           "packageName": "com.truecaller",
           "appName": "Truecaller",
           "compatibleVersions": [
-            "26.46.7",
-            "26.45.5"
+            "26.47.6",
+            "26.46.7"
           ],
-          "recommendedVersion": "26.45.5"
+          "recommendedVersion": "26.47.6"
         }
       ],
       "patches": [
@@ -3963,16 +3965,6 @@
           "options": []
         },
         {
-          "name": "Hide suggested posts",
-          "description": "",
-          "compatiblePackages": [
-            "com.linkedin.android"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
           "name": "Hide promoted jobs",
           "description": "",
           "compatiblePackages": [
@@ -3994,6 +3986,16 @@
         },
         {
           "name": "Hide Premium upsells",
+          "description": "",
+          "compatiblePackages": [
+            "com.linkedin.android"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide suggested posts",
           "description": "",
           "compatiblePackages": [
             "com.linkedin.android"
@@ -4279,6 +4281,16 @@
           ],
           "universal": false,
           "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Material You (Splitwise)",
+          "description": "",
+          "compatiblePackages": [
+            "com.Splitwise.SplitwiseMobile"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
           "options": []
         },
         {
