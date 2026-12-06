@@ -407,7 +407,7 @@ function App() {
   return (
     <div className="flex min-h-dvh flex-col bg-(--bg-page) text-(--text-primary)">
       <header className="sticky top-0 z-20 border-b border-(--border-subtle) bg-(--bg-glass) backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-2 gap-y-2 px-4 py-2.5 sm:gap-x-4 sm:px-6 lg:flex-nowrap lg:py-3.5">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2.5 sm:gap-x-4 sm:px-6 lg:flex-nowrap lg:py-3.5">
           <div className="order-1 flex min-w-0 items-center gap-2 sm:gap-3">
             <a
               href="https://morphe.software/"

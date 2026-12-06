@@ -11,10 +11,7 @@ const DISMISS_VELOCITY = 0.11;
  * - Upward boundary damping instead of a hard stop
  * - Momentum-based dismissal (velocity > 0.11 px/ms or distance >= 80px)
  */
-export function useSheetSwipe(
-  sheetRef: RefObject<HTMLElement | null>,
-  onDismiss: () => void,
-) {
+export function useSheetSwipe(sheetRef: RefObject<HTMLElement | null>, onDismiss: () => void) {
   const activePointerId = useRef<number | null>(null);
   const startY = useRef(0);
   const startTime = useRef(0);
