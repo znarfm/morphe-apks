@@ -86,9 +86,9 @@ export function AddAppModal({
       {...({ closedby: "any" } as Record<string, string>)}
       aria-labelledby={titleId}
       onClose={onClose}
-      className="app-modal m-auto max-h-[82vh] w-[calc(100%-2rem)] max-w-3xl overflow-hidden rounded-2xl border border-(--border-subtle) bg-(--bg-card) p-0 text-(--text-primary) shadow-2xl"
+      className="app-modal m-auto max-h-[82dvh] w-[calc(100%-1rem)] max-w-3xl overflow-hidden rounded-2xl border border-(--border-subtle) bg-(--bg-card) p-0 text-(--text-primary) shadow-2xl sm:w-[calc(100%-2rem)]"
     >
-      <div className="flex max-h-[82vh] flex-col overflow-hidden">
+      <div className="flex max-h-[82dvh] flex-col overflow-hidden">
         <div className="flex items-center justify-between gap-3 border-b border-(--border-subtle) px-5 py-4">
           <div>
             <h2 id={titleId} className="text-base font-semibold text-(--text-primary)">
@@ -113,6 +113,7 @@ export function AddAppModal({
             <Search className="pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-(--text-tertiary)" />
             <input
               type="search"
+              enterKeyHint="search"
               autoFocus
               aria-label="Search apps, package names, or bundles"
               value={query}
@@ -152,7 +153,7 @@ export function AddAppModal({
           </div>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-5">
+        <div className="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-5">
           {!catalog || catalog.sources.length === 0 ? (
             <div className="rounded-xl border border-dashed border-(--border-subtle) bg-(--bg-surface) p-8 text-center text-sm text-(--text-tertiary)">
               No catalog loaded yet. Create a blank custom app below or import{" "}

@@ -480,7 +480,7 @@ export function AppEditor({
 
   return (
     <div className="space-y-6">
-      <section className="rounded-2xl border border-(--border-subtle) bg-(--bg-card) p-6">
+      <section className="rounded-2xl border border-(--border-subtle) bg-(--bg-card) p-4 sm:p-6">
         <div className="mb-5 flex flex-col gap-3 border-b border-(--border-subtle) pb-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex min-w-0 flex-1 items-center gap-3">
             <AppIcon packageName={app.packageName} appName={app.appName || app.id} size="lg" />

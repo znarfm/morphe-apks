@@ -66,10 +66,14 @@
   }
 }
 
+html,
+body {
+  overscroll-behavior: none;
+}
+
 html {
   -webkit-tap-highlight-color: transparent;
   -webkit-text-size-adjust: 100%;
-  overscroll-behavior-y: none;
 }
 
 body {
@@ -109,13 +113,23 @@ button,
 @media (prefers-reduced-motion: no-preference) {
   button:not(:disabled),
   [role="button"] {
-    transition: transform 100ms ease-out;
+    transition-property: transform, background-color, border-color, color, opacity;
+    transition-duration: 120ms;
+    transition-timing-function: var(--ease-out);
   }
 
   button:not(:disabled):active,
   [role="button"]:active {
     transform: scale(0.98);
   }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
