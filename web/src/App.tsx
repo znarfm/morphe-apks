@@ -371,7 +371,7 @@ function App() {
   const enabledAppsCount = config.apps.filter((a) => a.enabled).length;
 
   return (
-    <div className="flex min-h-screen flex-col bg-(--bg-page) text-(--text-primary)">
+    <div className="flex min-h-dvh flex-col bg-(--bg-page) text-(--text-primary)">
       <header className="sticky top-0 z-20 border-b border-(--border-subtle) bg-(--bg-glass) backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
           <div className="flex items-center gap-3">
