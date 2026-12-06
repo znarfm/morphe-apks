@@ -1,5 +1,17 @@
-import type { AppConfig, Catalog, MorpheConfig, PatchBundle, PatchEntry } from "../types";
-import { findSourceForApp, getCompatiblePatches } from "./catalogHelpers";
+import type {
+  AppConfig,
+  Catalog,
+  MorpheConfig,
+  PatchBundle,
+  PatchEntry,
+  PatchSourceConfig,
+} from "../types";
+import {
+  findSourceForApp,
+  getAppPatchSources,
+  getCompatiblePatches,
+  normalizeSourceSlug,
+} from "./catalogHelpers";
 
 export function slugifyAppId(name: string): string {
   const slug = name
@@ -37,6 +49,9 @@ export function createDefaultAppConfig(partial: Partial<AppConfig> = {}): AppCon
     patchesSource: partial.patchesSource ?? "MorpheApp/morphe-patches",
     patchesVersion: partial.patchesVersion ?? "latest",
     prerelease: partial.prerelease ?? false,
+    ...(partial.patchesSources && partial.patchesSources.length > 1
+      ? { patchesSources: partial.patchesSources }
+      : {}),
     optionsFile: partial.optionsFile ?? `options/${id}.json`,
     version: partial.version ?? "auto",
     apkSources: partial.apkSources ?? {},
@@ -60,6 +75,37 @@ export function normalizeConfig(raw: unknown): MorpheConfig {
         item.apkSources && typeof item.apkSources === "object"
           ? (item.apkSources as Record<string, unknown>)
           : {};
+      const defaultSource =
+        typeof obj.defaultPatchesSource === "string"
+          ? obj.defaultPatchesSource
+          : base.defaultPatchesSource;
+      const defaultVersion =
+        typeof obj.defaultPatchesVersion === "string"
+          ? obj.defaultPatchesVersion
+          : base.defaultPatchesVersion;
+
+      const parsedSources: PatchSourceConfig[] | undefined =
+        Array.isArray(item.patchesSources) && item.patchesSources.length > 0
+          ? item.patchesSources
+              .filter(
+                (entry): entry is Record<string, unknown> =>
+                  Boolean(entry && typeof entry === "object"),
+              )
+              .map((entry) => ({
+                source:
+                  typeof entry.source === "string" && entry.source.trim()
+                    ? entry.source.trim()
+                    : defaultSource,
+                version:
+                  typeof entry.version === "string" && entry.version.trim()
+                    ? entry.version.trim()
+                    : defaultVersion,
+                prerelease: typeof entry.prerelease === "boolean" ? entry.prerelease : false,
+              }))
+          : undefined;
+
+      const primarySource = parsedSources?.[0];
+
       return createDefaultAppConfig({
         id,
         enabled: typeof item.enabled === "boolean" ? item.enabled : true,
@@ -76,18 +122,15 @@ export function normalizeConfig(raw: unknown): MorpheConfig {
           ? item.buildMode
           : "apk") as AppConfig["buildMode"],
         patchesSource:
-          typeof item.patchesSource === "string"
-            ? item.patchesSource
-            : typeof obj.defaultPatchesSource === "string"
-              ? obj.defaultPatchesSource
-              : base.defaultPatchesSource,
+          primarySource?.source ??
+          (typeof item.patchesSource === "string" ? item.patchesSource : defaultSource),
         patchesVersion:
-          typeof item.patchesVersion === "string"
-            ? item.patchesVersion
-            : typeof obj.defaultPatchesVersion === "string"
-              ? obj.defaultPatchesVersion
-              : base.defaultPatchesVersion,
-        prerelease: typeof item.prerelease === "boolean" ? item.prerelease : false,
+          primarySource?.version ??
+          (typeof item.patchesVersion === "string" ? item.patchesVersion : defaultVersion),
+        prerelease:
+          primarySource?.prerelease ??
+          (typeof item.prerelease === "boolean" ? item.prerelease : false),
+        ...(parsedSources && parsedSources.length > 1 ? { patchesSources: parsedSources } : {}),
         optionsFile:
           typeof item.optionsFile === "string" && item.optionsFile.trim()
             ? item.optionsFile
@@ -202,62 +245,88 @@ export function buildOptionsForApp(
   catalog: Catalog | null,
   existingBundles?: PatchBundle[],
 ): PatchBundle[] {
-  const source = findSourceForApp(catalog, app.patchesSource, app.prerelease);
-  const compatiblePatches = getCompatiblePatches(source, app.packageName);
-  const existingBundle = existingBundles?.[0];
-  const existingPatches = existingBundle?.patches ?? {};
+  const appSources = getAppPatchSources(app);
+  const usedExistingIndices = new Set<number>();
 
-  const mergedPatches: Record<string, PatchEntry> = {};
-
-  for (const patch of compatiblePatches) {
-    const existingEntry = existingPatches[patch.name];
-    const options: Record<string, unknown> = {};
-    for (const opt of patch.options) {
-      if (existingEntry && opt.key in existingEntry.options) {
-        options[opt.key] = existingEntry.options[opt.key];
-      } else if (opt.default !== undefined) {
-        options[opt.key] = opt.default;
-      } else {
-        options[opt.key] = null;
-      }
+  const findExistingBundle = (
+    sourceSlug: string,
+    catalogUrl: string | undefined,
+    fallbackIndex: number,
+  ): PatchBundle | undefined => {
+    if (!existingBundles || existingBundles.length === 0) return undefined;
+    const targets = new Set(
+      [sourceSlug, catalogUrl].filter((v): v is string => Boolean(v)).map(normalizeSourceSlug),
+    );
+    const matchedIdx = existingBundles.findIndex(
+      (b, idx) =>
+        !usedExistingIndices.has(idx) &&
+        typeof b.meta?.source === "string" &&
+        targets.has(normalizeSourceSlug(b.meta.source)),
+    );
+    if (matchedIdx !== -1) {
+      usedExistingIndices.add(matchedIdx);
+      return existingBundles[matchedIdx];
     }
-    // Preserve any extra option keys that might have been imported
-    if (existingEntry) {
-      for (const [k, v] of Object.entries(existingEntry.options)) {
-        if (!(k in options)) {
-          options[k] = v;
-        }
-      }
+    if (fallbackIndex < existingBundles.length && !usedExistingIndices.has(fallbackIndex)) {
+      usedExistingIndices.add(fallbackIndex);
+      return existingBundles[fallbackIndex];
     }
-
-    mergedPatches[patch.name] = {
-      enabled: existingEntry ? existingEntry.enabled : patch.enabledByDefault,
-      options,
-    };
-  }
-
-  // Preserve any custom/imported patches not present in catalog
-  for (const [patchName, entry] of Object.entries(existingPatches)) {
-    if (!(patchName in mergedPatches)) {
-      mergedPatches[patchName] = {
-        enabled: entry.enabled,
-        options: { ...entry.options },
-      };
-    }
-  }
-
-  const primaryBundle: PatchBundle = {
-    meta: {
-      created_at: existingBundle?.meta?.created_at ?? new Date().toISOString(),
-      updated_at: new Date().toISOString(),
-      source: existingBundle?.meta?.source ?? (source?.url || app.patchesSource || null),
-      ...(existingBundle?.meta?.sha256 ? { sha256: existingBundle.meta.sha256 } : {}),
-    },
-    patches: mergedPatches,
+    return undefined;
   };
 
-  const extraBundles = existingBundles ? existingBundles.slice(1) : [];
-  return [primaryBundle, ...extraBundles];
+  return appSources.map((srcCfg, idx) => {
+    const source = findSourceForApp(catalog, srcCfg.source, srcCfg.prerelease);
+    const compatiblePatches = getCompatiblePatches(source, app.packageName);
+    const existingBundle = findExistingBundle(srcCfg.source, source?.url, idx);
+    const existingPatches = existingBundle?.patches ?? {};
+
+    const mergedPatches: Record<string, PatchEntry> = {};
+
+    for (const patch of compatiblePatches) {
+      const existingEntry = existingPatches[patch.name];
+      const options: Record<string, unknown> = {};
+      for (const opt of patch.options) {
+        if (existingEntry && opt.key in existingEntry.options) {
+          options[opt.key] = existingEntry.options[opt.key];
+        } else if (opt.default !== undefined) {
+          options[opt.key] = opt.default;
+        } else {
+          options[opt.key] = null;
+        }
+      }
+      if (existingEntry) {
+        for (const [k, v] of Object.entries(existingEntry.options)) {
+          if (!(k in options)) {
+            options[k] = v;
+          }
+        }
+      }
+
+      mergedPatches[patch.name] = {
+        enabled: existingEntry ? existingEntry.enabled : patch.enabledByDefault,
+        options,
+      };
+    }
+
+    for (const [patchName, entry] of Object.entries(existingPatches)) {
+      if (!(patchName in mergedPatches)) {
+        mergedPatches[patchName] = {
+          enabled: entry.enabled,
+          options: { ...entry.options },
+        };
+      }
+    }
+
+    return {
+      meta: {
+        created_at: existingBundle?.meta?.created_at ?? new Date().toISOString(),
+        updated_at: new Date().toISOString(),
+        source: existingBundle?.meta?.source ?? (source?.url || srcCfg.source || null),
+        ...(existingBundle?.meta?.sha256 ? { sha256: existingBundle.meta.sha256 } : {}),
+      },
+      patches: mergedPatches,
+    };
+  });
 }
 
 export function resolveOptionsPath(app: Pick<AppConfig, "id" | "optionsFile">): string {

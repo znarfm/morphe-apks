@@ -1,17 +1,21 @@
 import { useMemo, useState } from "react";
-import { Download, FileUp, Search, Trash2 } from "lucide-react";
+import { Download, FileUp, Plus, RotateCcw, Search, Trash2, X } from "lucide-react";
 import type {
   AppConfig,
   ArchOption,
   BuildMode,
   Catalog,
+  CatalogPatch,
   CatalogPatchOption,
   PatchBundle,
+  PatchEntry,
+  PatchSourceConfig,
 } from "../types";
 import {
   findSourceForApp,
+  getAppPatchSources,
   getCompatiblePatches,
-  getCompatibleVersions,
+  getIntersectedCompatibleVersions,
   getRecommendedVersion,
   normalizeRepoSlug,
 } from "../lib/catalogHelpers";
@@ -188,6 +192,18 @@ function OptionValueInput({
   );
 }
 
+type PatchStatusFilter = "all" | "enabled" | "disabled" | "universal";
+type PatchSortMode = "default" | "name-asc" | "name-desc" | "enabled-first";
+
+interface PatchRowItem {
+  key: string;
+  bundleIndex: number;
+  sourceLabel: string;
+  name: string;
+  meta: CatalogPatch | undefined;
+  entry: PatchEntry;
+}
+
 export function AppEditor({
   app,
   catalog,
@@ -199,57 +215,147 @@ export function AppEditor({
   onRemoveApp,
 }: AppEditorProps) {
   const [patchQuery, setPatchQuery] = useState("");
+  const [statusFilter, setStatusFilter] = useState<PatchStatusFilter>("all");
+  const [sourceFilter, setSourceFilter] = useState<string>("all");
+  const [sortMode, setSortMode] = useState<PatchSortMode>("default");
 
-  const matchedSource = useMemo(
-    () => findSourceForApp(catalog, app.patchesSource, app.prerelease),
-    [catalog, app.patchesSource, app.prerelease],
+  const appSources = useMemo(() => getAppPatchSources(app), [app]);
+
+  const matchedSources = useMemo(
+    () => appSources.map((src) => findSourceForApp(catalog, src.source, src.prerelease)),
+    [catalog, appSources],
   );
 
-  const compatibleVersions = useMemo(
-    () => getCompatibleVersions(matchedSource, app.packageName),
-    [matchedSource, app.packageName],
+  const primarySource = matchedSources[0];
+
+  const { versions: compatibleVersions, fellBackToPrimary } = useMemo(
+    () => getIntersectedCompatibleVersions(matchedSources, app.packageName),
+    [matchedSources, app.packageName],
   );
 
-  const recommendedVersion = useMemo(
-    () => getRecommendedVersion(matchedSource, app.packageName),
-    [matchedSource, app.packageName],
-  );
-
-  const catalogPatches = useMemo(
-    () => getCompatiblePatches(matchedSource, app.packageName),
-    [matchedSource, app.packageName],
-  );
+  const recommendedVersion = useMemo(() => {
+    const rec = getRecommendedVersion(primarySource, app.packageName);
+    if (rec && (compatibleVersions.length === 0 || compatibleVersions.includes(rec))) {
+      return rec;
+    }
+    return compatibleVersions[0] ?? rec;
+  }, [primarySource, app.packageName, compatibleVersions]);
 
   const mergedBundles = useMemo(
     () => buildOptionsForApp(app, catalog, optionsBundles),
     [app, catalog, optionsBundles],
   );
 
-  const primaryBundle = mergedBundles[0];
-  const patchEntries = primaryBundle?.patches ?? {};
+  const allPatchRows = useMemo<PatchRowItem[]>(() => {
+    const rows: PatchRowItem[] = [];
+    appSources.forEach((srcCfg, bundleIndex) => {
+      const catalogSrc = matchedSources[bundleIndex];
+      const compatible = getCompatiblePatches(catalogSrc, app.packageName);
+      const catalogByName = new Map(compatible.map((p) => [p.name, p]));
+      const bundle = mergedBundles[bundleIndex];
+      const patchEntries = bundle?.patches ?? {};
+      const sourceLabel = catalogSrc?.name ?? normalizeRepoSlug(srcCfg.source);
+
+      const allNames = Array.from(
+        new Set([...compatible.map((p) => p.name), ...Object.keys(patchEntries)]),
+      );
+
+      for (const name of allNames) {
+        rows.push({
+          key: `${bundleIndex}::${name}`,
+          bundleIndex,
+          sourceLabel,
+          name,
+          meta: catalogByName.get(name),
+          entry: patchEntries[name] ?? { enabled: true, options: {} },
+        });
+      }
+    });
+    return rows;
+  }, [appSources, matchedSources, app.packageName, mergedBundles]);
+
+  const enabledPatchCount = useMemo(
+    () => allPatchRows.filter((row) => row.entry.enabled).length,
+    [allPatchRows],
+  );
 
   const patchRows = useMemo(() => {
-    const catalogByName = new Map(catalogPatches.map((p) => [p.name, p]));
-    const allNames = Array.from(
-      new Set([...catalogPatches.map((p) => p.name), ...Object.keys(patchEntries)]),
-    );
     const q = patchQuery.trim().toLowerCase();
+    const filtered = allPatchRows.filter((row) => {
+      if (sourceFilter !== "all" && String(row.bundleIndex) !== sourceFilter) {
+        return false;
+      }
+      if (statusFilter === "enabled" && !row.entry.enabled) return false;
+      if (statusFilter === "disabled" && row.entry.enabled) return false;
+      if (statusFilter === "universal" && !row.meta?.universal) return false;
+      if (!q) return true;
+      const desc = row.meta?.description ?? "";
+      return (
+        row.name.toLowerCase().includes(q) ||
+        desc.toLowerCase().includes(q) ||
+        row.sourceLabel.toLowerCase().includes(q)
+      );
+    });
 
-    return allNames
-      .filter((name) => {
-        if (!q) return true;
-        const desc = catalogByName.get(name)?.description ?? "";
-        return name.toLowerCase().includes(q) || desc.toLowerCase().includes(q);
-      })
-      .map((name) => ({
-        name,
-        meta: catalogByName.get(name),
-        entry: patchEntries[name] ?? { enabled: true, options: {} },
-      }));
-  }, [catalogPatches, patchEntries, patchQuery]);
+    if (sortMode === "default") return filtered;
+    const sorted = [...filtered];
+    if (sortMode === "name-asc") {
+      sorted.sort((a, b) => a.name.localeCompare(b.name));
+    } else if (sortMode === "name-desc") {
+      sorted.sort((a, b) => b.name.localeCompare(a.name));
+    } else if (sortMode === "enabled-first") {
+      sorted.sort((a, b) => {
+        if (a.entry.enabled !== b.entry.enabled) return a.entry.enabled ? -1 : 1;
+        return a.name.localeCompare(b.name);
+      });
+    }
+    return sorted;
+  }, [allPatchRows, patchQuery, statusFilter, sourceFilter, sortMode]);
 
   const updateField = <K extends keyof AppConfig>(key: K, value: AppConfig[K]) => {
     onChangeApp({ ...app, [key]: value });
+  };
+
+  const updatePatchSources = (nextSources: PatchSourceConfig[]) => {
+    const primary = nextSources[0];
+    const nextApp: AppConfig = {
+      ...app,
+      patchesSource: primary.source,
+      patchesVersion: primary.version,
+      prerelease: primary.prerelease,
+    };
+    if (nextSources.length > 1) {
+      nextApp.patchesSources = nextSources;
+    } else {
+      delete nextApp.patchesSources;
+    }
+    onChangeApp(nextApp);
+  };
+
+  const updateSourceAt = (index: number, patch: Partial<PatchSourceConfig>) => {
+    const next = appSources.map((src, i) => (i === index ? { ...src, ...patch } : src));
+    updatePatchSources(next);
+  };
+
+  const addPatchSource = () => {
+    const usedSlugs = new Set(appSources.map((s) => normalizeRepoSlug(s.source).toLowerCase()));
+    const nextCandidate =
+      sourceOptions.find((opt) => !usedSlugs.has(opt.value.toLowerCase()))?.value ??
+      appSources[0]?.source ??
+      "MorpheApp/morphe-patches";
+    updatePatchSources([
+      ...appSources,
+      { source: nextCandidate, version: "latest", prerelease: false },
+    ]);
+  };
+
+  const removePatchSource = (index: number) => {
+    if (appSources.length <= 1) return;
+    const next = appSources.filter((_, i) => i !== index);
+    if (sourceFilter !== "all" && Number(sourceFilter) >= next.length) {
+      setSourceFilter("all");
+    }
+    updatePatchSources(next);
   };
 
   const updateApkSource = (provider: keyof AppConfig["apkSources"], value: string) => {
@@ -262,33 +368,73 @@ export function AppEditor({
     updateField("apkSources", next);
   };
 
-  const togglePatch = (patchName: string, enabled: boolean) => {
-    const nextPatches = {
-      ...primaryBundle.patches,
-      [patchName]: {
-        enabled,
-        options: { ...primaryBundle.patches[patchName]?.options },
-      },
-    };
-    onChangeOptions([{ ...primaryBundle, patches: nextPatches }, ...mergedBundles.slice(1)]);
+  const togglePatch = (bundleIndex: number, patchName: string, enabled: boolean) => {
+    const nextBundles = mergedBundles.map((bundle, idx) => {
+      if (idx !== bundleIndex) return bundle;
+      return {
+        ...bundle,
+        patches: {
+          ...bundle.patches,
+          [patchName]: {
+            enabled,
+            options: { ...bundle.patches[patchName]?.options },
+          },
+        },
+      };
+    });
+    onChangeOptions(nextBundles);
   };
 
-  const updatePatchOption = (patchName: string, optionKey: string, value: unknown) => {
-    const prevEntry = primaryBundle.patches[patchName] ?? {
-      enabled: true,
-      options: {},
-    };
-    const nextPatches = {
-      ...primaryBundle.patches,
-      [patchName]: {
-        ...prevEntry,
-        options: {
-          ...prevEntry.options,
-          [optionKey]: value,
+  const applyBulkToFiltered = (resolveEnabled: (row: PatchRowItem) => boolean) => {
+    if (patchRows.length === 0) return;
+    const updatesByBundle = new Map<number, PatchRowItem[]>();
+    for (const row of patchRows) {
+      const list = updatesByBundle.get(row.bundleIndex);
+      if (list) list.push(row);
+      else updatesByBundle.set(row.bundleIndex, [row]);
+    }
+    const nextBundles = mergedBundles.map((bundle, idx) => {
+      const rows = updatesByBundle.get(idx);
+      if (!rows) return bundle;
+      const nextPatches = { ...bundle.patches };
+      for (const row of rows) {
+        nextPatches[row.name] = {
+          enabled: resolveEnabled(row),
+          options: { ...nextPatches[row.name]?.options },
+        };
+      }
+      return { ...bundle, patches: nextPatches };
+    });
+    onChangeOptions(nextBundles);
+  };
+
+  const updatePatchOption = (
+    bundleIndex: number,
+    patchName: string,
+    optionKey: string,
+    value: unknown,
+  ) => {
+    const nextBundles = mergedBundles.map((bundle, idx) => {
+      if (idx !== bundleIndex) return bundle;
+      const prevEntry = bundle.patches[patchName] ?? {
+        enabled: true,
+        options: {},
+      };
+      return {
+        ...bundle,
+        patches: {
+          ...bundle.patches,
+          [patchName]: {
+            ...prevEntry,
+            options: {
+              ...prevEntry.options,
+              [optionKey]: value,
+            },
+          },
         },
-      },
-    };
-    onChangeOptions([{ ...primaryBundle, patches: nextPatches }, ...mergedBundles.slice(1)]);
+      };
+    });
+    onChangeOptions(nextBundles);
   };
 
   const handleUploadOptions = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -314,12 +460,14 @@ export function AppEditor({
         bySlug.set(slug, `${s.name} (${slug})`);
       }
     });
-    const currentSlug = normalizeRepoSlug(app.patchesSource);
-    if (currentSlug && !bySlug.has(currentSlug)) {
-      bySlug.set(currentSlug, currentSlug);
-    }
+    appSources.forEach((src) => {
+      const currentSlug = normalizeRepoSlug(src.source);
+      if (currentSlug && !bySlug.has(currentSlug)) {
+        bySlug.set(currentSlug, currentSlug);
+      }
+    });
     return Array.from(bySlug.entries()).map(([value, label]) => ({ value, label }));
-  }, [catalog, app.patchesSource, app.packageName]);
+  }, [catalog, appSources, app.packageName]);
 
   const isCustomVersion =
     app.version !== "auto" &&
@@ -455,36 +603,10 @@ export function AppEditor({
           </label>
 
           <label className="flex flex-col gap-1">
-            <span className="text-xs font-medium text-(--text-secondary)">Patches Source</span>
-            <select
-              aria-label="Patches Source"
-              value={app.patchesSource}
-              onChange={(e) => updateField("patchesSource", e.target.value)}
-              className="rounded-lg border border-(--border-subtle) bg-(--bg-elevated) px-3 py-2 text-sm text-(--text-primary) focus:border-(--brand-teal) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal)"
-            >
-              {sourceOptions.map((opt) => (
-                <option key={opt.value} value={opt.value}>
-                  {opt.label}
-                </option>
-              ))}
-            </select>
-          </label>
-
-          <label className="flex flex-col gap-1">
-            <span className="text-xs font-medium text-(--text-secondary)">Patches Version</span>
-            <input
-              type="text"
-              value={app.patchesVersion}
-              onChange={(e) => updateField("patchesVersion", e.target.value)}
-              placeholder="latest"
-              className="rounded-lg border border-(--border-subtle) bg-(--bg-elevated) px-3 py-2 text-sm text-(--text-primary) focus:border-(--brand-teal) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal)"
-            />
-          </label>
-
-          <label className="flex flex-col gap-1">
             <span className="text-xs font-medium text-(--text-secondary)">
               Target App Version
               {recommendedVersion ? ` (recommended: ${recommendedVersion})` : ""}
+              {fellBackToPrimary ? " — no common version, using primary" : ""}
             </span>
             {compatibleVersions.length > 0 ? (
               <div className="flex gap-2">
@@ -541,17 +663,80 @@ export function AppEditor({
               />
             </div>
           </label>
+        </div>
 
-          <div className="flex items-end pb-2">
-            <label className="inline-flex cursor-pointer items-center gap-2">
-              <input
-                type="checkbox"
-                checked={app.prerelease}
-                onChange={(e) => updateField("prerelease", e.target.checked)}
-                className="size-4 rounded-sm border-(--border-hover) bg-(--bg-elevated) accent-(--brand-teal)"
-              />
-              <span className="text-sm text-(--text-primary)">Use prerelease patches</span>
-            </label>
+        <div className="mt-5 border-t border-(--border-subtle) pt-4">
+          <div className="mb-3 flex items-center justify-between gap-2">
+            <h3 className="text-xs font-semibold tracking-wider text-(--text-tertiary) uppercase">
+              Patch Sources ({appSources.length})
+            </h3>
+            <button
+              type="button"
+              onClick={addPatchSource}
+              className="inline-flex items-center gap-1 rounded-md border border-(--border-subtle) bg-(--bg-elevated) px-2.5 py-1 text-xs font-medium text-(--text-primary) hover:border-(--brand-teal)/60"
+            >
+              <Plus className="size-3.5" />
+              Add source
+            </button>
+          </div>
+          <div className="space-y-2.5">
+            {appSources.map((src, idx) => (
+              <div
+                key={`${idx}-${src.source}`}
+                className="grid grid-cols-1 items-end gap-3 rounded-lg border border-(--border-subtle) bg-(--bg-page) p-3 md:grid-cols-[1fr_10rem_auto_auto]"
+              >
+                <label className="flex flex-col gap-1">
+                  <span className="text-xs font-medium text-(--text-secondary)">
+                    {idx === 0 ? "Patches Source" : `Patches Source #${idx + 1}`}
+                  </span>
+                  <select
+                    aria-label={idx === 0 ? "Patches Source" : `Patches Source ${idx + 1}`}
+                    value={src.source}
+                    onChange={(e) => updateSourceAt(idx, { source: e.target.value })}
+                    className="rounded-lg border border-(--border-subtle) bg-(--bg-elevated) px-3 py-1.5 text-sm text-(--text-primary) focus:border-(--brand-teal) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal)"
+                  >
+                    {sourceOptions.map((opt) => (
+                      <option key={opt.value} value={opt.value}>
+                        {opt.label}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+
+                <label className="flex flex-col gap-1">
+                  <span className="text-xs font-medium text-(--text-secondary)">Version</span>
+                  <input
+                    type="text"
+                    aria-label={idx === 0 ? "Patches Version" : `Patches Version ${idx + 1}`}
+                    value={src.version}
+                    onChange={(e) => updateSourceAt(idx, { version: e.target.value })}
+                    placeholder="latest"
+                    className="rounded-lg border border-(--border-subtle) bg-(--bg-elevated) px-3 py-1.5 text-sm text-(--text-primary) focus:border-(--brand-teal) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal)"
+                  />
+                </label>
+
+                <label className="inline-flex cursor-pointer items-center gap-2 pb-1.5">
+                  <input
+                    type="checkbox"
+                    checked={src.prerelease}
+                    onChange={(e) => updateSourceAt(idx, { prerelease: e.target.checked })}
+                    className="size-4 rounded-sm border-(--border-hover) bg-(--bg-elevated) accent-(--brand-teal)"
+                  />
+                  <span className="text-xs text-(--text-primary)">Prerelease</span>
+                </label>
+
+                {appSources.length > 1 && (
+                  <button
+                    type="button"
+                    onClick={() => removePatchSource(idx)}
+                    aria-label={`Remove patch source ${idx + 1}`}
+                    className="inline-flex items-center justify-center rounded-lg border border-rose-500/30 bg-rose-500/10 p-1.5 text-(--text-danger) hover:bg-rose-500/20"
+                  >
+                    <X className="size-4" />
+                  </button>
+                )}
+              </div>
+            ))}
           </div>
         </div>
 
@@ -610,10 +795,11 @@ export function AppEditor({
       </section>
 
       <section className="rounded-xl border border-(--border-subtle) bg-(--bg-card) p-6">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 className="text-base font-semibold text-(--text-primary)">
-              Patches &amp; Options ({patchRows.length})
+              Patches &amp; Options ({enabledPatchCount}/{allPatchRows.length} enabled
+              {patchRows.length !== allPatchRows.length ? `, showing ${patchRows.length}` : ""})
             </h3>
             <p className="text-xs text-(--text-tertiary)">
               Toggle patches and customize option values exported to{" "}
@@ -634,16 +820,105 @@ export function AppEditor({
           </div>
         </div>
 
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-(--border-subtle) bg-(--bg-page) p-2.5">
+          <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Patch filter">
+            {(
+              [
+                ["all", "All"],
+                ["enabled", "Enabled"],
+                ["disabled", "Disabled"],
+                ["universal", "Universal"],
+              ] as const
+            ).map(([value, label]) => (
+              <button
+                key={value}
+                type="button"
+                aria-pressed={statusFilter === value}
+                onClick={() => setStatusFilter(value)}
+                className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
+                  statusFilter === value
+                    ? "bg-(--brand-teal) text-(--bg-page)"
+                    : "border border-(--border-subtle) bg-(--bg-elevated) text-(--text-secondary) hover:border-(--brand-teal)/60 hover:text-(--text-primary)"
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+
+            {appSources.length > 1 && (
+              <select
+                aria-label="Filter by patch source"
+                value={sourceFilter}
+                onChange={(e) => setSourceFilter(e.target.value)}
+                className="rounded-md border border-(--border-subtle) bg-(--bg-elevated) px-2 py-1 text-xs text-(--text-primary) focus:border-(--brand-teal)"
+              >
+                <option value="all">All sources</option>
+                {appSources.map((src, idx) => (
+                  <option key={`${idx}-${src.source}`} value={String(idx)}>
+                    {matchedSources[idx]?.name ?? normalizeRepoSlug(src.source)}
+                  </option>
+                ))}
+              </select>
+            )}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5">
+            <select
+              aria-label="Sort patches"
+              value={sortMode}
+              onChange={(e) => setSortMode(e.target.value as PatchSortMode)}
+              className="rounded-md border border-(--border-subtle) bg-(--bg-elevated) px-2 py-1 text-xs text-(--text-primary) focus:border-(--brand-teal)"
+            >
+              <option value="default">Sort: Default</option>
+              <option value="name-asc">Sort: A → Z</option>
+              <option value="name-desc">Sort: Z → A</option>
+              <option value="enabled-first">Sort: Enabled first</option>
+            </select>
+
+            <button
+              type="button"
+              onClick={() => applyBulkToFiltered(() => true)}
+              disabled={patchRows.length === 0}
+              className="rounded-md border border-(--border-subtle) bg-(--bg-elevated) px-2.5 py-1 text-xs font-medium text-(--text-primary) hover:border-(--brand-teal)/60 disabled:opacity-40"
+            >
+              Select all
+            </button>
+            <button
+              type="button"
+              onClick={() => applyBulkToFiltered(() => false)}
+              disabled={patchRows.length === 0}
+              className="rounded-md border border-(--border-subtle) bg-(--bg-elevated) px-2.5 py-1 text-xs font-medium text-(--text-primary) hover:border-(--brand-teal)/60 disabled:opacity-40"
+            >
+              Unselect all
+            </button>
+            <button
+              type="button"
+              onClick={() => applyBulkToFiltered((row) => row.meta?.enabledByDefault ?? true)}
+              disabled={patchRows.length === 0}
+              className="inline-flex items-center gap-1 rounded-md border border-(--border-subtle) bg-(--bg-elevated) px-2.5 py-1 text-xs font-medium text-(--text-primary) hover:border-(--brand-teal)/60 disabled:opacity-40"
+            >
+              <RotateCcw className="size-3" />
+              Recommended
+            </button>
+          </div>
+        </div>
+
         {patchRows.length === 0 ? (
           <div className="rounded-lg border border-dashed border-(--border-subtle) bg-(--bg-surface) p-6 text-center text-sm text-(--text-tertiary)">
-            No patches found for this source/package in{" "}
-            <code className="text-(--brand-teal)">catalog.json</code>. You can still import an{" "}
-            <code className="text-(--brand-teal)">options.json</code> file generated by{" "}
-            <code className="text-(--text-secondary)">morphe-desktop</code>.
+            {allPatchRows.length > 0 ? (
+              "No patches match the current filter."
+            ) : (
+              <>
+                No patches found for this source/package in{" "}
+                <code className="text-(--brand-teal)">catalog.json</code>. You can still import an{" "}
+                <code className="text-(--brand-teal)">options.json</code> file generated by{" "}
+                <code className="text-(--text-secondary)">morphe-desktop</code>.
+              </>
+            )}
           </div>
         ) : (
           <div className="space-y-3">
-            {patchRows.map(({ name, meta, entry }) => {
+            {patchRows.map(({ key: rowKey, bundleIndex, sourceLabel, name, meta, entry }) => {
               const optionKeys = Array.from(
                 new Set([
                   ...(meta?.options.map((o) => o.key) ?? []),
@@ -654,7 +929,7 @@ export function AppEditor({
 
               return (
                 <div
-                  key={name}
+                  key={rowKey}
                   className="rounded-lg border border-(--border-subtle) bg-(--bg-page) p-4"
                 >
                   <div className="flex items-start justify-between gap-3">
@@ -662,12 +937,17 @@ export function AppEditor({
                       <input
                         type="checkbox"
                         checked={entry.enabled}
-                        onChange={(e) => togglePatch(name, e.target.checked)}
+                        onChange={(e) => togglePatch(bundleIndex, name, e.target.checked)}
                         className="mt-0.5 size-4 rounded-sm border-(--border-hover) bg-(--bg-elevated) accent-(--brand-teal)"
                       />
                       <div>
                         <div className="flex flex-wrap items-center gap-2">
                           <span className="font-medium text-(--text-primary)">{name}</span>
+                          {appSources.length > 1 && (
+                            <span className="rounded-sm bg-(--brand-teal)/15 px-1.5 py-0.5 text-[10px] font-medium text-(--brand-teal)">
+                              {sourceLabel}
+                            </span>
+                          )}
                           {meta?.universal && (
                             <span className="rounded-sm bg-(--bg-surface) px-1.5 py-0.5 text-[10px] tracking-wider text-(--text-secondary) uppercase">
                               universal
@@ -703,7 +983,7 @@ export function AppEditor({
                           >
                             <div>
                               <label
-                                htmlFor={`opt-${name}-${key}`}
+                                htmlFor={`opt-${bundleIndex === 0 ? name : `${bundleIndex}-${name}`}-${key}`}
                                 className="text-xs font-medium text-(--text-secondary)"
                               >
                                 {optDef.title || optDef.key}
@@ -716,10 +996,12 @@ export function AppEditor({
                             </div>
                             <div className="sm:col-span-2">
                               <OptionValueInput
-                                patchName={name}
+                                patchName={bundleIndex === 0 ? name : `${bundleIndex}-${name}`}
                                 option={optDef}
                                 value={entry.options[key]}
-                                onChange={(nextVal) => updatePatchOption(name, key, nextVal)}
+                                onChange={(nextVal) =>
+                                  updatePatchOption(bundleIndex, name, key, nextVal)
+                                }
                               />
                             </div>
                           </div>

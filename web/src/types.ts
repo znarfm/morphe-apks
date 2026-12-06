@@ -8,6 +8,12 @@ export interface ApkSources {
   github?: string;
 }
 
+export interface PatchSourceConfig {
+  source: string;
+  version: string;
+  prerelease: boolean;
+}
+
 export interface AppConfig {
   id: string;
   enabled: boolean;
@@ -19,6 +25,7 @@ export interface AppConfig {
   patchesSource: string;
   patchesVersion: string;
   prerelease: boolean;
+  patchesSources?: PatchSourceConfig[];
   optionsFile: string;
   version: string;
   apkSources: ApkSources;

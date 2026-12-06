@@ -1,9 +1,11 @@
 import type {
+  AppConfig,
   Catalog,
   CatalogApp,
   CatalogPatch,
   CatalogSource,
   CompatiblePackageEntry,
+  PatchSourceConfig,
 } from "../types";
 
 export function normalizeRepoSlug(value: string): string {
@@ -72,6 +74,48 @@ export function getCompatibleVersions(
   if (!source || !packageName.trim()) return [];
   const app = source.apps.find((a) => a.packageName === packageName.trim());
   return app?.compatibleVersions ?? [];
+}
+
+export function getAppPatchSources(
+  app: Pick<AppConfig, "patchesSource" | "patchesVersion" | "prerelease" | "patchesSources">,
+): PatchSourceConfig[] {
+  if (app.patchesSources && app.patchesSources.length > 0) {
+    return app.patchesSources;
+  }
+  return [
+    {
+      source: app.patchesSource,
+      version: app.patchesVersion,
+      prerelease: app.prerelease,
+    },
+  ];
+}
+
+export function getIntersectedCompatibleVersions(
+  sources: Array<CatalogSource | undefined>,
+  packageName: string,
+): { versions: string[]; fellBackToPrimary: boolean } {
+  const perSource = sources
+    .map((src) => getCompatibleVersions(src, packageName))
+    .filter((vers) => vers.length > 0);
+
+  if (perSource.length === 0) {
+    return { versions: [], fellBackToPrimary: false };
+  }
+  if (perSource.length === 1) {
+    return { versions: perSource[0], fellBackToPrimary: false };
+  }
+
+  let intersected = perSource[0];
+  for (let i = 1; i < perSource.length; i += 1) {
+    const nextSet = new Set(perSource[i]);
+    intersected = intersected.filter((v) => nextSet.has(v));
+  }
+
+  if (intersected.length === 0) {
+    return { versions: perSource[0], fellBackToPrimary: true };
+  }
+  return { versions: intersected, fellBackToPrimary: false };
 }
 
 export function getRecommendedVersion(

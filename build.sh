@@ -234,17 +234,36 @@ for ((i = 0; i < APP_COUNT; i++)); do
 	declare -A app_args=()
 	app_id=$(jq -r '.id' <<<"$APP_JSON")
 	if [ -n "$FILTER_APP_ID" ] && [ "$app_id" != "$FILTER_APP_ID" ]; then continue; fi
-	patches_src=$(jq -r --arg d "$DEF_PATCHES_SRC" '.patchesSource // $d' <<<"$APP_JSON")
-	patches_ver=$(jq -r --arg d "$DEF_PATCHES_VER" '.patchesVersion // $d' <<<"$APP_JSON")
 	cli_src=$(jq -r --arg d "$DEF_CLI_SRC" '.cliSource // $d' <<<"$APP_JSON")
 	cli_ver=$(jq -r --arg d "$DEF_CLI_VER" '.cliVersion // $d' <<<"$APP_JSON")
-	prerelease=$(jq -r 'if has("prerelease") then (.prerelease | tostring) else "false" end' <<<"$APP_JSON")
 
-	if ! PREBUILTS="$(get_prebuilts "$cli_src" "$cli_ver" "$patches_src" "$patches_ver" "$prerelease")"; then
-		epr "Could not get prebuilts for '$app_id'"
-		continue
-	fi
-	read -r patches_jar cli_jar <<<"$PREBUILTS"
+	sources_json=$(get_app_patch_sources_json "$APP_JSON")
+	src_count=$(jq -r 'length' <<<"$sources_json")
+	patches_jars=()
+	patches_srcs=()
+	any_prerelease="false"
+	cli_jar=""
+	prebuilt_failed=false
+	for ((s_idx = 0; s_idx < src_count; s_idx++)); do
+		s_src=$(jq -r ".[$s_idx].source" <<<"$sources_json")
+		s_ver=$(jq -r ".[$s_idx].version" <<<"$sources_json")
+		s_pre=$(jq -r ".[$s_idx].prerelease | tostring" <<<"$sources_json")
+		if [ "$s_pre" = "true" ]; then any_prerelease="true"; fi
+		if ! PREBUILTS="$(get_prebuilts "$cli_src" "$cli_ver" "$s_src" "$s_ver" "$s_pre")"; then
+			epr "Could not get prebuilts for '$app_id' ($s_src)"
+			prebuilt_failed=true
+			break
+		fi
+		read -r s_patches_jar s_cli_jar <<<"$PREBUILTS"
+		patches_jars+=("$s_patches_jar")
+		patches_srcs+=("$s_src")
+		cli_jar="$s_cli_jar"
+	done
+	if [ "$prebuilt_failed" = true ]; then continue; fi
+
+	patches_jar=$(IFS='|'; echo "${patches_jars[*]}")
+	patches_src="${patches_srcs[0]}"
+	prerelease="$any_prerelease"
 
 	app_args[id]=$app_id
 	app_args[cli]=$cli_jar
@@ -302,19 +321,26 @@ for ((i = 0; i < APP_COUNT; i++)); do
 	fi
 
 	if [ -n "$LAST_BUILT_VERSION" ]; then
-		patches_tag_built="${patches_jar##*/patches-}"
-		patches_tag_built="v${patches_tag_built%.mpp}"
+		patches_tags_json="{}"
+		patches_tag_built=""
+		for ((s_idx = 0; s_idx < ${#patches_jars[@]}; s_idx++)); do
+			s_tag="${patches_jars[$s_idx]##*/patches-}"
+			s_tag="v${s_tag%.mpp}"
+			if [ "$s_idx" -eq 0 ]; then patches_tag_built="$s_tag"; fi
+			patches_tags_json=$(jq -c --arg s "${patches_srcs[$s_idx]}" --arg t "$s_tag" '.[$s] = $t' <<<"$patches_tags_json")
+		done
 		cfg_hash=$(app_config_hash "$CONFIG_JSON" "$APP_JSON")
 		tmp_state=$(mktemp)
 		jq \
 			--arg id "$app_id" \
 			--arg ps "$patches_src" \
 			--arg pt "$patches_tag_built" \
+			--argjson pts "$patches_tags_json" \
 			--arg av "$LAST_BUILT_VERSION" \
 			--arg ch "$cfg_hash" \
 			--arg af "$LAST_BUILT_FILE" \
 			--arg rt "${NEXT_VER_CODE:-}" \
-			'.apps[$id] = { patchesSource: $ps, patchesTag: $pt, appVersion: $av, configHash: $ch, apkFile: $af, releaseTag: $rt }' \
+			'.apps[$id] = { patchesSource: $ps, patchesTag: $pt, patchesTags: $pts, appVersion: $av, configHash: $ch, apkFile: $af, releaseTag: $rt }' \
 			build-state.json >"$tmp_state"
 		mv -f "$tmp_state" build-state.json
 	fi
