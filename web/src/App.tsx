@@ -63,6 +63,17 @@ function syncColorSchemeMeta(override: ColorSchemeOverride): void {
     document.head.appendChild(meta);
   }
   meta.content = override ?? "light dark";
+
+  const themeMetas = document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]');
+  for (const el of themeMetas) {
+    if (override === "dark") {
+      el.content = "#18181b";
+    } else if (override === "light") {
+      el.content = "#ffffff";
+    } else {
+      el.content = el.media.includes("dark") ? "#18181b" : "#ffffff";
+    }
+  }
 }
 
 function App() {
@@ -373,8 +384,8 @@ function App() {
   return (
     <div className="flex min-h-dvh flex-col bg-(--bg-page) text-(--text-primary)">
       <header className="sticky top-0 z-20 border-b border-(--border-subtle) bg-(--bg-glass) backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
-          <div className="flex items-center gap-3">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-2.5 px-4 py-3 sm:px-6 lg:flex-nowrap lg:py-3.5">
+          <div className="order-1 flex items-center gap-2.5 sm:gap-3">
             <a
               href="https://morphe.software/"
               target="_blank"
@@ -387,43 +398,46 @@ function App() {
                   theme === "dark" ? "./morphe_wordmark_dark.svg" : "./morphe_wordmark_light.svg"
                 }
                 alt="Morphe"
-                className="h-8 w-auto shrink-0"
+                className="h-7 w-auto shrink-0 sm:h-8"
               />
             </a>
-            <span className="rounded-full border border-(--border-subtle) bg-(--bg-control) px-2.5 py-0.5 text-[11px] font-semibold tracking-wider text-(--text-tertiary) uppercase">
+            <span className="rounded-full border border-(--border-subtle) bg-(--bg-control) px-2 py-0.5 text-[11px] font-semibold tracking-wider text-(--text-tertiary) uppercase sm:px-2.5">
               APKS
             </span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-5">
-            <nav aria-label="Configurator sections" className="flex flex-wrap items-center gap-5">
-              {(
-                [
-                  { id: "apps", label: "Apps & Patches" },
-                  { id: "sources", label: "Sources & Catalog" },
-                  { id: "global", label: "Global Settings" },
-                  { id: "preview", label: "JSON Preview" },
-                ] as const
-              ).map(({ id, label }) => {
-                const isActive = activeTab === id;
-                return (
-                  <button
-                    key={id}
-                    type="button"
-                    aria-current={isActive ? "page" : undefined}
-                    onClick={() => setActiveTab(id)}
-                    className={`text-sm font-medium transition ${
-                      isActive
-                        ? "text-(--brand-teal)"
-                        : "text-(--text-secondary) hover:text-(--text-primary)"
-                    }`}
-                  >
-                    {label}
-                  </button>
-                );
-              })}
-            </nav>
+          <nav
+            aria-label="Configurator sections"
+            className="no-scrollbar order-3 -mx-4 flex w-[calc(100%+2rem)] items-center gap-4 overflow-x-auto border-t border-(--border-subtle) px-4 pt-2.5 whitespace-nowrap sm:-mx-6 sm:w-[calc(100%+3rem)] sm:px-6 lg:order-2 lg:m-0 lg:ml-auto lg:w-auto lg:gap-5 lg:overflow-visible lg:border-0 lg:p-0"
+          >
+            {(
+              [
+                { id: "apps", label: "Apps & Patches" },
+                { id: "sources", label: "Sources & Catalog" },
+                { id: "global", label: "Global Settings" },
+                { id: "preview", label: "JSON Preview" },
+              ] as const
+            ).map(({ id, label }) => {
+              const isActive = activeTab === id;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  aria-current={isActive ? "page" : undefined}
+                  onClick={() => setActiveTab(id)}
+                  className={`shrink-0 text-sm font-medium transition ${
+                    isActive
+                      ? "text-(--brand-teal)"
+                      : "text-(--text-secondary) hover:text-(--text-primary)"
+                  }`}
+                >
+                  {label}
+                </button>
+              );
+            })}
+          </nav>
 
+          <div className="order-2 flex items-center gap-1.5 sm:gap-2 lg:order-3">
             <button
               type="button"
               onClick={toggleTheme}
@@ -434,98 +448,98 @@ function App() {
               {theme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}
             </button>
 
-            <div className="flex items-center gap-2">
-              <div className="relative">
-                <button
-                  type="button"
-                  popoverTarget="file-menu-popover"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-(--border-subtle) bg-(--bg-card) px-3.5 py-1.5 text-xs font-medium text-(--text-secondary) transition hover:border-(--border-hover) hover:text-(--text-primary)"
-                >
-                  <FileJson className="size-3.5" />
-                  Import / Export
-                  <ChevronDown className="size-3.5" />
-                </button>
-
-                <div
-                  id="file-menu-popover"
-                  ref={fileMenuPopoverRef}
-                  popover="auto"
-                  className="file-menu-popover w-72 overflow-hidden rounded-xl border border-(--border-subtle) bg-(--bg-card) p-1.5 text-(--text-primary) shadow-xl"
-                >
-                  <label className="flex cursor-pointer items-start gap-2.5 rounded-lg px-3 py-2 text-left transition focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-(--brand-teal) hover:bg-(--bg-hover)">
-                    <FileJson className="mt-0.5 size-4 shrink-0 text-(--brand-teal)" />
-                    <div>
-                      <div className="text-xs font-medium text-(--text-primary)">
-                        Import config / zip
-                      </div>
-                      <div className="text-[11px] text-(--text-tertiary)">
-                        Load an existing config.json or morphe-config.zip
-                      </div>
-                    </div>
-                    <input
-                      type="file"
-                      accept=".json,.zip,application/json,application/zip"
-                      onChange={(e) => {
-                        hideFileMenu();
-                        void handleImportConfigOrZip(e);
-                      }}
-                      className="sr-only"
-                    />
-                  </label>
-
-                  <label className="flex cursor-pointer items-start gap-2.5 rounded-lg px-3 py-2 text-left transition focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-(--brand-teal) hover:bg-(--bg-hover)">
-                    <FolderUp className="mt-0.5 size-4 shrink-0 text-(--brand-teal)" />
-                    <div>
-                      <div className="text-xs font-medium text-(--text-primary)">
-                        Import catalog.json
-                      </div>
-                      <div className="text-[11px] text-(--text-tertiary)">
-                        Load a custom indexed patch catalog
-                      </div>
-                    </div>
-                    <input
-                      type="file"
-                      accept=".json,application/json"
-                      onChange={(e) => {
-                        hideFileMenu();
-                        void handleImportCatalogFile(e);
-                      }}
-                      className="sr-only"
-                    />
-                  </label>
-
-                  <div className="my-1 border-t border-(--border-subtle)" />
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      hideFileMenu();
-                      handleExportConfigOnly();
-                    }}
-                    className="flex w-full items-start gap-2.5 rounded-lg px-3 py-2 text-left transition hover:bg-(--bg-hover)"
-                  >
-                    <Download className="mt-0.5 size-4 shrink-0 text-(--text-secondary)" />
-                    <div>
-                      <div className="text-xs font-medium text-(--text-primary)">
-                        Download config.json
-                      </div>
-                      <div className="text-[11px] text-(--text-tertiary)">
-                        Export config.json without options/*.json
-                      </div>
-                    </div>
-                  </button>
-                </div>
-              </div>
-
+            <div className="relative">
               <button
                 type="button"
-                onClick={handleExportZip}
-                className="inline-flex items-center gap-1.5 rounded-full bg-linear-to-r from-[#1E5AA8] to-[#00AFAE] px-4 py-1.5 text-xs font-semibold text-white transition hover:opacity-90"
+                popoverTarget="file-menu-popover"
+                className="inline-flex items-center gap-1 rounded-full border border-(--border-subtle) bg-(--bg-card) px-2.5 py-1.5 text-xs font-medium text-(--text-secondary) transition hover:border-(--border-hover) hover:text-(--text-primary) sm:gap-1.5 sm:px-3.5"
               >
-                <Archive className="size-3.5" />
-                Export morphe-config.zip
+                <FileJson className="size-3.5" />
+                <span className="hidden sm:inline">Import / Export</span>
+                <span className="sm:hidden">File</span>
+                <ChevronDown className="size-3.5" />
               </button>
+
+              <div
+                id="file-menu-popover"
+                ref={fileMenuPopoverRef}
+                popover="auto"
+                className="file-menu-popover w-72 max-w-[calc(100vw-2rem)] overflow-hidden rounded-xl border border-(--border-subtle) bg-(--bg-card) p-1.5 text-(--text-primary) shadow-xl"
+              >
+                <label className="flex cursor-pointer items-start gap-2.5 rounded-lg px-3 py-2 text-left transition focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-(--brand-teal) hover:bg-(--bg-hover)">
+                  <FileJson className="mt-0.5 size-4 shrink-0 text-(--brand-teal)" />
+                  <div>
+                    <div className="text-xs font-medium text-(--text-primary)">
+                      Import config / zip
+                    </div>
+                    <div className="text-[11px] text-(--text-tertiary)">
+                      Load an existing config.json or morphe-config.zip
+                    </div>
+                  </div>
+                  <input
+                    type="file"
+                    accept=".json,.zip,application/json,application/zip"
+                    onChange={(e) => {
+                      hideFileMenu();
+                      void handleImportConfigOrZip(e);
+                    }}
+                    className="sr-only"
+                  />
+                </label>
+
+                <label className="flex cursor-pointer items-start gap-2.5 rounded-lg px-3 py-2 text-left transition focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-(--brand-teal) hover:bg-(--bg-hover)">
+                  <FolderUp className="mt-0.5 size-4 shrink-0 text-(--brand-teal)" />
+                  <div>
+                    <div className="text-xs font-medium text-(--text-primary)">
+                      Import catalog.json
+                    </div>
+                    <div className="text-[11px] text-(--text-tertiary)">
+                      Load a custom indexed patch catalog
+                    </div>
+                  </div>
+                  <input
+                    type="file"
+                    accept=".json,application/json"
+                    onChange={(e) => {
+                      hideFileMenu();
+                      void handleImportCatalogFile(e);
+                    }}
+                    className="sr-only"
+                  />
+                </label>
+
+                <div className="my-1 border-t border-(--border-subtle)" />
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    hideFileMenu();
+                    handleExportConfigOnly();
+                  }}
+                  className="flex w-full items-start gap-2.5 rounded-lg px-3 py-2 text-left transition hover:bg-(--bg-hover)"
+                >
+                  <Download className="mt-0.5 size-4 shrink-0 text-(--text-secondary)" />
+                  <div>
+                    <div className="text-xs font-medium text-(--text-primary)">
+                      Download config.json
+                    </div>
+                    <div className="text-[11px] text-(--text-tertiary)">
+                      Export config.json without options/*.json
+                    </div>
+                  </div>
+                </button>
+              </div>
             </div>
+
+            <button
+              type="button"
+              onClick={handleExportZip}
+              className="inline-flex items-center gap-1.5 rounded-full bg-linear-to-r from-[#1E5AA8] to-[#00AFAE] px-3 py-1.5 text-xs font-semibold text-white transition hover:opacity-90 sm:px-4"
+            >
+              <Archive className="size-3.5" />
+              <span className="hidden sm:inline">Export morphe-config.zip</span>
+              <span className="sm:hidden">Export</span>
+            </button>
           </div>
         </div>
       </header>
@@ -560,7 +574,7 @@ function App() {
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             <aside
               aria-label="Configured apps"
-              className="space-y-3 lg:sticky lg:top-20 lg:col-span-3 lg:max-h-[calc(100vh-6rem)] lg:self-start lg:overflow-y-auto"
+              className="space-y-3 lg:sticky lg:top-20 lg:col-span-3 lg:max-h-[calc(100dvh-6rem)] lg:self-start lg:overflow-y-auto lg:overscroll-contain"
             >
               <div className="flex items-center justify-between">
                 <h2 className="text-xs font-semibold tracking-wider text-(--text-tertiary) uppercase">
@@ -583,11 +597,11 @@ function App() {
                   <strong className="text-(--text-primary)">Sources &amp; Catalog</strong>.
                 </div>
               ) : (
-                <ul className="space-y-2">
+                <ul className="no-scrollbar flex snap-x snap-mandatory gap-2 overflow-x-auto pb-1 lg:block lg:space-y-2 lg:overflow-visible lg:pb-0">
                   {config.apps.map((app) => {
                     const isSelected = selectedApp?.id === app.id;
                     return (
-                      <li key={app.id}>
+                      <li key={app.id} className="w-48 shrink-0 snap-start lg:w-full">
                         <button
                           type="button"
                           onClick={() => setSelectedAppId(app.id)}
