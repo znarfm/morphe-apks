@@ -21,6 +21,7 @@ import {
 } from "../lib/catalogHelpers";
 import { buildOptionsForApp } from "../lib/configIO";
 import { AppIcon } from "./Icons";
+import { ConfirmDialog } from "./ConfirmDialog";
 
 interface AppEditorProps {
   app: AppConfig;
@@ -218,6 +219,7 @@ export function AppEditor({
   const [statusFilter, setStatusFilter] = useState<PatchStatusFilter>("all");
   const [sourceFilter, setSourceFilter] = useState<string>("all");
   const [sortMode, setSortMode] = useState<PatchSortMode>("default");
+  const [confirmRemoveApp, setConfirmRemoveApp] = useState(false);
 
   const appSources = useMemo(() => getAppPatchSources(app), [app]);
 
@@ -481,32 +483,45 @@ export function AppEditor({
   return (
     <div className="space-y-6">
       <section className="rounded-2xl border border-(--border-subtle) bg-(--bg-card) p-4 sm:p-6">
-        <div className="mb-5 flex flex-col gap-3 border-b border-(--border-subtle) pb-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex min-w-0 flex-1 items-center gap-3">
-            <AppIcon packageName={app.packageName} appName={app.appName || app.id} size="lg" />
-            <div className="min-w-0 flex-1">
-              <label className="inline-flex max-w-full cursor-pointer items-center gap-2">
-                <input
-                  type="checkbox"
-                  aria-label="Enable app"
-                  checked={app.enabled}
-                  onChange={(e) => updateField("enabled", e.target.checked)}
-                  className="size-4 shrink-0 rounded-sm border-(--border-hover) bg-(--bg-elevated) accent-(--brand-teal)"
-                />
-                <span className="truncate text-lg/tight font-semibold text-(--text-primary)">
-                  {app.appName || app.id}
-                </span>
-              </label>
-              <p
-                title={app.packageName || undefined}
-                className="mt-0.5 truncate font-mono text-xs text-(--text-tertiary)"
-              >
-                {app.packageName || "\u00A0"}
-              </p>
+        <div className="mb-5 flex flex-col gap-3 border-b border-(--border-subtle) pb-4">
+          <div className="flex items-start justify-between gap-3">
+            <div className="flex min-w-0 flex-1 items-center gap-3">
+              <AppIcon packageName={app.packageName} appName={app.appName || app.id} size="lg" />
+              <div className="min-w-0 flex-1">
+                <label className="inline-flex max-w-full cursor-pointer items-center gap-2">
+                  <input
+                    type="checkbox"
+                    aria-label="Enable app"
+                    checked={app.enabled}
+                    onChange={(e) => updateField("enabled", e.target.checked)}
+                    className="size-4 shrink-0 rounded-sm border-(--border-hover) bg-(--bg-elevated) accent-(--brand-teal)"
+                  />
+                  <span className="truncate text-lg/tight font-semibold text-(--text-primary)">
+                    {app.appName || app.id}
+                  </span>
+                </label>
+                <p
+                  title={app.packageName || undefined}
+                  className="mt-0.5 truncate font-mono text-xs text-(--text-tertiary)"
+                >
+                  {app.packageName || "\u00A0"}
+                </p>
+              </div>
             </div>
+
+            <button
+              type="button"
+              onClick={() => setConfirmRemoveApp(true)}
+              aria-label={`Remove ${app.appName || app.id}`}
+              title={`Remove ${app.appName || app.id}`}
+              className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-rose-500/30 bg-rose-500/10 p-2 text-xs font-medium text-(--text-danger) hover:bg-rose-500/20 sm:px-2.5 sm:py-1.5"
+            >
+              <Trash2 className="size-3.5" />
+              <span className="hidden sm:inline">Remove</span>
+            </button>
           </div>
 
-          <div className="flex shrink-0 flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-(--border-subtle) bg-(--bg-elevated) px-3 py-1.5 text-xs font-medium text-(--text-primary) focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-(--brand-teal) hover:border-(--brand-teal)/60">
               <FileUp className="size-3.5" />
               Import options
@@ -525,15 +540,6 @@ export function AppEditor({
             >
               <Download className="size-3.5" />
               Export options
-            </button>
-            <button
-              type="button"
-              onClick={() => onRemoveApp(app.id)}
-              aria-label={`Remove ${app.appName || app.id}`}
-              className="inline-flex items-center gap-1 rounded-lg border border-rose-500/30 bg-rose-500/10 px-2.5 py-1.5 text-xs font-medium text-(--text-danger) hover:bg-rose-500/20"
-            >
-              <Trash2 className="size-3.5" />
-              Remove
             </button>
           </div>
         </div>
@@ -1047,6 +1053,19 @@ export function AppEditor({
           </div>
         )}
       </section>
+      {confirmRemoveApp && (
+        <ConfirmDialog
+          title={`Remove ${app.appName || app.id}?`}
+          description="This removes the app and its saved patch options from your current configuration."
+          confirmLabel="Remove app"
+          destructive
+          onConfirm={() => {
+            setConfirmRemoveApp(false);
+            onRemoveApp(app.id);
+          }}
+          onCancel={() => setConfirmRemoveApp(false)}
+        />
+      )}
     </div>
   );
 }
