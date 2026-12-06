@@ -281,6 +281,28 @@ resolve_latest_stock_ver() {
 	return 1
 }
 
+get_app_patch_sources_json() {
+	local app_json=$1
+	jq -c \
+		--arg def_src "${DEF_PATCHES_SRC:-MorpheApp/morphe-patches}" \
+		--arg def_ver "${DEF_PATCHES_VER:-latest}" \
+		'
+		if (.patchesSources | type == "array") and (.patchesSources | length > 0) then
+			[ .patchesSources[] | {
+				source: (.source // $def_src),
+				version: (.version // $def_ver),
+				prerelease: (if has("prerelease") then .prerelease else false end)
+			} ]
+		else
+			[ {
+				source: (.patchesSource // $def_src),
+				version: (.patchesVersion // $def_ver),
+				prerelease: (if has("prerelease") then .prerelease else false end)
+			} ]
+		end
+		' <<<"$app_json"
+}
+
 config_update() {
 	local config_json=$1
 	local state_file="state.json"
@@ -304,29 +326,44 @@ config_update() {
 		enabled=$(jq -r 'if has("enabled") then (.enabled | tostring) else "true" end' <<<"$app_json")
 		if [ "$enabled" = "false" ]; then continue; fi
 		app_id=$(jq -r '.id' <<<"$app_json")
-		patches_src=$(jq -r --arg d "$DEF_PATCHES_SRC" '.patchesSource // $d' <<<"$app_json")
-		patches_ver=$(jq -r --arg d "$DEF_PATCHES_VER" '.patchesVersion // $d' <<<"$app_json")
-		pre=$(jq -r 'if has("prerelease") then (.prerelease | tostring) else "false" end' <<<"$app_json")
+		local sources_json src_count s_idx cur_tags_json="{}" primary_src="" primary_tag="" fetch_failed=false
+		sources_json=$(get_app_patch_sources_json "$app_json")
+		src_count=$(jq -r 'length' <<<"$sources_json")
 
-		local key="${patches_src}/${patches_ver}/${pre}"
-		if [[ -v source_tags["$key"] ]]; then
-			tag_name="${source_tags["$key"]}"
-		else
-			rv_rel="https://api.github.com/repos/${patches_src}/releases"
-			if [ "$patches_ver" = "dev" ] || { [ "$patches_ver" = "latest" ] && [ "$pre" = "true" ]; }; then
-				last_patches=$(gh_req "$rv_rel" - | jq -e -r '.[0]') || continue
-			elif [ "$patches_ver" = "latest" ]; then
-				last_patches=$(gh_req "$rv_rel/latest" -) || continue
+		for ((s_idx = 0; s_idx < src_count; s_idx++)); do
+			patches_src=$(jq -r ".[$s_idx].source" <<<"$sources_json")
+			patches_ver=$(jq -r ".[$s_idx].version" <<<"$sources_json")
+			pre=$(jq -r ".[$s_idx].prerelease | tostring" <<<"$sources_json")
+
+			local key="${patches_src}/${patches_ver}/${pre}"
+			if [[ -v source_tags["$key"] ]]; then
+				tag_name="${source_tags["$key"]}"
 			else
-				last_patches=$(gh_req "$rv_rel/tags/${patches_ver}" -) || continue
+				rv_rel="https://api.github.com/repos/${patches_src}/releases"
+				if [ "$patches_ver" = "dev" ] || { [ "$patches_ver" = "latest" ] && [ "$pre" = "true" ]; }; then
+					last_patches=$(gh_req "$rv_rel" - | jq -e -r '.[0]') || { fetch_failed=true; break; }
+				elif [ "$patches_ver" = "latest" ]; then
+					last_patches=$(gh_req "$rv_rel/latest" -) || { fetch_failed=true; break; }
+				else
+					last_patches=$(gh_req "$rv_rel/tags/${patches_ver}" -) || { fetch_failed=true; break; }
+				fi
+				tag_name=$(jq -e -r '.tag_name' <<<"$last_patches") || abort "config_update error: No tag name"
+				if ! asset_name=$(jq -e -r '.assets[] | select(.name | endswith(".mpp")) | .name' <<<"$last_patches" | head -1); then
+					abort "config_update error: No .mpp asset in '$patches_src' ($tag_name)"
+				fi
+				if [ -z "$asset_name" ]; then fetch_failed=true; break; fi
+				source_tags["$key"]="$tag_name"
 			fi
-			tag_name=$(jq -e -r '.tag_name' <<<"$last_patches") || abort "config_update error: No tag name"
-			if ! asset_name=$(jq -e -r '.assets[] | select(.name | endswith(".mpp")) | .name' <<<"$last_patches" | head -1); then
-				abort "config_update error: No .mpp asset in '$patches_src' ($tag_name)"
+
+			if [ "$s_idx" -eq 0 ]; then
+				primary_src="$patches_src"
+				primary_tag="$tag_name"
 			fi
-			if [ -z "$asset_name" ]; then continue; fi
-			source_tags["$key"]="$tag_name"
-		fi
+			cur_tags_json=$(jq -c --arg s "$patches_src" --arg t "$tag_name" '.[$s] = $t' <<<"$cur_tags_json")
+		done
+		if [ "$fetch_failed" = true ]; then continue; fi
+		patches_src="$primary_src"
+		tag_name="$primary_tag"
 
 		local needs_build=false
 		local reason=""
@@ -341,29 +378,51 @@ config_update() {
 				prev_tag=$(jq -r '.patchesTag // ""' <<<"$prev_entry")
 				prev_hash=$(jq -r '.configHash // ""' <<<"$prev_entry")
 				prev_ver=$(jq -r '.appVersion // ""' <<<"$prev_entry")
+				local tag_changed=false
 				if [ "$prev_hash" != "$cur_hash" ]; then
 					needs_build=true
 					reason="config/options changed"
-				elif [ "${prev_tag#v}" != "${tag_name#v}" ]; then
-					needs_build=true
-					reason="patches updated (${prev_tag} -> ${tag_name})"
 				else
-					ver_mode=$(jq -r '.version // "auto"' <<<"$app_json")
-					if [ "$ver_mode" = "latest" ]; then
-						latest_stock=$(resolve_latest_stock_ver "$app_json" || true)
-						if [ -n "$latest_stock" ] && [ "$latest_stock" != "$prev_ver" ]; then
-							needs_build=true
-							reason="stock APK updated (${prev_ver} -> ${latest_stock})"
+					for ((s_idx = 0; s_idx < src_count; s_idx++)); do
+						local s_name s_cur_tag s_prev_tag
+						s_name=$(jq -r ".[$s_idx].source" <<<"$sources_json")
+						s_cur_tag=$(jq -r --arg s "$s_name" '.[$s] // ""' <<<"$cur_tags_json")
+						s_prev_tag=$(jq -r --arg s "$s_name" '.patchesTags[$s] // empty' <<<"$prev_entry")
+						if [ -z "$s_prev_tag" ] && [ "$s_idx" -eq 0 ]; then
+							s_prev_tag="$prev_tag"
+						fi
+						if [ "${s_prev_tag#v}" != "${s_cur_tag#v}" ]; then
+							tag_changed=true
+							reason="patches updated (${s_name}: ${s_prev_tag:-none} -> ${s_cur_tag})"
+							break
+						fi
+					done
+					if [ "$tag_changed" = true ]; then
+						needs_build=true
+					else
+						ver_mode=$(jq -r '.version // "auto"' <<<"$app_json")
+						if [ "$ver_mode" = "latest" ]; then
+							latest_stock=$(resolve_latest_stock_ver "$app_json" || true)
+							if [ -n "$latest_stock" ] && [ "$latest_stock" != "$prev_ver" ]; then
+								needs_build=true
+								reason="stock APK updated (${prev_ver} -> ${latest_stock})"
+							fi
 						fi
 					fi
 				fi
 			fi
 		else
-			local target_name="patches-${tag_name#v}.mpp"
-			if ! op=$(grep -m1 "^Patches: ${patches_src}/${target_name}" build.md); then
-				needs_build=true
-				reason="patches updated (${tag_name})"
-			fi
+			for ((s_idx = 0; s_idx < src_count; s_idx++)); do
+				local s_name s_cur_tag target_name
+				s_name=$(jq -r ".[$s_idx].source" <<<"$sources_json")
+				s_cur_tag=$(jq -r --arg s "$s_name" '.[$s] // ""' <<<"$cur_tags_json")
+				target_name="patches-${s_cur_tag#v}.mpp"
+				if ! op=$(grep -m1 "^Patches: ${s_name}/${target_name}" build.md); then
+					needs_build=true
+					reason="patches updated (${s_name} ${s_cur_tag})"
+					break
+				fi
+			done
 		fi
 
 		if [ "$needs_build" = true ]; then
@@ -396,29 +455,60 @@ patches_list_versions() {
 }
 
 patches_list() {
-	local cli_jar=$1 patches_jar=$2 pkg_name=$3 is_experimental=$4
-	local args=(list-patches --patches "$patches_jar" -f "$pkg_name" -p -v)
-	if [ "$is_experimental" = "true" ]; then args+=(-x); fi
-	local op
-	if op=$(run_java -jar "$cli_jar" "${args[@]}" 2>&1); then
-		echo "$op"
-		return 0
-	fi
-	epr "Could not get patches list ($pkg_name) $cli_jar: '$op'"
-	return 1
+	local cli_jar=$1 patches_jars_str=$2 pkg_name=$3 is_experimental=$4
+	local -a jars
+	IFS='|' read -r -a jars <<<"$patches_jars_str"
+	local jar op all_op=""
+	for jar in "${jars[@]}"; do
+		local args=(list-patches --patches "$jar" -f "$pkg_name" -p -v)
+		if [ "$is_experimental" = "true" ]; then args+=(-x); fi
+		if op=$(run_java -jar "$cli_jar" "${args[@]}" 2>&1); then
+			all_op+="${op}"$'\n'
+		else
+			epr "Could not get patches list ($pkg_name) $cli_jar ($jar): '$op'"
+			return 1
+		fi
+	done
+	printf '%s' "$all_op"
+	return 0
 }
 
 get_patch_last_supported_ver() {
-	local cli_jar=$1 patches_jar=$2 pkg_name=$3 is_experimental=$4
-	local op
-	op=$(patches_list_versions "$cli_jar" "$patches_jar" "$pkg_name" "$is_experimental") || return 1
-	op=$(sed -n '/Most common compatible versions:/,$p' <<<"$op" | awk 'NR > 1 {print $1}')
-	if [ -z "$op" ]; then
-		abort "No patches found for '$pkg_name' in patches '$patches_jar'"
-	elif [ "$op" = "Any" ]; then
+	local cli_jar=$1 patches_jars_str=$2 pkg_name=$3 is_experimental=$4
+	local -a jars
+	IFS='|' read -r -a jars <<<"$patches_jars_str"
+
+	local jar op vers intersected="" primary_vers="" has_constrained=false
+	for jar in "${jars[@]}"; do
+		op=$(patches_list_versions "$cli_jar" "$jar" "$pkg_name" "$is_experimental") || return 1
+		vers=$(sed -n '/Most common compatible versions:/,$p' <<<"$op" | awk 'NR > 1 {print $1}')
+		if [ -z "$vers" ]; then
+			if [ "${#jars[@]}" -eq 1 ]; then
+				abort "No patches found for '$pkg_name' in patches '$jar'"
+			fi
+			continue
+		elif [ "$vers" = "Any" ]; then
+			continue
+		fi
+		if [ -z "$primary_vers" ]; then
+			primary_vers="$vers"
+		fi
+		if [ "$has_constrained" = false ]; then
+			intersected="$vers"
+			has_constrained=true
+		else
+			intersected=$(comm -12 <(sort -u <<<"$intersected") <(sort -u <<<"$vers"))
+		fi
+	done
+
+	if [ "$has_constrained" = false ]; then
 		return 0
 	fi
-	get_highest_ver <<<"$op" || return 1
+	if [ -z "$intersected" ]; then
+		epr "WARN: No common compatible version across patch sources for '$pkg_name'; falling back to primary source"
+		intersected="$primary_vers"
+	fi
+	get_highest_ver <<<"$intersected" || return 1
 }
 
 merge_splits() {
@@ -829,15 +919,21 @@ dl_github() {
 # --------------------------------------------------
 
 patch_apk() {
-	local stock_input=$1 patched_apk=$2 cli_jar=$3 patches_jar=$4
+	local stock_input=$1 patched_apk=$2 cli_jar=$3 patches_jars_str=$4
 	shift 4
 	local extra_args=("$@")
 	local tmp_files
 	tmp_files="$(pwd)/$(mktemp -d -p "$TEMP_DIR")"
 
-	local cmd=(
-		run_java -jar "$cli_jar" patch
-		-p "$patches_jar"
+	local -a jars
+	IFS='|' read -r -a jars <<<"$patches_jars_str"
+
+	local cmd=(run_java -jar "$cli_jar" patch)
+	local jar
+	for jar in "${jars[@]}"; do
+		cmd+=(-p "$jar")
+	done
+	cmd+=(
 		--keystore=ks.keystore
 		--keystore-entry-password=123456789
 		--keystore-password=123456789
