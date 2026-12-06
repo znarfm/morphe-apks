@@ -384,40 +384,40 @@ function App() {
   return (
     <div className="flex min-h-dvh flex-col bg-(--bg-page) text-(--text-primary)">
       <header className="sticky top-0 z-20 border-b border-(--border-subtle) bg-(--bg-glass) backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-2.5 px-4 py-3 sm:px-6 lg:flex-nowrap lg:py-3.5">
-          <div className="order-1 flex items-center gap-2.5 sm:gap-3">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-2 gap-y-2 px-4 py-2.5 sm:gap-x-4 sm:px-6 lg:flex-nowrap lg:py-3.5">
+          <div className="order-1 flex min-w-0 items-center gap-2 sm:gap-3">
             <a
               href="https://morphe.software/"
               target="_blank"
               rel="noreferrer"
               title="Morphe official website"
-              className="inline-flex items-center transition hover:opacity-85"
+              className="inline-flex shrink-0 items-center transition hover:opacity-85"
             >
               <img
                 src={
                   theme === "dark" ? "./morphe_wordmark_dark.svg" : "./morphe_wordmark_light.svg"
                 }
                 alt="Morphe"
-                className="h-7 w-auto shrink-0 sm:h-8"
+                className="h-6 w-auto shrink-0 sm:h-8"
               />
             </a>
-            <span className="rounded-full border border-(--border-subtle) bg-(--bg-control) px-2 py-0.5 text-[11px] font-semibold tracking-wider text-(--text-tertiary) uppercase sm:px-2.5">
+            <span className="hidden rounded-full border border-(--border-subtle) bg-(--bg-control) px-2.5 py-0.5 text-[11px] font-semibold tracking-wider text-(--text-tertiary) uppercase sm:inline-block">
               APKS
             </span>
           </div>
 
           <nav
             aria-label="Configurator sections"
-            className="no-scrollbar order-3 -mx-4 flex w-[calc(100%+2rem)] items-center gap-4 overflow-x-auto border-t border-(--border-subtle) px-4 pt-2.5 whitespace-nowrap sm:-mx-6 sm:w-[calc(100%+3rem)] sm:px-6 lg:order-2 lg:m-0 lg:ml-auto lg:w-auto lg:gap-5 lg:overflow-visible lg:border-0 lg:p-0"
+            className="no-scrollbar order-3 -mx-4 flex w-[calc(100%+2rem)] items-center justify-between gap-2 overflow-x-auto border-t border-(--border-subtle) px-4 pt-2 whitespace-nowrap sm:-mx-6 sm:w-[calc(100%+3rem)] sm:justify-start sm:gap-5 sm:px-6 lg:order-2 lg:m-0 lg:ml-auto lg:w-auto lg:gap-5 lg:overflow-visible lg:border-0 lg:p-0"
           >
             {(
               [
-                { id: "apps", label: "Apps & Patches" },
-                { id: "sources", label: "Sources & Catalog" },
-                { id: "global", label: "Global Settings" },
-                { id: "preview", label: "JSON Preview" },
+                { id: "apps", label: "Apps & Patches", shortLabel: "Apps" },
+                { id: "sources", label: "Sources & Catalog", shortLabel: "Sources" },
+                { id: "global", label: "Global Settings", shortLabel: "Global" },
+                { id: "preview", label: "JSON Preview", shortLabel: "JSON" },
               ] as const
-            ).map(({ id, label }) => {
+            ).map(({ id, label, shortLabel }) => {
               const isActive = activeTab === id;
               return (
                 <button
@@ -425,19 +425,20 @@ function App() {
                   type="button"
                   aria-current={isActive ? "page" : undefined}
                   onClick={() => setActiveTab(id)}
-                  className={`shrink-0 text-sm font-medium transition ${
+                  className={`shrink-0 text-xs font-medium transition sm:text-sm ${
                     isActive
                       ? "text-(--brand-teal)"
                       : "text-(--text-secondary) hover:text-(--text-primary)"
                   }`}
                 >
-                  {label}
+                  <span className="sm:hidden">{shortLabel}</span>
+                  <span className="hidden sm:inline">{label}</span>
                 </button>
               );
             })}
           </nav>
 
-          <div className="order-2 flex items-center gap-1.5 sm:gap-2 lg:order-3">
+          <div className="order-2 flex shrink-0 items-center gap-1.5 sm:gap-2 lg:order-3">
             <button
               type="button"
               onClick={toggleTheme}
@@ -452,11 +453,11 @@ function App() {
               <button
                 type="button"
                 popoverTarget="file-menu-popover"
-                className="inline-flex items-center gap-1 rounded-full border border-(--border-subtle) bg-(--bg-card) px-2.5 py-1.5 text-xs font-medium text-(--text-secondary) transition hover:border-(--border-hover) hover:text-(--text-primary) sm:gap-1.5 sm:px-3.5"
+                aria-label="Import or export files"
+                className="inline-flex h-8 items-center gap-1 rounded-full border border-(--border-subtle) bg-(--bg-card) px-2.5 text-xs font-medium text-(--text-secondary) transition hover:border-(--border-hover) hover:text-(--text-primary) sm:h-auto sm:gap-1.5 sm:px-3.5 sm:py-1.5"
               >
                 <FileJson className="size-3.5" />
                 <span className="hidden sm:inline">Import / Export</span>
-                <span className="sm:hidden">File</span>
                 <ChevronDown className="size-3.5" />
               </button>
 
