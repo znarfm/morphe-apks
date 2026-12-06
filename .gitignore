@@ -11,6 +11,8 @@ morphe-data/
 node_modules/
 .pnpm-store/
 /web/dist/
+/web/.agents/
+/web/.claude/
 *.tsbuildinfo
 .morphe-cache/
 morphe-desktop-*.jar
