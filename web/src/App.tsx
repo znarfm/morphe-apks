@@ -542,7 +542,7 @@ function App() {
         {statusMessage && (
           <div
             role="status"
-            className="mb-4 rounded-xl border border-(--brand-teal)/40 bg-(--brand-teal)/10 px-4 py-2 text-sm text-(--brand-teal)"
+            className="status-banner mb-4 rounded-xl border border-(--brand-teal)/40 bg-(--brand-teal)/10 px-4 py-2 text-sm text-(--brand-teal)"
           >
             {statusMessage}
           </div>

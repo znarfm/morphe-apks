@@ -991,7 +991,7 @@ export function AppEditor({
                   </div>
 
                   {entry.enabled && optionKeys.length > 0 && (
-                    <div className="mt-3 space-y-2.5 border-t border-(--border-subtle)/80 pt-3 pl-7">
+                    <div className="patch-options-enter mt-3 space-y-2.5 border-t border-(--border-subtle)/80 pt-3 pl-7">
                       {optionKeys.map((key) => {
                         const optDef: CatalogPatchOption = catalogOptMap.get(key) ?? {
                           key,

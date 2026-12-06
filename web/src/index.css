@@ -29,6 +29,8 @@
   --text-danger: light-dark(#be123c, #fda4af);
   --text-warning: light-dark(#b45309, #fcd34d);
 
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
   --scrollbar-thumb: light-dark(rgba(24, 24, 27, 0.45), rgba(250, 250, 250, 0.42));
   --scrollbar-thumb-hover: light-dark(rgba(24, 24, 27, 0.65), rgba(250, 250, 250, 0.62));
 }
@@ -132,6 +134,20 @@ pre,
 
 dialog.app-modal:modal {
   overscroll-behavior: contain;
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 200ms var(--ease-out),
+    overlay 200ms allow-discrete,
+    display 200ms allow-discrete;
+}
+
+@starting-style {
+  dialog.app-modal:modal {
+    opacity: 0;
+    transform: scale(0.96);
+  }
 }
 
 dialog.app-modal::backdrop {
@@ -139,6 +155,96 @@ dialog.app-modal::backdrop {
   backdrop-filter: blur(4px);
   overflow: hidden;
   overscroll-behavior: contain;
+  opacity: 1;
+  transition:
+    opacity 180ms ease-out,
+    overlay 180ms allow-discrete,
+    display 180ms allow-discrete;
+}
+
+@starting-style {
+  dialog.app-modal::backdrop {
+    opacity: 0;
+  }
+}
+
+[popover].file-menu-popover {
+  transform-origin: top right;
+  opacity: 0;
+  transform: scale(0.96) translateY(-4px);
+  transition:
+    opacity 160ms var(--ease-out),
+    transform 160ms var(--ease-out),
+    overlay 160ms allow-discrete,
+    display 160ms allow-discrete;
+}
+
+[popover].file-menu-popover:popover-open {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+@starting-style {
+  [popover].file-menu-popover:popover-open {
+    opacity: 0;
+    transform: scale(0.96) translateY(-4px);
+  }
+}
+
+.status-banner {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 180ms var(--ease-out),
+    transform 180ms var(--ease-out);
+}
+
+@starting-style {
+  .status-banner {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+.patch-options-enter {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 180ms var(--ease-out),
+    transform 180ms var(--ease-out);
+}
+
+@starting-style {
+  .patch-options-enter {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.app-modal:modal,
+  dialog.app-modal::backdrop {
+    transform: none;
+    transition:
+      opacity 120ms ease-out,
+      overlay 120ms allow-discrete,
+      display 120ms allow-discrete;
+  }
+
+  [popover].file-menu-popover,
+  [popover].file-menu-popover:popover-open {
+    transform: none;
+    transition:
+      opacity 100ms ease-out,
+      overlay 100ms allow-discrete,
+      display 100ms allow-discrete;
+  }
+
+  .status-banner,
+  .patch-options-enter {
+    transform: none;
+    transition: opacity 100ms ease-out;
+  }
 }
 
 @supports (position-area: block-end) {
