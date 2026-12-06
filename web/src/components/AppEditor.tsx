@@ -482,22 +482,25 @@ export function AppEditor({
     <div className="space-y-6">
       <section className="rounded-2xl border border-(--border-subtle) bg-(--bg-card) p-6">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-(--border-subtle) pb-4">
-          <div className="flex items-center gap-3">
+          <div className="flex min-w-0 flex-wrap items-center gap-3">
             <AppIcon packageName={app.packageName} appName={app.appName || app.id} size="lg" />
-            <label className="inline-flex cursor-pointer items-center gap-2">
+            <label className="inline-flex min-w-0 cursor-pointer items-center gap-2">
               <input
                 type="checkbox"
                 aria-label="Enable app"
                 checked={app.enabled}
                 onChange={(e) => updateField("enabled", e.target.checked)}
-                className="size-4 rounded-sm border-(--border-hover) bg-(--bg-elevated) accent-(--brand-teal)"
+                className="size-4 shrink-0 rounded-sm border-(--border-hover) bg-(--bg-elevated) accent-(--brand-teal)"
               />
-              <span className="text-lg font-semibold text-(--text-primary)">
+              <span className="truncate text-lg font-semibold text-(--text-primary)">
                 {app.appName || app.id}
               </span>
             </label>
             {app.packageName && (
-              <span className="rounded-md bg-(--bg-surface) px-2 py-0.5 font-mono text-xs text-(--text-secondary)">
+              <span
+                title={app.packageName}
+                className="max-w-full truncate rounded-md bg-(--bg-surface) px-2 py-0.5 font-mono text-xs text-(--text-secondary)"
+              >
                 {app.packageName}
               </span>
             )}
@@ -693,9 +696,9 @@ export function AppEditor({
             {appSources.map((src, idx) => (
               <div
                 key={`${idx}-${src.source}`}
-                className="grid grid-cols-1 items-end gap-3 rounded-lg border border-(--border-subtle) bg-(--bg-page) p-3 md:grid-cols-[1fr_10rem_auto_auto]"
+                className="grid grid-cols-1 items-end gap-3 rounded-lg border border-(--border-subtle) bg-(--bg-page) p-3 md:grid-cols-[minmax(0,1fr)_10rem_auto_auto]"
               >
-                <label className="flex flex-col gap-1">
+                <label className="flex min-w-0 flex-col gap-1">
                   <span className="text-xs font-medium text-(--text-secondary)">
                     {idx === 0 ? "Patches Source" : `Patches Source #${idx + 1}`}
                   </span>
@@ -703,7 +706,7 @@ export function AppEditor({
                     aria-label={idx === 0 ? "Patches Source" : `Patches Source ${idx + 1}`}
                     value={src.source}
                     onChange={(e) => updateSourceAt(idx, { source: e.target.value })}
-                    className="rounded-lg border border-(--border-subtle) bg-(--bg-elevated) px-3 py-1.5 text-sm text-(--text-primary) focus:border-(--brand-teal) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal)"
+                    className="w-full min-w-0 rounded-lg border border-(--border-subtle) bg-(--bg-elevated) px-3 py-1.5 text-sm text-(--text-primary) focus:border-(--brand-teal) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal)"
                   >
                     {sourceOptions
                       .filter(
@@ -819,7 +822,7 @@ export function AppEditor({
       <section className="rounded-xl border border-(--border-subtle) bg-(--bg-card) p-6">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 className="text-base font-semibold text-(--text-primary)">
+            <h3 className="text-base font-semibold text-(--text-primary) tabular-nums">
               Patches &amp; Options ({enabledPatchCount}/{allPatchRows.length} enabled
               {patchRows.length !== allPatchRows.length ? `, showing ${patchRows.length}` : ""})
             </h3>
@@ -955,29 +958,31 @@ export function AppEditor({
                   className="rounded-lg border border-(--border-subtle) bg-(--bg-page) p-4"
                 >
                   <div className="flex items-start justify-between gap-3">
-                    <label className="flex cursor-pointer items-start gap-3">
+                    <label className="flex min-w-0 flex-1 cursor-pointer items-start gap-3">
                       <input
                         type="checkbox"
                         checked={entry.enabled}
                         onChange={(e) => togglePatch(bundleIndex, name, e.target.checked)}
-                        className="mt-0.5 size-4 rounded-sm border-(--border-hover) bg-(--bg-elevated) accent-(--brand-teal)"
+                        className="mt-0.5 size-4 shrink-0 rounded-sm border-(--border-hover) bg-(--bg-elevated) accent-(--brand-teal)"
                       />
-                      <div>
+                      <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-medium text-(--text-primary)">{name}</span>
+                          <span className="font-medium wrap-anywhere text-(--text-primary)">
+                            {name}
+                          </span>
                           {appSources.length > 1 && (
-                            <span className="rounded-sm bg-(--brand-teal)/15 px-1.5 py-0.5 text-[10px] font-medium text-(--brand-teal)">
+                            <span className="shrink-0 whitespace-nowrap rounded-sm bg-(--brand-teal)/15 px-1.5 py-0.5 text-[10px] font-medium text-(--brand-teal)">
                               {sourceLabel}
                             </span>
                           )}
                           {meta?.universal && (
-                            <span className="rounded-sm bg-(--bg-surface) px-1.5 py-0.5 text-[10px] tracking-wider text-(--text-secondary) uppercase">
+                            <span className="shrink-0 whitespace-nowrap rounded-sm bg-(--bg-surface) px-1.5 py-0.5 text-[10px] tracking-wider text-(--text-secondary) uppercase">
                               universal
                             </span>
                           )}
                         </div>
                         {meta?.description && (
-                          <p className="mt-0.5 text-xs text-(--text-tertiary)">
+                          <p className="mt-0.5 text-xs wrap-anywhere text-(--text-tertiary)">
                             {meta.description}
                           </p>
                         )}
@@ -985,7 +990,7 @@ export function AppEditor({
                     </label>
                   </div>
 
-                  {optionKeys.length > 0 && (
+                  {entry.enabled && optionKeys.length > 0 && (
                     <div className="mt-3 space-y-2.5 border-t border-(--border-subtle)/80 pt-3 pl-7">
                       {optionKeys.map((key) => {
                         const optDef: CatalogPatchOption = catalogOptMap.get(key) ?? {
