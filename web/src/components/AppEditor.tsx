@@ -337,12 +337,40 @@ export function AppEditor({
     updatePatchSources(next);
   };
 
-  const addPatchSource = () => {
+  const sourceOptions = useMemo(() => {
+    const bySlug = new Map<string, string>();
+    const pkg = app.packageName.trim();
+    const allSources = catalog?.sources ?? [];
+    const matchingSources = pkg
+      ? allSources.filter((s) => s.apps.some((a) => a.packageName === pkg))
+      : allSources;
+    const sourcesToShow = matchingSources.length > 0 ? matchingSources : allSources;
+
+    sourcesToShow.forEach((s) => {
+      const slug = normalizeRepoSlug(s.url);
+      if (!bySlug.has(slug)) {
+        bySlug.set(slug, `${s.name} (${slug})`);
+      }
+    });
+    appSources.forEach((src) => {
+      const currentSlug = normalizeRepoSlug(src.source);
+      if (currentSlug && !bySlug.has(currentSlug)) {
+        bySlug.set(currentSlug, currentSlug);
+      }
+    });
+    return Array.from(bySlug.entries()).map(([value, label]) => ({ value, label }));
+  }, [catalog, appSources, app.packageName]);
+
+  const unusedSourceOptions = useMemo(() => {
     const usedSlugs = new Set(appSources.map((s) => normalizeRepoSlug(s.source).toLowerCase()));
-    const nextCandidate =
-      sourceOptions.find((opt) => !usedSlugs.has(opt.value.toLowerCase()))?.value ??
-      appSources[0]?.source ??
-      "MorpheApp/morphe-patches";
+    return sourceOptions.filter((opt) => !usedSlugs.has(opt.value.toLowerCase()));
+  }, [appSources, sourceOptions]);
+
+  const canAddPatchSource = unusedSourceOptions.length > 0;
+
+  const addPatchSource = () => {
+    const nextCandidate = unusedSourceOptions[0]?.value;
+    if (!nextCandidate) return;
     updatePatchSources([
       ...appSources,
       { source: nextCandidate, version: "latest", prerelease: false },
@@ -444,30 +472,6 @@ export function AppEditor({
     onImportAppOptions(app.id, text);
     e.target.value = "";
   };
-
-  const sourceOptions = useMemo(() => {
-    const bySlug = new Map<string, string>();
-    const pkg = app.packageName.trim();
-    const allSources = catalog?.sources ?? [];
-    const matchingSources = pkg
-      ? allSources.filter((s) => s.apps.some((a) => a.packageName === pkg))
-      : allSources;
-    const sourcesToShow = matchingSources.length > 0 ? matchingSources : allSources;
-
-    sourcesToShow.forEach((s) => {
-      const slug = normalizeRepoSlug(s.url);
-      if (!bySlug.has(slug)) {
-        bySlug.set(slug, `${s.name} (${slug})`);
-      }
-    });
-    appSources.forEach((src) => {
-      const currentSlug = normalizeRepoSlug(src.source);
-      if (currentSlug && !bySlug.has(currentSlug)) {
-        bySlug.set(currentSlug, currentSlug);
-      }
-    });
-    return Array.from(bySlug.entries()).map(([value, label]) => ({ value, label }));
-  }, [catalog, appSources, app.packageName]);
 
   const isCustomVersion =
     app.version !== "auto" &&
@@ -673,7 +677,13 @@ export function AppEditor({
             <button
               type="button"
               onClick={addPatchSource}
-              className="inline-flex items-center gap-1 rounded-md border border-(--border-subtle) bg-(--bg-elevated) px-2.5 py-1 text-xs font-medium text-(--text-primary) hover:border-(--brand-teal)/60"
+              disabled={!canAddPatchSource}
+              title={
+                canAddPatchSource
+                  ? "Add another patch source"
+                  : "No other patch sources available for this app"
+              }
+              className="inline-flex items-center gap-1 rounded-md border border-(--border-subtle) bg-(--bg-elevated) px-2.5 py-1 text-xs font-medium text-(--text-primary) hover:border-(--brand-teal)/60 disabled:cursor-not-allowed disabled:opacity-40"
             >
               <Plus className="size-3.5" />
               Add source
@@ -695,11 +705,23 @@ export function AppEditor({
                     onChange={(e) => updateSourceAt(idx, { source: e.target.value })}
                     className="rounded-lg border border-(--border-subtle) bg-(--bg-elevated) px-3 py-1.5 text-sm text-(--text-primary) focus:border-(--brand-teal) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal)"
                   >
-                    {sourceOptions.map((opt) => (
-                      <option key={opt.value} value={opt.value}>
-                        {opt.label}
-                      </option>
-                    ))}
+                    {sourceOptions
+                      .filter(
+                        (opt) =>
+                          normalizeRepoSlug(opt.value).toLowerCase() ===
+                            normalizeRepoSlug(src.source).toLowerCase() ||
+                          !appSources.some(
+                            (other, otherIdx) =>
+                              otherIdx !== idx &&
+                              normalizeRepoSlug(other.source).toLowerCase() ===
+                                normalizeRepoSlug(opt.value).toLowerCase(),
+                          ),
+                      )
+                      .map((opt) => (
+                        <option key={opt.value} value={opt.value}>
+                          {opt.label}
+                        </option>
+                      ))}
                   </select>
                 </label>
 
