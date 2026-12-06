@@ -22,6 +22,7 @@ import {
 import { buildOptionsForApp } from "../lib/configIO";
 import { AppIcon } from "./Icons";
 import { ConfirmDialog } from "./ConfirmDialog";
+import { SelectMenu } from "./SelectMenu";
 
 interface AppEditorProps {
   app: AppConfig;
@@ -106,24 +107,25 @@ function OptionValueInput({
 
     return (
       <div className="flex flex-col gap-1.5 sm:flex-row">
-        <select
+        <SelectMenu
           id={inputId}
-          aria-label={option.title || option.key}
+          ariaLabel={option.title || option.key}
+          size="sm"
           value={hasMatch ? currentStr : "__custom__"}
-          onChange={(e) => {
-            if (e.target.value === "__custom__") return;
-            const found = entries.find((item) => formatOptionValue(item.val) === e.target.value);
-            onChange(found ? found.val : e.target.value);
+          onChange={(val) => {
+            if (val === "__custom__") return;
+            const found = entries.find((item) => formatOptionValue(item.val) === val);
+            onChange(found ? found.val : val);
           }}
-          className="rounded-md border border-(--border-subtle) bg-(--bg-elevated) px-2.5 py-1.5 text-xs text-(--text-primary) focus:border-(--brand-teal) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal)"
-        >
-          {entries.map((entry) => (
-            <option key={formatOptionValue(entry.val)} value={formatOptionValue(entry.val)}>
-              {entry.label}
-            </option>
-          ))}
-          {!hasMatch && <option value="__custom__">Custom ({currentStr})</option>}
-        </select>
+          options={[
+            ...entries.map((entry) => ({
+              value: formatOptionValue(entry.val),
+              label: entry.label,
+            })),
+            ...(!hasMatch ? [{ value: "__custom__", label: `Custom (${currentStr})` }] : []),
+          ]}
+          className="sm:min-w-40"
+        />
         <input
           type="text"
           aria-label={`${option.title || option.key} value`}
@@ -586,63 +588,51 @@ export function AppEditor({
             />
           </label>
 
-          <label className="flex flex-col gap-1">
+          <div className="flex flex-col gap-1">
             <span className="text-xs font-medium text-(--text-secondary)">Architecture</span>
-            <select
+            <SelectMenu
+              ariaLabel="Architecture"
               value={app.arch}
-              onChange={(e) => updateField("arch", e.target.value as ArchOption)}
-              className="rounded-lg border border-(--border-subtle) bg-(--bg-elevated) px-3 py-2 text-sm text-(--text-primary) focus:border-(--brand-teal) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal)"
-            >
-              {ARCH_OPTIONS.map((arch) => (
-                <option key={arch} value={arch}>
-                  {arch}
-                </option>
-              ))}
-            </select>
-          </label>
+              onChange={(val) => updateField("arch", val as ArchOption)}
+              options={ARCH_OPTIONS.map((arch) => ({ value: arch, label: arch }))}
+            />
+          </div>
 
-          <label className="flex flex-col gap-1">
+          <div className="flex flex-col gap-1">
             <span className="text-xs font-medium text-(--text-secondary)">Build Mode</span>
-            <select
+            <SelectMenu
+              ariaLabel="Build Mode"
               value={app.buildMode}
-              onChange={(e) => updateField("buildMode", e.target.value as BuildMode)}
-              className="rounded-lg border border-(--border-subtle) bg-(--bg-elevated) px-3 py-2 text-sm text-(--text-primary) focus:border-(--brand-teal) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal)"
-            >
-              {BUILD_MODES.map((mode) => (
-                <option key={mode} value={mode}>
-                  {mode}
-                </option>
-              ))}
-            </select>
-          </label>
+              onChange={(val) => updateField("buildMode", val as BuildMode)}
+              options={BUILD_MODES.map((mode) => ({ value: mode, label: mode }))}
+            />
+          </div>
 
-          <label className="flex flex-col gap-1">
+          <div className="flex flex-col gap-1">
             <span className="text-xs font-medium text-(--text-secondary)">
               Target App Version
               {recommendedVersion ? ` (recommended: ${recommendedVersion})` : ""}
               {fellBackToPrimary ? " — no common version, using primary" : ""}
             </span>
             {compatibleVersions.length > 0 ? (
-              <div className="flex gap-2">
-                <select
-                  aria-label="Target App Version"
-                  value={isCustomVersion ? "__custom__" : app.version}
-                  onChange={(e) => {
-                    if (e.target.value === "__custom__") return;
-                    updateField("version", e.target.value);
-                  }}
-                  className="w-full rounded-lg border border-(--border-subtle) bg-(--bg-elevated) px-3 py-2 text-sm text-(--text-primary) focus:border-(--brand-teal) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal)"
-                >
-                  <option value="auto">auto</option>
-                  {compatibleVersions.map((ver) => (
-                    <option key={ver} value={ver}>
-                      {ver}
-                      {ver === recommendedVersion ? " (recommended)" : ""}
-                    </option>
-                  ))}
-                  {isCustomVersion && <option value="__custom__">Custom ({app.version})</option>}
-                </select>
-              </div>
+              <SelectMenu
+                ariaLabel="Target App Version"
+                value={isCustomVersion ? "__custom__" : app.version}
+                onChange={(val) => {
+                  if (val === "__custom__") return;
+                  updateField("version", val);
+                }}
+                options={[
+                  { value: "auto", label: "auto" },
+                  ...compatibleVersions.map((ver) => ({
+                    value: ver,
+                    label: ver === recommendedVersion ? `${ver} (recommended)` : ver,
+                  })),
+                  ...(isCustomVersion
+                    ? [{ value: "__custom__", label: `Custom (${app.version})` }]
+                    : []),
+                ]}
+              />
             ) : (
               <input
                 type="text"
@@ -653,7 +643,7 @@ export function AppEditor({
                 className="rounded-lg border border-(--border-subtle) bg-(--bg-elevated) px-3 py-2 text-sm text-(--text-primary) focus:border-(--brand-teal) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal)"
               />
             )}
-          </label>
+          </div>
 
           <label className="flex flex-col gap-1">
             <span className="text-xs font-medium text-(--text-secondary)">Options File</span>
@@ -705,17 +695,15 @@ export function AppEditor({
                 key={`${idx}-${src.source}`}
                 className="grid grid-cols-1 items-end gap-3 rounded-lg border border-(--border-subtle) bg-(--bg-page) p-3 md:grid-cols-[minmax(0,1fr)_10rem_auto_auto]"
               >
-                <label className="flex min-w-0 flex-col gap-1">
+                <div className="flex min-w-0 flex-col gap-1">
                   <span className="text-xs font-medium text-(--text-secondary)">
                     {idx === 0 ? "Patches Source" : `Patches Source #${idx + 1}`}
                   </span>
-                  <select
-                    aria-label={idx === 0 ? "Patches Source" : `Patches Source ${idx + 1}`}
+                  <SelectMenu
+                    ariaLabel={idx === 0 ? "Patches Source" : `Patches Source ${idx + 1}`}
                     value={src.source}
-                    onChange={(e) => updateSourceAt(idx, { source: e.target.value })}
-                    className="w-full min-w-0 rounded-lg border border-(--border-subtle) bg-(--bg-elevated) px-3 py-1.5 text-sm text-(--text-primary) focus:border-(--brand-teal) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal)"
-                  >
-                    {sourceOptions
+                    onChange={(val) => updateSourceAt(idx, { source: val })}
+                    options={sourceOptions
                       .filter(
                         (opt) =>
                           normalizeRepoSlug(opt.value).toLowerCase() ===
@@ -727,13 +715,9 @@ export function AppEditor({
                                 normalizeRepoSlug(opt.value).toLowerCase(),
                           ),
                       )
-                      .map((opt) => (
-                        <option key={opt.value} value={opt.value}>
-                          {opt.label}
-                        </option>
-                      ))}
-                  </select>
-                </label>
+                      .map((opt) => ({ value: opt.value, label: opt.label }))}
+                  />
+                </div>
 
                 <label className="flex flex-col gap-1">
                   <span className="text-xs font-medium text-(--text-secondary)">Version</span>
@@ -882,34 +866,38 @@ export function AppEditor({
             ))}
 
             {appSources.length > 1 && (
-              <select
-                aria-label="Filter by patch source"
+              <SelectMenu
+                ariaLabel="Filter by patch source"
+                size="sm"
+                menuMinWidth="auto"
                 value={sourceFilter}
-                onChange={(e) => setSourceFilter(e.target.value)}
-                className="rounded-md border border-(--border-subtle) bg-(--bg-elevated) px-2 py-1 text-xs text-(--text-primary) focus:border-(--brand-teal)"
-              >
-                <option value="all">All sources</option>
-                {appSources.map((src, idx) => (
-                  <option key={`${idx}-${src.source}`} value={String(idx)}>
-                    {matchedSources[idx]?.name ?? normalizeRepoSlug(src.source)}
-                  </option>
-                ))}
-              </select>
+                onChange={setSourceFilter}
+                options={[
+                  { value: "all", label: "All sources" },
+                  ...appSources.map((src, idx) => ({
+                    value: String(idx),
+                    label: matchedSources[idx]?.name ?? normalizeRepoSlug(src.source),
+                  })),
+                ]}
+              />
             )}
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5">
-            <select
-              aria-label="Sort patches"
+            <SelectMenu
+              ariaLabel="Sort patches"
+              size="sm"
+              menuAlign="right"
+              menuMinWidth="auto"
               value={sortMode}
-              onChange={(e) => setSortMode(e.target.value as PatchSortMode)}
-              className="rounded-md border border-(--border-subtle) bg-(--bg-elevated) px-2 py-1 text-xs text-(--text-primary) focus:border-(--brand-teal)"
-            >
-              <option value="default">Sort: Default</option>
-              <option value="name-asc">Sort: A → Z</option>
-              <option value="name-desc">Sort: Z → A</option>
-              <option value="enabled-first">Sort: Enabled first</option>
-            </select>
+              onChange={(val) => setSortMode(val as PatchSortMode)}
+              options={[
+                { value: "default", label: "Sort: Default" },
+                { value: "name-asc", label: "Sort: A → Z" },
+                { value: "name-desc", label: "Sort: Z → A" },
+                { value: "enabled-first", label: "Sort: Enabled first" },
+              ]}
+            />
 
             <button
               type="button"

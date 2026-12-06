@@ -4,6 +4,7 @@ import type { AppConfig, Catalog, CatalogApp, CatalogSource } from "../types";
 import { buildForkDispatchUrl } from "../lib/catalogHelpers";
 import { CatalogPickerControls, CatalogPickerList } from "./CatalogPicker";
 import type { CatalogView } from "./CatalogPicker";
+import { SelectMenu } from "./SelectMenu";
 
 interface SourcesBrowserProps {
   catalog: Catalog | null;
@@ -194,9 +195,9 @@ export function SourcesBrowser({
           </p>
 
           <form onSubmit={handleApplyOptions} className="mt-4 space-y-3">
-            <div className="flex flex-wrap items-center gap-3">
-              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-(--border-subtle) bg-(--bg-page) px-3 py-1.5 text-xs font-medium text-(--text-secondary) transition focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-(--brand-teal) hover:border-(--brand-teal)/60">
-                <FileUp className="size-3.5" />
+            <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
+              <label className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-(--border-subtle) bg-(--bg-page) px-3 py-2 text-xs font-medium text-(--text-secondary) transition focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-(--brand-teal) hover:border-(--brand-teal)/60 sm:w-auto sm:py-1.5">
+                <FileUp className="size-3.5 shrink-0" />
                 Choose options.json file
                 <input
                   type="file"
@@ -206,19 +207,20 @@ export function SourcesBrowser({
                 />
               </label>
 
-              <select
-                aria-label="Target app for options.json"
+              <SelectMenu
+                ariaLabel="Target app for options.json"
+                size="sm"
+                className="w-full min-w-0 sm:w-auto sm:max-w-full"
                 value={targetAppId}
-                onChange={(e) => setTargetAppId(e.target.value)}
-                className="rounded-lg border border-(--border-subtle) bg-(--bg-page) px-2.5 py-1.5 text-xs text-(--text-primary) focus:border-(--brand-teal) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal)"
-              >
-                {apps.map((app) => (
-                  <option key={app.id} value={app.id}>
-                    Attach to: {app.appName} ({app.id})
-                  </option>
-                ))}
-                <option value="new">+ Create new app entry</option>
-              </select>
+                onChange={setTargetAppId}
+                options={[
+                  ...apps.map((app) => ({
+                    value: app.id,
+                    label: `Attach to: ${app.appName} (${app.id})`,
+                  })),
+                  { value: "new", label: "+ Create new app entry" },
+                ]}
+              />
             </div>
 
             {targetAppId === "new" && (
@@ -253,7 +255,7 @@ export function SourcesBrowser({
 
             <button
               type="submit"
-              className="inline-flex items-center gap-1.5 rounded-full bg-linear-to-r from-[#1E5AA8] to-[#00AFAE] px-4 py-2 text-sm font-medium text-white transition hover:opacity-90"
+              className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-linear-to-r from-[#1E5AA8] to-[#00AFAE] px-4 py-2 text-sm font-medium text-white transition hover:opacity-90 sm:w-auto"
             >
               Apply options.json
             </button>

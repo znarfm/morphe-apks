@@ -237,6 +237,21 @@ dialog.app-modal::backdrop {
   }
 }
 
+.select-menu-popover {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  transition:
+    opacity 160ms var(--ease-out),
+    transform 160ms var(--ease-out);
+}
+
+@starting-style {
+  .select-menu-popover {
+    opacity: 0;
+    transform: scale(0.96) translateY(-4px);
+  }
+}
+
 .status-banner {
   opacity: 1;
   transform: translateY(0);
@@ -286,6 +301,7 @@ dialog.app-modal::backdrop {
       display 100ms allow-discrete;
   }
 
+  .select-menu-popover,
   .status-banner,
   .patch-options-enter {
     transform: none;
