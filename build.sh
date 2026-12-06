@@ -178,7 +178,11 @@ validate_config() {
 		fi
 	done
 
-	pr "Config '$cfg_file' is valid ($count apps total, $enabled_count enabled)"
+	if [ "$MODE" = "config-update" ]; then
+		pr "Config '$cfg_file' is valid ($count apps total, $enabled_count enabled)" >&2
+	else
+		pr "Config '$cfg_file' is valid ($count apps total, $enabled_count enabled)"
+	fi
 }
 
 validate_config "$CONFIG_FILE"

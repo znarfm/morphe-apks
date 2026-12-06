@@ -107,16 +107,31 @@ function stripLoggerPrefix(line) {
 }
 
 /**
- * Parse a "Label (key)" line from Possible values in list-patches output.
+ * Parse a "value (Label)" line from Possible values in list-patches output.
+ * Handles nested parentheses inside the label (e.g. "@android:color/system_neutral1_900 (Material You (Neutral))").
  */
 export function parsePossibleValue(rawLine) {
   const trimmed = rawLine.trim();
-  const match = trimmed.match(/^(.*)\s+\(([^()]+)\)$/);
-  if (match) {
-    return {
-      label: match[1].trim(),
-      value: match[2].trim(),
-    };
+  if (trimmed.endsWith(")")) {
+    let depth = 0;
+    let openIdx = -1;
+    for (let i = trimmed.length - 1; i >= 0; i--) {
+      if (trimmed[i] === ")") depth++;
+      else if (trimmed[i] === "(") {
+        depth--;
+        if (depth === 0) {
+          openIdx = i;
+          break;
+        }
+      }
+    }
+    if (openIdx > 0 && /\s/.test(trimmed[openIdx - 1])) {
+      const value = trimmed.slice(0, openIdx).trim();
+      const label = trimmed.slice(openIdx + 1, -1).trim();
+      if (value && label) {
+        return { label, value };
+      }
+    }
   }
   return {
     label: trimmed,
