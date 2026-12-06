@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef } from "react";
 import { AlertTriangle, X } from "lucide-react";
+import { useSheetSwipe } from "../lib/useSheetSwipe";
 
 interface ConfirmDialogProps {
   title: string;
@@ -23,6 +24,7 @@ export function ConfirmDialog({
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const descId = useId();
+  const swipeHandlers = useSheetSwipe(dialogRef, onCancel);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -63,7 +65,14 @@ export function ConfirmDialog({
       onClose={onCancel}
       className="app-modal m-auto w-[calc(100%-2rem)] max-w-md overflow-hidden rounded-2xl border border-(--border-subtle) bg-(--bg-card) p-0 text-(--text-primary) shadow-2xl"
     >
-      <div className="p-5">
+      <div
+        {...swipeHandlers}
+        className="sheet-handle flex justify-center pt-3 pb-1 sm:hidden"
+        aria-hidden="true"
+      >
+        <div className="h-1 w-10 rounded-full bg-(--border-hover)" />
+      </div>
+      <div className="p-5 pt-3 sm:pt-5">
         <div className="flex items-start gap-3">
           {destructive && (
             <div className="flex size-9 shrink-0 items-center justify-center rounded-full border border-rose-500/30 bg-rose-500/10 text-(--text-danger)">

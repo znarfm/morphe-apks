@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Archive, ChevronDown, Download, FileJson, FolderUp, Moon, Plus, Sun } from "lucide-react";
+import { Toaster, toast } from "sonner";
 import type {
   AppConfig,
   Catalog,
@@ -85,8 +86,6 @@ function App() {
   const [config, setConfig] = useState<MorpheConfig>(() => createDefaultConfig());
   const [optionsByAppId, setOptionsByAppId] = useState<Record<string, PatchBundle[]>>({});
   const [selectedAppId, setSelectedAppId] = useState<string | null>(null);
-  const [statusMessage, setStatusMessage] = useState<string | null>(null);
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [showAddAppModal, setShowAddAppModal] = useState(false);
   const fileMenuPopoverRef = useRef<HTMLDivElement>(null);
 
@@ -194,13 +193,11 @@ function App() {
   const selectedApp = config.apps.find((a) => a.id === selectedAppId) ?? config.apps[0];
 
   const notify = (msg: string) => {
-    setErrorMessage(null);
-    setStatusMessage(msg);
+    toast.success(msg);
   };
 
   const notifyError = (err: unknown, fallback: string) => {
-    setStatusMessage(null);
-    setErrorMessage(err instanceof Error ? err.message : fallback);
+    toast.error(err instanceof Error ? err.message : fallback);
   };
 
   const handleImportCatalogFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -264,6 +261,7 @@ function App() {
     setConfig((prev) => ({ ...prev, apps: [...prev.apps, newApp] }));
     setSelectedAppId(newApp.id);
     setActiveTab("apps");
+    notify(`Added ${newApp.appName}.`);
   };
 
   const handleAddAppFromCatalog = (source: CatalogSource, app: CatalogApp) => {
@@ -310,6 +308,7 @@ function App() {
   };
 
   const handleRemoveApp = (appId: string) => {
+    const removed = config.apps.find((a) => a.id === appId);
     setConfig((prev) => {
       const remaining = prev.apps.filter((a) => a.id !== appId);
       if (selectedApp?.id === appId) {
@@ -322,6 +321,7 @@ function App() {
       delete next[appId];
       return next;
     });
+    notify(`Removed ${removed?.appName || appId}.`);
   };
 
   const handleImportOptionsJson = (
@@ -554,22 +554,6 @@ function App() {
             Apps: {enabledAppsCount}/{config.apps.length} enabled
           </span>
         </div>
-        {statusMessage && (
-          <div
-            role="status"
-            className="status-banner mb-4 rounded-xl border border-(--brand-teal)/40 bg-(--brand-teal)/10 px-4 py-2 text-sm text-(--brand-teal)"
-          >
-            {statusMessage}
-          </div>
-        )}
-        {errorMessage && (
-          <div
-            role="alert"
-            className="mb-4 rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-2 text-sm text-(--text-danger)"
-          >
-            {errorMessage}
-          </div>
-        )}
 
         {activeTab === "apps" && (
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
@@ -688,6 +672,8 @@ function App() {
       </main>
 
       <Footer theme={theme} />
+
+      <Toaster theme={theme} position="bottom-right" richColors closeButton />
 
       {showAddAppModal && (
         <AddAppModal
