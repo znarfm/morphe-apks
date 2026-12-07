@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T13:08:23.203Z",
+  "generatedAt": "2026-12-07T14:57:53.770Z",
   "cliVersion": "2.6.3",
   "sources": [
     {
@@ -3965,6 +3965,16 @@
           "options": []
         },
         {
+          "name": "Hide suggested posts",
+          "description": "",
+          "compatiblePackages": [
+            "com.linkedin.android"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
           "name": "Hide promoted jobs",
           "description": "",
           "compatiblePackages": [
@@ -3986,16 +3996,6 @@
         },
         {
           "name": "Hide Premium upsells",
-          "description": "",
-          "compatiblePackages": [
-            "com.linkedin.android"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
-          "name": "Hide suggested posts",
           "description": "",
           "compatiblePackages": [
             "com.linkedin.android"
