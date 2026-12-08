@@ -1,3 +1,4 @@
+import cloudflare from "@cloudflare/oxlint-config/vite-plus";
 import fs from "node:fs";
 import path from "node:path";
 import { defineConfig, lazyPlugins, type Plugin } from "vite-plus";
@@ -43,7 +44,9 @@ export default defineConfig({
     },
   },
   lint: {
-    ignorePatterns: IGNORE_PATTERNS,
+    extends: [cloudflare],
+    env: cloudflare.env,
+    ignorePatterns: [...(cloudflare.ignorePatterns ?? []), ...IGNORE_PATTERNS],
     jsPlugins: [
       { name: "vite-plus", specifier: "vite-plus/oxlint-plugin" },
       { name: "better-tailwindcss", specifier: "eslint-plugin-better-tailwindcss" },
@@ -60,6 +63,26 @@ export default defineConfig({
       "better-tailwindcss/no-unnecessary-whitespace": "error",
       "better-tailwindcss/no-conflicting-classes": "error",
       "better-tailwindcss/no-deprecated-classes": "warn",
+      // Temporarily disabled during @cloudflare/oxlint-config migration
+      curly: "off",
+      "typescript/array-type": "off",
+      "typescript/no-unsafe-type-assertion": "off",
+      "quality/no-unsafe-dictionary-type": "off",
+      "quality/no-conditional-empty-object-spread": "off",
+      "quality/no-known-value-widening": "off",
+      "unicorn/catch-error-name": "off",
+      "unicorn/consistent-function-scoping": "off",
+      "typescript/no-misused-promises": "off",
+      "unicorn/prefer-string-replace-all": "off",
+      "unicorn/prefer-dom-node-append": "off",
+      "typescript/no-unsafe-assignment": "off",
+      "quality/no-array-filter-map": "off",
+      "@nkzw/no-instanceof": "off",
+      "unicorn/prefer-string-raw": "off",
+      "unicorn/prefer-at": "off",
+      "typescript/no-unnecessary-type-assertion": "off",
+      "typescript/no-non-null-assertion": "off",
+      "import/consistent-type-specifier-style": "off",
     },
     options: { typeAware: true, typeCheck: true },
   },
