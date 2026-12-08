@@ -231,7 +231,13 @@ describe("Morphe APKs Web Configurator", () => {
     const zipBlob = capturedBlobs.at(-1)!.blob;
     const arrayBuffer = await new Promise<ArrayBuffer>((resolve, reject) => {
       const reader = new FileReader();
-      reader.onload = () => resolve(reader.result as ArrayBuffer);
+      reader.onload = () => {
+        if (reader.result && typeof reader.result !== "string") {
+          resolve(reader.result);
+        } else {
+          reject(new Error("Expected ArrayBuffer from FileReader"));
+        }
+      };
       reader.onerror = () => reject(reader.error);
       reader.readAsArrayBuffer(zipBlob);
     });
@@ -239,7 +245,7 @@ describe("Morphe APKs Web Configurator", () => {
 
     const exportedConfigRaw = await zip.file("config.json")?.async("string");
     expect(exportedConfigRaw).toBeDefined();
-    const exportedConfig = JSON.parse(exportedConfigRaw!) as MorpheConfig;
+    const exportedConfig: MorpheConfig = JSON.parse(exportedConfigRaw!);
 
     expect(exportedConfig.defaultBrand).toBe("CustomBrand");
     expect(exportedConfig.apps[0].buildMode).toBe("both");
@@ -248,7 +254,7 @@ describe("Morphe APKs Web Configurator", () => {
 
     const exportedOptionsRaw = await zip.file("options/youtube.json")?.async("string");
     expect(exportedOptionsRaw).toBeDefined();
-    const exportedOptions = JSON.parse(exportedOptionsRaw!) as Array<PatchBundle>;
+    const exportedOptions: Array<PatchBundle> = JSON.parse(exportedOptionsRaw!);
 
     expect(Array.isArray(exportedOptions)).toBe(true);
     expect(exportedOptions[0].patches["Custom branding"].options.appName).toBe("My YouTube");

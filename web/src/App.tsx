@@ -89,6 +89,15 @@ function notifyError(err: unknown, fallback: string) {
   toast.error(err instanceof Error ? err.message : fallback);
 }
 
+function isCatalog(value: unknown): value is Catalog {
+  return (
+    value !== null &&
+    typeof value === "object" &&
+    "sources" in value &&
+    Array.isArray(value.sources)
+  );
+}
+
 function App() {
   const [schemeOverride, setSchemeOverride] = useState<ColorSchemeOverride>(getInitialOverride);
   const [systemScheme, setSystemScheme] = useState<ColorScheme>(getSystemScheme);
@@ -156,8 +165,8 @@ function App() {
       try {
         const res = await fetch("./catalog.json");
         if (res.ok) {
-          const data = (await res.json()) as Catalog;
-          if (!cancelled && data && Array.isArray(data.sources)) {
+          const data: unknown = await res.json();
+          if (!cancelled && isCatalog(data)) {
             setCatalog(data);
           }
         }
@@ -217,8 +226,8 @@ function App() {
       return;
     }
     try {
-      const parsed = JSON.parse(await file.text()) as Catalog;
-      if (!parsed || !Array.isArray(parsed.sources)) {
+      const parsed: unknown = JSON.parse(await file.text());
+      if (!isCatalog(parsed)) {
         throw new Error("Invalid catalog.json: missing sources array");
       }
       setCatalog(parsed);

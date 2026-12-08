@@ -657,7 +657,7 @@ export function AppEditor({
             <SelectMenu
               ariaLabel="Architecture"
               value={app.arch}
-              onChange={(val) => updateField("arch", val as ArchOption)}
+              onChange={(val) => updateField("arch", val)}
               options={ARCH_OPTIONS.map((arch) => ({ value: arch, label: arch }))}
             />
           </div>
@@ -673,7 +673,7 @@ export function AppEditor({
             <SelectMenu
               ariaLabel="Build Mode"
               value={app.buildMode}
-              onChange={(val) => updateField("buildMode", val as BuildMode)}
+              onChange={(val) => updateField("buildMode", val)}
               options={BUILD_MODES.map((mode) => ({ value: mode, label: mode }))}
             />
           </div>
@@ -980,7 +980,7 @@ export function AppEditor({
               menuAlign="right"
               menuMinWidth="auto"
               value={sortMode}
-              onChange={(val) => setSortMode(val as PatchSortMode)}
+              onChange={(val) => setSortMode(val)}
               options={[
                 { value: "default", label: "Sort: Default" },
                 { value: "name-asc", label: "Sort: A → Z" },
