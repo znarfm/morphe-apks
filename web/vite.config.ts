@@ -66,8 +66,17 @@ export default defineConfig({
       "better-tailwindcss/no-deprecated-classes": "warn",
       // Temporarily disabled during @cloudflare/oxlint-config migration
       "typescript/no-unsafe-type-assertion": "off",
-      "quality/no-unsafe-dictionary-type": "off",
     },
+    overrides: [
+      {
+        // Patch option values are schema-less JSON from external patch bundles,
+        // and configIO.ts normalizes untrusted JSON payloads via Record<string, unknown>.
+        files: ["src/types.ts", "src/lib/configIO.ts"],
+        rules: {
+          "quality/no-unsafe-dictionary-type": "off",
+        },
+      },
+    ],
     options: { typeAware: true, typeCheck: true },
   },
   test: {
