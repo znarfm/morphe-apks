@@ -70,7 +70,6 @@ export default defineConfig({
       "quality/no-conditional-empty-object-spread": "off",
       "quality/no-known-value-widening": "off",
       "unicorn/consistent-function-scoping": "off",
-      "typescript/no-misused-promises": "off",
     },
     options: { typeAware: true, typeCheck: true },
   },

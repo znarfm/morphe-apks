@@ -573,7 +573,9 @@ function App() {
 
             <button
               type="button"
-              onClick={handleExportZip}
+              onClick={() => {
+                void handleExportZip();
+              }}
               className="inline-flex items-center gap-1.5 rounded-full bg-linear-to-r from-[#1E5AA8] to-[#00AFAE] px-3 py-1.5 text-xs font-semibold text-white transition hover:opacity-90 sm:px-4"
             >
               <Archive className="size-3.5" />

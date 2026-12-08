@@ -205,7 +205,9 @@ export function SourcesBrowser({
                 <input
                   type="file"
                   accept=".json,application/json"
-                  onChange={handleFileUpload}
+                  onChange={(e) => {
+                    void handleFileUpload(e);
+                  }}
                   className="sr-only"
                 />
               </label>
