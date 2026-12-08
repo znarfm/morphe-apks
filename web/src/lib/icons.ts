@@ -6,9 +6,13 @@ const PACKAGE_NAME_RE = /^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z0-9_]+)+$/;
  * morphe-manager's PlayStoreIcons.kt (`https://publicmetadata.co.uk/<packageName>`).
  */
 export function getPlayStoreIconUrl(packageName?: string | null): string | null {
-  if (!packageName) return null;
+  if (!packageName) {
+    return null;
+  }
   const trimmed = packageName.trim();
-  if (!PACKAGE_NAME_RE.test(trimmed)) return null;
+  if (!PACKAGE_NAME_RE.test(trimmed)) {
+    return null;
+  }
   return `${PLAY_STORE_ICON_URL}/${trimmed}`;
 }
 

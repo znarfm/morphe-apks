@@ -1,6 +1,8 @@
+import cloudflare from "@cloudflare/oxlint-config/vite-plus";
 import fs from "node:fs";
 import path from "node:path";
-import { defineConfig, lazyPlugins, type Plugin } from "vite-plus";
+import { defineConfig, lazyPlugins } from "vite-plus";
+import type { Plugin } from "vite-plus";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
@@ -43,7 +45,9 @@ export default defineConfig({
     },
   },
   lint: {
-    ignorePatterns: IGNORE_PATTERNS,
+    extends: [cloudflare],
+    env: cloudflare.env,
+    ignorePatterns: [...(cloudflare.ignorePatterns ?? []), ...IGNORE_PATTERNS],
     jsPlugins: [
       { name: "vite-plus", specifier: "vite-plus/oxlint-plugin" },
       { name: "better-tailwindcss", specifier: "eslint-plugin-better-tailwindcss" },
@@ -61,6 +65,16 @@ export default defineConfig({
       "better-tailwindcss/no-conflicting-classes": "error",
       "better-tailwindcss/no-deprecated-classes": "warn",
     },
+    overrides: [
+      {
+        // Patch option values are schema-less JSON from external patch bundles,
+        // and configIO.ts normalizes untrusted JSON payloads via Record<string, unknown>.
+        files: ["src/types.ts", "src/lib/configIO.ts"],
+        rules: {
+          "quality/no-unsafe-dictionary-type": "off",
+        },
+      },
+    ],
     options: { typeAware: true, typeCheck: true },
   },
   test: {

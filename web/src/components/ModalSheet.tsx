@@ -2,6 +2,12 @@ import { useEffect, useRef } from "react";
 import type { ReactNode } from "react";
 import { useSheetSwipe } from "../lib/useSheetSwipe";
 
+declare module "react" {
+  interface DialogHTMLAttributes<T> {
+    closedby?: "any" | "closerequest" | "none";
+  }
+}
+
 interface ModalSheetProps {
   onClose: () => void;
   labelledBy?: string;
@@ -22,7 +28,9 @@ export function ModalSheet({
 
   useEffect(() => {
     const dialog = dialogRef.current;
-    if (!dialog) return;
+    if (!dialog) {
+      return;
+    }
 
     if (!dialog.open) {
       if (typeof dialog.showModal === "function") {
@@ -34,7 +42,9 @@ export function ModalSheet({
 
     if (typeof HTMLDialogElement !== "undefined" && !("closedBy" in HTMLDialogElement.prototype)) {
       const handleBackdropClick = (event: MouseEvent) => {
-        if (event.target !== dialog) return;
+        if (event.target !== dialog) {
+          return;
+        }
         const rect = dialog.getBoundingClientRect();
         const inside =
           rect.top <= event.clientY &&
@@ -53,7 +63,7 @@ export function ModalSheet({
   return (
     <dialog
       ref={dialogRef}
-      {...({ closedby: "any" } as Record<string, string>)}
+      closedby="any"
       aria-labelledby={labelledBy}
       aria-describedby={describedBy}
       onClose={onClose}

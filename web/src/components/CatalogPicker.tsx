@@ -18,8 +18,12 @@ export type CatalogView = "apps" | "bundles";
 
 function toClickableUrl(raw: string): string | null {
   const trimmed = raw.trim();
-  if (!trimmed) return null;
-  if (/^https?:\/\//i.test(trimmed)) return trimmed;
+  if (!trimmed) {
+    return null;
+  }
+  if (/^https?:\/\//i.test(trimmed)) {
+    return trimmed;
+  }
   if (/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(trimmed)) {
     return `https://github.com/${trimmed}`;
   }
@@ -125,8 +129,12 @@ export function CatalogPickerList({
   );
 
   const filteredSources = useMemo(() => {
-    if (!catalog) return [];
-    if (!normalizedQuery) return catalog.sources;
+    if (!catalog) {
+      return [];
+    }
+    if (!normalizedQuery) {
+      return catalog.sources;
+    }
     return catalog.sources
       .map((s) => {
         const sourceMatches =

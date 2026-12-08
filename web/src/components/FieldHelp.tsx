@@ -6,16 +6,22 @@ interface FieldHelpProps {
   text: string;
 }
 
+function isNode(target: EventTarget | null): target is Node {
+  return target !== null && "nodeType" in target;
+}
+
 export function FieldHelp({ label, text }: FieldHelpProps) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLSpanElement>(null);
   const tooltipId = useId();
 
   useEffect(() => {
-    if (!open) return;
+    if (!open) {
+      return;
+    }
 
     const handlePointerDown = (event: PointerEvent) => {
-      if (!rootRef.current?.contains(event.target as Node)) {
+      if (!isNode(event.target) || !rootRef.current?.contains(event.target)) {
         setOpen(false);
       }
     };
@@ -53,7 +59,7 @@ export function FieldHelp({ label, text }: FieldHelpProps) {
         }}
         onFocus={() => setOpen(true)}
         onBlur={(e) => {
-          if (!rootRef.current?.contains(e.relatedTarget as Node)) {
+          if (!rootRef.current?.contains(e.relatedTarget)) {
             setOpen(false);
           }
         }}

@@ -6,7 +6,7 @@ import { buildOptionsForApp, exportConfigJson, exportOptionsJson } from "../lib/
 interface JsonPreviewProps {
   config: MorpheConfig;
   selectedApp: AppConfig | undefined;
-  optionsByAppId: Record<string, PatchBundle[]>;
+  optionsByAppId: Record<string, Array<PatchBundle>>;
   catalog: Catalog | null;
 }
 
@@ -19,7 +19,9 @@ export function JsonPreview({ config, selectedApp, optionsByAppId, catalog }: Js
 
   useEffect(() => {
     return () => {
-      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+      if (timerRef.current !== null) {
+        window.clearTimeout(timerRef.current);
+      }
     };
   }, []);
 
@@ -29,7 +31,9 @@ export function JsonPreview({ config, selectedApp, optionsByAppId, catalog }: Js
     : null;
 
   const handleCopy = async (text: string, target: "config" | "options") => {
-    if (timerRef.current !== null) window.clearTimeout(timerRef.current);
+    if (timerRef.current !== null) {
+      window.clearTimeout(timerRef.current);
+    }
     try {
       if (!navigator.clipboard?.writeText) {
         throw new Error("Clipboard API unavailable");
@@ -43,7 +47,9 @@ export function JsonPreview({ config, selectedApp, optionsByAppId, catalog }: Js
   };
 
   const renderCopyLabel = (target: "config" | "options") => {
-    if (copyState?.target !== target) return "Copy";
+    if (copyState?.target !== target) {
+      return "Copy";
+    }
     return copyState.status === "copied" ? "Copied" : "Copy failed";
   };
 
