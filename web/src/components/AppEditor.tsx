@@ -568,7 +568,9 @@ export function AppEditor({
               <input
                 type="file"
                 accept=".json,application/json"
-                onChange={handleUploadOptions}
+                onChange={(e) => {
+                  void handleUploadOptions(e);
+                }}
                 className="sr-only"
               />
             </label>
