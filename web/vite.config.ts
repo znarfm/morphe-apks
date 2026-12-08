@@ -72,7 +72,6 @@ export default defineConfig({
       "unicorn/consistent-function-scoping": "off",
       "typescript/no-misused-promises": "off",
       "typescript/no-unsafe-assignment": "off",
-      "quality/no-array-filter-map": "off",
     },
     options: { typeAware: true, typeCheck: true },
   },

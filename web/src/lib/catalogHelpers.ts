@@ -107,9 +107,10 @@ export function getIntersectedCompatibleVersions(
   sources: Array<CatalogSource | undefined>,
   packageName: string,
 ): { versions: Array<string>; fellBackToPrimary: boolean } {
-  const perSource = sources
-    .map((src) => getCompatibleVersions(src, packageName))
-    .filter((vers) => vers.length > 0);
+  const perSource = sources.flatMap((src) => {
+    const vers = getCompatibleVersions(src, packageName);
+    return vers.length > 0 ? [vers] : [];
+  });
 
   if (perSource.length === 0) {
     return { versions: [], fellBackToPrimary: false };
