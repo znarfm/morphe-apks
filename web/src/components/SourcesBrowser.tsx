@@ -56,8 +56,8 @@ export function SourcesBrowser({
         newPackageName.trim() || undefined,
       );
       setOptionsText("");
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Failed to parse options.json");
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Failed to parse options.json");
     }
   };
 
