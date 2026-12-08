@@ -138,7 +138,7 @@ const sampleYoutubeOptions: Array<PatchBundle> = [
 
 function mockFetchWithFixtures() {
   return vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
-    const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+    const url = typeof input === "string" ? input : "href" in input ? input.href : input.url;
     if (url.endsWith("/catalog.json") || url === "./catalog.json") {
       return new Response(JSON.stringify(sampleCatalog), { status: 200 });
     }
@@ -158,7 +158,7 @@ describe("Morphe APKs Web Configurator", () => {
   beforeEach(() => {
     capturedBlobs = [];
     vi.spyOn(URL, "createObjectURL").mockImplementation((obj: Blob | MediaSource) => {
-      if (obj instanceof Blob) {
+      if ("arrayBuffer" in obj) {
         capturedBlobs.push({ blob: obj, filename: "" });
       }
       return "blob:mock-url";
