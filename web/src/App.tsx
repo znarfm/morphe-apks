@@ -81,10 +81,6 @@ function syncColorSchemeMeta(override: ColorSchemeOverride): void {
   }
 }
 
-function notify(msg: string) {
-  toast.success(msg);
-}
-
 function notifyError(err: unknown, fallback: string) {
   toast.error(err instanceof Error ? err.message : fallback);
 }
@@ -231,7 +227,7 @@ function App() {
         throw new Error("Invalid catalog.json: missing sources array");
       }
       setCatalog(parsed);
-      notify(`Loaded catalog.json (${parsed.sources.length} source(s)).`);
+      toast.success(`Loaded catalog.json (${parsed.sources.length} source(s)).`);
     } catch (error) {
       notifyError(error, "Failed to import catalog.json");
     }
@@ -259,12 +255,12 @@ function App() {
         setConfig(nextConfig);
         setOptionsByAppId(mappedOptions);
         setSelectedAppId(nextConfig.apps[0]?.id ?? null);
-        notify(`Imported ${file.name} (${nextConfig.apps.length} app(s)).`);
+        toast.success(`Imported ${file.name} (${nextConfig.apps.length} app(s)).`);
       } else {
         const nextConfig = normalizeConfig(JSON.parse(await file.text()));
         setConfig(nextConfig);
         setSelectedAppId(nextConfig.apps[0]?.id ?? null);
-        notify(`Imported ${file.name} (${nextConfig.apps.length} app(s)).`);
+        toast.success(`Imported ${file.name} (${nextConfig.apps.length} app(s)).`);
       }
     } catch (error) {
       notifyError(error, "Failed to import config");
@@ -284,7 +280,7 @@ function App() {
     setConfig((prev) => ({ ...prev, apps: [...prev.apps, newApp] }));
     setSelectedAppId(newApp.id);
     setActiveTab("apps");
-    notify(`Added ${newApp.appName}.`);
+    toast.success(`Added ${newApp.appName}.`);
   };
 
   const handleAddAppFromCatalog = (source: CatalogSource, app: CatalogApp) => {
@@ -308,7 +304,7 @@ function App() {
     setConfig((prev) => ({ ...prev, apps: [...prev.apps, newApp] }));
     setSelectedAppId(newApp.id);
     setActiveTab("apps");
-    notify(`Added ${newApp.appName} from ${source.name}.`);
+    toast.success(`Added ${newApp.appName} from ${source.name}.`);
   };
 
   const handleUpdateApp = (updated: AppConfig) => {
@@ -395,12 +391,12 @@ function App() {
       setOptionsByAppId((prev) => ({ ...prev, [newApp.id]: bundles }));
       setSelectedAppId(newApp.id);
       setActiveTab("apps");
-      notify(`Created ${newApp.appName} with imported options.json.`);
+      toast.success(`Created ${newApp.appName} with imported options.json.`);
     } else {
       setOptionsByAppId((prev) => ({ ...prev, [targetAppId]: bundles }));
       setSelectedAppId(targetAppId);
       setActiveTab("apps");
-      notify(`Imported options.json into ${targetAppId}.`);
+      toast.success(`Imported options.json into ${targetAppId}.`);
     }
   };
 
@@ -408,7 +404,7 @@ function App() {
     try {
       const blob = await exportConfigZip(config, optionsByAppId, catalog);
       downloadBlob(blob, "morphe-config.zip");
-      notify("Exported morphe-config.zip.");
+      toast.success("Exported morphe-config.zip.");
     } catch (error) {
       notifyError(error, "Failed to export morphe-config.zip");
     }
@@ -417,14 +413,14 @@ function App() {
   const handleExportConfigOnly = () => {
     const json = exportConfigJson(config);
     downloadBlob(new Blob([json], { type: "application/json" }), "config.json");
-    notify("Exported config.json.");
+    toast.success("Exported config.json.");
   };
 
   const handleDownloadAppOptions = (app: AppConfig) => {
     const bundles = buildOptionsForApp(app, catalog, optionsByAppId[app.id]);
     const json = exportOptionsJson(bundles);
     downloadBlob(new Blob([json], { type: "application/json" }), `${app.id}.json`);
-    notify(`Exported ${app.id}.json.`);
+    toast.success(`Exported ${app.id}.json.`);
   };
 
   const enabledAppsCount = config.apps.filter((a) => a.enabled).length;
