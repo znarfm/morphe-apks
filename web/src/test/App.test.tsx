@@ -228,7 +228,7 @@ describe("Morphe APKs Web Configurator", () => {
       expect(capturedBlobs.length).toBeGreaterThan(0);
     });
 
-    const zipBlob = capturedBlobs[capturedBlobs.length - 1].blob;
+    const zipBlob = capturedBlobs.at(-1)!.blob;
     const arrayBuffer = await new Promise<ArrayBuffer>((resolve, reject) => {
       const reader = new FileReader();
       reader.onload = () => resolve(reader.result as ArrayBuffer);
