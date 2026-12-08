@@ -1,17 +1,17 @@
 import { Check, ChevronDown } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 
-export interface SelectOption {
-  value: string;
+export interface SelectOption<T extends string = string> {
+  value: T;
   label: string;
   description?: string;
   disabled?: boolean;
 }
 
-interface SelectMenuProps {
-  value: string;
-  options: SelectOption[];
-  onChange: (value: string) => void;
+interface SelectMenuProps<T extends string = string> {
+  value: T;
+  options: Array<SelectOption<T>>;
+  onChange: (value: T) => void;
   ariaLabel?: string;
   id?: string;
   size?: "sm" | "md";
@@ -21,7 +21,11 @@ interface SelectMenuProps {
   menuMinWidth?: "trigger" | "auto";
 }
 
-export function SelectMenu({
+function isNode(target: EventTarget | null): target is Node {
+  return target !== null && "nodeType" in target;
+}
+
+export function SelectMenu<T extends string = string>({
   value,
   options,
   onChange,
@@ -32,7 +36,7 @@ export function SelectMenu({
   className = "",
   menuAlign = "left",
   menuMinWidth = "trigger",
-}: SelectMenuProps) {
+}: SelectMenuProps<T>) {
   const [open, setOpen] = useState(false);
   const [openUpward, setOpenUpward] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
@@ -63,10 +67,12 @@ export function SelectMenu({
   };
 
   useEffect(() => {
-    if (!open) return;
+    if (!open) {
+      return;
+    }
 
     const handlePointerDown = (event: PointerEvent) => {
-      if (!rootRef.current?.contains(event.target as Node)) {
+      if (!isNode(event.target) || !rootRef.current?.contains(event.target)) {
         setOpen(false);
       }
     };
@@ -87,13 +93,17 @@ export function SelectMenu({
   }, [open]);
 
   useEffect(() => {
-    if (!open || activeIndex < 0) return;
-    const item = listRef.current?.children[activeIndex] as HTMLElement | undefined;
+    if (!open || activeIndex < 0) {
+      return;
+    }
+    const item = listRef.current?.children[activeIndex];
     item?.scrollIntoView?.({ block: "nearest" });
   }, [open, activeIndex]);
 
   const moveActive = (delta: number) => {
-    if (options.length === 0) return;
+    if (options.length === 0) {
+      return;
+    }
     let next = activeIndex;
     for (let step = 0; step < options.length; step++) {
       next = (next + delta + options.length) % options.length;
@@ -107,12 +117,18 @@ export function SelectMenu({
   const handleTriggerKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>) => {
     if (event.key === "ArrowDown") {
       event.preventDefault();
-      if (!open) openMenu();
-      else moveActive(1);
+      if (!open) {
+        openMenu();
+      } else {
+        moveActive(1);
+      }
     } else if (event.key === "ArrowUp") {
       event.preventDefault();
-      if (!open) openMenu();
-      else moveActive(-1);
+      if (!open) {
+        openMenu();
+      } else {
+        moveActive(-1);
+      }
     } else if (event.key === "Enter" || event.key === " ") {
       if (open && activeIndex >= 0 && options[activeIndex] && !options[activeIndex].disabled) {
         event.preventDefault();
@@ -178,7 +194,9 @@ export function SelectMenu({
                 disabled={opt.disabled}
                 onMouseEnter={() => setActiveIndex(idx)}
                 onClick={() => {
-                  if (opt.disabled) return;
+                  if (opt.disabled) {
+                    return;
+                  }
                   onChange(opt.value);
                   closeMenu(true);
                 }}

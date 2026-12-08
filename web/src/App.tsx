@@ -48,7 +48,9 @@ function getSystemScheme(): ColorScheme {
 function getInitialOverride(): ColorSchemeOverride {
   try {
     const saved = localStorage.getItem(COLOR_SCHEME_STORAGE_KEY);
-    if (saved === "light" || saved === "dark") return saved;
+    if (saved === "light" || saved === "dark") {
+      return saved;
+    }
   } catch {
     // Ignore storage errors
   }
@@ -56,12 +58,14 @@ function getInitialOverride(): ColorSchemeOverride {
 }
 
 function syncColorSchemeMeta(override: ColorSchemeOverride): void {
-  if (typeof document === "undefined") return;
+  if (typeof document === "undefined") {
+    return;
+  }
   let meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
   if (!meta) {
     meta = document.createElement("meta");
     meta.name = "color-scheme";
-    document.head.appendChild(meta);
+    document.head.append(meta);
   }
   meta.content = override ?? "light dark";
 
@@ -77,6 +81,23 @@ function syncColorSchemeMeta(override: ColorSchemeOverride): void {
   }
 }
 
+function notify(msg: string) {
+  toast.success(msg);
+}
+
+function notifyError(err: unknown, fallback: string) {
+  toast.error(err instanceof Error ? err.message : fallback);
+}
+
+function isCatalog(value: unknown): value is Catalog {
+  return (
+    value !== null &&
+    typeof value === "object" &&
+    "sources" in value &&
+    Array.isArray(value.sources)
+  );
+}
+
 function App() {
   const [schemeOverride, setSchemeOverride] = useState<ColorSchemeOverride>(getInitialOverride);
   const [systemScheme, setSystemScheme] = useState<ColorScheme>(getSystemScheme);
@@ -84,7 +105,7 @@ function App() {
   const [activeTab, setActiveTab] = useState<TabId>("apps");
   const [catalog, setCatalog] = useState<Catalog | null>(null);
   const [config, setConfig] = useState<MorpheConfig>(() => createDefaultConfig());
-  const [optionsByAppId, setOptionsByAppId] = useState<Record<string, PatchBundle[]>>({});
+  const [optionsByAppId, setOptionsByAppId] = useState<Record<string, Array<PatchBundle>>>({});
   const [selectedAppId, setSelectedAppId] = useState<string | null>(null);
   const [showAddAppModal, setShowAddAppModal] = useState(false);
   const fileMenuPopoverRef = useRef<HTMLDivElement>(null);
@@ -98,7 +119,9 @@ function App() {
   }, [schemeOverride]);
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
+    if (typeof window === "undefined") {
+      return;
+    }
     const mq =
       typeof window.matchMedia === "function"
         ? window.matchMedia("(prefers-color-scheme: dark)")
@@ -142,8 +165,8 @@ function App() {
       try {
         const res = await fetch("./catalog.json");
         if (res.ok) {
-          const data = (await res.json()) as Catalog;
-          if (!cancelled && data && Array.isArray(data.sources)) {
+          const data: unknown = await res.json();
+          if (!cancelled && isCatalog(data)) {
             setCatalog(data);
           }
         }
@@ -154,21 +177,25 @@ function App() {
       // 2. Auto-load ./config.json + ./options/*.json
       try {
         const res = await fetch("./config.json");
-        if (!res.ok) return;
-        const rawConfig = await res.json();
+        if (!res.ok) {
+          return;
+        }
+        const rawConfig: unknown = await res.json();
         const loadedConfig = normalizeConfig(rawConfig);
-        if (cancelled) return;
+        if (cancelled) {
+          return;
+        }
         setConfig(loadedConfig);
         setSelectedAppId(loadedConfig.apps[0]?.id ?? null);
 
-        const loadedOptions: Record<string, PatchBundle[]> = {};
+        const loadedOptions: Record<string, Array<PatchBundle>> = {};
         await Promise.all(
           loadedConfig.apps.map(async (app) => {
             const relPath = resolveOptionsPath(app);
             try {
               const optRes = await fetch(`./${relPath}`);
               if (optRes.ok) {
-                const rawOpt = await optRes.json();
+                const rawOpt: unknown = await optRes.json();
                 loadedOptions[app.id] = normalizeOptionsFile(rawOpt, relPath);
               }
             } catch {
@@ -192,41 +219,37 @@ function App() {
 
   const selectedApp = config.apps.find((a) => a.id === selectedAppId) ?? config.apps[0];
 
-  const notify = (msg: string) => {
-    toast.success(msg);
-  };
-
-  const notifyError = (err: unknown, fallback: string) => {
-    toast.error(err instanceof Error ? err.message : fallback);
-  };
-
   const handleImportCatalogFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     e.target.value = "";
-    if (!file) return;
+    if (!file) {
+      return;
+    }
     try {
-      const parsed = JSON.parse(await file.text()) as Catalog;
-      if (!parsed || !Array.isArray(parsed.sources)) {
+      const parsed: unknown = JSON.parse(await file.text());
+      if (!isCatalog(parsed)) {
         throw new Error("Invalid catalog.json: missing sources array");
       }
       setCatalog(parsed);
       notify(`Loaded catalog.json (${parsed.sources.length} source(s)).`);
-    } catch (err) {
-      notifyError(err, "Failed to import catalog.json");
+    } catch (error) {
+      notifyError(error, "Failed to import catalog.json");
     }
   };
 
   const handleImportConfigOrZip = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     e.target.value = "";
-    if (!file) return;
+    if (!file) {
+      return;
+    }
 
     try {
       if (file.name.toLowerCase().endsWith(".zip")) {
         const { config: nextConfig, optionsByPath } = await importConfigZip(
           await file.arrayBuffer(),
         );
-        const mappedOptions: Record<string, PatchBundle[]> = {};
+        const mappedOptions: Record<string, Array<PatchBundle>> = {};
         for (const app of nextConfig.apps) {
           const cleanPath = resolveOptionsPath(app);
           if (optionsByPath[cleanPath]) {
@@ -243,8 +266,8 @@ function App() {
         setSelectedAppId(nextConfig.apps[0]?.id ?? null);
         notify(`Imported ${file.name} (${nextConfig.apps.length} app(s)).`);
       }
-    } catch (err) {
-      notifyError(err, "Failed to import config");
+    } catch (error) {
+      notifyError(error, "Failed to import config");
     }
   };
 
@@ -331,7 +354,9 @@ function App() {
             label: "Undo",
             onClick: () => {
               setConfig((prev) => {
-                if (prev.apps.some((a) => a.id === removedApp.id)) return prev;
+                if (prev.apps.some((a) => a.id === removedApp.id)) {
+                  return prev;
+                }
                 const nextApps = [...prev.apps];
                 nextApps.splice(Math.min(removedIndex, nextApps.length), 0, removedApp);
                 return { ...prev, apps: nextApps };
@@ -384,8 +409,8 @@ function App() {
       const blob = await exportConfigZip(config, optionsByAppId, catalog);
       downloadBlob(blob, "morphe-config.zip");
       notify("Exported morphe-config.zip.");
-    } catch (err) {
-      notifyError(err, "Failed to export morphe-config.zip");
+    } catch (error) {
+      notifyError(error, "Failed to export morphe-config.zip");
     }
   };
 
@@ -557,7 +582,9 @@ function App() {
 
             <button
               type="button"
-              onClick={handleExportZip}
+              onClick={() => {
+                void handleExportZip();
+              }}
               className="inline-flex items-center gap-1.5 rounded-full bg-linear-to-r from-[#1E5AA8] to-[#00AFAE] px-3 py-1.5 text-xs font-semibold text-white transition hover:opacity-90 sm:px-4"
             >
               <Archive className="size-3.5" />

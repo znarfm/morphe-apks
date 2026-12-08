@@ -9,7 +9,7 @@ import { SelectMenu } from "./SelectMenu";
 
 interface SourcesBrowserProps {
   catalog: Catalog | null;
-  apps: AppConfig[];
+  apps: Array<AppConfig>;
   onAddAppFromCatalog: (source: CatalogSource, app: CatalogApp) => void;
   onImportOptionsJson: (
     rawText: string,
@@ -35,7 +35,9 @@ export function SourcesBrowser({
 
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (!file) return;
+    if (!file) {
+      return;
+    }
     const text = await file.text();
     setOptionsText(text);
     e.target.value = "";
@@ -43,7 +45,9 @@ export function SourcesBrowser({
 
   const handleApplyOptions = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!optionsText.trim()) return;
+    if (!optionsText.trim()) {
+      return;
+    }
     try {
       onImportOptionsJson(
         optionsText,
@@ -52,8 +56,8 @@ export function SourcesBrowser({
         newPackageName.trim() || undefined,
       );
       setOptionsText("");
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Failed to parse options.json");
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Failed to parse options.json");
     }
   };
 
@@ -201,7 +205,9 @@ export function SourcesBrowser({
                 <input
                   type="file"
                   accept=".json,application/json"
-                  onChange={handleFileUpload}
+                  onChange={(e) => {
+                    void handleFileUpload(e);
+                  }}
                   className="sr-only"
                 />
               </label>

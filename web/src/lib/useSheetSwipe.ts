@@ -4,6 +4,16 @@ import type { PointerEvent, RefObject } from "react";
 const DISMISS_DISTANCE = 80;
 const DISMISS_VELOCITY = 0.11;
 
+function resetSheet(el: HTMLElement) {
+  el.style.transition = "transform 300ms var(--ease-drawer)";
+  el.style.transform = "";
+  const cleanup = () => {
+    el.style.transition = "";
+    el.removeEventListener("transitionend", cleanup);
+  };
+  el.addEventListener("transitionend", cleanup);
+}
+
 /**
  * Mobile bottom-sheet swipe-to-dismiss gesture following Emil Kowalski's drag rules:
  * - Pointer capture + multi-touch protection (ignores extra pointers mid-drag)
@@ -17,21 +27,17 @@ export function useSheetSwipe(sheetRef: RefObject<HTMLElement | null>, onDismiss
   const startTime = useRef(0);
   const currentDelta = useRef(0);
 
-  const resetSheet = (el: HTMLElement) => {
-    el.style.transition = "transform 300ms var(--ease-drawer)";
-    el.style.transform = "";
-    const cleanup = () => {
-      el.style.transition = "";
-      el.removeEventListener("transitionend", cleanup);
-    };
-    el.addEventListener("transitionend", cleanup);
-  };
-
   const onPointerDown = (e: PointerEvent<HTMLElement>) => {
-    if (activePointerId.current !== null) return;
-    if (e.button !== 0 && e.pointerType === "mouse") return;
+    if (activePointerId.current !== null) {
+      return;
+    }
+    if (e.button !== 0 && e.pointerType === "mouse") {
+      return;
+    }
     const sheet = sheetRef.current;
-    if (!sheet) return;
+    if (!sheet) {
+      return;
+    }
 
     activePointerId.current = e.pointerId;
     startY.current = e.clientY;
@@ -43,9 +49,13 @@ export function useSheetSwipe(sheetRef: RefObject<HTMLElement | null>, onDismiss
   };
 
   const onPointerMove = (e: PointerEvent<HTMLElement>) => {
-    if (activePointerId.current !== e.pointerId) return;
+    if (activePointerId.current !== e.pointerId) {
+      return;
+    }
     const sheet = sheetRef.current;
-    if (!sheet) return;
+    if (!sheet) {
+      return;
+    }
 
     const rawDelta = e.clientY - startY.current;
     // Damping when dragging upward past natural top boundary
@@ -55,12 +65,16 @@ export function useSheetSwipe(sheetRef: RefObject<HTMLElement | null>, onDismiss
   };
 
   const finishDrag = (e: PointerEvent<HTMLElement>, cancelled: boolean) => {
-    if (activePointerId.current !== e.pointerId) return;
+    if (activePointerId.current !== e.pointerId) {
+      return;
+    }
     activePointerId.current = null;
     e.currentTarget.releasePointerCapture?.(e.pointerId);
 
     const sheet = sheetRef.current;
-    if (!sheet) return;
+    if (!sheet) {
+      return;
+    }
 
     const delta = currentDelta.current;
     const elapsed = Math.max(1, Date.now() - startTime.current);

@@ -28,22 +28,28 @@ import { SelectMenu } from "./SelectMenu";
 interface AppEditorProps {
   app: AppConfig;
   catalog: Catalog | null;
-  optionsBundles: PatchBundle[] | undefined;
+  optionsBundles: Array<PatchBundle> | undefined;
   onChangeApp: (updated: AppConfig) => void;
-  onChangeOptions: (bundles: PatchBundle[]) => void;
+  onChangeOptions: (bundles: Array<PatchBundle>) => void;
   onDownloadAppOptions: (app: AppConfig) => void;
   onImportAppOptions: (appId: string, rawText: string) => void;
   onRemoveApp: (appId: string) => void;
 }
 
-const ARCH_OPTIONS: ArchOption[] = ["arm64-v8a", "armeabi-v7a", "x86_64", "x86", "all"];
+const ARCH_OPTIONS: Array<ArchOption> = ["arm64-v8a", "armeabi-v7a", "x86_64", "x86", "all"];
 
-const BUILD_MODES: BuildMode[] = ["apk", "module", "both"];
+const BUILD_MODES: Array<BuildMode> = ["apk", "module", "both"];
 
 function formatOptionValue(val: unknown): string {
-  if (val === null || val === undefined) return "";
-  if (typeof val === "string") return val;
-  if (typeof val === "number" || typeof val === "boolean") return String(val);
+  if (val === null || val === undefined) {
+    return "";
+  }
+  if (typeof val === "string") {
+    return val;
+  }
+  if (typeof val === "number" || typeof val === "boolean") {
+    return String(val);
+  }
   return JSON.stringify(val);
 }
 
@@ -114,7 +120,9 @@ function OptionValueInput({
           size="sm"
           value={hasMatch ? currentStr : "__custom__"}
           onChange={(val) => {
-            if (val === "__custom__") return;
+            if (val === "__custom__") {
+              return;
+            }
             const found = entries.find((item) => formatOptionValue(item.val) === val);
             onChange(found ? found.val : val);
           }}
@@ -251,8 +259,8 @@ export function AppEditor({
     [app, catalog, optionsBundles],
   );
 
-  const allPatchRows = useMemo<PatchRowItem[]>(() => {
-    const rows: PatchRowItem[] = [];
+  const allPatchRows = useMemo<Array<PatchRowItem>>(() => {
+    const rows: Array<PatchRowItem> = [];
     appSources.forEach((srcCfg, bundleIndex) => {
       const catalogSrc = matchedSources[bundleIndex];
       const compatible = getCompatiblePatches(catalogSrc, app.packageName);
@@ -290,10 +298,18 @@ export function AppEditor({
       if (sourceFilter !== "all" && String(row.bundleIndex) !== sourceFilter) {
         return false;
       }
-      if (statusFilter === "enabled" && !row.entry.enabled) return false;
-      if (statusFilter === "disabled" && row.entry.enabled) return false;
-      if (statusFilter === "universal" && !row.meta?.universal) return false;
-      if (!q) return true;
+      if (statusFilter === "enabled" && !row.entry.enabled) {
+        return false;
+      }
+      if (statusFilter === "disabled" && row.entry.enabled) {
+        return false;
+      }
+      if (statusFilter === "universal" && !row.meta?.universal) {
+        return false;
+      }
+      if (!q) {
+        return true;
+      }
       const desc = row.meta?.description ?? "";
       return (
         row.name.toLowerCase().includes(q) ||
@@ -302,7 +318,9 @@ export function AppEditor({
       );
     });
 
-    if (sortMode === "default") return filtered;
+    if (sortMode === "default") {
+      return filtered;
+    }
     const sorted = [...filtered];
     if (sortMode === "name-asc") {
       sorted.sort((a, b) => a.name.localeCompare(b.name));
@@ -310,7 +328,9 @@ export function AppEditor({
       sorted.sort((a, b) => b.name.localeCompare(a.name));
     } else if (sortMode === "enabled-first") {
       sorted.sort((a, b) => {
-        if (a.entry.enabled !== b.entry.enabled) return a.entry.enabled ? -1 : 1;
+        if (a.entry.enabled !== b.entry.enabled) {
+          return a.entry.enabled ? -1 : 1;
+        }
         return a.name.localeCompare(b.name);
       });
     }
@@ -321,7 +341,7 @@ export function AppEditor({
     onChangeApp({ ...app, [key]: value });
   };
 
-  const updatePatchSources = (nextSources: PatchSourceConfig[]) => {
+  const updatePatchSources = (nextSources: Array<PatchSourceConfig>) => {
     const primary = nextSources[0];
     const nextApp: AppConfig = {
       ...app,
@@ -375,7 +395,9 @@ export function AppEditor({
 
   const addPatchSource = () => {
     const nextCandidate = unusedSourceOptions[0]?.value;
-    if (!nextCandidate) return;
+    if (!nextCandidate) {
+      return;
+    }
     updatePatchSources([
       ...appSources,
       { source: nextCandidate, version: "latest", prerelease: false },
@@ -383,7 +405,9 @@ export function AppEditor({
   };
 
   const removePatchSource = (index: number) => {
-    if (appSources.length <= 1) return;
+    if (appSources.length <= 1) {
+      return;
+    }
     const next = appSources.filter((_, i) => i !== index);
     if (sourceFilter !== "all" && Number(sourceFilter) >= next.length) {
       setSourceFilter("all");
@@ -403,7 +427,9 @@ export function AppEditor({
 
   const togglePatch = (bundleIndex: number, patchName: string, enabled: boolean) => {
     const nextBundles = mergedBundles.map((bundle, idx) => {
-      if (idx !== bundleIndex) return bundle;
+      if (idx !== bundleIndex) {
+        return bundle;
+      }
       return {
         ...bundle,
         patches: {
@@ -419,16 +445,23 @@ export function AppEditor({
   };
 
   const applyBulkToFiltered = (resolveEnabled: (row: PatchRowItem) => boolean) => {
-    if (patchRows.length === 0) return;
-    const updatesByBundle = new Map<number, PatchRowItem[]>();
+    if (patchRows.length === 0) {
+      return;
+    }
+    const updatesByBundle = new Map<number, Array<PatchRowItem>>();
     for (const row of patchRows) {
       const list = updatesByBundle.get(row.bundleIndex);
-      if (list) list.push(row);
-      else updatesByBundle.set(row.bundleIndex, [row]);
+      if (list) {
+        list.push(row);
+      } else {
+        updatesByBundle.set(row.bundleIndex, [row]);
+      }
     }
     const nextBundles = mergedBundles.map((bundle, idx) => {
       const rows = updatesByBundle.get(idx);
-      if (!rows) return bundle;
+      if (!rows) {
+        return bundle;
+      }
       const nextPatches = { ...bundle.patches };
       for (const row of rows) {
         nextPatches[row.name] = {
@@ -448,7 +481,9 @@ export function AppEditor({
     value: unknown,
   ) => {
     const nextBundles = mergedBundles.map((bundle, idx) => {
-      if (idx !== bundleIndex) return bundle;
+      if (idx !== bundleIndex) {
+        return bundle;
+      }
       const prevEntry = bundle.patches[patchName] ?? {
         enabled: true,
         options: {},
@@ -472,7 +507,9 @@ export function AppEditor({
 
   const handleUploadOptions = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (!file) return;
+    if (!file) {
+      return;
+    }
     const text = await file.text();
     onImportAppOptions(app.id, text);
     e.target.value = "";
@@ -531,7 +568,9 @@ export function AppEditor({
               <input
                 type="file"
                 accept=".json,application/json"
-                onChange={handleUploadOptions}
+                onChange={(e) => {
+                  void handleUploadOptions(e);
+                }}
                 className="sr-only"
               />
             </label>
@@ -618,7 +657,7 @@ export function AppEditor({
             <SelectMenu
               ariaLabel="Architecture"
               value={app.arch}
-              onChange={(val) => updateField("arch", val as ArchOption)}
+              onChange={(val) => updateField("arch", val)}
               options={ARCH_OPTIONS.map((arch) => ({ value: arch, label: arch }))}
             />
           </div>
@@ -634,7 +673,7 @@ export function AppEditor({
             <SelectMenu
               ariaLabel="Build Mode"
               value={app.buildMode}
-              onChange={(val) => updateField("buildMode", val as BuildMode)}
+              onChange={(val) => updateField("buildMode", val)}
               options={BUILD_MODES.map((mode) => ({ value: mode, label: mode }))}
             />
           </div>
@@ -656,7 +695,9 @@ export function AppEditor({
                 ariaLabel="Target App Version"
                 value={isCustomVersion ? "__custom__" : app.version}
                 onChange={(val) => {
-                  if (val === "__custom__") return;
+                  if (val === "__custom__") {
+                    return;
+                  }
                   updateField("version", val);
                 }}
                 options={[
@@ -939,7 +980,7 @@ export function AppEditor({
               menuAlign="right"
               menuMinWidth="auto"
               value={sortMode}
-              onChange={(val) => setSortMode(val as PatchSortMode)}
+              onChange={(val) => setSortMode(val)}
               options={[
                 { value: "default", label: "Sort: Default" },
                 { value: "name-asc", label: "Sort: A → Z" },

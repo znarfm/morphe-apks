@@ -25,9 +25,13 @@ export function findSourceForApp(
   patchesSource: string,
   prerelease: boolean,
 ): CatalogSource | undefined {
-  if (!catalog) return undefined;
+  if (!catalog) {
+    return undefined;
+  }
   const target = normalizeSourceSlug(patchesSource);
-  if (!target) return catalog.sources[0];
+  if (!target) {
+    return catalog.sources[0];
+  }
 
   const exactMatch = catalog.sources.find(
     (s) =>
@@ -36,7 +40,9 @@ export function findSourceForApp(
         normalizeSourceSlug(s.name) === target) &&
       s.prerelease === prerelease,
   );
-  if (exactMatch) return exactMatch;
+  if (exactMatch) {
+    return exactMatch;
+  }
 
   return catalog.sources.find(
     (s) =>
@@ -56,10 +62,14 @@ function entryMatchesPackage(entry: CompatiblePackageEntry, packageName: string)
 export function getCompatiblePatches(
   source: CatalogSource | undefined,
   packageName: string,
-): CatalogPatch[] {
-  if (!source) return [];
+): Array<CatalogPatch> {
+  if (!source) {
+    return [];
+  }
   const pkg = packageName.trim();
-  if (!pkg) return source.patches;
+  if (!pkg) {
+    return source.patches;
+  }
 
   return source.patches.filter(
     (patch) =>
@@ -70,15 +80,17 @@ export function getCompatiblePatches(
 export function getCompatibleVersions(
   source: CatalogSource | undefined,
   packageName: string,
-): string[] {
-  if (!source || !packageName.trim()) return [];
+): Array<string> {
+  if (!source || !packageName.trim()) {
+    return [];
+  }
   const app = source.apps.find((a) => a.packageName === packageName.trim());
   return app?.compatibleVersions ?? [];
 }
 
 export function getAppPatchSources(
   app: Pick<AppConfig, "patchesSource" | "patchesVersion" | "prerelease" | "patchesSources">,
-): PatchSourceConfig[] {
+): Array<PatchSourceConfig> {
   if (app.patchesSources && app.patchesSources.length > 0) {
     return app.patchesSources;
   }
@@ -91,13 +103,19 @@ export function getAppPatchSources(
   ];
 }
 
+export interface IntersectedCompatibleVersions {
+  versions: Array<string>;
+  fellBackToPrimary: boolean;
+}
+
 export function getIntersectedCompatibleVersions(
   sources: Array<CatalogSource | undefined>,
   packageName: string,
-): { versions: string[]; fellBackToPrimary: boolean } {
-  const perSource = sources
-    .map((src) => getCompatibleVersions(src, packageName))
-    .filter((vers) => vers.length > 0);
+): IntersectedCompatibleVersions {
+  const perSource = sources.flatMap((src) => {
+    const vers = getCompatibleVersions(src, packageName);
+    return vers.length > 0 ? [vers] : [];
+  });
 
   if (perSource.length === 0) {
     return { versions: [], fellBackToPrimary: false };
@@ -122,7 +140,9 @@ export function getRecommendedVersion(
   source: CatalogSource | undefined,
   packageName: string,
 ): string | null {
-  if (!source || !packageName.trim()) return null;
+  if (!source || !packageName.trim()) {
+    return null;
+  }
   const app = source.apps.find((a) => a.packageName === packageName.trim());
   return app?.recommendedVersion ?? null;
 }
@@ -141,8 +161,13 @@ export interface AggregatedCatalogApp {
   entries: Array<{ source: CatalogSource; app: CatalogApp }>;
 }
 
-export function aggregateCatalogApps(catalog: Catalog | null, query = ""): AggregatedCatalogApp[] {
-  if (!catalog) return [];
+export function aggregateCatalogApps(
+  catalog: Catalog | null,
+  query = "",
+): Array<AggregatedCatalogApp> {
+  if (!catalog) {
+    return [];
+  }
   const byPkg = new Map<string, AggregatedCatalogApp>();
 
   for (const source of catalog.sources) {
@@ -162,7 +187,9 @@ export function aggregateCatalogApps(catalog: Catalog | null, query = ""): Aggre
 
   const all = Array.from(byPkg.values()).sort((a, b) => a.appName.localeCompare(b.appName));
   const q = query.trim().toLowerCase();
-  if (!q) return all;
+  if (!q) {
+    return all;
+  }
 
   return all.filter(
     (item) =>

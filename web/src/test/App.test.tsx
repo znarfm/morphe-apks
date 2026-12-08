@@ -114,7 +114,7 @@ const sampleConfig: MorpheConfig = {
   ],
 };
 
-const sampleYoutubeOptions: PatchBundle[] = [
+const sampleYoutubeOptions: Array<PatchBundle> = [
   {
     meta: {
       created_at: "2026-12-05T10:00:00Z",
@@ -138,7 +138,7 @@ const sampleYoutubeOptions: PatchBundle[] = [
 
 function mockFetchWithFixtures() {
   return vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
-    const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+    const url = typeof input === "string" ? input : "href" in input ? input.href : input.url;
     if (url.endsWith("/catalog.json") || url === "./catalog.json") {
       return new Response(JSON.stringify(sampleCatalog), { status: 200 });
     }
@@ -158,7 +158,7 @@ describe("Morphe APKs Web Configurator", () => {
   beforeEach(() => {
     capturedBlobs = [];
     vi.spyOn(URL, "createObjectURL").mockImplementation((obj: Blob | MediaSource) => {
-      if (obj instanceof Blob) {
+      if ("size" in obj) {
         capturedBlobs.push({ blob: obj, filename: "" });
       }
       return "blob:mock-url";
@@ -206,7 +206,7 @@ describe("Morphe APKs Web Configurator", () => {
 
     // Edit patch option: appName -> "My YouTube"
     const appNameOptInput = screen.getByLabelText("App Name", {
-      selector: "input#opt-Custom\\ branding-appName",
+      selector: String.raw`input#opt-Custom\ branding-appName`,
     });
     await user.clear(appNameOptInput);
     await user.type(appNameOptInput, "My YouTube");
@@ -228,10 +228,16 @@ describe("Morphe APKs Web Configurator", () => {
       expect(capturedBlobs.length).toBeGreaterThan(0);
     });
 
-    const zipBlob = capturedBlobs[capturedBlobs.length - 1].blob;
+    const zipBlob = capturedBlobs.at(-1)!.blob;
     const arrayBuffer = await new Promise<ArrayBuffer>((resolve, reject) => {
       const reader = new FileReader();
-      reader.onload = () => resolve(reader.result as ArrayBuffer);
+      reader.onload = () => {
+        if (reader.result && typeof reader.result !== "string") {
+          resolve(reader.result);
+        } else {
+          reject(new Error("Expected ArrayBuffer from FileReader"));
+        }
+      };
       reader.onerror = () => reject(reader.error);
       reader.readAsArrayBuffer(zipBlob);
     });
@@ -239,7 +245,7 @@ describe("Morphe APKs Web Configurator", () => {
 
     const exportedConfigRaw = await zip.file("config.json")?.async("string");
     expect(exportedConfigRaw).toBeDefined();
-    const exportedConfig = JSON.parse(exportedConfigRaw!) as MorpheConfig;
+    const exportedConfig: MorpheConfig = JSON.parse(exportedConfigRaw!);
 
     expect(exportedConfig.defaultBrand).toBe("CustomBrand");
     expect(exportedConfig.apps[0].buildMode).toBe("both");
@@ -248,7 +254,7 @@ describe("Morphe APKs Web Configurator", () => {
 
     const exportedOptionsRaw = await zip.file("options/youtube.json")?.async("string");
     expect(exportedOptionsRaw).toBeDefined();
-    const exportedOptions = JSON.parse(exportedOptionsRaw!) as PatchBundle[];
+    const exportedOptions: Array<PatchBundle> = JSON.parse(exportedOptionsRaw!);
 
     expect(Array.isArray(exportedOptions)).toBe(true);
     expect(exportedOptions[0].patches["Custom branding"].options.appName).toBe("My YouTube");
