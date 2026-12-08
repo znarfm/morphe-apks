@@ -71,7 +71,6 @@ export default defineConfig({
       "quality/no-known-value-widening": "off",
       "unicorn/consistent-function-scoping": "off",
       "typescript/no-misused-promises": "off",
-      "typescript/no-unsafe-assignment": "off",
     },
     options: { typeAware: true, typeCheck: true },
   },
