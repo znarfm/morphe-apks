@@ -63,7 +63,9 @@ export function SelectMenu({
   };
 
   useEffect(() => {
-    if (!open) return;
+    if (!open) {
+      return;
+    }
 
     const handlePointerDown = (event: PointerEvent) => {
       if (!rootRef.current?.contains(event.target as Node)) {
@@ -87,13 +89,17 @@ export function SelectMenu({
   }, [open]);
 
   useEffect(() => {
-    if (!open || activeIndex < 0) return;
+    if (!open || activeIndex < 0) {
+      return;
+    }
     const item = listRef.current?.children[activeIndex] as HTMLElement | undefined;
     item?.scrollIntoView?.({ block: "nearest" });
   }, [open, activeIndex]);
 
   const moveActive = (delta: number) => {
-    if (options.length === 0) return;
+    if (options.length === 0) {
+      return;
+    }
     let next = activeIndex;
     for (let step = 0; step < options.length; step++) {
       next = (next + delta + options.length) % options.length;
@@ -107,12 +113,18 @@ export function SelectMenu({
   const handleTriggerKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>) => {
     if (event.key === "ArrowDown") {
       event.preventDefault();
-      if (!open) openMenu();
-      else moveActive(1);
+      if (!open) {
+        openMenu();
+      } else {
+        moveActive(1);
+      }
     } else if (event.key === "ArrowUp") {
       event.preventDefault();
-      if (!open) openMenu();
-      else moveActive(-1);
+      if (!open) {
+        openMenu();
+      } else {
+        moveActive(-1);
+      }
     } else if (event.key === "Enter" || event.key === " ") {
       if (open && activeIndex >= 0 && options[activeIndex] && !options[activeIndex].disabled) {
         event.preventDefault();
@@ -178,7 +190,9 @@ export function SelectMenu({
                 disabled={opt.disabled}
                 onMouseEnter={() => setActiveIndex(idx)}
                 onClick={() => {
-                  if (opt.disabled) return;
+                  if (opt.disabled) {
+                    return;
+                  }
                   onChange(opt.value);
                   closeMenu(true);
                 }}

@@ -12,7 +12,9 @@ export function FieldHelp({ label, text }: FieldHelpProps) {
   const tooltipId = useId();
 
   useEffect(() => {
-    if (!open) return;
+    if (!open) {
+      return;
+    }
 
     const handlePointerDown = (event: PointerEvent) => {
       if (!rootRef.current?.contains(event.target as Node)) {

@@ -35,7 +35,9 @@ export function SourcesBrowser({
 
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (!file) return;
+    if (!file) {
+      return;
+    }
     const text = await file.text();
     setOptionsText(text);
     e.target.value = "";
@@ -43,7 +45,9 @@ export function SourcesBrowser({
 
   const handleApplyOptions = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!optionsText.trim()) return;
+    if (!optionsText.trim()) {
+      return;
+    }
     try {
       onImportOptionsJson(
         optionsText,
