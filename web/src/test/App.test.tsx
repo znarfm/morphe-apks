@@ -158,7 +158,7 @@ describe("Morphe APKs Web Configurator", () => {
   beforeEach(() => {
     capturedBlobs = [];
     vi.spyOn(URL, "createObjectURL").mockImplementation((obj: Blob | MediaSource) => {
-      if ("arrayBuffer" in obj) {
+      if ("size" in obj) {
         capturedBlobs.push({ blob: obj, filename: "" });
       }
       return "blob:mock-url";
