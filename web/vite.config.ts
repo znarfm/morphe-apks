@@ -73,7 +73,6 @@ export default defineConfig({
       "typescript/no-misused-promises": "off",
       "typescript/no-unsafe-assignment": "off",
       "quality/no-array-filter-map": "off",
-      "@nkzw/no-instanceof": "off",
     },
     options: { typeAware: true, typeCheck: true },
   },
