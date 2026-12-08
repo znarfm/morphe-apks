@@ -1,3 +1,4 @@
+import { ARCH_OPTIONS, BUILD_MODES } from "../types";
 import type {
   AppConfig,
   ArchOption,
@@ -14,15 +15,6 @@ import {
   getCompatiblePatches,
   normalizeSourceSlug,
 } from "./catalogHelpers";
-
-const ARCH_OPTIONS: ReadonlyArray<ArchOption> = [
-  "arm64-v8a",
-  "armeabi-v7a",
-  "x86_64",
-  "x86",
-  "all",
-];
-const BUILD_MODES: ReadonlyArray<BuildMode> = ["apk", "module", "both"];
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return value !== null && typeof value === "object";
@@ -89,92 +81,90 @@ export function normalizeConfig(raw: unknown): MorpheConfig {
   }
   const obj = raw;
   const appsRaw = Array.isArray(obj.apps) ? obj.apps : [];
-  const apps: Array<AppConfig> = appsRaw
-    .filter((item): item is Record<string, unknown> => isRecord(item))
-    .map((item) => {
-      const appName = typeof item.appName === "string" ? item.appName : "App";
-      const id =
-        typeof item.id === "string" && item.id.trim() ? item.id.trim() : slugifyAppId(appName);
-      const apkSourcesRaw = isRecord(item.apkSources) ? item.apkSources : {};
-      const defaultSource =
-        typeof obj.defaultPatchesSource === "string"
-          ? obj.defaultPatchesSource
-          : base.defaultPatchesSource;
-      const defaultVersion =
-        typeof obj.defaultPatchesVersion === "string"
-          ? obj.defaultPatchesVersion
-          : base.defaultPatchesVersion;
+  const apps: Array<AppConfig> = appsRaw.filter(isRecord).map((item) => {
+    const appName = typeof item.appName === "string" ? item.appName : "App";
+    const id =
+      typeof item.id === "string" && item.id.trim() ? item.id.trim() : slugifyAppId(appName);
+    const apkSourcesRaw = isRecord(item.apkSources) ? item.apkSources : {};
+    const defaultSource =
+      typeof obj.defaultPatchesSource === "string"
+        ? obj.defaultPatchesSource
+        : base.defaultPatchesSource;
+    const defaultVersion =
+      typeof obj.defaultPatchesVersion === "string"
+        ? obj.defaultPatchesVersion
+        : base.defaultPatchesVersion;
 
-      const parsedSources: Array<PatchSourceConfig> | undefined =
-        Array.isArray(item.patchesSources) && item.patchesSources.length > 0
-          ? item.patchesSources
-              .filter((entry): entry is Record<string, unknown> =>
-                Boolean(entry && typeof entry === "object"),
-              )
-              .map((entry) => ({
-                source:
-                  typeof entry.source === "string" && entry.source.trim()
-                    ? entry.source.trim()
-                    : defaultSource,
-                version:
-                  typeof entry.version === "string" && entry.version.trim()
-                    ? entry.version.trim()
-                    : defaultVersion,
-                prerelease: typeof entry.prerelease === "boolean" ? entry.prerelease : false,
-              }))
-          : undefined;
+    const parsedSources: Array<PatchSourceConfig> | undefined =
+      Array.isArray(item.patchesSources) && item.patchesSources.length > 0
+        ? item.patchesSources
+            .filter((entry): entry is Record<string, unknown> =>
+              Boolean(entry && typeof entry === "object"),
+            )
+            .map((entry) => ({
+              source:
+                typeof entry.source === "string" && entry.source.trim()
+                  ? entry.source.trim()
+                  : defaultSource,
+              version:
+                typeof entry.version === "string" && entry.version.trim()
+                  ? entry.version.trim()
+                  : defaultVersion,
+              prerelease: typeof entry.prerelease === "boolean" ? entry.prerelease : false,
+            }))
+        : undefined;
 
-      const primarySource = parsedSources?.[0];
+    const primarySource = parsedSources?.[0];
 
-      const apkSources: AppConfig["apkSources"] = {};
-      if (typeof apkSourcesRaw.apkmirror === "string" && apkSourcesRaw.apkmirror) {
-        apkSources.apkmirror = apkSourcesRaw.apkmirror;
-      }
-      if (typeof apkSourcesRaw.uptodown === "string" && apkSourcesRaw.uptodown) {
-        apkSources.uptodown = apkSourcesRaw.uptodown;
-      }
-      if (typeof apkSourcesRaw.archive === "string" && apkSourcesRaw.archive) {
-        apkSources.archive = apkSourcesRaw.archive;
-      }
-      if (typeof apkSourcesRaw.github === "string" && apkSourcesRaw.github) {
-        apkSources.github = apkSourcesRaw.github;
-      }
+    const apkSources: AppConfig["apkSources"] = {};
+    if (typeof apkSourcesRaw.apkmirror === "string" && apkSourcesRaw.apkmirror) {
+      apkSources.apkmirror = apkSourcesRaw.apkmirror;
+    }
+    if (typeof apkSourcesRaw.uptodown === "string" && apkSourcesRaw.uptodown) {
+      apkSources.uptodown = apkSourcesRaw.uptodown;
+    }
+    if (typeof apkSourcesRaw.archive === "string" && apkSourcesRaw.archive) {
+      apkSources.archive = apkSourcesRaw.archive;
+    }
+    if (typeof apkSourcesRaw.github === "string" && apkSourcesRaw.github) {
+      apkSources.github = apkSourcesRaw.github;
+    }
 
-      const appConfig: Partial<AppConfig> = {
-        id,
-        enabled: typeof item.enabled === "boolean" ? item.enabled : true,
-        appName,
-        packageName: typeof item.packageName === "string" ? item.packageName : "",
-        brand:
-          typeof item.brand === "string"
-            ? item.brand
-            : typeof obj.defaultBrand === "string"
-              ? obj.defaultBrand
-              : base.defaultBrand,
-        arch: isArchOption(item.arch) ? item.arch : "arm64-v8a",
-        buildMode: isBuildMode(item.buildMode) ? item.buildMode : "apk",
-        patchesSource:
-          primarySource?.source ??
-          (typeof item.patchesSource === "string" ? item.patchesSource : defaultSource),
-        patchesVersion:
-          primarySource?.version ??
-          (typeof item.patchesVersion === "string" ? item.patchesVersion : defaultVersion),
-        prerelease:
-          primarySource?.prerelease ??
-          (typeof item.prerelease === "boolean" ? item.prerelease : false),
-        optionsFile:
-          typeof item.optionsFile === "string" && item.optionsFile.trim()
-            ? item.optionsFile
-            : `options/${id}.json`,
-        version: typeof item.version === "string" ? item.version : "auto",
-        apkSources,
-      };
-      if (parsedSources && parsedSources.length > 1) {
-        appConfig.patchesSources = parsedSources;
-      }
+    const appConfig: Partial<AppConfig> = {
+      id,
+      enabled: typeof item.enabled === "boolean" ? item.enabled : true,
+      appName,
+      packageName: typeof item.packageName === "string" ? item.packageName : "",
+      brand:
+        typeof item.brand === "string"
+          ? item.brand
+          : typeof obj.defaultBrand === "string"
+            ? obj.defaultBrand
+            : base.defaultBrand,
+      arch: isArchOption(item.arch) ? item.arch : "arm64-v8a",
+      buildMode: isBuildMode(item.buildMode) ? item.buildMode : "apk",
+      patchesSource:
+        primarySource?.source ??
+        (typeof item.patchesSource === "string" ? item.patchesSource : defaultSource),
+      patchesVersion:
+        primarySource?.version ??
+        (typeof item.patchesVersion === "string" ? item.patchesVersion : defaultVersion),
+      prerelease:
+        primarySource?.prerelease ??
+        (typeof item.prerelease === "boolean" ? item.prerelease : false),
+      optionsFile:
+        typeof item.optionsFile === "string" && item.optionsFile.trim()
+          ? item.optionsFile
+          : `options/${id}.json`,
+      version: typeof item.version === "string" ? item.version : "auto",
+      apkSources,
+    };
+    if (parsedSources && parsedSources.length > 1) {
+      appConfig.patchesSources = parsedSources;
+    }
 
-      return createDefaultAppConfig(appConfig);
-    });
+    return createDefaultAppConfig(appConfig);
+  });
 
   return {
     enableModuleUpdate:

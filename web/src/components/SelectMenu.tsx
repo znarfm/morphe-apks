@@ -1,5 +1,6 @@
 import { Check, ChevronDown } from "lucide-react";
-import { useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { useDismissOnOutsideClick } from "../lib/useDismissOnOutsideClick";
 
 export interface SelectOption<T extends string = string> {
   value: T;
@@ -19,10 +20,6 @@ interface SelectMenuProps<T extends string = string> {
   className?: string;
   menuAlign?: "left" | "right";
   menuMinWidth?: "trigger" | "auto";
-}
-
-function isNode(target: EventTarget | null): target is Node {
-  return target !== null && "nodeType" in target;
 }
 
 export function SelectMenu<T extends string = string>({
@@ -59,38 +56,14 @@ export function SelectMenu<T extends string = string>({
     setOpen(true);
   };
 
-  const closeMenu = (restoreFocus = false) => {
+  const closeMenu = useCallback((restoreFocus = false) => {
     setOpen(false);
     if (restoreFocus) {
       triggerRef.current?.focus();
     }
-  };
+  }, []);
 
-  useEffect(() => {
-    if (!open) {
-      return;
-    }
-
-    const handlePointerDown = (event: PointerEvent) => {
-      if (!isNode(event.target) || !rootRef.current?.contains(event.target)) {
-        setOpen(false);
-      }
-    };
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        event.preventDefault();
-        closeMenu(true);
-      }
-    };
-
-    document.addEventListener("pointerdown", handlePointerDown);
-    document.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.removeEventListener("pointerdown", handlePointerDown);
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [open]);
+  useDismissOnOutsideClick(open, rootRef, closeMenu);
 
   useEffect(() => {
     if (!open || activeIndex < 0) {

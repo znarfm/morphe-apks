@@ -1,9 +1,8 @@
 import { useMemo, useState } from "react";
 import { Download, FileUp, Plus, RotateCcw, Search, Trash2, X } from "lucide-react";
+import { ARCH_OPTIONS, BUILD_MODES } from "../types";
 import type {
   AppConfig,
-  ArchOption,
-  BuildMode,
   Catalog,
   CatalogPatch,
   CatalogPatchOption,
@@ -35,10 +34,6 @@ interface AppEditorProps {
   onImportAppOptions: (appId: string, rawText: string) => void;
   onRemoveApp: (appId: string) => void;
 }
-
-const ARCH_OPTIONS: Array<ArchOption> = ["arm64-v8a", "armeabi-v7a", "x86_64", "x86", "all"];
-
-const BUILD_MODES: Array<BuildMode> = ["apk", "module", "both"];
 
 function formatOptionValue(val: unknown): string {
   if (val === null || val === undefined) {

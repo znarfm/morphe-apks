@@ -1,13 +1,10 @@
 import { HelpCircle } from "lucide-react";
-import { useEffect, useId, useRef, useState } from "react";
+import { useCallback, useId, useRef, useState } from "react";
+import { useDismissOnOutsideClick } from "../lib/useDismissOnOutsideClick";
 
 interface FieldHelpProps {
   label: string;
   text: string;
-}
-
-function isNode(target: EventTarget | null): target is Node {
-  return target !== null && "nodeType" in target;
 }
 
 export function FieldHelp({ label, text }: FieldHelpProps) {
@@ -15,30 +12,11 @@ export function FieldHelp({ label, text }: FieldHelpProps) {
   const rootRef = useRef<HTMLSpanElement>(null);
   const tooltipId = useId();
 
-  useEffect(() => {
-    if (!open) {
-      return;
-    }
+  const handleDismiss = useCallback(() => {
+    setOpen(false);
+  }, []);
 
-    const handlePointerDown = (event: PointerEvent) => {
-      if (!isNode(event.target) || !rootRef.current?.contains(event.target)) {
-        setOpen(false);
-      }
-    };
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setOpen(false);
-      }
-    };
-
-    document.addEventListener("pointerdown", handlePointerDown);
-    document.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.removeEventListener("pointerdown", handlePointerDown);
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [open]);
+  useDismissOnOutsideClick(open, rootRef, handleDismiss);
 
   return (
     <span
