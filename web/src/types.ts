@@ -1,5 +1,8 @@
-export type ArchOption = "arm64-v8a" | "armeabi-v7a" | "x86_64" | "x86" | "all";
-export type BuildMode = "apk" | "module" | "both";
+export const ARCH_OPTIONS = ["arm64-v8a", "armeabi-v7a", "x86_64", "x86", "all"] as const;
+export type ArchOption = (typeof ARCH_OPTIONS)[number];
+
+export const BUILD_MODES = ["apk", "module", "both"] as const;
+export type BuildMode = (typeof BUILD_MODES)[number];
 
 export interface ApkSources {
   apkmirror?: string;
