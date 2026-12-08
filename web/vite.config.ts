@@ -69,7 +69,6 @@ export default defineConfig({
       "quality/no-unsafe-dictionary-type": "off",
       "quality/no-conditional-empty-object-spread": "off",
       "quality/no-known-value-widening": "off",
-      "unicorn/catch-error-name": "off",
       "unicorn/consistent-function-scoping": "off",
       "typescript/no-misused-promises": "off",
       "unicorn/prefer-string-replace-all": "off",

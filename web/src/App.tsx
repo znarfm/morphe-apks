@@ -223,8 +223,8 @@ function App() {
       }
       setCatalog(parsed);
       notify(`Loaded catalog.json (${parsed.sources.length} source(s)).`);
-    } catch (err) {
-      notifyError(err, "Failed to import catalog.json");
+    } catch (error) {
+      notifyError(error, "Failed to import catalog.json");
     }
   };
 
@@ -257,8 +257,8 @@ function App() {
         setSelectedAppId(nextConfig.apps[0]?.id ?? null);
         notify(`Imported ${file.name} (${nextConfig.apps.length} app(s)).`);
       }
-    } catch (err) {
-      notifyError(err, "Failed to import config");
+    } catch (error) {
+      notifyError(error, "Failed to import config");
     }
   };
 
@@ -400,8 +400,8 @@ function App() {
       const blob = await exportConfigZip(config, optionsByAppId, catalog);
       downloadBlob(blob, "morphe-config.zip");
       notify("Exported morphe-config.zip.");
-    } catch (err) {
-      notifyError(err, "Failed to export morphe-config.zip");
+    } catch (error) {
+      notifyError(error, "Failed to export morphe-config.zip");
     }
   };
 
