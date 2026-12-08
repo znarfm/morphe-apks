@@ -71,7 +71,6 @@ export default defineConfig({
       "quality/no-known-value-widening": "off",
       "unicorn/consistent-function-scoping": "off",
       "typescript/no-misused-promises": "off",
-      "unicorn/prefer-string-replace-all": "off",
       "unicorn/prefer-dom-node-append": "off",
       "typescript/no-unsafe-assignment": "off",
       "quality/no-array-filter-map": "off",
