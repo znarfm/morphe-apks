@@ -184,7 +184,9 @@ function normalizePatchBundle(raw: unknown, fallbackSource?: string): PatchBundl
   const patches: Record<string, PatchEntry> = {};
 
   for (const [name, entryRaw] of Object.entries(patchesRaw)) {
-    if (!entryRaw || typeof entryRaw !== "object") continue;
+    if (!entryRaw || typeof entryRaw !== "object") {
+      continue;
+    }
     const entry = entryRaw as Record<string, unknown>;
     const optionsRaw =
       entry.options && typeof entry.options === "object"
@@ -252,7 +254,9 @@ export function buildOptionsForApp(
     catalogUrl: string | undefined,
     fallbackIndex: number,
   ): PatchBundle | undefined => {
-    if (!existingBundles || existingBundles.length === 0) return undefined;
+    if (!existingBundles || existingBundles.length === 0) {
+      return undefined;
+    }
     const targets = new Set(
       [sourceSlug, catalogUrl].filter((v): v is string => Boolean(v)).map(normalizeSourceSlug),
     );
@@ -388,7 +392,9 @@ export async function importConfigZip(data: ArrayBuffer | Blob | Uint8Array): Pr
   const optionsByPath: Record<string, PatchBundle[]> = {};
   const entries = Object.entries(zip.files);
   for (const [path, file] of entries) {
-    if (file.dir) continue;
+    if (file.dir) {
+      continue;
+    }
     if (path.startsWith("options/") && path.endsWith(".json")) {
       const content = await file.async("string");
       optionsByPath[path] = normalizeOptionsFile(JSON.parse(content), path);

@@ -22,7 +22,9 @@ export function ModalSheet({
 
   useEffect(() => {
     const dialog = dialogRef.current;
-    if (!dialog) return;
+    if (!dialog) {
+      return;
+    }
 
     if (!dialog.open) {
       if (typeof dialog.showModal === "function") {
@@ -34,7 +36,9 @@ export function ModalSheet({
 
     if (typeof HTMLDialogElement !== "undefined" && !("closedBy" in HTMLDialogElement.prototype)) {
       const handleBackdropClick = (event: MouseEvent) => {
-        if (event.target !== dialog) return;
+        if (event.target !== dialog) {
+          return;
+        }
         const rect = dialog.getBoundingClientRect();
         const inside =
           rect.top <= event.clientY &&

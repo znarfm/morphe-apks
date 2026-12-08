@@ -48,7 +48,9 @@ function getSystemScheme(): ColorScheme {
 function getInitialOverride(): ColorSchemeOverride {
   try {
     const saved = localStorage.getItem(COLOR_SCHEME_STORAGE_KEY);
-    if (saved === "light" || saved === "dark") return saved;
+    if (saved === "light" || saved === "dark") {
+      return saved;
+    }
   } catch {
     // Ignore storage errors
   }
@@ -56,7 +58,9 @@ function getInitialOverride(): ColorSchemeOverride {
 }
 
 function syncColorSchemeMeta(override: ColorSchemeOverride): void {
-  if (typeof document === "undefined") return;
+  if (typeof document === "undefined") {
+    return;
+  }
   let meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
   if (!meta) {
     meta = document.createElement("meta");
@@ -98,7 +102,9 @@ function App() {
   }, [schemeOverride]);
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
+    if (typeof window === "undefined") {
+      return;
+    }
     const mq =
       typeof window.matchMedia === "function"
         ? window.matchMedia("(prefers-color-scheme: dark)")
@@ -154,10 +160,14 @@ function App() {
       // 2. Auto-load ./config.json + ./options/*.json
       try {
         const res = await fetch("./config.json");
-        if (!res.ok) return;
+        if (!res.ok) {
+          return;
+        }
         const rawConfig = await res.json();
         const loadedConfig = normalizeConfig(rawConfig);
-        if (cancelled) return;
+        if (cancelled) {
+          return;
+        }
         setConfig(loadedConfig);
         setSelectedAppId(loadedConfig.apps[0]?.id ?? null);
 
@@ -203,7 +213,9 @@ function App() {
   const handleImportCatalogFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     e.target.value = "";
-    if (!file) return;
+    if (!file) {
+      return;
+    }
     try {
       const parsed = JSON.parse(await file.text()) as Catalog;
       if (!parsed || !Array.isArray(parsed.sources)) {
@@ -219,7 +231,9 @@ function App() {
   const handleImportConfigOrZip = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     e.target.value = "";
-    if (!file) return;
+    if (!file) {
+      return;
+    }
 
     try {
       if (file.name.toLowerCase().endsWith(".zip")) {
@@ -331,7 +345,9 @@ function App() {
             label: "Undo",
             onClick: () => {
               setConfig((prev) => {
-                if (prev.apps.some((a) => a.id === removedApp.id)) return prev;
+                if (prev.apps.some((a) => a.id === removedApp.id)) {
+                  return prev;
+                }
                 const nextApps = [...prev.apps];
                 nextApps.splice(Math.min(removedIndex, nextApps.length), 0, removedApp);
                 return { ...prev, apps: nextApps };

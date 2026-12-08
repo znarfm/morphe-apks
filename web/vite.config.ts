@@ -65,7 +65,6 @@ export default defineConfig({
       "better-tailwindcss/no-conflicting-classes": "error",
       "better-tailwindcss/no-deprecated-classes": "warn",
       // Temporarily disabled during @cloudflare/oxlint-config migration
-      curly: "off",
       "typescript/array-type": "off",
       "typescript/no-unsafe-type-assertion": "off",
       "quality/no-unsafe-dictionary-type": "off",
