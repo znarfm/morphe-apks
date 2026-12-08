@@ -69,7 +69,6 @@ export default defineConfig({
       "quality/no-unsafe-dictionary-type": "off",
       "quality/no-conditional-empty-object-spread": "off",
       "quality/no-known-value-widening": "off",
-      "unicorn/consistent-function-scoping": "off",
     },
     options: { typeAware: true, typeCheck: true },
   },

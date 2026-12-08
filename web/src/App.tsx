@@ -81,6 +81,14 @@ function syncColorSchemeMeta(override: ColorSchemeOverride): void {
   }
 }
 
+function notify(msg: string) {
+  toast.success(msg);
+}
+
+function notifyError(err: unknown, fallback: string) {
+  toast.error(err instanceof Error ? err.message : fallback);
+}
+
 function App() {
   const [schemeOverride, setSchemeOverride] = useState<ColorSchemeOverride>(getInitialOverride);
   const [systemScheme, setSystemScheme] = useState<ColorScheme>(getSystemScheme);
@@ -201,14 +209,6 @@ function App() {
   }, []);
 
   const selectedApp = config.apps.find((a) => a.id === selectedAppId) ?? config.apps[0];
-
-  const notify = (msg: string) => {
-    toast.success(msg);
-  };
-
-  const notifyError = (err: unknown, fallback: string) => {
-    toast.error(err instanceof Error ? err.message : fallback);
-  };
 
   const handleImportCatalogFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];

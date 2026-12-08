@@ -4,6 +4,16 @@ import type { PointerEvent, RefObject } from "react";
 const DISMISS_DISTANCE = 80;
 const DISMISS_VELOCITY = 0.11;
 
+function resetSheet(el: HTMLElement) {
+  el.style.transition = "transform 300ms var(--ease-drawer)";
+  el.style.transform = "";
+  const cleanup = () => {
+    el.style.transition = "";
+    el.removeEventListener("transitionend", cleanup);
+  };
+  el.addEventListener("transitionend", cleanup);
+}
+
 /**
  * Mobile bottom-sheet swipe-to-dismiss gesture following Emil Kowalski's drag rules:
  * - Pointer capture + multi-touch protection (ignores extra pointers mid-drag)
@@ -16,16 +26,6 @@ export function useSheetSwipe(sheetRef: RefObject<HTMLElement | null>, onDismiss
   const startY = useRef(0);
   const startTime = useRef(0);
   const currentDelta = useRef(0);
-
-  const resetSheet = (el: HTMLElement) => {
-    el.style.transition = "transform 300ms var(--ease-drawer)";
-    el.style.transform = "";
-    const cleanup = () => {
-      el.style.transition = "";
-      el.removeEventListener("transitionend", cleanup);
-    };
-    el.addEventListener("transitionend", cleanup);
-  };
 
   const onPointerDown = (e: PointerEvent<HTMLElement>) => {
     if (activePointerId.current !== null) {
