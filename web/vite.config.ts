@@ -1,7 +1,8 @@
 import cloudflare from "@cloudflare/oxlint-config/vite-plus";
 import fs from "node:fs";
 import path from "node:path";
-import { defineConfig, lazyPlugins, type Plugin } from "vite-plus";
+import { defineConfig, lazyPlugins } from "vite-plus";
+import type { Plugin } from "vite-plus";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
@@ -82,7 +83,6 @@ export default defineConfig({
       "unicorn/prefer-at": "off",
       "typescript/no-unnecessary-type-assertion": "off",
       "typescript/no-non-null-assertion": "off",
-      "import/consistent-type-specifier-style": "off",
     },
     options: { typeAware: true, typeCheck: true },
   },
