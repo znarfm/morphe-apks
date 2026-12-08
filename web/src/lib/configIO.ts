@@ -258,7 +258,7 @@ export function buildOptionsForApp(
       return undefined;
     }
     const targets = new Set(
-      [sourceSlug, catalogUrl].filter((v): v is string => Boolean(v)).map(normalizeSourceSlug),
+      [sourceSlug, catalogUrl].flatMap((v) => (v ? [normalizeSourceSlug(v)] : [])),
     );
     const matchedIdx = existingBundles.findIndex(
       (b, idx) =>
