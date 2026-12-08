@@ -163,7 +163,7 @@ function App() {
         if (!res.ok) {
           return;
         }
-        const rawConfig = await res.json();
+        const rawConfig: unknown = await res.json();
         const loadedConfig = normalizeConfig(rawConfig);
         if (cancelled) {
           return;
@@ -178,7 +178,7 @@ function App() {
             try {
               const optRes = await fetch(`./${relPath}`);
               if (optRes.ok) {
-                const rawOpt = await optRes.json();
+                const rawOpt: unknown = await optRes.json();
                 loadedOptions[app.id] = normalizeOptionsFile(rawOpt, relPath);
               }
             } catch {
