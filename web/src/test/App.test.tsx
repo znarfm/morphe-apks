@@ -206,7 +206,7 @@ describe("Morphe APKs Web Configurator", () => {
 
     // Edit patch option: appName -> "My YouTube"
     const appNameOptInput = screen.getByLabelText("App Name", {
-      selector: "input#opt-Custom\\ branding-appName",
+      selector: String.raw`input#opt-Custom\ branding-appName`,
     });
     await user.clear(appNameOptInput);
     await user.type(appNameOptInput, "My YouTube");
