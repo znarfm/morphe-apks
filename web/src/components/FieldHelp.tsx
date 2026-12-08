@@ -55,7 +55,7 @@ export function FieldHelp({ label, text }: FieldHelpProps) {
         }}
         onFocus={() => setOpen(true)}
         onBlur={(e) => {
-          if (!rootRef.current?.contains(e.relatedTarget as Node)) {
+          if (!rootRef.current?.contains(e.relatedTarget)) {
             setOpen(false);
           }
         }}
