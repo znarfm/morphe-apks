@@ -28,17 +28,17 @@ import { SelectMenu } from "./SelectMenu";
 interface AppEditorProps {
   app: AppConfig;
   catalog: Catalog | null;
-  optionsBundles: PatchBundle[] | undefined;
+  optionsBundles: Array<PatchBundle> | undefined;
   onChangeApp: (updated: AppConfig) => void;
-  onChangeOptions: (bundles: PatchBundle[]) => void;
+  onChangeOptions: (bundles: Array<PatchBundle>) => void;
   onDownloadAppOptions: (app: AppConfig) => void;
   onImportAppOptions: (appId: string, rawText: string) => void;
   onRemoveApp: (appId: string) => void;
 }
 
-const ARCH_OPTIONS: ArchOption[] = ["arm64-v8a", "armeabi-v7a", "x86_64", "x86", "all"];
+const ARCH_OPTIONS: Array<ArchOption> = ["arm64-v8a", "armeabi-v7a", "x86_64", "x86", "all"];
 
-const BUILD_MODES: BuildMode[] = ["apk", "module", "both"];
+const BUILD_MODES: Array<BuildMode> = ["apk", "module", "both"];
 
 function formatOptionValue(val: unknown): string {
   if (val === null || val === undefined) {
@@ -259,8 +259,8 @@ export function AppEditor({
     [app, catalog, optionsBundles],
   );
 
-  const allPatchRows = useMemo<PatchRowItem[]>(() => {
-    const rows: PatchRowItem[] = [];
+  const allPatchRows = useMemo<Array<PatchRowItem>>(() => {
+    const rows: Array<PatchRowItem> = [];
     appSources.forEach((srcCfg, bundleIndex) => {
       const catalogSrc = matchedSources[bundleIndex];
       const compatible = getCompatiblePatches(catalogSrc, app.packageName);
@@ -341,7 +341,7 @@ export function AppEditor({
     onChangeApp({ ...app, [key]: value });
   };
 
-  const updatePatchSources = (nextSources: PatchSourceConfig[]) => {
+  const updatePatchSources = (nextSources: Array<PatchSourceConfig>) => {
     const primary = nextSources[0];
     const nextApp: AppConfig = {
       ...app,
@@ -448,7 +448,7 @@ export function AppEditor({
     if (patchRows.length === 0) {
       return;
     }
-    const updatesByBundle = new Map<number, PatchRowItem[]>();
+    const updatesByBundle = new Map<number, Array<PatchRowItem>>();
     for (const row of patchRows) {
       const list = updatesByBundle.get(row.bundleIndex);
       if (list) {

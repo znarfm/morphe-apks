@@ -10,7 +10,7 @@ export interface SelectOption {
 
 interface SelectMenuProps {
   value: string;
-  options: SelectOption[];
+  options: Array<SelectOption>;
   onChange: (value: string) => void;
   ariaLabel?: string;
   id?: string;

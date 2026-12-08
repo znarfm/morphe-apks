@@ -65,7 +65,7 @@ export function normalizeConfig(raw: unknown): MorpheConfig {
   }
   const obj = raw as Record<string, unknown>;
   const appsRaw = Array.isArray(obj.apps) ? obj.apps : [];
-  const apps: AppConfig[] = appsRaw
+  const apps: Array<AppConfig> = appsRaw
     .filter((item): item is Record<string, unknown> => Boolean(item && typeof item === "object"))
     .map((item) => {
       const appName = typeof item.appName === "string" ? item.appName : "App";
@@ -84,7 +84,7 @@ export function normalizeConfig(raw: unknown): MorpheConfig {
           ? obj.defaultPatchesVersion
           : base.defaultPatchesVersion;
 
-      const parsedSources: PatchSourceConfig[] | undefined =
+      const parsedSources: Array<PatchSourceConfig> | undefined =
         Array.isArray(item.patchesSources) && item.patchesSources.length > 0
           ? item.patchesSources
               .filter((entry): entry is Record<string, unknown> =>
@@ -213,7 +213,7 @@ function normalizePatchBundle(raw: unknown, fallbackSource?: string): PatchBundl
   };
 }
 
-export function normalizeOptionsFile(raw: unknown, fallbackSource?: string): PatchBundle[] {
+export function normalizeOptionsFile(raw: unknown, fallbackSource?: string): Array<PatchBundle> {
   if (Array.isArray(raw)) {
     if (raw.length === 0) {
       return [
@@ -244,8 +244,8 @@ export function normalizeOptionsFile(raw: unknown, fallbackSource?: string): Pat
 export function buildOptionsForApp(
   app: AppConfig,
   catalog: Catalog | null,
-  existingBundles?: PatchBundle[],
-): PatchBundle[] {
+  existingBundles?: Array<PatchBundle>,
+): Array<PatchBundle> {
   const appSources = getAppPatchSources(app);
   const usedExistingIndices = new Set<number>();
 
@@ -354,13 +354,13 @@ export function exportConfigJson(config: MorpheConfig): string {
   return JSON.stringify(config, null, 2) + "\n";
 }
 
-export function exportOptionsJson(bundles: PatchBundle[]): string {
+export function exportOptionsJson(bundles: Array<PatchBundle>): string {
   return JSON.stringify(bundles, null, 2) + "\n";
 }
 
 export async function exportConfigZip(
   config: MorpheConfig,
-  optionsByAppId: Record<string, PatchBundle[]>,
+  optionsByAppId: Record<string, Array<PatchBundle>>,
   catalog: Catalog | null,
 ): Promise<Blob> {
   const { default: JSZip } = await import("jszip");
@@ -378,7 +378,7 @@ export async function exportConfigZip(
 
 export async function importConfigZip(data: ArrayBuffer | Blob | Uint8Array): Promise<{
   config: MorpheConfig;
-  optionsByPath: Record<string, PatchBundle[]>;
+  optionsByPath: Record<string, Array<PatchBundle>>;
 }> {
   const { default: JSZip } = await import("jszip");
   const zip = await JSZip.loadAsync(data);
@@ -389,7 +389,7 @@ export async function importConfigZip(data: ArrayBuffer | Blob | Uint8Array): Pr
   const configText = await configEntry.async("string");
   const config = normalizeConfig(JSON.parse(configText));
 
-  const optionsByPath: Record<string, PatchBundle[]> = {};
+  const optionsByPath: Record<string, Array<PatchBundle>> = {};
   const entries = Object.entries(zip.files);
   for (const [path, file] of entries) {
     if (file.dir) {

@@ -88,7 +88,7 @@ function App() {
   const [activeTab, setActiveTab] = useState<TabId>("apps");
   const [catalog, setCatalog] = useState<Catalog | null>(null);
   const [config, setConfig] = useState<MorpheConfig>(() => createDefaultConfig());
-  const [optionsByAppId, setOptionsByAppId] = useState<Record<string, PatchBundle[]>>({});
+  const [optionsByAppId, setOptionsByAppId] = useState<Record<string, Array<PatchBundle>>>({});
   const [selectedAppId, setSelectedAppId] = useState<string | null>(null);
   const [showAddAppModal, setShowAddAppModal] = useState(false);
   const fileMenuPopoverRef = useRef<HTMLDivElement>(null);
@@ -171,7 +171,7 @@ function App() {
         setConfig(loadedConfig);
         setSelectedAppId(loadedConfig.apps[0]?.id ?? null);
 
-        const loadedOptions: Record<string, PatchBundle[]> = {};
+        const loadedOptions: Record<string, Array<PatchBundle>> = {};
         await Promise.all(
           loadedConfig.apps.map(async (app) => {
             const relPath = resolveOptionsPath(app);
@@ -240,7 +240,7 @@ function App() {
         const { config: nextConfig, optionsByPath } = await importConfigZip(
           await file.arrayBuffer(),
         );
-        const mappedOptions: Record<string, PatchBundle[]> = {};
+        const mappedOptions: Record<string, Array<PatchBundle>> = {};
         for (const app of nextConfig.apps) {
           const cleanPath = resolveOptionsPath(app);
           if (optionsByPath[cleanPath]) {

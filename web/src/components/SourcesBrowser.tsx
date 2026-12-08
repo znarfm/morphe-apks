@@ -9,7 +9,7 @@ import { SelectMenu } from "./SelectMenu";
 
 interface SourcesBrowserProps {
   catalog: Catalog | null;
-  apps: AppConfig[];
+  apps: Array<AppConfig>;
   onAddAppFromCatalog: (source: CatalogSource, app: CatalogApp) => void;
   onImportOptionsJson: (
     rawText: string,
