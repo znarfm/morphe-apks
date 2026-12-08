@@ -64,8 +64,6 @@ export default defineConfig({
       "better-tailwindcss/no-unnecessary-whitespace": "error",
       "better-tailwindcss/no-conflicting-classes": "error",
       "better-tailwindcss/no-deprecated-classes": "warn",
-      // Temporarily disabled during @cloudflare/oxlint-config migration
-      "typescript/no-unsafe-type-assertion": "off",
     },
     overrides: [
       {

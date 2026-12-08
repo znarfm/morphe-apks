@@ -1,17 +1,17 @@
 import { Check, ChevronDown } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 
-export interface SelectOption {
-  value: string;
+export interface SelectOption<T extends string = string> {
+  value: T;
   label: string;
   description?: string;
   disabled?: boolean;
 }
 
-interface SelectMenuProps {
-  value: string;
-  options: Array<SelectOption>;
-  onChange: (value: string) => void;
+interface SelectMenuProps<T extends string = string> {
+  value: T;
+  options: Array<SelectOption<T>>;
+  onChange: (value: T) => void;
   ariaLabel?: string;
   id?: string;
   size?: "sm" | "md";
@@ -21,7 +21,11 @@ interface SelectMenuProps {
   menuMinWidth?: "trigger" | "auto";
 }
 
-export function SelectMenu({
+function isNode(target: EventTarget | null): target is Node {
+  return target !== null && "nodeType" in target;
+}
+
+export function SelectMenu<T extends string = string>({
   value,
   options,
   onChange,
@@ -32,7 +36,7 @@ export function SelectMenu({
   className = "",
   menuAlign = "left",
   menuMinWidth = "trigger",
-}: SelectMenuProps) {
+}: SelectMenuProps<T>) {
   const [open, setOpen] = useState(false);
   const [openUpward, setOpenUpward] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
@@ -68,7 +72,7 @@ export function SelectMenu({
     }
 
     const handlePointerDown = (event: PointerEvent) => {
-      if (!rootRef.current?.contains(event.target as Node)) {
+      if (!isNode(event.target) || !rootRef.current?.contains(event.target)) {
         setOpen(false);
       }
     };
@@ -92,7 +96,7 @@ export function SelectMenu({
     if (!open || activeIndex < 0) {
       return;
     }
-    const item = listRef.current?.children[activeIndex] as HTMLElement | undefined;
+    const item = listRef.current?.children[activeIndex];
     item?.scrollIntoView?.({ block: "nearest" });
   }, [open, activeIndex]);
 

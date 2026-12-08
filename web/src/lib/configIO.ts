@@ -1,5 +1,7 @@
 import type {
   AppConfig,
+  ArchOption,
+  BuildMode,
   Catalog,
   MorpheConfig,
   PatchBundle,
@@ -12,6 +14,27 @@ import {
   getCompatiblePatches,
   normalizeSourceSlug,
 } from "./catalogHelpers";
+
+const ARCH_OPTIONS: ReadonlyArray<ArchOption> = [
+  "arm64-v8a",
+  "armeabi-v7a",
+  "x86_64",
+  "x86",
+  "all",
+];
+const BUILD_MODES: ReadonlyArray<BuildMode> = ["apk", "module", "both"];
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return value !== null && typeof value === "object";
+}
+
+function isArchOption(value: unknown): value is ArchOption {
+  return typeof value === "string" && ARCH_OPTIONS.some((opt) => opt === value);
+}
+
+function isBuildMode(value: unknown): value is BuildMode {
+  return typeof value === "string" && BUILD_MODES.some((mode) => mode === value);
+}
 
 export function slugifyAppId(name: string): string {
   const slug = name
@@ -61,21 +84,18 @@ export function createDefaultAppConfig(partial: Partial<AppConfig> = {}): AppCon
 
 export function normalizeConfig(raw: unknown): MorpheConfig {
   const base = createDefaultConfig();
-  if (!raw || typeof raw !== "object") {
+  if (!isRecord(raw)) {
     throw new Error("Invalid config.json: expected an object");
   }
-  const obj = raw as Record<string, unknown>;
+  const obj = raw;
   const appsRaw = Array.isArray(obj.apps) ? obj.apps : [];
   const apps: Array<AppConfig> = appsRaw
-    .filter((item): item is Record<string, unknown> => Boolean(item && typeof item === "object"))
+    .filter((item): item is Record<string, unknown> => isRecord(item))
     .map((item) => {
       const appName = typeof item.appName === "string" ? item.appName : "App";
       const id =
         typeof item.id === "string" && item.id.trim() ? item.id.trim() : slugifyAppId(appName);
-      const apkSourcesRaw =
-        item.apkSources && typeof item.apkSources === "object"
-          ? (item.apkSources as Record<string, unknown>)
-          : {};
+      const apkSourcesRaw = isRecord(item.apkSources) ? item.apkSources : {};
       const defaultSource =
         typeof obj.defaultPatchesSource === "string"
           ? obj.defaultPatchesSource
@@ -131,10 +151,8 @@ export function normalizeConfig(raw: unknown): MorpheConfig {
             : typeof obj.defaultBrand === "string"
               ? obj.defaultBrand
               : base.defaultBrand,
-        arch: (typeof item.arch === "string" ? item.arch : "arm64-v8a") as AppConfig["arch"],
-        buildMode: (typeof item.buildMode === "string"
-          ? item.buildMode
-          : "apk") as AppConfig["buildMode"],
+        arch: isArchOption(item.arch) ? item.arch : "arm64-v8a",
+        buildMode: isBuildMode(item.buildMode) ? item.buildMode : "apk",
         patchesSource:
           primarySource?.source ??
           (typeof item.patchesSource === "string" ? item.patchesSource : defaultSource),
@@ -181,31 +199,26 @@ export function normalizeConfig(raw: unknown): MorpheConfig {
 }
 
 function normalizePatchBundle(raw: unknown, fallbackSource?: string): PatchBundle {
-  if (!raw || typeof raw !== "object") {
+  if (!isRecord(raw)) {
     throw new Error("Invalid patch bundle in options.json");
   }
-  const obj = raw as Record<string, unknown>;
-  const patchesRaw =
-    obj.patches && typeof obj.patches === "object" ? (obj.patches as Record<string, unknown>) : {};
+  const obj = raw;
+  const patchesRaw = isRecord(obj.patches) ? obj.patches : {};
   const patches: Record<string, PatchEntry> = {};
 
   for (const [name, entryRaw] of Object.entries(patchesRaw)) {
-    if (!entryRaw || typeof entryRaw !== "object") {
+    if (!isRecord(entryRaw)) {
       continue;
     }
-    const entry = entryRaw as Record<string, unknown>;
-    const optionsRaw =
-      entry.options && typeof entry.options === "object"
-        ? (entry.options as Record<string, unknown>)
-        : {};
+    const entry = entryRaw;
+    const optionsRaw = isRecord(entry.options) ? entry.options : {};
     patches[name] = {
       enabled: typeof entry.enabled === "boolean" ? entry.enabled : true,
       options: { ...optionsRaw },
     };
   }
 
-  const metaRaw =
-    obj.meta && typeof obj.meta === "object" ? (obj.meta as Record<string, unknown>) : {};
+  const metaRaw = isRecord(obj.meta) ? obj.meta : {};
 
   const meta: PatchBundle["meta"] = {
     created_at:
@@ -241,8 +254,8 @@ export function normalizeOptionsFile(raw: unknown, fallbackSource?: string): Arr
     return raw.map((item) => normalizePatchBundle(item, fallbackSource));
   }
 
-  if (raw && typeof raw === "object") {
-    const obj = raw as Record<string, unknown>;
+  if (isRecord(raw)) {
+    const obj = raw;
     if ("patches" in obj) {
       return [normalizePatchBundle(obj, fallbackSource)];
     }
