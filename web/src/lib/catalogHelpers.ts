@@ -103,10 +103,15 @@ export function getAppPatchSources(
   ];
 }
 
+export interface IntersectedCompatibleVersions {
+  versions: Array<string>;
+  fellBackToPrimary: boolean;
+}
+
 export function getIntersectedCompatibleVersions(
   sources: Array<CatalogSource | undefined>,
   packageName: string,
-): { versions: Array<string>; fellBackToPrimary: boolean } {
+): IntersectedCompatibleVersions {
   const perSource = sources.flatMap((src) => {
     const vers = getCompatibleVersions(src, packageName);
     return vers.length > 0 ? [vers] : [];
