@@ -2,6 +2,12 @@ import { useEffect, useRef } from "react";
 import type { ReactNode } from "react";
 import { useSheetSwipe } from "../lib/useSheetSwipe";
 
+declare module "react" {
+  interface DialogHTMLAttributes<T> {
+    closedby?: "any" | "closerequest" | "none";
+  }
+}
+
 interface ModalSheetProps {
   onClose: () => void;
   labelledBy?: string;
@@ -57,7 +63,7 @@ export function ModalSheet({
   return (
     <dialog
       ref={dialogRef}
-      {...({ closedby: "any" } as Record<string, string>)}
+      closedby="any"
       aria-labelledby={labelledBy}
       aria-describedby={describedBy}
       onClose={onClose}

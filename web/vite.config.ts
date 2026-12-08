@@ -68,7 +68,6 @@ export default defineConfig({
       "typescript/no-unsafe-type-assertion": "off",
       "quality/no-unsafe-dictionary-type": "off",
       "quality/no-conditional-empty-object-spread": "off",
-      "quality/no-known-value-widening": "off",
     },
     options: { typeAware: true, typeCheck: true },
   },
