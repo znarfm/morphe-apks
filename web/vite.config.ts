@@ -74,7 +74,6 @@ export default defineConfig({
       "typescript/no-unsafe-assignment": "off",
       "quality/no-array-filter-map": "off",
       "@nkzw/no-instanceof": "off",
-      "unicorn/prefer-string-raw": "off",
       "unicorn/prefer-at": "off",
       "typescript/no-unnecessary-type-assertion": "off",
       "typescript/no-non-null-assertion": "off",
