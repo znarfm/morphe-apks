@@ -65,7 +65,7 @@ function syncColorSchemeMeta(override: ColorSchemeOverride): void {
   if (!meta) {
     meta = document.createElement("meta");
     meta.name = "color-scheme";
-    document.head.appendChild(meta);
+    document.head.append(meta);
   }
   meta.content = override ?? "light dark";
 
