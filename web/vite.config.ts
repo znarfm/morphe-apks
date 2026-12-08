@@ -67,7 +67,6 @@ export default defineConfig({
       // Temporarily disabled during @cloudflare/oxlint-config migration
       "typescript/no-unsafe-type-assertion": "off",
       "quality/no-unsafe-dictionary-type": "off",
-      "quality/no-conditional-empty-object-spread": "off",
     },
     options: { typeAware: true, typeCheck: true },
   },

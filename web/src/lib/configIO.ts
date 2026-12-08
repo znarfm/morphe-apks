@@ -38,7 +38,7 @@ export function createDefaultConfig(): MorpheConfig {
 export function createDefaultAppConfig(partial: Partial<AppConfig> = {}): AppConfig {
   const appName = partial.appName ?? "New App";
   const id = partial.id ?? slugifyAppId(appName);
-  return {
+  const config: AppConfig = {
     id,
     enabled: partial.enabled ?? true,
     appName,
@@ -49,13 +49,14 @@ export function createDefaultAppConfig(partial: Partial<AppConfig> = {}): AppCon
     patchesSource: partial.patchesSource ?? "MorpheApp/morphe-patches",
     patchesVersion: partial.patchesVersion ?? "latest",
     prerelease: partial.prerelease ?? false,
-    ...(partial.patchesSources && partial.patchesSources.length > 1
-      ? { patchesSources: partial.patchesSources }
-      : {}),
     optionsFile: partial.optionsFile ?? `options/${id}.json`,
     version: partial.version ?? "auto",
     apkSources: partial.apkSources ?? {},
   };
+  if (partial.patchesSources && partial.patchesSources.length > 1) {
+    config.patchesSources = partial.patchesSources;
+  }
+  return config;
 }
 
 export function normalizeConfig(raw: unknown): MorpheConfig {
@@ -105,7 +106,21 @@ export function normalizeConfig(raw: unknown): MorpheConfig {
 
       const primarySource = parsedSources?.[0];
 
-      return createDefaultAppConfig({
+      const apkSources: AppConfig["apkSources"] = {};
+      if (typeof apkSourcesRaw.apkmirror === "string" && apkSourcesRaw.apkmirror) {
+        apkSources.apkmirror = apkSourcesRaw.apkmirror;
+      }
+      if (typeof apkSourcesRaw.uptodown === "string" && apkSourcesRaw.uptodown) {
+        apkSources.uptodown = apkSourcesRaw.uptodown;
+      }
+      if (typeof apkSourcesRaw.archive === "string" && apkSourcesRaw.archive) {
+        apkSources.archive = apkSourcesRaw.archive;
+      }
+      if (typeof apkSourcesRaw.github === "string" && apkSourcesRaw.github) {
+        apkSources.github = apkSourcesRaw.github;
+      }
+
+      const appConfig: Partial<AppConfig> = {
         id,
         enabled: typeof item.enabled === "boolean" ? item.enabled : true,
         appName,
@@ -129,27 +144,18 @@ export function normalizeConfig(raw: unknown): MorpheConfig {
         prerelease:
           primarySource?.prerelease ??
           (typeof item.prerelease === "boolean" ? item.prerelease : false),
-        ...(parsedSources && parsedSources.length > 1 ? { patchesSources: parsedSources } : {}),
         optionsFile:
           typeof item.optionsFile === "string" && item.optionsFile.trim()
             ? item.optionsFile
             : `options/${id}.json`,
         version: typeof item.version === "string" ? item.version : "auto",
-        apkSources: {
-          ...(typeof apkSourcesRaw.apkmirror === "string" && apkSourcesRaw.apkmirror
-            ? { apkmirror: apkSourcesRaw.apkmirror }
-            : {}),
-          ...(typeof apkSourcesRaw.uptodown === "string" && apkSourcesRaw.uptodown
-            ? { uptodown: apkSourcesRaw.uptodown }
-            : {}),
-          ...(typeof apkSourcesRaw.archive === "string" && apkSourcesRaw.archive
-            ? { archive: apkSourcesRaw.archive }
-            : {}),
-          ...(typeof apkSourcesRaw.github === "string" && apkSourcesRaw.github
-            ? { github: apkSourcesRaw.github }
-            : {}),
-        },
-      });
+        apkSources,
+      };
+      if (parsedSources && parsedSources.length > 1) {
+        appConfig.patchesSources = parsedSources;
+      }
+
+      return createDefaultAppConfig(appConfig);
     });
 
   return {
@@ -201,14 +207,20 @@ function normalizePatchBundle(raw: unknown, fallbackSource?: string): PatchBundl
   const metaRaw =
     obj.meta && typeof obj.meta === "object" ? (obj.meta as Record<string, unknown>) : {};
 
+  const meta: PatchBundle["meta"] = {
+    created_at:
+      typeof metaRaw.created_at === "string" ? metaRaw.created_at : new Date().toISOString(),
+    source: typeof metaRaw.source === "string" ? metaRaw.source : (fallbackSource ?? null),
+  };
+  if (typeof metaRaw.updated_at === "string") {
+    meta.updated_at = metaRaw.updated_at;
+  }
+  if (typeof metaRaw.sha256 === "string") {
+    meta.sha256 = metaRaw.sha256;
+  }
+
   return {
-    meta: {
-      created_at:
-        typeof metaRaw.created_at === "string" ? metaRaw.created_at : new Date().toISOString(),
-      ...(typeof metaRaw.updated_at === "string" ? { updated_at: metaRaw.updated_at } : {}),
-      source: typeof metaRaw.source === "string" ? metaRaw.source : (fallbackSource ?? null),
-      ...(typeof metaRaw.sha256 === "string" ? { sha256: metaRaw.sha256 } : {}),
-    },
+    meta,
     patches,
   };
 }
@@ -320,13 +332,17 @@ export function buildOptionsForApp(
       }
     }
 
+    const meta: PatchBundle["meta"] = {
+      created_at: existingBundle?.meta?.created_at ?? new Date().toISOString(),
+      updated_at: new Date().toISOString(),
+      source: existingBundle?.meta?.source ?? (source?.url || srcCfg.source || null),
+    };
+    if (existingBundle?.meta?.sha256) {
+      meta.sha256 = existingBundle.meta.sha256;
+    }
+
     return {
-      meta: {
-        created_at: existingBundle?.meta?.created_at ?? new Date().toISOString(),
-        updated_at: new Date().toISOString(),
-        source: existingBundle?.meta?.source ?? (source?.url || srcCfg.source || null),
-        ...(existingBundle?.meta?.sha256 ? { sha256: existingBundle.meta.sha256 } : {}),
-      },
+      meta,
       patches: mergedPatches,
     };
   });
