@@ -6,7 +6,7 @@ import { buildOptionsForApp, exportConfigJson, exportOptionsJson } from "../lib/
 interface JsonPreviewProps {
   config: MorpheConfig;
   selectedApp: AppConfig | undefined;
-  optionsByAppId: Record<string, PatchBundle[]>;
+  optionsByAppId: Record<string, Array<PatchBundle>>;
   catalog: Catalog | null;
 }
 

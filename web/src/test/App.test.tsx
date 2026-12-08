@@ -114,7 +114,7 @@ const sampleConfig: MorpheConfig = {
   ],
 };
 
-const sampleYoutubeOptions: PatchBundle[] = [
+const sampleYoutubeOptions: Array<PatchBundle> = [
   {
     meta: {
       created_at: "2026-12-05T10:00:00Z",
@@ -248,7 +248,7 @@ describe("Morphe APKs Web Configurator", () => {
 
     const exportedOptionsRaw = await zip.file("options/youtube.json")?.async("string");
     expect(exportedOptionsRaw).toBeDefined();
-    const exportedOptions = JSON.parse(exportedOptionsRaw!) as PatchBundle[];
+    const exportedOptions = JSON.parse(exportedOptionsRaw!) as Array<PatchBundle>;
 
     expect(Array.isArray(exportedOptions)).toBe(true);
     expect(exportedOptions[0].patches["Custom branding"].options.appName).toBe("My YouTube");

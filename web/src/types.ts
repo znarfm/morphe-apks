@@ -25,7 +25,7 @@ export interface AppConfig {
   patchesSource: string;
   patchesVersion: string;
   prerelease: boolean;
-  patchesSources?: PatchSourceConfig[];
+  patchesSources?: Array<PatchSourceConfig>;
   optionsFile: string;
   version: string;
   apkSources: ApkSources;
@@ -39,7 +39,7 @@ export interface MorpheConfig {
   defaultPatchesSource: string;
   defaultPatchesVersion: string;
   defaultBrand: string;
-  apps: AppConfig[];
+  apps: Array<AppConfig>;
 }
 
 export interface PatchBundleMeta {
@@ -80,22 +80,22 @@ export type CompatiblePackageEntry =
   | string
   | {
       packageName: string;
-      versions?: string[];
+      versions?: Array<string>;
     };
 
 export interface CatalogPatch {
   name: string;
   description?: string | null;
-  compatiblePackages: CompatiblePackageEntry[];
+  compatiblePackages: Array<CompatiblePackageEntry>;
   universal: boolean;
   enabledByDefault: boolean;
-  options: CatalogPatchOption[];
+  options: Array<CatalogPatchOption>;
 }
 
 export interface CatalogApp {
   packageName: string;
   appName: string;
-  compatibleVersions: string[];
+  compatibleVersions: Array<string>;
   recommendedVersion?: string | null;
 }
 
@@ -106,12 +106,12 @@ export interface CatalogSource {
   description?: string | null;
   prerelease: boolean;
   version: string;
-  apps: CatalogApp[];
-  patches: CatalogPatch[];
+  apps: Array<CatalogApp>;
+  patches: Array<CatalogPatch>;
 }
 
 export interface Catalog {
   generatedAt: string;
   cliVersion: string;
-  sources: CatalogSource[];
+  sources: Array<CatalogSource>;
 }

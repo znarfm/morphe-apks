@@ -62,7 +62,7 @@ function entryMatchesPackage(entry: CompatiblePackageEntry, packageName: string)
 export function getCompatiblePatches(
   source: CatalogSource | undefined,
   packageName: string,
-): CatalogPatch[] {
+): Array<CatalogPatch> {
   if (!source) {
     return [];
   }
@@ -80,7 +80,7 @@ export function getCompatiblePatches(
 export function getCompatibleVersions(
   source: CatalogSource | undefined,
   packageName: string,
-): string[] {
+): Array<string> {
   if (!source || !packageName.trim()) {
     return [];
   }
@@ -90,7 +90,7 @@ export function getCompatibleVersions(
 
 export function getAppPatchSources(
   app: Pick<AppConfig, "patchesSource" | "patchesVersion" | "prerelease" | "patchesSources">,
-): PatchSourceConfig[] {
+): Array<PatchSourceConfig> {
   if (app.patchesSources && app.patchesSources.length > 0) {
     return app.patchesSources;
   }
@@ -106,7 +106,7 @@ export function getAppPatchSources(
 export function getIntersectedCompatibleVersions(
   sources: Array<CatalogSource | undefined>,
   packageName: string,
-): { versions: string[]; fellBackToPrimary: boolean } {
+): { versions: Array<string>; fellBackToPrimary: boolean } {
   const perSource = sources
     .map((src) => getCompatibleVersions(src, packageName))
     .filter((vers) => vers.length > 0);
@@ -155,7 +155,10 @@ export interface AggregatedCatalogApp {
   entries: Array<{ source: CatalogSource; app: CatalogApp }>;
 }
 
-export function aggregateCatalogApps(catalog: Catalog | null, query = ""): AggregatedCatalogApp[] {
+export function aggregateCatalogApps(
+  catalog: Catalog | null,
+  query = "",
+): Array<AggregatedCatalogApp> {
   if (!catalog) {
     return [];
   }
