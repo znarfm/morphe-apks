@@ -74,7 +74,6 @@ export default defineConfig({
       "typescript/no-unsafe-assignment": "off",
       "quality/no-array-filter-map": "off",
       "@nkzw/no-instanceof": "off",
-      "typescript/no-non-null-assertion": "off",
     },
     options: { typeAware: true, typeCheck: true },
   },
