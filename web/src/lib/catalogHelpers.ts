@@ -68,7 +68,8 @@ export function sourceHasAppPatches(source: CatalogSource, packageName: string):
     source.apps.some((a) => a.packageName === pkg) ||
     source.patches.some(
       (patch) =>
-        !patch.universal && patch.compatiblePackages.some((entry) => entryMatchesPackage(entry, pkg)),
+        !patch.universal &&
+        patch.compatiblePackages.some((entry) => entryMatchesPackage(entry, pkg)),
     )
   );
 }

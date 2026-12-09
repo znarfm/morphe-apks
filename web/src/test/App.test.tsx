@@ -412,9 +412,7 @@ describe("Morphe APKs Web Configurator", () => {
         name: "Extra Universal Patches (community/extra-universal) — universal only",
       }),
     ).toBeInTheDocument();
-    expect(
-      screen.queryByRole("option", { name: /Unrelated Patches/i }),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByRole("option", { name: /Unrelated Patches/i })).not.toBeInTheDocument();
 
     // Only the universal patch from the second source should appear, not its app-specific patch
     expect(screen.getByText("Universal dark mode")).toBeInTheDocument();
