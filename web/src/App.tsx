@@ -101,6 +101,9 @@ function App() {
   const [activeTab, setActiveTab] = useState<TabId>("apps");
   const [catalog, setCatalog] = useState<Catalog | null>(null);
   const [config, setConfig] = useState<MorpheConfig>(() => createDefaultConfig());
+  const [baselineConfigJson, setBaselineConfigJson] = useState<string>(() =>
+    exportConfigJson(createDefaultConfig()),
+  );
   const [optionsByAppId, setOptionsByAppId] = useState<Record<string, Array<PatchBundle>>>({});
   const [selectedAppId, setSelectedAppId] = useState<string | null>(null);
   const [showAddAppModal, setShowAddAppModal] = useState(false);
@@ -182,6 +185,7 @@ function App() {
           return;
         }
         setConfig(loadedConfig);
+        setBaselineConfigJson(exportConfigJson(loadedConfig));
         setSelectedAppId(loadedConfig.apps[0]?.id ?? null);
 
         const loadedOptions: Record<string, Array<PatchBundle>> = {};
@@ -253,12 +257,14 @@ function App() {
           }
         }
         setConfig(nextConfig);
+        setBaselineConfigJson(exportConfigJson(nextConfig));
         setOptionsByAppId(mappedOptions);
         setSelectedAppId(nextConfig.apps[0]?.id ?? null);
         toast.success(`Imported ${file.name} (${nextConfig.apps.length} app(s)).`);
       } else {
         const nextConfig = normalizeConfig(JSON.parse(await file.text()));
         setConfig(nextConfig);
+        setBaselineConfigJson(exportConfigJson(nextConfig));
         setSelectedAppId(nextConfig.apps[0]?.id ?? null);
         toast.success(`Imported ${file.name} (${nextConfig.apps.length} app(s)).`);
       }
@@ -404,6 +410,7 @@ function App() {
     try {
       const blob = await exportConfigZip(config, optionsByAppId, catalog);
       downloadBlob(blob, "morphe-config.zip");
+      setBaselineConfigJson(exportConfigJson(config));
       toast.success("Exported morphe-config.zip.");
     } catch (error) {
       notifyError(error, "Failed to export morphe-config.zip");
@@ -413,6 +420,7 @@ function App() {
   const handleExportConfigOnly = () => {
     const json = exportConfigJson(config);
     downloadBlob(new Blob([json], { type: "application/json" }), "config.json");
+    setBaselineConfigJson(json);
     toast.success("Exported config.json.");
   };
 
@@ -423,6 +431,7 @@ function App() {
     toast.success(`Exported ${app.id}.json.`);
   };
 
+  const isConfigDirty = exportConfigJson(config) !== baselineConfigJson;
   const enabledAppsCount = config.apps.filter((a) => a.enabled).length;
 
   return (
@@ -685,6 +694,7 @@ function App() {
                   onDownloadAppOptions={handleDownloadAppOptions}
                   onImportAppOptions={(appId, rawText) => handleImportOptionsJson(rawText, appId)}
                   onRemoveApp={handleRemoveApp}
+                  isConfigDirty={isConfigDirty}
                 />
               ) : (
                 <div className="rounded-2xl border border-dashed border-(--border-subtle) bg-(--bg-card) p-10 text-center text-sm text-(--text-tertiary)">
