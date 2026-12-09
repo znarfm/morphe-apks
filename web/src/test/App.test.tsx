@@ -312,4 +312,112 @@ describe("Morphe APKs Web Configurator", () => {
       expect(screen.getByDisplayValue("com.google.android.apps.youtube.music")).toBeInTheDocument();
     });
   });
+
+  it("allows adding another patch source with universal patches and shows only its universal patches", async () => {
+    const multiSourceCatalog: Catalog = {
+      ...sampleCatalog,
+      sources: [
+        ...sampleCatalog.sources,
+        {
+          id: "extra-universal",
+          name: "Extra Universal Patches",
+          url: "community/extra-universal",
+          prerelease: false,
+          version: "v1.0.0",
+          apps: [
+            {
+              packageName: "com.example.other",
+              appName: "Other App",
+              compatibleVersions: ["1.0.0"],
+              recommendedVersion: "1.0.0",
+            },
+          ],
+          patches: [
+            {
+              name: "Other app only patch",
+              description: "Only for Other App",
+              compatiblePackages: ["com.example.other"],
+              universal: false,
+              enabledByDefault: true,
+              options: [],
+            },
+            {
+              name: "Universal dark mode",
+              description: "Works on any app",
+              compatiblePackages: [],
+              universal: true,
+              enabledByDefault: false,
+              options: [],
+            },
+          ],
+        },
+        {
+          id: "unrelated-no-universal",
+          name: "Unrelated Patches",
+          url: "community/unrelated-patches",
+          prerelease: false,
+          version: "v1.0.0",
+          apps: [
+            {
+              packageName: "com.example.unrelated",
+              appName: "Unrelated App",
+              compatibleVersions: ["2.0.0"],
+              recommendedVersion: "2.0.0",
+            },
+          ],
+          patches: [
+            {
+              name: "Unrelated patch",
+              description: "Not universal",
+              compatiblePackages: ["com.example.unrelated"],
+              universal: false,
+              enabledByDefault: true,
+              options: [],
+            },
+          ],
+        },
+      ],
+    };
+
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
+      const url = typeof input === "string" ? input : "href" in input ? input.href : input.url;
+      if (url.endsWith("/catalog.json") || url === "./catalog.json") {
+        return new Response(JSON.stringify(multiSourceCatalog), { status: 200 });
+      }
+      if (url.endsWith("/config.json") || url === "./config.json") {
+        return new Response(JSON.stringify(sampleConfig), { status: 200 });
+      }
+      if (url.endsWith("/options/youtube.json") || url === "./options/youtube.json") {
+        return new Response(JSON.stringify(sampleYoutubeOptions), { status: 200 });
+      }
+      return new Response("Not Found", { status: 404 });
+    });
+
+    const user = userEvent.setup();
+    render(<App />);
+
+    await waitFor(() => {
+      expect(screen.getByText("Custom branding")).toBeInTheDocument();
+    });
+
+    // Add source should be enabled because Extra Universal Patches has universal patches
+    const addSourceBtn = screen.getByRole("button", { name: /Add source/i });
+    expect(addSourceBtn).toBeEnabled();
+    await user.click(addSourceBtn);
+
+    // Second source dropdown should show Extra Universal Patches (universal only), not Unrelated Patches
+    await user.click(screen.getByRole("combobox", { name: "Patches Source 2" }));
+    expect(
+      screen.getByRole("option", {
+        name: "Extra Universal Patches (community/extra-universal) — universal only",
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("option", { name: /Unrelated Patches/i }),
+    ).not.toBeInTheDocument();
+
+    // Only the universal patch from the second source should appear, not its app-specific patch
+    expect(screen.getByText("Universal dark mode")).toBeInTheDocument();
+    expect(screen.queryByText("Other app only patch")).not.toBeInTheDocument();
+  });
 });

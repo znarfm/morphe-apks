@@ -59,6 +59,24 @@ function entryMatchesPackage(entry: CompatiblePackageEntry, packageName: string)
   return entry.packageName === packageName;
 }
 
+export function sourceHasAppPatches(source: CatalogSource, packageName: string): boolean {
+  const pkg = packageName.trim();
+  if (!pkg) {
+    return false;
+  }
+  return (
+    source.apps.some((a) => a.packageName === pkg) ||
+    source.patches.some(
+      (patch) =>
+        !patch.universal && patch.compatiblePackages.some((entry) => entryMatchesPackage(entry, pkg)),
+    )
+  );
+}
+
+export function sourceHasUniversalPatches(source: CatalogSource): boolean {
+  return source.patches.some((patch) => patch.universal);
+}
+
 export function getCompatiblePatches(
   source: CatalogSource | undefined,
   packageName: string,

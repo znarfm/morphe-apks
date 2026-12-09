@@ -17,6 +17,8 @@ import {
   getIntersectedCompatibleVersions,
   getRecommendedVersion,
   normalizeRepoSlug,
+  sourceHasAppPatches,
+  sourceHasUniversalPatches,
 } from "../lib/catalogHelpers";
 import { buildOptionsForApp } from "../lib/configIO";
 import { AppIcon } from "./Icons";
@@ -361,17 +363,43 @@ export function AppEditor({
     const bySlug = new Map<string, string>();
     const pkg = app.packageName.trim();
     const allSources = catalog?.sources ?? [];
-    const matchingSources = pkg
-      ? allSources.filter((s) => s.apps.some((a) => a.packageName === pkg))
-      : allSources;
-    const sourcesToShow = matchingSources.length > 0 ? matchingSources : allSources;
 
-    sourcesToShow.forEach((s) => {
-      const slug = normalizeRepoSlug(s.url);
-      if (!bySlug.has(slug)) {
-        bySlug.set(slug, `${s.name} (${slug})`);
+    if (!pkg) {
+      allSources.forEach((s) => {
+        const slug = normalizeRepoSlug(s.url);
+        if (!bySlug.has(slug)) {
+          bySlug.set(slug, `${s.name} (${slug})`);
+        }
+      });
+    } else {
+      const appMatchingSources = allSources.filter((s) => sourceHasAppPatches(s, pkg));
+      const universalOnlySources = allSources.filter(
+        (s) => !sourceHasAppPatches(s, pkg) && sourceHasUniversalPatches(s),
+      );
+
+      if (appMatchingSources.length > 0 || universalOnlySources.length > 0) {
+        appMatchingSources.forEach((s) => {
+          const slug = normalizeRepoSlug(s.url);
+          if (!bySlug.has(slug)) {
+            bySlug.set(slug, `${s.name} (${slug})`);
+          }
+        });
+        universalOnlySources.forEach((s) => {
+          const slug = normalizeRepoSlug(s.url);
+          if (!bySlug.has(slug)) {
+            bySlug.set(slug, `${s.name} (${slug}) — universal only`);
+          }
+        });
+      } else {
+        allSources.forEach((s) => {
+          const slug = normalizeRepoSlug(s.url);
+          if (!bySlug.has(slug)) {
+            bySlug.set(slug, `${s.name} (${slug})`);
+          }
+        });
       }
-    });
+    }
+
     appSources.forEach((src) => {
       const currentSlug = normalizeRepoSlug(src.source);
       if (currentSlug && !bySlug.has(currentSlug)) {
