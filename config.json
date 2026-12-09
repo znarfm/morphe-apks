@@ -94,6 +94,18 @@
       "patchesSource": "rushiranpise/morphe-patches",
       "patchesVersion": "latest",
       "prerelease": false,
+      "patchesSources": [
+        {
+          "source": "rushiranpise/morphe-patches",
+          "version": "latest",
+          "prerelease": false
+        },
+        {
+          "source": "MorpheApp/morphe-patches",
+          "version": "latest",
+          "prerelease": false
+        }
+      ],
       "optionsFile": "options/strava-morphe-patches.json",
       "version": "auto",
       "apkSources": {

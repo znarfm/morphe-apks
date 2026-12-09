@@ -1,5 +1,15 @@
 import { useEffect, useRef, useState } from "react";
-import { Archive, ChevronDown, Download, FileJson, FolderUp, Moon, Plus, Sun } from "lucide-react";
+import {
+  Archive,
+  ChevronDown,
+  Download,
+  FileJson,
+  FolderUp,
+  Menu,
+  Moon,
+  Plus,
+  Sun,
+} from "lucide-react";
 import { Toaster, toast } from "sonner";
 import type {
   AppConfig,
@@ -27,12 +37,11 @@ import {
 import { GlobalSettingsForm } from "./components/GlobalSettingsForm";
 import { SourcesBrowser } from "./components/SourcesBrowser";
 import { AppEditor } from "./components/AppEditor";
-import { JsonPreview } from "./components/JsonPreview";
 import { AddAppModal } from "./components/AddAppModal";
 import { Footer } from "./components/Footer";
 import { AppIcon } from "./components/Icons";
 
-type TabId = "apps" | "sources" | "global" | "preview";
+type TabId = "apps" | "sources" | "global";
 type ColorScheme = "dark" | "light";
 type ColorSchemeOverride = ColorScheme | null;
 
@@ -101,13 +110,21 @@ function App() {
   const [activeTab, setActiveTab] = useState<TabId>("apps");
   const [catalog, setCatalog] = useState<Catalog | null>(null);
   const [config, setConfig] = useState<MorpheConfig>(() => createDefaultConfig());
+  const [baselineConfigJson, setBaselineConfigJson] = useState<string>(() =>
+    exportConfigJson(createDefaultConfig()),
+  );
   const [optionsByAppId, setOptionsByAppId] = useState<Record<string, Array<PatchBundle>>>({});
   const [selectedAppId, setSelectedAppId] = useState<string | null>(null);
   const [showAddAppModal, setShowAddAppModal] = useState(false);
   const fileMenuPopoverRef = useRef<HTMLDivElement>(null);
+  const navMenuPopoverRef = useRef<HTMLDivElement>(null);
 
   const hideFileMenu = () => {
     fileMenuPopoverRef.current?.hidePopover?.();
+  };
+
+  const hideNavMenu = () => {
+    navMenuPopoverRef.current?.hidePopover?.();
   };
 
   useEffect(() => {
@@ -182,6 +199,7 @@ function App() {
           return;
         }
         setConfig(loadedConfig);
+        setBaselineConfigJson(exportConfigJson(loadedConfig));
         setSelectedAppId(loadedConfig.apps[0]?.id ?? null);
 
         const loadedOptions: Record<string, Array<PatchBundle>> = {};
@@ -253,12 +271,14 @@ function App() {
           }
         }
         setConfig(nextConfig);
+        setBaselineConfigJson(exportConfigJson(nextConfig));
         setOptionsByAppId(mappedOptions);
         setSelectedAppId(nextConfig.apps[0]?.id ?? null);
         toast.success(`Imported ${file.name} (${nextConfig.apps.length} app(s)).`);
       } else {
         const nextConfig = normalizeConfig(JSON.parse(await file.text()));
         setConfig(nextConfig);
+        setBaselineConfigJson(exportConfigJson(nextConfig));
         setSelectedAppId(nextConfig.apps[0]?.id ?? null);
         toast.success(`Imported ${file.name} (${nextConfig.apps.length} app(s)).`);
       }
@@ -404,6 +424,7 @@ function App() {
     try {
       const blob = await exportConfigZip(config, optionsByAppId, catalog);
       downloadBlob(blob, "morphe-config.zip");
+      setBaselineConfigJson(exportConfigJson(config));
       toast.success("Exported morphe-config.zip.");
     } catch (error) {
       notifyError(error, "Failed to export morphe-config.zip");
@@ -413,6 +434,7 @@ function App() {
   const handleExportConfigOnly = () => {
     const json = exportConfigJson(config);
     downloadBlob(new Blob([json], { type: "application/json" }), "config.json");
+    setBaselineConfigJson(json);
     toast.success("Exported config.json.");
   };
 
@@ -423,13 +445,64 @@ function App() {
     toast.success(`Exported ${app.id}.json.`);
   };
 
+  const isConfigDirty = exportConfigJson(config) !== baselineConfigJson;
   const enabledAppsCount = config.apps.filter((a) => a.enabled).length;
 
   return (
     <div className="flex min-h-dvh flex-col bg-(--bg-page) text-(--text-primary)">
       <header className="sticky top-0 z-20 border-b border-(--border-subtle) bg-(--bg-glass) backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2.5 sm:gap-x-4 sm:px-6 lg:flex-nowrap lg:py-3.5">
-          <div className="order-1 flex min-w-0 items-center gap-2 sm:gap-3">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-2.5 sm:gap-x-4 sm:px-6 lg:py-3.5">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+            <div className="relative">
+              <button
+                type="button"
+                popoverTarget="nav-menu-popover"
+                aria-label="Open navigation menu"
+                title="Navigation menu"
+                className="inline-flex size-8 items-center justify-center rounded-full border border-(--border-subtle) bg-(--bg-card) text-(--text-secondary) transition hover:border-(--border-hover) hover:text-(--text-primary)"
+              >
+                <Menu className="size-4" />
+              </button>
+
+              <div
+                id="nav-menu-popover"
+                ref={navMenuPopoverRef}
+                popover="auto"
+                className="nav-menu-popover w-56 max-w-[calc(100vw-2rem)] overflow-hidden rounded-xl border border-(--border-subtle) bg-(--bg-card) p-1.5 text-(--text-primary) shadow-xl"
+              >
+                <nav aria-label="Configurator sections" className="flex flex-col gap-0.5">
+                  {(
+                    [
+                      { id: "apps", label: "Apps & Patches" },
+                      { id: "sources", label: "Sources & Catalog" },
+                      { id: "global", label: "Global Settings" },
+                    ] as const
+                  ).map(({ id, label }) => {
+                    const isActive = activeTab === id;
+                    return (
+                      <button
+                        key={id}
+                        type="button"
+                        aria-current={isActive ? "page" : undefined}
+                        onClick={() => {
+                          setActiveTab(id);
+                          hideNavMenu();
+                        }}
+                        className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs font-medium transition ${
+                          isActive
+                            ? "bg-(--brand-teal)/10 text-(--brand-teal)"
+                            : "text-(--text-secondary) hover:bg-(--bg-hover) hover:text-(--text-primary)"
+                        }`}
+                      >
+                        <span>{label}</span>
+                        {isActive && <span className="size-1.5 rounded-full bg-(--brand-teal)" />}
+                      </button>
+                    );
+                  })}
+                </nav>
+              </div>
+            </div>
+
             <a
               href="https://morphe.software/"
               target="_blank"
@@ -450,39 +523,7 @@ function App() {
             </span>
           </div>
 
-          <nav
-            aria-label="Configurator sections"
-            className="no-scrollbar order-3 -mx-4 flex w-[calc(100%+2rem)] items-center justify-between gap-2 overflow-x-auto border-t border-(--border-subtle) px-4 pt-2 whitespace-nowrap sm:-mx-6 sm:w-[calc(100%+3rem)] sm:justify-start sm:gap-5 sm:px-6 lg:order-2 lg:m-0 lg:ml-auto lg:w-auto lg:gap-5 lg:overflow-visible lg:border-0 lg:p-0"
-          >
-            {(
-              [
-                { id: "apps", label: "Apps & Patches", shortLabel: "Apps" },
-                { id: "sources", label: "Sources & Catalog", shortLabel: "Sources" },
-                { id: "global", label: "Global Settings", shortLabel: "Global" },
-                { id: "preview", label: "JSON Preview", shortLabel: "JSON" },
-              ] as const
-            ).map(({ id, label, shortLabel }) => {
-              const isActive = activeTab === id;
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  aria-current={isActive ? "page" : undefined}
-                  onClick={() => setActiveTab(id)}
-                  className={`shrink-0 text-xs font-medium transition sm:text-sm ${
-                    isActive
-                      ? "text-(--brand-teal)"
-                      : "text-(--text-secondary) hover:text-(--text-primary)"
-                  }`}
-                >
-                  <span className="sm:hidden">{shortLabel}</span>
-                  <span className="hidden sm:inline">{label}</span>
-                </button>
-              );
-            })}
-          </nav>
-
-          <div className="order-2 flex shrink-0 items-center gap-1.5 sm:gap-2 lg:order-3">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <button
               type="button"
               onClick={toggleTheme}
@@ -685,6 +726,7 @@ function App() {
                   onDownloadAppOptions={handleDownloadAppOptions}
                   onImportAppOptions={(appId, rawText) => handleImportOptionsJson(rawText, appId)}
                   onRemoveApp={handleRemoveApp}
+                  isConfigDirty={isConfigDirty}
                 />
               ) : (
                 <div className="rounded-2xl border border-dashed border-(--border-subtle) bg-(--bg-card) p-10 text-center text-sm text-(--text-tertiary)">
@@ -706,15 +748,6 @@ function App() {
         )}
 
         {activeTab === "global" && <GlobalSettingsForm config={config} onChange={setConfig} />}
-
-        {activeTab === "preview" && (
-          <JsonPreview
-            config={config}
-            selectedApp={selectedApp}
-            optionsByAppId={optionsByAppId}
-            catalog={catalog}
-          />
-        )}
       </main>
 
       <Footer theme={theme} />

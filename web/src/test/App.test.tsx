@@ -418,4 +418,50 @@ describe("Morphe APKs Web Configurator", () => {
     expect(screen.getByText("Universal dark mode")).toBeInTheDocument();
     expect(screen.queryByText("Other app only patch")).not.toBeInTheDocument();
   });
+
+  it("disables per-app Export options when config.json has unsaved changes and re-enables after export", async () => {
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
+      const url = typeof input === "string" ? input : "href" in input ? input.href : input.url;
+      if (url.endsWith("/catalog.json") || url === "./catalog.json") {
+        return new Response(JSON.stringify(sampleCatalog), { status: 200 });
+      }
+      if (url.endsWith("/config.json") || url === "./config.json") {
+        return new Response(JSON.stringify(sampleConfig), { status: 200 });
+      }
+      if (url.endsWith("/options/youtube.json") || url === "./options/youtube.json") {
+        return new Response(JSON.stringify(sampleYoutubeOptions), { status: 200 });
+      }
+      return new Response("Not Found", { status: 404 });
+    });
+    vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:mock-config");
+    vi.spyOn(URL, "revokeObjectURL").mockImplementation(() => {});
+    vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
+
+    const user = userEvent.setup();
+    render(<App />);
+
+    await waitFor(() => {
+      expect(screen.getByText("Custom branding")).toBeInTheDocument();
+    });
+
+    const exportOptionsBtn = screen.getByRole("button", { name: /Export options/i });
+    expect(exportOptionsBtn).toBeEnabled();
+
+    // Modify a config.json field (App Name)
+    const appNameInput = screen.getByDisplayValue("YouTube");
+    await user.type(appNameInput, " Pro");
+
+    expect(exportOptionsBtn).toBeDisabled();
+    expect(exportOptionsBtn).toHaveAttribute(
+      "title",
+      expect.stringContaining("config.json has unsaved changes"),
+    );
+
+    // Exporting ZIP syncs config.json baseline and re-enables Export options
+    await user.click(screen.getByRole("button", { name: /Export morphe-config\.zip/i }));
+
+    await waitFor(() => {
+      expect(exportOptionsBtn).toBeEnabled();
+    });
+  });
 });

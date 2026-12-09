@@ -35,6 +35,7 @@ interface AppEditorProps {
   onDownloadAppOptions: (app: AppConfig) => void;
   onImportAppOptions: (appId: string, rawText: string) => void;
   onRemoveApp: (appId: string) => void;
+  isConfigDirty?: boolean;
 }
 
 function formatOptionValue(val: unknown): string {
@@ -222,6 +223,7 @@ export function AppEditor({
   onDownloadAppOptions,
   onImportAppOptions,
   onRemoveApp,
+  isConfigDirty = false,
 }: AppEditorProps) {
   const [patchQuery, setPatchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<PatchStatusFilter>("all");
@@ -600,8 +602,13 @@ export function AppEditor({
             <button
               type="button"
               onClick={() => onDownloadAppOptions(app)}
-              title={`Download ${app.id}.json`}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-(--border-subtle) bg-(--bg-elevated) px-3 py-1.5 text-xs font-medium text-(--text-primary) hover:border-(--brand-teal)/60"
+              disabled={isConfigDirty}
+              title={
+                isConfigDirty
+                  ? "config.json has unsaved changes — use Export ZIP (or export config.json first) to keep files in sync"
+                  : `Download ${app.id}.json`
+              }
+              className="inline-flex items-center gap-1.5 rounded-lg border border-(--border-subtle) bg-(--bg-elevated) px-3 py-1.5 text-xs font-medium text-(--text-primary) hover:border-(--brand-teal)/60 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-(--border-subtle)"
             >
               <Download className="size-3.5" />
               Export options
