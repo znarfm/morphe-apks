@@ -20,9 +20,13 @@
       "patchesSource": "rushiranpise/morphe-patches",
       "patchesTag": "v1.23.1",
       "appVersion": "480.15",
-      "configHash": "67c72b118211e83c49b2f3801414ec0f1bc9ec517e0b7a2bb8ad376a1f220eee",
+      "configHash": "0b49dadfe731477e57440b77f6630a7fc40a54ecfb0a7784bca7579555a961fc",
       "apkFile": "strava-morphe-v480.15-arm64-v8a.apk",
-      "releaseTag": "1"
+      "releaseTag": "2",
+      "patchesTags": {
+        "rushiranpise/morphe-patches": "v1.23.1",
+        "MorpheApp/morphe-patches": "v2.5.0"
+      }
     },
     "youtube-morphe": {
       "patchesSource": "MorpheApp/morphe-patches",
