@@ -10,10 +10,10 @@ run() {
 	while
 		BASEPATH=$(get_basepath)
 		SVCL=$?
-		[ $SVCL = 20 ]
+		[ "$SVCL" = 20 ]
 	do sleep 2; done
 
-	if [ $SVCL != 0 ]; then
+	if [ "$SVCL" != 0 ]; then
 		ch_desc_err "App not installed: '$BASEPATH'. If this was unexpected, consider using rvmm-zygisk-mount."
 		return
 	fi

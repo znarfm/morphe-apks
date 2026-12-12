@@ -4,7 +4,8 @@ RVPATH=/data/adb/rvhc/${MODDIR##*/}.apk
 . "$MODDIR/config"
 
 ch_desc() {
-	sed -i "s|^description=.*|description=${1}|" "$MODDIR/module.prop"
+	DESC=$(printf '%s' "$1" | sed 's/[\\&|]/\\&/g')
+	sed -i "s|^description=.*|description=${DESC}|" "$MODDIR/module.prop"
 }
 
 ch_desc_err() {
