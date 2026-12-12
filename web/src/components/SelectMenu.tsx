@@ -5,7 +5,6 @@ import { useDismissOnOutsideClick } from "../lib/useDismissOnOutsideClick";
 export interface SelectOption<T extends string = string> {
   value: T;
   label: string;
-  description?: string;
   disabled?: boolean;
 }
 
@@ -16,7 +15,6 @@ interface SelectMenuProps<T extends string = string> {
   ariaLabel?: string;
   id?: string;
   size?: "sm" | "md";
-  placeholder?: string;
   className?: string;
   menuAlign?: "left" | "right";
   menuMinWidth?: "trigger" | "auto";
@@ -29,7 +27,6 @@ export function SelectMenu<T extends string = string>({
   ariaLabel,
   id,
   size = "md",
-  placeholder = "Select…",
   className = "",
   menuAlign = "left",
   menuMinWidth = "trigger",
@@ -45,14 +42,18 @@ export function SelectMenu<T extends string = string>({
 
   const selectedOption = options.find((opt) => opt.value === value);
 
-  const openMenu = () => {
+  const openMenu = (initialIndex?: number) => {
     if (triggerRef.current) {
       const rect = triggerRef.current.getBoundingClientRect();
       const spaceBelow = window.innerHeight - rect.bottom;
       setOpenUpward(spaceBelow < 240 && rect.top > spaceBelow);
     }
-    const idx = options.findIndex((opt) => opt.value === value && !opt.disabled);
-    setActiveIndex(idx >= 0 ? idx : options.findIndex((opt) => !opt.disabled));
+    if (initialIndex !== undefined) {
+      setActiveIndex(initialIndex);
+    } else {
+      const idx = options.findIndex((opt) => opt.value === value && !opt.disabled);
+      setActiveIndex(idx >= 0 ? idx : options.findIndex((opt) => !opt.disabled));
+    }
     setOpen(true);
   };
 
@@ -87,6 +88,18 @@ export function SelectMenu<T extends string = string>({
     }
   };
 
+  const findEdgeIndex = (fromEnd: boolean): number => {
+    if (fromEnd) {
+      for (let i = options.length - 1; i >= 0; i -= 1) {
+        if (!options[i]?.disabled) {
+          return i;
+        }
+      }
+      return -1;
+    }
+    return options.findIndex((opt) => !opt.disabled);
+  };
+
   const handleTriggerKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>) => {
     if (event.key === "ArrowDown") {
       event.preventDefault();
@@ -101,6 +114,22 @@ export function SelectMenu<T extends string = string>({
         openMenu();
       } else {
         moveActive(-1);
+      }
+    } else if (event.key === "Home") {
+      event.preventDefault();
+      const first = findEdgeIndex(false);
+      if (!open) {
+        openMenu(first);
+      } else if (first >= 0) {
+        setActiveIndex(first);
+      }
+    } else if (event.key === "End") {
+      event.preventDefault();
+      const last = findEdgeIndex(true);
+      if (!open) {
+        openMenu(last);
+      } else if (last >= 0) {
+        setActiveIndex(last);
       }
     } else if (event.key === "Enter" || event.key === " ") {
       if (open && activeIndex >= 0 && options[activeIndex] && !options[activeIndex].disabled) {
@@ -122,6 +151,9 @@ export function SelectMenu<T extends string = string>({
       ? "min-w-full max-w-[calc(100vw-2rem)]"
       : "min-w-[11rem] w-max max-w-[calc(100vw-2rem)]";
 
+  const activeDescendantId =
+    open && activeIndex >= 0 ? `${listboxId}-opt-${activeIndex}` : undefined;
+
   return (
     <div ref={rootRef} className={`relative ${className}`}>
       <button
@@ -133,11 +165,12 @@ export function SelectMenu<T extends string = string>({
         aria-expanded={open}
         aria-haspopup="listbox"
         aria-controls={open ? listboxId : undefined}
+        aria-activedescendant={activeDescendantId}
         onClick={() => (open ? closeMenu() : openMenu())}
         onKeyDown={handleTriggerKeyDown}
         className={`flex w-full items-center justify-between border border-(--border-subtle) bg-(--bg-elevated) text-left text-(--text-primary) transition hover:border-(--border-hover) focus:border-(--brand-teal) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal) ${sizeClasses}`}
       >
-        <span className="min-w-0 truncate">{selectedOption?.label ?? placeholder}</span>
+        <span className="min-w-0 truncate">{selectedOption?.label ?? "Select…"}</span>
         <ChevronDown
           className={`size-3.5 shrink-0 text-(--text-tertiary) transition-transform duration-150 ${
             open ? "rotate-180 text-(--brand-teal)" : ""
@@ -161,6 +194,7 @@ export function SelectMenu<T extends string = string>({
             return (
               <button
                 key={opt.value}
+                id={`${listboxId}-opt-${idx}`}
                 type="button"
                 role="option"
                 aria-selected={isSelected}
@@ -183,14 +217,7 @@ export function SelectMenu<T extends string = string>({
                       : "text-(--text-primary) hover:bg-(--bg-hover)"
                 } disabled:cursor-not-allowed disabled:opacity-40`}
               >
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate">{opt.label}</span>
-                  {opt.description && (
-                    <span className="block truncate text-[11px] font-normal text-(--text-tertiary)">
-                      {opt.description}
-                    </span>
-                  )}
-                </span>
+                <span className="min-w-0 flex-1 truncate">{opt.label}</span>
                 {isSelected && <Check className="size-3.5 shrink-0 text-(--brand-teal)" />}
               </button>
             );

@@ -1,10 +1,21 @@
-export const ARCH_OPTIONS = ["arm64-v8a", "armeabi-v7a", "x86_64", "x86", "all"] as const;
+export const ARCH_OPTIONS = [
+  "arm64-v8a",
+  "arm-v7a",
+  "armeabi-v7a",
+  "x86_64",
+  "x86",
+  "both",
+  "all",
+] as const;
 export type ArchOption = (typeof ARCH_OPTIONS)[number];
 
 export const BUILD_MODES = ["apk", "module", "both"] as const;
 export type BuildMode = (typeof BUILD_MODES)[number];
 
-export interface ApkSources {
+export const INCLUDE_STOCK_MODES = ["merged", "split", "disable"] as const;
+export type IncludeStockMode = (typeof INCLUDE_STOCK_MODES)[number];
+
+interface ApkSources {
   apkmirror?: string;
   uptodown?: string;
   archive?: string;
@@ -25,6 +36,9 @@ export interface AppConfig {
   brand: string;
   arch: ArchOption;
   buildMode: BuildMode;
+  includeStock?: IncludeStockMode;
+  cliSource?: string;
+  cliVersion?: string;
   patchesSource: string;
   patchesVersion: string;
   prerelease: boolean;
@@ -45,7 +59,7 @@ export interface MorpheConfig {
   apps: Array<AppConfig>;
 }
 
-export interface PatchBundleMeta {
+interface PatchBundleMeta {
   created_at?: string | null;
   updated_at?: string | null;
   source?: string | null;
@@ -62,7 +76,7 @@ export interface PatchBundle {
   patches: Record<string, PatchEntry>;
 }
 
-export interface CatalogPatchOptionValue {
+interface CatalogPatchOptionValue {
   label: string;
   value: unknown;
 }

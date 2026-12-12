@@ -1,12 +1,10 @@
 import type { MorpheConfig } from "../types";
+import { INPUT_CLASS } from "../lib/styles";
 
 interface GlobalSettingsFormProps {
   config: MorpheConfig;
   onChange: (updated: MorpheConfig) => void;
 }
-
-const INPUT_CLASS =
-  "rounded-xl border border-(--border-subtle) bg-(--bg-elevated) px-3 py-2 text-sm text-(--text-primary) placeholder:text-(--text-tertiary) focus:border-(--brand-teal) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal)";
 
 export function GlobalSettingsForm({ config, onChange }: GlobalSettingsFormProps) {
   const update = <K extends keyof MorpheConfig>(key: K, value: MorpheConfig[K]) => {

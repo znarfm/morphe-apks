@@ -16,7 +16,7 @@ export function getPlayStoreIconUrl(packageName?: string | null): string | null 
   return `${PLAY_STORE_ICON_URL}/${trimmed}`;
 }
 
-export interface BundleAvatarInfo {
+interface BundleAvatarInfo {
   isMorpheOfficial: boolean;
   primaryUrl: string | null;
   fallbackUrl: string | null;

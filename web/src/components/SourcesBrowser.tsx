@@ -33,6 +33,11 @@ export function SourcesBrowser({
   const [newAppName, setNewAppName] = useState("");
   const [newPackageName, setNewPackageName] = useState("");
 
+  const effectiveTargetAppId =
+    targetAppId === "new" || apps.some((a) => a.id === targetAppId)
+      ? targetAppId
+      : (apps[0]?.id ?? "new");
+
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) {
@@ -51,7 +56,7 @@ export function SourcesBrowser({
     try {
       onImportOptionsJson(
         optionsText,
-        targetAppId,
+        effectiveTargetAppId,
         newAppName.trim() || undefined,
         newPackageName.trim() || undefined,
       );
@@ -216,7 +221,7 @@ export function SourcesBrowser({
                 ariaLabel="Target app for options.json"
                 size="sm"
                 className="w-full min-w-0 sm:w-auto sm:max-w-full"
-                value={targetAppId}
+                value={effectiveTargetAppId}
                 onChange={setTargetAppId}
                 options={[
                   ...apps.map((app) => ({
@@ -228,7 +233,7 @@ export function SourcesBrowser({
               />
             </div>
 
-            {targetAppId === "new" && (
+            {effectiveTargetAppId === "new" && (
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                 <input
                   type="text"
