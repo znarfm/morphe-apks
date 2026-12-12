@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ExternalLink, FileUp, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import type { AppConfig, Catalog, CatalogApp, CatalogSource } from "../types";
-import { buildForkDispatchUrl } from "../lib/catalogHelpers";
+import { buildForkDispatchUrl, detectRepoFromLocation } from "../lib/catalogHelpers";
 import { CatalogPickerControls, CatalogPickerList } from "./CatalogPicker";
 import type { CatalogView } from "./CatalogPicker";
 import { SelectMenu } from "./SelectMenu";
@@ -27,7 +27,11 @@ export function SourcesBrowser({
 }: SourcesBrowserProps) {
   const [view, setView] = useState<CatalogView>("bundles");
   const [query, setQuery] = useState("");
-  const [forkRepo, setForkRepo] = useState("MorpheApp/morphe-apks");
+  const [forkRepo, setForkRepo] = useState(
+    () =>
+      detectRepoFromLocation(window.location.hostname, window.location.pathname) ??
+      "MorpheApp/morphe-apks",
+  );
   const [optionsText, setOptionsText] = useState("");
   const [targetAppId, setTargetAppId] = useState<string>(apps[0]?.id ?? "new");
   const [newAppName, setNewAppName] = useState("");
