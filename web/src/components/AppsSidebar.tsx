@@ -52,7 +52,7 @@ export function AppsSidebar({
   return (
     <aside
       aria-label="Configured apps"
-      className="space-y-3 lg:sticky lg:top-20 lg:col-span-3 lg:max-h-[calc(100dvh-6rem)] lg:self-start lg:overflow-y-auto lg:overscroll-contain"
+      className="min-w-0 space-y-3 lg:sticky lg:top-20 lg:col-span-3 lg:max-h-[calc(100dvh-6rem)] lg:self-start lg:overflow-y-auto lg:overscroll-contain"
     >
       <div className="flex items-center justify-between">
         <h2 className="text-xs font-semibold tracking-wider text-(--text-tertiary) uppercase">

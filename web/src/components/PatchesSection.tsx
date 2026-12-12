@@ -95,33 +95,39 @@ export function PatchesSection({
       </div>
 
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-(--border-subtle) bg-(--bg-page) p-2.5">
-        <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Patch filter">
-          {(
-            [
-              ["all", "All"],
-              ["enabled", "Enabled"],
-              ["disabled", "Disabled"],
-              ["universal", "Universal"],
-            ] as const
-          ).map(([value, label]) => (
-            <button
-              key={value}
-              type="button"
-              aria-pressed={statusFilter === value}
-              onClick={() => onStatusFilterChange(value)}
-              className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
-                statusFilter === value
-                  ? "bg-(--brand-teal) text-(--bg-page)"
-                  : "border border-(--border-subtle) bg-(--bg-elevated) text-(--text-secondary) hover:border-(--brand-teal)/60 hover:text-(--text-primary)"
-              }`}
-            >
-              {label}
-            </button>
-          ))}
+        <div className="flex min-w-0 flex-wrap items-center gap-2">
+          <div
+            className="inline-flex max-w-full divide-x divide-(--border-subtle) overflow-hidden rounded-lg border border-(--border-subtle) bg-(--bg-elevated)"
+            role="group"
+            aria-label="Patch filter"
+          >
+            {(
+              [
+                ["all", "All"],
+                ["enabled", "Enabled"],
+                ["disabled", "Disabled"],
+                ["universal", "Universal"],
+              ] as const
+            ).map(([value, label]) => (
+              <button
+                key={value}
+                type="button"
+                aria-pressed={statusFilter === value}
+                onClick={() => onStatusFilterChange(value)}
+                className={`px-2.5 py-1 text-xs font-medium whitespace-nowrap transition-colors ${
+                  statusFilter === value
+                    ? "bg-(--brand-teal) text-(--bg-page)"
+                    : "text-(--text-secondary) hover:bg-(--bg-hover) hover:text-(--text-primary)"
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
 
           {appSources.length > 1 && (
             <div
-              className="flex flex-wrap items-center gap-1.5 border-l border-(--border-subtle) pl-2"
+              className="no-scrollbar inline-flex max-w-full divide-x divide-(--border-subtle) overflow-x-auto rounded-lg border border-(--border-subtle) bg-(--bg-elevated)"
               role="group"
               aria-label="Filter by patch source"
             >
@@ -129,10 +135,10 @@ export function PatchesSection({
                 type="button"
                 aria-pressed={effectiveSourceFilter === "all"}
                 onClick={() => onSourceFilterChange("all")}
-                className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
+                className={`shrink-0 px-2.5 py-1 text-xs font-medium whitespace-nowrap transition-colors ${
                   effectiveSourceFilter === "all"
                     ? "bg-(--brand-teal) text-(--bg-page)"
-                    : "border border-(--border-subtle) bg-(--bg-elevated) text-(--text-secondary) hover:border-(--brand-teal)/60 hover:text-(--text-primary)"
+                    : "text-(--text-secondary) hover:bg-(--bg-hover) hover:text-(--text-primary)"
                 }`}
               >
                 All sources
@@ -147,10 +153,10 @@ export function PatchesSection({
                     type="button"
                     aria-pressed={isSelected}
                     onClick={() => onSourceFilterChange(value)}
-                    className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
+                    className={`inline-flex shrink-0 items-center gap-1.5 px-2.5 py-1 text-xs font-medium whitespace-nowrap transition-colors ${
                       isSelected
                         ? "bg-(--brand-teal) text-(--bg-page)"
-                        : "border border-(--border-subtle) bg-(--bg-elevated) text-(--text-secondary) hover:border-(--brand-teal)/60 hover:text-(--text-primary)"
+                        : "text-(--text-secondary) hover:bg-(--bg-hover) hover:text-(--text-primary)"
                     }`}
                   >
                     <BundleIcon
@@ -166,7 +172,7 @@ export function PatchesSection({
           )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5">
+        <div className="flex flex-wrap items-center gap-2">
           <SelectMenu
             ariaLabel="Sort patches"
             size="sm"
@@ -182,31 +188,37 @@ export function PatchesSection({
             ]}
           />
 
-          <button
-            type="button"
-            onClick={() => onApplyBulkToFiltered(() => true)}
-            disabled={patchRows.length === 0}
-            className="rounded-md border border-(--border-subtle) bg-(--bg-elevated) px-2.5 py-1 text-xs font-medium text-(--text-primary) hover:border-(--brand-teal)/60 disabled:opacity-40"
+          <div
+            className="inline-flex divide-x divide-(--border-subtle) overflow-hidden rounded-lg border border-(--border-subtle) bg-(--bg-elevated)"
+            role="group"
+            aria-label="Bulk patch actions"
           >
-            Select all
-          </button>
-          <button
-            type="button"
-            onClick={() => onApplyBulkToFiltered(() => false)}
-            disabled={patchRows.length === 0}
-            className="rounded-md border border-(--border-subtle) bg-(--bg-elevated) px-2.5 py-1 text-xs font-medium text-(--text-primary) hover:border-(--brand-teal)/60 disabled:opacity-40"
-          >
-            Unselect all
-          </button>
-          <button
-            type="button"
-            onClick={() => onApplyBulkToFiltered((row) => row.meta?.enabledByDefault ?? true)}
-            disabled={patchRows.length === 0}
-            className="inline-flex items-center gap-1 rounded-md border border-(--border-subtle) bg-(--bg-elevated) px-2.5 py-1 text-xs font-medium text-(--text-primary) hover:border-(--brand-teal)/60 disabled:opacity-40"
-          >
-            <RotateCcw className="size-3" />
-            Recommended
-          </button>
+            <button
+              type="button"
+              onClick={() => onApplyBulkToFiltered(() => true)}
+              disabled={patchRows.length === 0}
+              className="px-2.5 py-1 text-xs font-medium whitespace-nowrap text-(--text-primary) transition-colors hover:bg-(--bg-hover) disabled:opacity-40"
+            >
+              Select all
+            </button>
+            <button
+              type="button"
+              onClick={() => onApplyBulkToFiltered(() => false)}
+              disabled={patchRows.length === 0}
+              className="px-2.5 py-1 text-xs font-medium whitespace-nowrap text-(--text-primary) transition-colors hover:bg-(--bg-hover) disabled:opacity-40"
+            >
+              Unselect all
+            </button>
+            <button
+              type="button"
+              onClick={() => onApplyBulkToFiltered((row) => row.meta?.enabledByDefault ?? true)}
+              disabled={patchRows.length === 0}
+              className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium whitespace-nowrap text-(--text-primary) transition-colors hover:bg-(--bg-hover) disabled:opacity-40"
+            >
+              <RotateCcw className="size-3" />
+              Recommended
+            </button>
+          </div>
         </div>
       </div>
 
