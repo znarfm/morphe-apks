@@ -291,10 +291,15 @@ export function AppEditor({
     [allPatchRows],
   );
 
+  const effectiveSourceFilter =
+    sourceFilter !== "all" && Number(sourceFilter) >= 0 && Number(sourceFilter) < appSources.length
+      ? sourceFilter
+      : "all";
+
   const patchRows = useMemo(() => {
     const q = patchQuery.trim().toLowerCase();
     const filtered = allPatchRows.filter((row) => {
-      if (sourceFilter !== "all" && String(row.bundleIndex) !== sourceFilter) {
+      if (effectiveSourceFilter !== "all" && String(row.bundleIndex) !== effectiveSourceFilter) {
         return false;
       }
       if (statusFilter === "enabled" && !row.entry.enabled) {
@@ -334,7 +339,7 @@ export function AppEditor({
       });
     }
     return sorted;
-  }, [allPatchRows, patchQuery, statusFilter, sourceFilter, sortMode]);
+  }, [allPatchRows, patchQuery, statusFilter, effectiveSourceFilter, sortMode]);
 
   const updateField = <K extends keyof AppConfig>(key: K, value: AppConfig[K]) => {
     onChangeApp({ ...app, [key]: value });
@@ -990,7 +995,7 @@ export function AppEditor({
                 ariaLabel="Filter by patch source"
                 size="sm"
                 menuMinWidth="auto"
-                value={sourceFilter}
+                value={effectiveSourceFilter}
                 onChange={setSourceFilter}
                 options={[
                   { value: "all", label: "All sources" },

@@ -455,6 +455,7 @@ function App() {
           <div className="flex min-w-0 items-center gap-2 sm:gap-3">
             <div className="relative">
               <button
+                id="nav-menu-trigger"
                 type="button"
                 popoverTarget="nav-menu-popover"
                 aria-label="Open navigation menu"
@@ -525,6 +526,7 @@ function App() {
 
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <button
+              id="theme-toggle"
               type="button"
               onClick={toggleTheme}
               aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
@@ -536,6 +538,7 @@ function App() {
 
             <div className="relative">
               <button
+                id="file-menu-trigger"
                 type="button"
                 popoverTarget="file-menu-popover"
                 aria-label="Import or export files"
@@ -618,6 +621,7 @@ function App() {
             </div>
 
             <button
+              id="export-zip-btn"
               type="button"
               onClick={() => {
                 void handleExportZip();
@@ -633,6 +637,7 @@ function App() {
       </header>
 
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6">
+        <h1 className="sr-only">Morphe APKs Configurator</h1>
         <div className="mb-5 grid grid-cols-2 gap-2 text-xs text-(--text-tertiary) sm:flex sm:flex-wrap sm:items-center">
           <span className="truncate rounded-full border border-(--border-subtle) bg-(--bg-card) px-2.5 py-1 text-center text-(--text-secondary) sm:py-0.5 sm:text-left">
             {catalog ? `Catalog: ${catalog.sources.length} source(s)` : "Catalog: not loaded"}
@@ -640,6 +645,15 @@ function App() {
           <span className="truncate rounded-full border border-(--border-subtle) bg-(--bg-card) px-2.5 py-1 text-center text-(--text-secondary) sm:py-0.5 sm:text-left">
             Apps: {enabledAppsCount}/{config.apps.length} enabled
           </span>
+          {isConfigDirty && (
+            <span
+              role="status"
+              aria-live="polite"
+              className="col-span-2 truncate rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-center font-medium text-(--text-warning) sm:col-span-1 sm:py-0.5 sm:text-left"
+            >
+              Unsaved config changes
+            </span>
+          )}
         </div>
 
         {activeTab === "apps" && (
@@ -653,6 +667,7 @@ function App() {
                   Configured Apps
                 </h2>
                 <button
+                  id="add-app-btn"
                   type="button"
                   onClick={() => setShowAddAppModal(true)}
                   className="inline-flex items-center gap-1 rounded-full bg-(--brand-teal)/15 px-2.5 py-1 text-xs font-medium text-(--brand-teal) transition hover:bg-(--brand-teal)/25"
@@ -676,6 +691,7 @@ function App() {
                       <li key={app.id} className="w-48 shrink-0 snap-start lg:w-full">
                         <button
                           type="button"
+                          aria-current={isSelected ? "true" : undefined}
                           onClick={() => setSelectedAppId(app.id)}
                           className={`flex w-full items-center justify-between gap-2.5 rounded-xl border px-3 py-2.5 text-left text-sm transition ${
                             isSelected
@@ -697,11 +713,13 @@ function App() {
                             </div>
                           </div>
                           <span
+                            aria-hidden="true"
                             className={`ml-1 size-2 shrink-0 rounded-full ${
                               app.enabled ? "bg-(--brand-teal)" : "bg-[#52525b]"
                             }`}
                             title={app.enabled ? "Enabled" : "Disabled"}
                           />
+                          <span className="sr-only">{app.enabled ? "Enabled" : "Disabled"}</span>
                         </button>
                       </li>
                     );
@@ -724,7 +742,13 @@ function App() {
                     }))
                   }
                   onDownloadAppOptions={handleDownloadAppOptions}
-                  onImportAppOptions={(appId, rawText) => handleImportOptionsJson(rawText, appId)}
+                  onImportAppOptions={(appId, rawText) => {
+                    try {
+                      handleImportOptionsJson(rawText, appId);
+                    } catch (error) {
+                      notifyError(error, "Failed to import options.json");
+                    }
+                  }}
                   onRemoveApp={handleRemoveApp}
                   isConfigDirty={isConfigDirty}
                 />
