@@ -122,7 +122,7 @@ export function getAppPatchSources(
   ];
 }
 
-export interface IntersectedCompatibleVersions {
+interface IntersectedCompatibleVersions {
   versions: Array<string>;
   fellBackToPrimary: boolean;
 }
@@ -174,7 +174,7 @@ export function buildForkDispatchUrl(repoOrUrl: string): string {
   return `https://github.com/${cleaned}/actions/workflows/index.yml`;
 }
 
-export interface AggregatedCatalogApp {
+interface AggregatedCatalogApp {
   packageName: string;
   appName: string;
   entries: Array<{ source: CatalogSource; app: CatalogApp }>;

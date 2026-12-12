@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Package } from "lucide-react";
 import { getBundleAvatarInfo, getPlayStoreIconUrl } from "../lib/icons";
 
 function MorpheLogo({ className = "h-7 w-7" }: { className?: string }) {
+  const gradId = useId();
   return (
     <svg
       viewBox="0 0 512 512"
@@ -12,7 +13,7 @@ function MorpheLogo({ className = "h-7 w-7" }: { className?: string }) {
     >
       <defs>
         <linearGradient
-          id="morpheLogoGrad"
+          id={gradId}
           x1="83"
           y1="216"
           x2="429"
@@ -37,7 +38,7 @@ function MorpheLogo({ className = "h-7 w-7" }: { className?: string }) {
       />
       <path
         d="M127,108 c-34,0 -44,25 -44,40 v54 c30,-33 75,27 80,33 28,32 44,87 93,89 48,-2 67,-56 93,-89 0,0 45,-74 80,-80 0,-28 -11,-47 -44,-47 -34,0 -58,50 -75,72 -17,22 -25,46 -54,46 -29,0 -38,-25 -54,-46 -17,-22 -41,-72 -75,-72 z"
-        fill="url(#morpheLogoGrad)"
+        fill={`url(#${gradId})`}
       />
     </svg>
   );
@@ -91,7 +92,15 @@ interface BundleIconProps {
   className?: string;
 }
 
-export function BundleIcon({ sourceUrl, name, className = "h-9 w-9" }: BundleIconProps) {
+function BundleIconImage({
+  sourceUrl,
+  name,
+  className,
+}: {
+  sourceUrl?: string;
+  name?: string;
+  className: string;
+}) {
   const info = getBundleAvatarInfo(sourceUrl);
   const [stage, setStage] = useState<"primary" | "fallback" | "none">("primary");
 
@@ -130,5 +139,16 @@ export function BundleIcon({ sourceUrl, name, className = "h-9 w-9" }: BundleIco
     >
       {initial}
     </span>
+  );
+}
+
+export function BundleIcon({ sourceUrl, name, className = "h-9 w-9" }: BundleIconProps) {
+  return (
+    <BundleIconImage
+      key={sourceUrl ?? ""}
+      sourceUrl={sourceUrl}
+      name={name}
+      className={className}
+    />
   );
 }
