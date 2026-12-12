@@ -12,6 +12,8 @@ git show origin/update:state.json > merged-state.json 2>/dev/null || echo '{"app
 if ! jq -e '.apps | type == "object"' merged-state.json >/dev/null 2>&1; then
   echo '{"apps":{}}' > merged-state.json
 fi
+# Snapshot of the previous release state, used for the "Updates" section
+cp -f merged-state.json prev-state.json
 
 for sf in artifacts/state-*.json; do
   tmp_state=$(mktemp)
@@ -32,17 +34,40 @@ mv -f "$tmp_state" merged-state.json
 
 ZIPS=(artifacts/*.zip)
 {
+  echo "## Build ${TAG} · $(date -u +%Y-%m-%d)"
+  echo ""
+
+  UPDATES=$(jq -r --arg tag "$TAG" --slurpfile prev prev-state.json '
+    .apps | to_entries | sort_by(.key)[]
+    | select(.value.releaseTag == $tag)
+    | .key as $k | .value as $n | ($prev[0].apps[$k] // null) as $o
+    | if $o == null then "- 🆕 **\($k)** `\($n.appVersion)` (new)"
+      else
+        [ (if $o.appVersion != $n.appVersion then "app `\($o.appVersion)` → `\($n.appVersion)`" else empty end),
+          (if $o.patchesTag != $n.patchesTag then "patches `\($o.patchesTag)` → `\($n.patchesTag)`" else empty end) ] as $c
+        | "- 🆕 **\($k)**: " + (if ($c | length) > 0 then ($c | join(", ")) else "rebuilt (config/options changed)" end)
+      end
+  ' merged-state.json)
+  if [ -n "$UPDATES" ]; then
+    echo "### Updates"
+    echo "$UPDATES"
+    echo ""
+  fi
+
   echo "### Built Apps"
-  echo "| App | Version | Patches |"
-  echo "| --- | --- | --- |"
-  jq -r --arg repo "$RELEASE_REPO" '
+  echo "🆕 = built in this release. Other apps are carried over from earlier releases (no update)."
+  echo ""
+  echo "| App | Version | Downloads | Patches |"
+  echo "| --- | --- | --- | --- |"
+  jq -r --arg repo "$RELEASE_REPO" --arg tag "$TAG" '
     .apps | to_entries | sort_by(.key)[] |
-    (if (.value.apkFile // "") != "" and (.value.releaseTag // "") != "" then
-      "[**\(.key)**](https://github.com/\($repo)/releases/download/\(.value.releaseTag)/\(.value.apkFile))"
-    else
-      "**\(.key)**"
-    end) as $app_link |
-    "| \($app_link) | `\(.value.appVersion)` | `\(.value.patchesSource)` [`\(.value.patchesTag)`](https://github.com/\(.value.patchesSource)/releases/tag/\(.value.patchesTag)) |"
+    (.value.releaseTag // "") as $rt |
+    (if $rt == $tag then "🆕 " else "" end) as $mark |
+    ((.value.apkFiles // []) | if length > 0 then . elif (.value.apkFile // "") != "" then [.value.apkFile] else [] end) as $files |
+    (if $rt != "" and ($files | length) > 0 then
+      ($files | map("[\(if endswith(".zip") then "module" else "apk" end)](https://github.com/\($repo)/releases/download/\($rt)/\(.))") | join(" · "))
+    else "-" end) as $dl |
+    "| \($mark)**\(.key)** | `\(.value.appVersion)` | \($dl) | `\(.value.patchesSource)` [`\(.value.patchesTag)`](https://github.com/\(.value.patchesSource)/releases/tag/\(.value.patchesTag)) |"
   ' merged-state.json
 
   echo ""
@@ -54,16 +79,26 @@ ZIPS=(artifacts/*.zip)
   ' artifacts/build-*.md
 
   echo ""
-  echo "---"
-  echo "Install [MicroG-RE](https://github.com/MorpheApp/MicroG-RE/) for non-root YouTube and YT Music APKs  "
+  echo "### Install"
+  echo "- **Non-root:** install the \`.apk\`. YouTube and YT Music also need [MicroG-RE](https://github.com/MorpheApp/MicroG-RE/)."
   if [ "${#ZIPS[@]}" -gt 0 ]; then
-    echo "Use [zygisk-detach](https://github.com/j-hc/zygisk-detach) to detach YouTube and YT Music modules from Play Store  "
+    echo "- **Root:** flash the module \`.zip\` in Magisk or KernelSU. Use [zygisk-detach](https://github.com/j-hc/zygisk-detach) to detach YouTube and YT Music modules from Play Store."
   fi
-  echo "Built with [morphe-apks](https://github.com/${GITHUB_REPOSITORY})"
+  echo ""
+  echo "<details><summary>SHA-256 checksums (this release)</summary>"
+  echo ""
+  echo '```'
+  (cd artifacts && sha256sum *.apk *.zip 2>/dev/null)
+  echo '```'
+  echo "</details>"
+  echo ""
+  echo "---"
+  RUN_URL="${GITHUB_SERVER_URL:-https://github.com}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID:-}"
+  echo "[Workflow run](${RUN_URL}) · Built with [morphe-apks](https://github.com/${GITHUB_REPOSITORY})"
 } > build.md
 
 cp -f merged-state.json merged-state.tmp
-rm -f merged-state.json
+rm -f merged-state.json prev-state.json
 
 DELIM="$(openssl rand -hex 8)"
 echo "BUILD_LOG<<${DELIM}" >> "$GITHUB_OUTPUT"
