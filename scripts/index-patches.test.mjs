@@ -307,12 +307,13 @@ test("mapWithConcurrency preserves input order", async () => {
   assert.deepEqual(out, ["0:30", "1:5", "2:20", "3:1"]);
 });
 
-test("parseOptionsJson returns empty map on malformed JSON", () => {
-  const map = parseOptionsJson("{not valid json");
-  assert.equal(map.size, 0);
+test("parseOptionsJson returns empty map on absent/empty input and throws on malformed JSON", () => {
+  assert.equal(parseOptionsJson(null).size, 0);
+  assert.equal(parseOptionsJson("   ").size, 0);
+  assert.throws(() => parseOptionsJson("{not valid json"), /Malformed options JSON/);
 });
 
-test("readBundleManifest returns null on corrupt or truncated ZIP archives", () => {
+test("readBundleManifest throws on corrupt ZIP archives and returns null when manifest is missing", () => {
   const dir = mkdtempSync(join(tmpdir(), "morphe-corrupt-zip-test-"));
   try {
     const validZip = createMinimalZip("META-INF/MANIFEST.MF", "Name: Test\r\n", false);
@@ -322,14 +323,20 @@ test("readBundleManifest returns null on corrupt or truncated ZIP archives", () 
     corruptOffsetZip.writeUInt32LE(0x00ffffff, cdSigIdx + 42);
     const corruptPath = join(dir, "corrupt-offset.mpp");
     writeFileSync(corruptPath, corruptOffsetZip);
-    assert.equal(readBundleManifest(corruptPath), null);
+    assert.throws(() => readBundleManifest(corruptPath), /Corrupt ZIP local header offset/);
 
     // Corrupt compressedSize to exceed buffer length
     const corruptSizeZip = Buffer.from(validZip);
     corruptSizeZip.writeUInt32LE(0x00ffffff, cdSigIdx + 20);
     const corruptSizePath = join(dir, "corrupt-size.mpp");
     writeFileSync(corruptSizePath, corruptSizeZip);
-    assert.equal(readBundleManifest(corruptSizePath), null);
+    assert.throws(() => readBundleManifest(corruptSizePath), /Corrupt ZIP entry data bounds/);
+
+    // Valid ZIP without META-INF/MANIFEST.MF returns null
+    const noManifestZip = createMinimalZip("other.txt", "hello", false);
+    const noManifestPath = join(dir, "no-manifest.mpp");
+    writeFileSync(noManifestPath, noManifestZip);
+    assert.equal(readBundleManifest(noManifestPath), null);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

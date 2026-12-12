@@ -316,8 +316,8 @@ export function parseOptionsJson(jsonText) {
   let parsed;
   try {
     parsed = JSON.parse(jsonText);
-  } catch {
-    return map;
+  } catch (err) {
+    throw new Error(`Malformed options JSON: ${err.message}`, { cause: err });
   }
   const bundles = Array.isArray(parsed) ? parsed : [parsed];
   for (const bundle of bundles) {

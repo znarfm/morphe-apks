@@ -30,7 +30,9 @@ export function parseManifest(manifestText) {
  */
 export function readZipEntryText(zipPath, entryName) {
   const buf = readFileSync(zipPath);
-  if (buf.length < 22) return null;
+  if (buf.length < 22) {
+    throw new Error(`Corrupt ZIP archive (too small): ${zipPath}`);
+  }
 
   const minEocd = Math.max(0, buf.length - 65557);
   let eocdOffset = -1;
@@ -40,31 +42,46 @@ export function readZipEntryText(zipPath, entryName) {
       break;
     }
   }
-  if (eocdOffset === -1) return null;
+  if (eocdOffset === -1) {
+    throw new Error(`Corrupt ZIP archive (missing EOCD): ${zipPath}`);
+  }
 
   const cdSize = buf.readUInt32LE(eocdOffset + 12);
   const cdOffset = buf.readUInt32LE(eocdOffset + 16);
   const cdEnd = cdOffset + cdSize;
+  if (cdOffset > buf.length || cdEnd > buf.length) {
+    throw new Error(`Corrupt ZIP central directory bounds in ${zipPath}`);
+  }
   let offset = cdOffset;
 
   while (offset + 46 <= cdEnd && offset + 46 <= buf.length) {
-    if (buf.readUInt32LE(offset) !== 0x02014b50) break;
+    if (buf.readUInt32LE(offset) !== 0x02014b50) {
+      throw new Error(`Corrupt ZIP central directory header in ${zipPath}`);
+    }
     const method = buf.readUInt16LE(offset + 10);
     const compressedSize = buf.readUInt32LE(offset + 20);
     const fileNameLen = buf.readUInt16LE(offset + 28);
     const extraLen = buf.readUInt16LE(offset + 30);
     const commentLen = buf.readUInt16LE(offset + 32);
     const localHeaderOffset = buf.readUInt32LE(offset + 42);
-    if (offset + 46 + fileNameLen > buf.length) return null;
+    if (offset + 46 + fileNameLen > buf.length) {
+      throw new Error(`Corrupt ZIP central directory entry in ${zipPath}`);
+    }
     const fileName = buf.toString("utf8", offset + 46, offset + 46 + fileNameLen);
 
     if (fileName === entryName) {
-      if (localHeaderOffset + 30 > buf.length) return null;
-      if (buf.readUInt32LE(localHeaderOffset) !== 0x04034b50) return null;
+      if (localHeaderOffset + 30 > buf.length) {
+        throw new Error(`Corrupt ZIP local header offset for ${entryName} in ${zipPath}`);
+      }
+      if (buf.readUInt32LE(localHeaderOffset) !== 0x04034b50) {
+        throw new Error(`Invalid ZIP local header signature for ${entryName} in ${zipPath}`);
+      }
       const localNameLen = buf.readUInt16LE(localHeaderOffset + 26);
       const localExtraLen = buf.readUInt16LE(localHeaderOffset + 28);
       const dataStart = localHeaderOffset + 30 + localNameLen + localExtraLen;
-      if (dataStart + compressedSize > buf.length) return null;
+      if (dataStart + compressedSize > buf.length) {
+        throw new Error(`Corrupt ZIP entry data bounds for ${entryName} in ${zipPath}`);
+      }
       const compressed = buf.subarray(dataStart, dataStart + compressedSize);
       if (method === 0) return compressed.toString("utf8");
       if (method === 8) return inflateRawSync(compressed).toString("utf8");

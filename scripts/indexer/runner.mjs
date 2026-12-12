@@ -14,7 +14,11 @@ const MORPHE_JAR_RE = /^morphe-desktop-.*-all\.jar$/;
 const FETCH_TIMEOUT_MS = 30_000;
 const FETCH_RETRIES = 2;
 
-async function fetchWithRetry(url, options = {}, { retries = FETCH_RETRIES, timeoutMs = FETCH_TIMEOUT_MS } = {}) {
+async function fetchWithRetry(
+  url,
+  options = {},
+  { retries = FETCH_RETRIES, timeoutMs = FETCH_TIMEOUT_MS, readBody } = {}
+) {
   let lastError;
   for (let attempt = 0; attempt <= retries; attempt++) {
     try {
@@ -22,14 +26,25 @@ async function fetchWithRetry(url, options = {}, { retries = FETCH_RETRIES, time
         ...options,
         signal: AbortSignal.timeout(timeoutMs),
       });
-      if (res.ok) return res;
+      if (res.ok) {
+        return readBody ? await readBody(res) : res;
+      }
       if (res.status < 500 && res.status !== 429) {
         throw new Error(`HTTP ${res.status} for ${url}`);
       }
       lastError = new Error(`HTTP ${res.status} for ${url}`);
     } catch (err) {
       lastError = err;
-      if (err instanceof Error && /^HTTP [4]\d\d /.test(err.message) && !err.message.startsWith("HTTP 429 ")) {
+      if (err instanceof SyntaxError) {
+        throw err;
+      }
+      const isTimeoutOrAbort = err?.name === "TimeoutError" || err?.name === "AbortError";
+      if (
+        !isTimeoutOrAbort &&
+        err instanceof Error &&
+        /^HTTP [4]\d\d /.test(err.message) &&
+        !err.message.startsWith("HTTP 429 ")
+      ) {
         throw err;
       }
     }
@@ -48,8 +63,7 @@ export async function fetchJson(url) {
   if (process.env.GITHUB_TOKEN) {
     headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
   }
-  const res = await fetchWithRetry(url, { headers });
-  return res.json();
+  return fetchWithRetry(url, { headers }, { readBody: (res) => res.json() });
 }
 
 export async function resolveLatestMorpheJar(cacheDir) {
@@ -62,10 +76,11 @@ export async function resolveLatestMorpheJar(cacheDir) {
   const jarPath = join(cacheDir, asset.name);
   if (!existsSync(jarPath)) {
     console.error(`Downloading ${asset.name}...`);
-    const res = await fetchWithRetry(asset.browser_download_url, {
-      headers: { "User-Agent": "morphe-apks-indexer" },
-    });
-    const buf = Buffer.from(await res.arrayBuffer());
+    const buf = await fetchWithRetry(
+      asset.browser_download_url,
+      { headers: { "User-Agent": "morphe-apks-indexer" } },
+      { readBody: async (res) => Buffer.from(await res.arrayBuffer()) }
+    );
     writeFileSync(jarPath, buf);
   }
   return jarPath;
@@ -169,23 +184,32 @@ export async function indexSingleSource({ source, jarPath, workDir, forcePrerele
     ...prereleaseFlag,
   ], jarEnv);
 
-  const [versionsText, , resolvedTag] = await Promise.all([
-    runJar(jarPath, [
-      "list-versions",
-      "--patches",
-      source.url,
-      ...prereleaseFlag,
-    ], jarEnv),
-    runJar(jarPath, [
-      "options-create",
-      "--patches",
-      source.url,
-      "-o",
-      optionsOut,
-      ...prereleaseFlag,
-    ], jarEnv),
+  const [cliResult, tagResult] = await Promise.allSettled([
+    (async () => {
+      const versionsText = await runJar(jarPath, [
+        "list-versions",
+        "--patches",
+        source.url,
+        ...prereleaseFlag,
+      ], jarEnv);
+      await runJar(jarPath, [
+        "options-create",
+        "--patches",
+        source.url,
+        "-o",
+        optionsOut,
+        ...prereleaseFlag,
+      ], jarEnv);
+      return versionsText;
+    })(),
     resolveSourceVersion(source.url, usePrerelease),
   ]);
+
+  if (cliResult.status === "rejected") {
+    throw cliResult.reason;
+  }
+  const versionsText = cliResult.value;
+  const resolvedTag = tagResult.status === "fulfilled" ? tagResult.value : null;
 
   const patchesText = readFileSync(patchesOut, "utf8");
   const optionsJsonText = existsSync(optionsOut) ? readFileSync(optionsOut, "utf8") : null;
