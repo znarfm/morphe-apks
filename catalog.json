@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T20:39:53.379Z",
+  "generatedAt": "2026-12-12T19:27:26.488Z",
   "cliVersion": "2.7.0",
   "sources": [
     {
@@ -4360,15 +4360,15 @@
       "name": "MGP Patch",
       "url": "https://github.com/Akash-Sriram/morphe-google-photos",
       "prerelease": false,
-      "version": "v1.19.0",
+      "version": "v1.20.0",
       "apps": [
         {
           "packageName": "com.google.android.apps.photos",
           "appName": "Photos",
           "compatibleVersions": [
-            "8.0.0.1011730683"
+            "8.3.0.1032258758"
           ],
-          "recommendedVersion": "8.0.0.1011730683"
+          "recommendedVersion": "8.3.0.1032258758"
         }
       ],
       "patches": [
@@ -4390,6 +4390,225 @@
               "values": []
             },
             {
+              "key": "change-icon",
+              "title": "change-icon",
+              "description": "Replaces the launcher icon, in-app logos, and collapsing pinwheel animation with custom Morphe branding. Turn off to keep the stock Google Photos icons.",
+              "type": "File",
+              "default": true,
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "Restore Made for You & creation downloads",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "DCIM & backup folder control",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "decouple-dcim",
+              "title": "decouple-dcim",
+              "description": "Treats DCIM subdirectories separately from Camera backup by default. Disable for stock Camera inheritance (e.g. burst camera subfolders); can also be toggled in Morphe Settings.",
+              "type": "String",
+              "default": true,
+              "values": []
+            },
+            {
+              "key": "photos-only-backup",
+              "title": "photos-only-backup",
+              "description": "Controls whether automatic backup skips videos. Default keeps stock backup (photos + videos) while exposing the 'Upload photos only' toggle inside Morphe Settings.",
+              "type": "String",
+              "default": "toggle-off",
+              "values": [
+                {
+                  "label": "In Morphe Settings (OFF by default)",
+                  "value": "toggle-off"
+                },
+                {
+                  "label": "In Morphe Settings (ON by default)",
+                  "value": "toggle-on"
+                },
+                {
+                  "label": "Disabled (Stock)",
+                  "value": "disabled"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Timeline folder filter",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Auto-download AI models",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": [
+            {
+              "key": "bypass-auto-download",
+              "title": "bypass-auto-download",
+              "description": "Skip automatic background downloads and ModelDownloadManager overrides on startup, keeping AI & ML Model Manager available in Morphe Settings for manual installs.",
+              "type": "String",
+              "default": false,
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "Story fonts & Memory carousel",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Spoof features",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "default-profile",
+              "title": "default-profile",
+              "description": "Select the default spoofing profile used by Google Photos when Morphe Settings is omitted or unchanged.",
+              "type": "File",
+              "default": "auto",
+              "values": [
+                {
+                  "label": "Auto (Follows backup quality)",
+                  "value": "auto"
+                },
+                {
+                  "label": "Hybrid (Pixel XL 4K + Pixel 10 AI)",
+                  "value": "hybrid-4k-ai"
+                },
+                {
+                  "label": "Pixel XL (Original quality)",
+                  "value": "pixel-xl"
+                },
+                {
+                  "label": "Pixel 5 (Storage saver)",
+                  "value": "pixel-5"
+                },
+                {
+                  "label": "Original device (Disabled)",
+                  "value": "original"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Floating tab bar",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "default-mode",
+              "title": "default-mode",
+              "description": "Select the initial navigation bar style before or without Morphe Settings customization.",
+              "type": "String",
+              "default": "stock",
+              "values": [
+                {
+                  "label": "Stock (Classic text labels)",
+                  "value": "stock"
+                },
+                {
+                  "label": "Compact (Unselected tabs as icons)",
+                  "value": "compact"
+                },
+                {
+                  "label": "Minimal (Icon only)",
+                  "value": "icon_only"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Phenotype flag manager",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "apply-curated-presets",
+              "title": "apply-curated-presets",
+              "description": "Automatically enables curated UI, AI Search, and Editor flag bundles on startup. Turn off to keep stock flags until applied manually in Morphe Settings -> Curated Flag Presets.",
+              "type": "String",
+              "default": true,
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "Morphe settings",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Google Photos toolkit",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "GmsCore support",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
               "key": "package-name",
               "title": "package-name",
               "description": "Select a preset or tap the field to type a custom package name. Presets: Morphe default (app.morphe.android.apps.photos), Official (com.google.android.apps.photos), Clone (app.morphe.android.apps.photos.clone).",
@@ -4409,19 +4628,11 @@
                   "value": "app.morphe.android.apps.photos.clone"
                 }
               ]
-            },
-            {
-              "key": "change-icon",
-              "title": "change-icon",
-              "description": "Replaces the launcher icon, in-app logos, and collapsing pinwheel animation with custom Morphe branding. Turn off to keep the stock Google Photos icons.",
-              "type": "File",
-              "default": true,
-              "values": []
             }
           ]
         },
         {
-          "name": "Morphe Core",
+          "name": "Share privacy & EXIF scrubber",
           "description": "",
           "compatiblePackages": [
             "com.google.android.apps.photos"
@@ -4431,7 +4642,7 @@
           "options": []
         },
         {
-          "name": "GmsCore support",
+          "name": "Remove telemetry & analytics",
           "description": "",
           "compatiblePackages": [
             "com.google.android.apps.photos"
@@ -4449,6 +4660,41 @@
           "universal": false,
           "enabledByDefault": true,
           "options": []
+        },
+        {
+          "name": "External storage & USB media scanner",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "bypass200MbLimit",
+              "title": "bypass200MbLimit",
+              "description": "Raises scanner max file size to 10 GiB and replaces hardcoded 200 MiB (209715200L) DEX constants if present.",
+              "type": "String",
+              "default": true,
+              "values": []
+            },
+            {
+              "key": "alwaysMirrorMediaStore",
+              "title": "alwaysMirrorMediaStore",
+              "description": "Off (recommended): zero-overhead passthrough until a USB/SAF/custom folder is added. On: always mirror MediaStore (for broken OS MediaStore devices).",
+              "type": "String",
+              "default": false,
+              "values": []
+            },
+            {
+              "key": "customScanRoots",
+              "title": "customScanRoots",
+              "description": "Semicolon- or newline-separated absolute directory paths to scan directly (e.g., /storage/usb0/DVR).",
+              "type": "String",
+              "default": "",
+              "values": []
+            }
+          ]
         }
       ]
     },
