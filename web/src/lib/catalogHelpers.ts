@@ -170,12 +170,11 @@ export function getRecommendedVersion(
  * Infers "owner/repo" from a GitHub Pages location
  * (https://<owner>.github.io/<repo>/...). Returns null elsewhere (localhost, custom domains).
  */
-export function detectRepoFromLocation(
-  hostname: string,
-  pathname: string,
-): string | null {
+export function detectRepoFromLocation(hostname: string, pathname: string): string | null {
   const m = /^([a-z\d-]+)\.github\.io$/i.exec(hostname);
-  if (!m) return null;
+  if (!m) {
+    return null;
+  }
   const repo = pathname.split("/").filter(Boolean)[0];
   return repo ? `${m[1]}/${repo}` : `${m[1]}/${m[1]}.github.io`;
 }
