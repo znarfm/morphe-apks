@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { LayoutGrid, Package, Search } from "lucide-react";
 import type { Catalog, CatalogApp, CatalogSource } from "../types";
 import { aggregateCatalogApps } from "../lib/catalogHelpers";
@@ -97,7 +97,15 @@ export function CatalogPickerList({
   onSelectApp,
   emptyCatalogMessage,
 }: CatalogPickerListProps) {
+  const [expandedSources, setExpandedSources] = useState<Record<string, boolean>>({});
   const normalizedQuery = query.trim().toLowerCase();
+
+  const handleToggleSource = (key: string, defaultExpanded: boolean) => {
+    setExpandedSources((prev) => ({
+      ...prev,
+      [key]: !(prev[key] ?? defaultExpanded),
+    }));
+  };
 
   const aggregatedApps = useMemo(
     () => aggregateCatalogApps(catalog, normalizedQuery),
@@ -152,6 +160,8 @@ export function CatalogPickerList({
         sources={filteredSources}
         query={query}
         gridColsClass={gridColsClass}
+        expandedSources={expandedSources}
+        onToggleSource={handleToggleSource}
         onSelectApp={onSelectApp}
       />
     );

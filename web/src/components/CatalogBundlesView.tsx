@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { BadgeCheck, ChevronDown, ChevronRight, ExternalLink, Plus } from "lucide-react";
 import type { CatalogApp, CatalogSource } from "../types";
 import { getBundleAvatarInfo } from "../lib/icons";
@@ -22,6 +21,8 @@ interface CatalogBundlesViewProps {
   sources: Array<CatalogSource>;
   query: string;
   gridColsClass: string;
+  expandedSources: Record<string, boolean>;
+  onToggleSource: (key: string, defaultExpanded: boolean) => void;
   onSelectApp: (source: CatalogSource, app: CatalogApp) => void;
 }
 
@@ -29,17 +30,10 @@ export function CatalogBundlesView({
   sources,
   query,
   gridColsClass,
+  expandedSources,
+  onToggleSource,
   onSelectApp,
 }: CatalogBundlesViewProps) {
-  const [expandedSources, setExpandedSources] = useState<Record<string, boolean>>({});
-
-  const toggleSource = (key: string, defaultExpanded: boolean) => {
-    setExpandedSources((prev) => ({
-      ...prev,
-      [key]: !(prev[key] ?? defaultExpanded),
-    }));
-  };
-
   if (sources.length === 0) {
     return (
       <div className="rounded-xl border border-dashed border-(--border-subtle) bg-(--bg-surface) p-6 text-center text-sm text-(--text-tertiary)">
@@ -122,7 +116,7 @@ export function CatalogBundlesView({
 
               <button
                 type="button"
-                onClick={() => toggleSource(sourceKey, defaultExpanded)}
+                onClick={() => onToggleSource(sourceKey, defaultExpanded)}
                 aria-expanded={isExpanded}
                 aria-label={`${isExpanded ? "Hide" : "Show"} apps in ${source.name}`}
                 className="inline-flex shrink-0 items-center gap-1 rounded-full bg-(--bg-control) px-2.5 py-1 text-xs font-medium text-(--text-secondary) transition hover:bg-(--bg-hover) hover:text-(--text-primary)"

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import type {
   AppConfig,
@@ -8,7 +8,6 @@ import type {
   MorpheConfig,
   PatchBundle,
 } from "../types";
-import { normalizeRepoSlug } from "./catalogHelpers";
 import {
   buildOptionsForApp,
   createDefaultAppConfig,
@@ -18,20 +17,24 @@ import {
   exportConfigJson,
   exportConfigZip,
   exportOptionsJson,
-  importConfigZip,
-  normalizeConfig,
   normalizeOptionsFile,
-  resolveOptionsPath,
 } from "./configIO";
+import {
+  areOptionsBaselinesEqual,
+  serializeOptionsByApp,
+  updateAppBaseline,
+} from "./optionsBaseline";
+import {
+  buildCatalogAppConfig,
+  fetchRuntimeCatalog,
+  fetchRuntimeConfig,
+  fetchRuntimeOptions,
+  parseCatalogFile,
+  parseConfigOrZipFile,
+} from "./runtimeLoader";
 
 export function notifyError(err: unknown, fallback: string) {
   toast.error(err instanceof Error ? err.message : fallback);
-}
-
-function isCatalog(value: unknown): value is Catalog {
-  return Boolean(
-    value && typeof value === "object" && "sources" in value && Array.isArray(value.sources),
-  );
 }
 
 export function useConfigState(onSwitchToApps: () => void) {
@@ -41,60 +44,50 @@ export function useConfigState(onSwitchToApps: () => void) {
     exportConfigJson(createDefaultConfig()),
   );
   const [optionsByAppId, setOptionsByAppId] = useState<Record<string, Array<PatchBundle>>>({});
-  const [baselineOptionsJson, setBaselineOptionsJson] = useState<string>("{}");
-  const [selectedAppId, setSelectedAppId] = useState<string | null>(null);
+  const [baselineOptionsByApp, setBaselineOptionsByApp] = useState<Map<string, string>>(
+    () => new Map(),
+  );
+  const [selection, setSelection] = useState<{ id: string | null; key: number }>({
+    id: null,
+    key: 0,
+  });
+  const pendingUndoIdsRef = useRef<Set<string>>(new Set());
+  const latestConfigRef = useRef(config);
+
+  const setSelectedAppId = (id: string | null) => {
+    setSelection((prev) => (prev.id === id ? prev : { id, key: prev.key + 1 }));
+  };
+
+  const resetSelectedAppId = (id: string | null) => {
+    setSelection((prev) => ({ id, key: prev.key + 1 }));
+  };
+
+  const getReservedApps = () => [
+    ...config.apps,
+    ...Array.from(pendingUndoIdsRef.current, (id) => ({ id })),
+  ];
 
   useEffect(() => {
     let cancelled = false;
 
     async function loadRuntimeFiles() {
-      try {
-        const res = await fetch("./catalog.json");
-        if (res.ok) {
-          const data: unknown = await res.json();
-          if (!cancelled && isCatalog(data)) {
-            setCatalog(data);
-          }
-        }
-      } catch {
-        // Optional at runtime
+      const loadedCatalog = await fetchRuntimeCatalog();
+      if (!cancelled && loadedCatalog) {
+        setCatalog(loadedCatalog);
       }
 
-      try {
-        const res = await fetch("./config.json");
-        if (!res.ok) {
-          return;
-        }
-        const rawConfig: unknown = await res.json();
-        const loadedConfig = normalizeConfig(rawConfig);
-        if (cancelled) {
-          return;
-        }
-        setConfig(loadedConfig);
-        setBaselineConfigJson(exportConfigJson(loadedConfig));
-        setSelectedAppId(loadedConfig.apps[0]?.id ?? null);
+      const loadedConfig = await fetchRuntimeConfig();
+      if (cancelled || !loadedConfig) {
+        return;
+      }
+      setConfig(loadedConfig);
+      setBaselineConfigJson(exportConfigJson(loadedConfig));
+      resetSelectedAppId(loadedConfig.apps[0]?.id ?? null);
 
-        const loadedOptions: Record<string, Array<PatchBundle>> = {};
-        await Promise.all(
-          loadedConfig.apps.map(async (app) => {
-            const relPath = resolveOptionsPath(app);
-            try {
-              const optRes = await fetch(`./${relPath}`);
-              if (optRes.ok) {
-                const rawOpt: unknown = await optRes.json();
-                loadedOptions[app.id] = normalizeOptionsFile(rawOpt, relPath);
-              }
-            } catch {
-              // Optional per-app options file
-            }
-          }),
-        );
-        if (!cancelled) {
-          setOptionsByAppId(loadedOptions);
-          setBaselineOptionsJson(JSON.stringify(loadedOptions));
-        }
-      } catch {
-        // Optional at runtime
+      const loadedOptions = await fetchRuntimeOptions(loadedConfig);
+      if (!cancelled) {
+        setOptionsByAppId(loadedOptions);
+        setBaselineOptionsByApp(serializeOptionsByApp(loadedOptions));
       }
     }
 
@@ -104,7 +97,7 @@ export function useConfigState(onSwitchToApps: () => void) {
     };
   }, []);
 
-  const selectedApp = config.apps.find((a) => a.id === selectedAppId) ?? config.apps[0];
+  const selectedApp = config.apps.find((a) => a.id === selection.id) ?? config.apps[0];
 
   const handleImportCatalogFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -113,10 +106,7 @@ export function useConfigState(onSwitchToApps: () => void) {
       return;
     }
     try {
-      const parsed: unknown = JSON.parse(await file.text());
-      if (!isCatalog(parsed)) {
-        throw new Error("Invalid catalog.json: missing sources array");
-      }
+      const parsed = await parseCatalogFile(file);
       setCatalog(parsed);
       toast.success(`Loaded catalog.json (${parsed.sources.length} source(s)).`);
     } catch (error) {
@@ -130,39 +120,24 @@ export function useConfigState(onSwitchToApps: () => void) {
     if (!file) {
       return;
     }
-
     try {
-      if (file.name.toLowerCase().endsWith(".zip")) {
-        const { config: nextConfig, optionsByPath } = await importConfigZip(
-          await file.arrayBuffer(),
-        );
-        const mappedOptions: Record<string, Array<PatchBundle>> = {};
-        for (const app of nextConfig.apps) {
-          const cleanPath = resolveOptionsPath(app);
-          if (optionsByPath[cleanPath]) {
-            mappedOptions[app.id] = optionsByPath[cleanPath];
-          }
-        }
-        setConfig(nextConfig);
-        setBaselineConfigJson(exportConfigJson(nextConfig));
+      const { config: nextConfig, optionsByAppId: mappedOptions } =
+        await parseConfigOrZipFile(file);
+      setConfig(nextConfig);
+      setBaselineConfigJson(exportConfigJson(nextConfig));
+      if (mappedOptions) {
         setOptionsByAppId(mappedOptions);
-        setBaselineOptionsJson(JSON.stringify(mappedOptions));
-        setSelectedAppId(nextConfig.apps[0]?.id ?? null);
-        toast.success(`Imported ${file.name} (${nextConfig.apps.length} app(s)).`);
-      } else {
-        const nextConfig = normalizeConfig(JSON.parse(await file.text()));
-        setConfig(nextConfig);
-        setBaselineConfigJson(exportConfigJson(nextConfig));
-        setSelectedAppId(nextConfig.apps[0]?.id ?? null);
-        toast.success(`Imported ${file.name} (${nextConfig.apps.length} app(s)).`);
+        setBaselineOptionsByApp(serializeOptionsByApp(mappedOptions));
       }
+      resetSelectedAppId(nextConfig.apps[0]?.id ?? null);
+      toast.success(`Imported ${file.name} (${nextConfig.apps.length} app(s)).`);
     } catch (error) {
       notifyError(error, "Failed to import config");
     }
   };
 
   const handleAddCustomApp = () => {
-    const id = createUniqueAppId("app", config.apps);
+    const id = createUniqueAppId("app", getReservedApps());
     const newApp = createDefaultAppConfig({
       id,
       appName: `Custom App ${config.apps.length + 1}`,
@@ -177,23 +152,7 @@ export function useConfigState(onSwitchToApps: () => void) {
   };
 
   const handleAddAppFromCatalog = (source: CatalogSource, app: CatalogApp) => {
-    const repoSlug = normalizeRepoSlug(source.url);
-    const patchName = repoSlug.includes("/") ? repoSlug.split("/")[1] : source.id || source.name;
-    const candidateId = createUniqueAppId(
-      `${app.appName || app.packageName}-${patchName}`,
-      config.apps,
-    );
-    const newApp = createDefaultAppConfig({
-      id: candidateId,
-      appName: app.appName || candidateId,
-      packageName: app.packageName,
-      brand: config.defaultBrand,
-      patchesSource: repoSlug,
-      patchesVersion: "latest",
-      prerelease: source.prerelease,
-      version: app.recommendedVersion || "auto",
-      optionsFile: `options/${candidateId}.json`,
-    });
+    const newApp = buildCatalogAppConfig(config, source, app, getReservedApps());
     setConfig((prev) => ({ ...prev, apps: [...prev.apps, newApp] }));
     setSelectedAppId(newApp.id);
     onSwitchToApps();
@@ -215,7 +174,7 @@ export function useConfigState(onSwitchToApps: () => void) {
         }
         return next;
       });
-      setSelectedAppId(updated.id);
+      setSelection((prev) => ({ id: updated.id, key: prev.key }));
     }
   };
 
@@ -223,6 +182,10 @@ export function useConfigState(onSwitchToApps: () => void) {
     const removedIndex = config.apps.findIndex((a) => a.id === appId);
     const removedApp = removedIndex >= 0 ? config.apps[removedIndex] : undefined;
     const removedOptions = optionsByAppId[appId];
+
+    if (removedApp) {
+      pendingUndoIdsRef.current.add(removedApp.id);
+    }
 
     setConfig((prev) => {
       const remaining = prev.apps.filter((a) => a.id !== appId);
@@ -237,11 +200,26 @@ export function useConfigState(onSwitchToApps: () => void) {
       return next;
     });
 
+    const releaseUndoId = () => {
+      if (removedApp) {
+        pendingUndoIdsRef.current.delete(removedApp.id);
+      }
+    };
+
     toast.success(`Removed ${removedApp?.appName || appId}.`, {
+      onDismiss: releaseUndoId,
+      onAutoClose: releaseUndoId,
       action: removedApp
         ? {
             label: "Undo",
             onClick: () => {
+              releaseUndoId();
+              if (latestConfigRef.current.apps.some((a) => a.id === removedApp.id)) {
+                toast.error(
+                  `Cannot restore ${removedApp.appName || removedApp.id}: an app with ID "${removedApp.id}" already exists.`,
+                );
+                return;
+              }
               setConfig((prev) => {
                 if (prev.apps.some((a) => a.id === removedApp.id)) {
                   return prev;
@@ -270,7 +248,7 @@ export function useConfigState(onSwitchToApps: () => void) {
     const bundles = normalizeOptionsFile(JSON.parse(rawText));
     if (targetAppId === "new") {
       const name = newAppName || "Imported App";
-      const candidateId = createUniqueAppId(name, config.apps);
+      const candidateId = createUniqueAppId(name, getReservedApps());
       const newApp = createDefaultAppConfig({
         id: candidateId,
         appName: name,
@@ -294,14 +272,31 @@ export function useConfigState(onSwitchToApps: () => void) {
   };
 
   const currentConfigJson = useMemo(() => exportConfigJson(config), [config]);
-  const currentOptionsJson = useMemo(() => JSON.stringify(optionsByAppId), [optionsByAppId]);
+  const currentOptionsByApp = useMemo(
+    () => serializeOptionsByApp(optionsByAppId),
+    [optionsByAppId],
+  );
+  const latestConfigJsonRef = useRef(currentConfigJson);
+  const latestOptionsByAppRef = useRef(currentOptionsByApp);
+
+  useEffect(() => {
+    latestConfigRef.current = config;
+    latestConfigJsonRef.current = currentConfigJson;
+    latestOptionsByAppRef.current = currentOptionsByApp;
+  }, [config, currentConfigJson, currentOptionsByApp]);
 
   const handleExportZip = async () => {
+    const snapshotConfigJson = currentConfigJson;
+    const snapshotOptionsByApp = currentOptionsByApp;
     try {
       const blob = await exportConfigZip(config, optionsByAppId, catalog);
       downloadBlob(blob, "morphe-config.zip");
-      setBaselineConfigJson(currentConfigJson);
-      setBaselineOptionsJson(currentOptionsJson);
+      if (latestConfigJsonRef.current === snapshotConfigJson) {
+        setBaselineConfigJson(snapshotConfigJson);
+      }
+      if (areOptionsBaselinesEqual(latestOptionsByAppRef.current, snapshotOptionsByApp)) {
+        setBaselineOptionsByApp(snapshotOptionsByApp);
+      }
       toast.success("Exported morphe-config.zip.");
     } catch (error) {
       notifyError(error, "Failed to export morphe-config.zip");
@@ -318,11 +313,15 @@ export function useConfigState(onSwitchToApps: () => void) {
     const bundles = buildOptionsForApp(app, catalog, optionsByAppId[app.id]);
     const json = exportOptionsJson(bundles);
     downloadBlob(new Blob([json], { type: "application/json" }), `${app.id}.json`);
+    setBaselineOptionsByApp((prev) =>
+      updateAppBaseline(prev, app.id, currentOptionsByApp.get(app.id)),
+    );
     toast.success(`Exported ${app.id}.json.`);
   };
 
   const isConfigDirty = currentConfigJson !== baselineConfigJson;
-  const hasUnsavedChanges = isConfigDirty || currentOptionsJson !== baselineOptionsJson;
+  const hasUnsavedChanges =
+    isConfigDirty || !areOptionsBaselinesEqual(currentOptionsByApp, baselineOptionsByApp);
 
   return {
     catalog,
@@ -331,6 +330,7 @@ export function useConfigState(onSwitchToApps: () => void) {
     optionsByAppId,
     setOptionsByAppId,
     selectedApp,
+    selectedEditorKey: selection.key,
     setSelectedAppId,
     isConfigDirty,
     hasUnsavedChanges,

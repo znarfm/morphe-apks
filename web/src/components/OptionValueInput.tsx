@@ -1,3 +1,4 @@
+import { useState } from "react";
 import type { CatalogPatchOption } from "../types";
 import { INPUT_XS_CLASS } from "../lib/styles";
 import { SelectMenu } from "./SelectMenu";
@@ -55,6 +56,8 @@ interface OptionValueInputProps {
 export function OptionValueInput({ patchName, option, value, onChange }: OptionValueInputProps) {
   const inputId = `opt-${patchName}-${option.key}`;
   const lowerType = (option.type || "String").toLowerCase();
+  const isNumeric = isNumericType(lowerType);
+  const [numericDraft, setNumericDraft] = useState<string | null>(null);
 
   if (lowerType.includes("boolean")) {
     return (
@@ -99,7 +102,8 @@ export function OptionValueInput({ patchName, option, value, onChange }: OptionV
         }));
 
     const currentStr = formatOptionValue(value);
-    const hasMatch = entries.some((e) => formatOptionValue(e.val) === currentStr);
+    const displayedText = isNumeric && numericDraft !== null ? numericDraft : currentStr;
+    const hasMatch = entries.some((e) => formatOptionValue(e.val) === displayedText);
 
     return (
       <div className="flex flex-col gap-1.5 sm:flex-row">
@@ -107,11 +111,12 @@ export function OptionValueInput({ patchName, option, value, onChange }: OptionV
           id={inputId}
           ariaLabel={option.title || option.key}
           size="sm"
-          value={hasMatch ? currentStr : "__custom__"}
+          value={hasMatch ? displayedText : "__custom__"}
           onChange={(val) => {
             if (val === "__custom__") {
               return;
             }
+            setNumericDraft(null);
             const found = entries.find((item) => formatOptionValue(item.val) === val);
             onChange(found ? found.val : val);
           }}
@@ -120,15 +125,27 @@ export function OptionValueInput({ patchName, option, value, onChange }: OptionV
               value: formatOptionValue(entry.val),
               label: entry.label,
             })),
-            ...(!hasMatch ? [{ value: "__custom__", label: `Custom (${currentStr})` }] : []),
+            ...(!hasMatch ? [{ value: "__custom__", label: `Custom (${displayedText})` }] : []),
           ]}
           className="sm:min-w-40"
         />
         <input
           type="text"
           aria-label={`${option.title || option.key} value`}
-          value={currentStr}
-          onChange={(e) => onChange(parseTypedTextValue(e.target.value, lowerType))}
+          value={displayedText}
+          onChange={(e) => {
+            if (isNumeric) {
+              setNumericDraft(e.target.value);
+            } else {
+              onChange(parseTypedTextValue(e.target.value, lowerType));
+            }
+          }}
+          onBlur={() => {
+            if (isNumeric && numericDraft !== null) {
+              onChange(parseTypedTextValue(numericDraft, lowerType));
+              setNumericDraft(null);
+            }
+          }}
           className={`flex-1 ${INPUT_XS_CLASS}`}
         />
       </div>

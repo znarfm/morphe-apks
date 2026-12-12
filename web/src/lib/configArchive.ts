@@ -11,10 +11,33 @@ export async function exportConfigZip(
   const zip = new JSZip();
   zip.file("config.json", exportConfigJson(config));
 
+  const filesByPath = new Map<string, { content: string; appIds: Array<string> }>();
+  const conflicts = new Map<string, Array<string>>();
+
   for (const app of config.apps) {
     const cleanPath = resolveOptionsPath(app);
     const bundles = buildOptionsForApp(app, catalog, optionsByAppId[app.id]);
-    zip.file(cleanPath, exportOptionsJson(bundles));
+    const content = exportOptionsJson(bundles);
+    const existing = filesByPath.get(cleanPath);
+    if (!existing) {
+      filesByPath.set(cleanPath, { content, appIds: [app.id] });
+    } else {
+      existing.appIds.push(app.id);
+      if (existing.content !== content) {
+        conflicts.set(cleanPath, existing.appIds);
+      }
+    }
+  }
+
+  if (conflicts.size > 0) {
+    const details = Array.from(conflicts.entries())
+      .map(([path, appIds]) => `${path} (${appIds.join(", ")})`)
+      .join("; ");
+    throw new Error(`Conflicting options files for the same archive path: ${details}`);
+  }
+
+  for (const [cleanPath, { content }] of filesByPath) {
+    zip.file(cleanPath, content);
   }
 
   return zip.generateAsync({ type: "blob" });

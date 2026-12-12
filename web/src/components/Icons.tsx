@@ -92,14 +92,17 @@ interface BundleIconProps {
   className?: string;
 }
 
-export function BundleIcon({ sourceUrl, name, className = "h-9 w-9" }: BundleIconProps) {
+function BundleIconImage({
+  sourceUrl,
+  name,
+  className,
+}: {
+  sourceUrl?: string;
+  name?: string;
+  className: string;
+}) {
   const info = getBundleAvatarInfo(sourceUrl);
-  const [stageState, setStageState] = useState<{
-    url: string | undefined;
-    stage: "primary" | "fallback" | "none";
-  }>({ url: sourceUrl, stage: "primary" });
-
-  const stage = stageState.url === sourceUrl ? stageState.stage : "primary";
+  const [stage, setStage] = useState<"primary" | "fallback" | "none">("primary");
 
   if (info.isMorpheOfficial) {
     return <MorpheLogo className={`${className} shrink-0 rounded-lg`} />;
@@ -118,9 +121,9 @@ export function BundleIcon({ sourceUrl, name, className = "h-9 w-9" }: BundleIco
         referrerPolicy="no-referrer"
         onError={() => {
           if (stage === "primary" && info.fallbackUrl) {
-            setStageState({ url: sourceUrl, stage: "fallback" });
+            setStage("fallback");
           } else {
-            setStageState({ url: sourceUrl, stage: "none" });
+            setStage("none");
           }
         }}
         className={`${className} shrink-0 rounded-lg bg-(--bg-elevated) object-cover ring-1 ring-white/10`}
@@ -136,5 +139,16 @@ export function BundleIcon({ sourceUrl, name, className = "h-9 w-9" }: BundleIco
     >
       {initial}
     </span>
+  );
+}
+
+export function BundleIcon({ sourceUrl, name, className = "h-9 w-9" }: BundleIconProps) {
+  return (
+    <BundleIconImage
+      key={sourceUrl ?? ""}
+      sourceUrl={sourceUrl}
+      name={name}
+      className={className}
+    />
   );
 }

@@ -66,19 +66,35 @@ export function SelectMenu<T extends string = string>({
 
   useDismissOnOutsideClick(open, rootRef, closeMenu);
 
+  const resolvedActiveIndex = (() => {
+    if (activeIndex >= 0 && activeIndex < options.length && !options[activeIndex]?.disabled) {
+      return activeIndex;
+    }
+    if (options.length === 0) {
+      return -1;
+    }
+    if (activeIndex >= 0) {
+      const clamped = Math.min(activeIndex, options.length - 1);
+      if (!options[clamped]?.disabled) {
+        return clamped;
+      }
+    }
+    return options.findIndex((opt) => !opt.disabled);
+  })();
+
   useEffect(() => {
-    if (!open || activeIndex < 0) {
+    if (!open || resolvedActiveIndex < 0) {
       return;
     }
-    const item = listRef.current?.children[activeIndex];
+    const item = listRef.current?.children[resolvedActiveIndex];
     item?.scrollIntoView?.({ block: "nearest" });
-  }, [open, activeIndex]);
+  }, [open, resolvedActiveIndex]);
 
   const moveActive = (delta: number) => {
     if (options.length === 0) {
       return;
     }
-    let next = activeIndex;
+    let next = resolvedActiveIndex;
     for (let step = 0; step < options.length; step++) {
       next = (next + delta + options.length) % options.length;
       if (!options[next]?.disabled) {
@@ -132,9 +148,14 @@ export function SelectMenu<T extends string = string>({
         setActiveIndex(last);
       }
     } else if (event.key === "Enter" || event.key === " ") {
-      if (open && activeIndex >= 0 && options[activeIndex] && !options[activeIndex].disabled) {
+      if (
+        open &&
+        resolvedActiveIndex >= 0 &&
+        options[resolvedActiveIndex] &&
+        !options[resolvedActiveIndex].disabled
+      ) {
         event.preventDefault();
-        onChange(options[activeIndex].value);
+        onChange(options[resolvedActiveIndex].value);
         closeMenu(true);
       }
     }
@@ -152,7 +173,9 @@ export function SelectMenu<T extends string = string>({
       : "min-w-[11rem] w-max max-w-[calc(100vw-2rem)]";
 
   const activeDescendantId =
-    open && activeIndex >= 0 ? `${listboxId}-opt-${activeIndex}` : undefined;
+    open && resolvedActiveIndex >= 0 && resolvedActiveIndex < options.length
+      ? `${listboxId}-opt-${resolvedActiveIndex}`
+      : undefined;
 
   return (
     <div ref={rootRef} className={`relative ${className}`}>
@@ -190,7 +213,7 @@ export function SelectMenu<T extends string = string>({
         >
           {options.map((opt, idx) => {
             const isSelected = opt.value === value;
-            const isActive = idx === activeIndex;
+            const isActive = idx === resolvedActiveIndex;
             return (
               <button
                 key={opt.value}

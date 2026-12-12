@@ -71,7 +71,7 @@ function App() {
             <div className="lg:col-span-9">
               {selectedApp ? (
                 <AppEditor
-                  key={selectedApp.id}
+                  key={state.selectedEditorKey}
                   app={selectedApp}
                   catalog={catalog}
                   optionsBundles={optionsByAppId[selectedApp.id]}
