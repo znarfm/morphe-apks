@@ -46,6 +46,14 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Cache morphe-desktop CLI
+        uses: actions/cache@v4
+        with:
+          path: .cache/morphe-desktop
+          key: ${{ runner.os }}-morphe-desktop-${{ hashFiles('scripts/index-patches.mjs', 'config.json') }}
+          restore-keys: |
+            ${{ runner.os }}-morphe-desktop-
+
       - name: Run indexer tests
         run: node --test scripts/index-patches.test.mjs
 
@@ -69,12 +77,16 @@ jobs:
           node scripts/index-patches.mjs "${ARGS[@]}"
 
       - name: Commit updated sources and catalog
+        env:
+          REPO_OWNER: ${{ github.repository_owner }}
+          REPO_OWNER_ID: ${{ github.repository_owner_id }}
         run: |
-          git config user.name "${{ github.repository_owner }}"
-          git config user.email "${{ github.repository_owner_id }}+${{ github.repository_owner }}@users.noreply.github.com"
+          git config user.name "$REPO_OWNER"
+          git config user.email "${REPO_OWNER_ID}+${REPO_OWNER}@users.noreply.github.com"
           git add sources.json catalog.json
           if ! git diff --cached --quiet; then
             git commit -m "chore(catalog): update patch catalog"
+            git pull --rebase
             git push
           else
             echo "No changes to sources.json or catalog.json"

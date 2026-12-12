@@ -4,19 +4,23 @@ on:
   pull_request:
     paths:
       - "config.json"
+      - "sources.json"
       - "options/**"
       - "build.sh"
       - "utils.sh"
       - "scripts/**"
+      - "web/**"
       - ".github/workflows/**"
   push:
     branches: ["main"]
     paths:
       - "config.json"
+      - "sources.json"
       - "options/**"
       - "build.sh"
       - "utils.sh"
       - "scripts/**"
+      - "web/**"
       - ".github/workflows/**"
 
 permissions:
@@ -39,10 +43,33 @@ jobs:
           node-version: "22"
 
       - name: Check shell syntax
-        run: bash -n build.sh utils.sh
+        run: bash -n build.sh utils.sh scripts/merge-release-state.sh
 
       - name: Validate config.json and options
         run: bash ./build.sh --validate config.json
 
       - name: Run indexer tests
         run: node --test scripts/index-patches.test.mjs
+
+  validate-web:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Set up Vite+
+        uses: voidzero-dev/setup-vp@v1.22.0
+        with:
+          node-version: "22"
+          run-install: false
+          cache: true
+
+      - name: Install dependencies
+        working-directory: web
+        run: vp install --frozen-lockfile
+
+      - name: Check and test web configurator
+        working-directory: web
+        run: |
+          vp check
+          vp test

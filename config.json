@@ -91,9 +91,6 @@
       "brand": "Morphe",
       "arch": "arm64-v8a",
       "buildMode": "apk",
-      "patchesSource": "rushiranpise/morphe-patches",
-      "patchesVersion": "latest",
-      "prerelease": false,
       "patchesSources": [
         {
           "source": "rushiranpise/morphe-patches",

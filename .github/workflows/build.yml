@@ -22,7 +22,7 @@ on:
         default: false
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: build
@@ -63,8 +63,12 @@ jobs:
           GH_REPO: ${{ vars.REPO_ALT || github.repository }}
         run: |
           TAG=$(gh release list -L 1 | awk -F '\t' '{print $3}')
-          if [ -z "$TAG" ]; then TAG=0; fi
-          echo "NEXT_VER_CODE=$((TAG + 1))" >> "$GITHUB_OUTPUT"
+          if [[ "$TAG" =~ ^[0-9]+$ ]]; then
+            NEXT_VER_CODE=$((10#$TAG + 1))
+          else
+            NEXT_VER_CODE=1
+          fi
+          echo "NEXT_VER_CODE=${NEXT_VER_CODE}" >> "$GITHUB_OUTPUT"
 
       - name: Resolve apps to build
         id: resolve
@@ -125,12 +129,13 @@ jobs:
           GH_TOKEN: ${{ secrets.GH_TOKEN_ALT || secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ vars.REPO_ALT || github.repository }}
           NEXT_VER_CODE: ${{ needs.plan.outputs.next_ver_code }}
+          APP_ID: ${{ matrix.app_id }}
         run: |
-          bash ./build.sh --app "${{ matrix.app_id }}" config.json
+          bash ./build.sh --app "$APP_ID" config.json
           mkdir -p "dist"
           cp -f build/* dist/
-          cp -f build.md "dist/build-${{ matrix.app_id }}.md"
-          cp -f build-state.json "dist/state-${{ matrix.app_id }}.json"
+          cp -f build.md "dist/build-${APP_ID}.md"
+          cp -f build-state.json "dist/state-${APP_ID}.json"
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
@@ -140,6 +145,8 @@ jobs:
           retention-days: 1
 
   release:
+    permissions:
+      contents: write
     needs: [plan, build]
     if: always() && needs.plan.outputs.has_apps == 'true' && (needs.build.result == 'success' || needs.build.result == 'failure')
     runs-on: ubuntu-latest
@@ -161,72 +168,7 @@ jobs:
         env:
           RELEASE_REPO: ${{ vars.REPO_ALT || github.repository }}
           TAG: ${{ needs.plan.outputs.next_ver_code }}
-        run: |
-          shopt -s nullglob
-          FILES=(artifacts/*.apk artifacts/*.zip)
-          if [ "${#FILES[@]}" -eq 0 ]; then
-            echo "::error::No built APK or module files found."
-            exit 1
-          fi
-          git show origin/update:state.json > merged-state.json 2>/dev/null || echo '{"apps":{}}' > merged-state.json
-          if ! jq -e '.apps | type == "object"' merged-state.json >/dev/null 2>&1; then
-            echo '{"apps":{}}' > merged-state.json
-          fi
-          for sf in artifacts/state-*.json; do
-            tmp_state=$(mktemp)
-            jq -s --arg tag "$TAG" '
-              .[0].apps * (.[1].apps | with_entries(.value.releaseTag = (if (.value.releaseTag // "") != "" then .value.releaseTag else $tag end)))
-              | { apps: . }
-            ' merged-state.json "$sf" > "$tmp_state"
-            mv -f "$tmp_state" merged-state.json
-          done
-
-          # Prune apps removed or disabled in config.json
-          tmp_state=$(mktemp)
-          jq --slurpfile cfg config.json '
-            ($cfg[0].apps | map(select((.enabled // true) == true) | .id)) as $active
-            | .apps |= with_entries(select(.key as $k | $active | index($k) != null))
-          ' merged-state.json > "$tmp_state"
-          mv -f "$tmp_state" merged-state.json
-
-          ZIPS=(artifacts/*.zip)
-          {
-            echo "### Built Apps"
-            echo "| App | Version | Patches |"
-            echo "| --- | --- | --- |"
-            jq -r --arg repo "$RELEASE_REPO" '
-              .apps | to_entries | sort_by(.key)[] |
-              (if (.value.apkFile // "") != "" and (.value.releaseTag // "") != "" then
-                "[**\(.key)**](https://github.com/\($repo)/releases/download/\(.value.releaseTag)/\(.value.apkFile))"
-              else
-                "**\(.key)**"
-              end) as $app_link |
-              "| \($app_link) | `\(.value.appVersion)` | `\(.value.patchesSource)` [`\(.value.patchesTag)`](https://github.com/\(.value.patchesSource)/releases/tag/\(.value.patchesTag)) |"
-            ' merged-state.json
-
-            echo ""
-            awk '
-              /^CLI:/ {
-                c = $0; sub(/[[:space:]]+$/, "", c)
-                if (!seen[c]++) print c "  "
-              }
-            ' artifacts/build-*.md
-
-            echo ""
-            echo "---"
-            echo "Install [MicroG-RE](https://github.com/MorpheApp/MicroG-RE/) for non-root YouTube and YT Music APKs  "
-            if [ "${#ZIPS[@]}" -gt 0 ]; then
-              echo "Use [zygisk-detach](https://github.com/j-hc/zygisk-detach) to detach YouTube and YT Music modules from Play Store  "
-            fi
-            echo "Built with [morphe-apks](https://github.com/${GITHUB_REPOSITORY})"
-          } > build.md
-          cp -f merged-state.json merged-state.tmp
-          rm -f merged-state.json
-          DELIM="$(openssl rand -hex 8)"
-          echo "BUILD_LOG<<${DELIM}" >> "$GITHUB_OUTPUT"
-          cat build.md >> "$GITHUB_OUTPUT"
-          echo "${DELIM}" >> "$GITHUB_OUTPUT"
-          cp -f build.md build.tmp
+        run: bash ./scripts/merge-release-state.sh
 
       - name: Upload release
         env:
@@ -248,6 +190,7 @@ jobs:
       - name: Update changelog, state, and module json
         env:
           RELEASE_REPO: ${{ vars.REPO_ALT || github.repository }}
+          NEXT_VER_CODE: ${{ needs.plan.outputs.next_ver_code }}
         run: |
           git checkout -f update || git switch --discard-changes --orphan update
           cp -f build.tmp build.md
@@ -255,12 +198,12 @@ jobs:
           shopt -s nullglob
 
           get_update_json() {
-            echo "{
-            \"version\": \"$1\",
-            \"versionCode\": ${{ needs.plan.outputs.next_ver_code }},
-            \"zipUrl\": \"$2\",
-            \"changelog\": \"https://raw.githubusercontent.com/$GITHUB_REPOSITORY/update/build.md\"
-          }"
+            jq -n \
+              --arg version "$1" \
+              --argjson versionCode "$NEXT_VER_CODE" \
+              --arg zipUrl "$2" \
+              --arg changelog "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/update/build.md" \
+              '{version: $version, versionCode: $versionCode, zipUrl: $zipUrl, changelog: $changelog}'
           }
 
           for OUTPUT_PATH in artifacts/*module*.zip; do
@@ -270,21 +213,25 @@ jobs:
             UPDATE_JSON="${UPDATE_JSON##*/}"
             VER=$(echo "$ZIP_S" | grep version=)
             VER="${VER##*=}"
-            DLURL="$GITHUB_SERVER_URL/$RELEASE_REPO/releases/download/${{ needs.plan.outputs.next_ver_code }}/${OUTPUT}"
+            DLURL="$GITHUB_SERVER_URL/$RELEASE_REPO/releases/download/${NEXT_VER_CODE}/${OUTPUT}"
             get_update_json "$VER" "$DLURL" > "$UPDATE_JSON"
           done
 
           find . -maxdepth 1 -name "*-update.json" | grep . || : > dummy-update.json
 
       - name: Commit update branch changes
+        env:
+          REPO_OWNER: ${{ github.repository_owner }}
+          REPO_OWNER_ID: ${{ github.repository_owner_id }}
+          NEXT_VER_CODE: ${{ needs.plan.outputs.next_ver_code }}
         run: |
-          git config user.name "${{ github.repository_owner }}"
-          git config user.email "${{ github.repository_owner_id }}+${{ github.repository_owner }}@users.noreply.github.com"
+          git config user.name "$REPO_OWNER"
+          git config user.email "${REPO_OWNER_ID}+${REPO_OWNER}@users.noreply.github.com"
 
           git add build.md state.json *-update.json
 
           if ! git diff --cached --quiet; then
-            git commit -m "Bump version ${{ needs.plan.outputs.next_ver_code }}"
+            git commit -m "Bump version ${NEXT_VER_CODE}"
             git push origin HEAD:update
           else
             echo "no changes!"
