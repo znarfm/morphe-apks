@@ -188,15 +188,16 @@ jobs:
           GH_REPO: ${{ vars.REPO_ALT || github.repository }}
           TAG: ${{ needs.plan.outputs.next_ver_code }}
           BODY: ${{ steps.prepare.outputs.BUILD_LOG }}
+          TITLE: Build ${{ needs.plan.outputs.next_ver_code }}
         run: |
           shopt -s nullglob
           FILES=(artifacts/*.apk artifacts/*.zip)
           ls -lh "${FILES[@]}"
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release edit "$TAG" --title "Release" --notes "$BODY"
+            gh release edit "$TAG" --title "$TITLE" --notes "$BODY"
             gh release upload "$TAG" "${FILES[@]}" --clobber
           else
-            gh release create "$TAG" "${FILES[@]}" --title "Release" --notes "$BODY"
+            gh release create "$TAG" "${FILES[@]}" --title "$TITLE" --notes "$BODY"
           fi
 
       - name: Update changelog, state, and module json
