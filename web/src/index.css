@@ -214,36 +214,6 @@ dialog.app-modal::backdrop {
   }
 }
 
-[popover].file-menu-popover,
-[popover].nav-menu-popover {
-  transform-origin: top right;
-  opacity: 0;
-  transform: scale(0.96) translateY(-4px);
-  transition:
-    opacity 160ms var(--ease-out),
-    transform 160ms var(--ease-out),
-    overlay 160ms allow-discrete,
-    display 160ms allow-discrete;
-}
-
-[popover].nav-menu-popover {
-  transform-origin: top left;
-}
-
-[popover].file-menu-popover:popover-open,
-[popover].nav-menu-popover:popover-open {
-  opacity: 1;
-  transform: scale(1) translateY(0);
-}
-
-@starting-style {
-  [popover].file-menu-popover:popover-open,
-  [popover].nav-menu-popover:popover-open {
-    opacity: 0;
-    transform: scale(0.96) translateY(-4px);
-  }
-}
-
 .select-menu-popover {
   opacity: 1;
   transform: scale(1) translateY(0);
@@ -284,42 +254,9 @@ dialog.app-modal::backdrop {
       display 120ms allow-discrete;
   }
 
-  [popover].file-menu-popover,
-  [popover].file-menu-popover:popover-open,
-  [popover].nav-menu-popover,
-  [popover].nav-menu-popover:popover-open {
-    transform: none;
-    transition:
-      opacity 100ms ease-out,
-      overlay 100ms allow-discrete,
-      display 100ms allow-discrete;
-  }
-
   .select-menu-popover,
   .patch-options-enter {
     transform: none;
     transition: opacity 100ms ease-out;
-  }
-}
-
-@supports (position-area: block-end) {
-  [popover].file-menu-popover {
-    inset: auto;
-    margin: 0.5rem 0 0;
-    position-area: block-end span-inline-start;
-    position-try-fallbacks:
-      flip-block,
-      flip-inline,
-      flip-block flip-inline;
-  }
-
-  [popover].nav-menu-popover {
-    inset: auto;
-    margin: 0.5rem 0 0;
-    position-area: block-end span-inline-end;
-    position-try-fallbacks:
-      flip-block,
-      flip-inline,
-      flip-block flip-inline;
   }
 }

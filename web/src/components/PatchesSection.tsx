@@ -7,6 +7,7 @@ import type {
   PatchSourceConfig,
 } from "../types";
 import { normalizeRepoSlug } from "../lib/catalogHelpers";
+import { BundleIcon } from "./Icons";
 import { OptionValueInput } from "./OptionValueInput";
 import { SelectMenu } from "./SelectMenu";
 
@@ -67,7 +68,7 @@ export function PatchesSection({
   onUpdatePatchOption,
 }: PatchesSectionProps) {
   return (
-    <section className="rounded-xl border border-(--border-subtle) bg-(--bg-card) p-6">
+    <div>
       <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h3 className="text-base font-semibold text-(--text-primary) tabular-nums">
@@ -119,20 +120,49 @@ export function PatchesSection({
           ))}
 
           {appSources.length > 1 && (
-            <SelectMenu
-              ariaLabel="Filter by patch source"
-              size="sm"
-              menuMinWidth="auto"
-              value={effectiveSourceFilter}
-              onChange={onSourceFilterChange}
-              options={[
-                { value: "all", label: "All sources" },
-                ...appSources.map((src, idx) => ({
-                  value: String(idx),
-                  label: matchedSources[idx]?.name ?? normalizeRepoSlug(src.source),
-                })),
-              ]}
-            />
+            <div
+              className="flex flex-wrap items-center gap-1.5 border-l border-(--border-subtle) pl-2"
+              role="group"
+              aria-label="Filter by patch source"
+            >
+              <button
+                type="button"
+                aria-pressed={effectiveSourceFilter === "all"}
+                onClick={() => onSourceFilterChange("all")}
+                className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
+                  effectiveSourceFilter === "all"
+                    ? "bg-(--brand-teal) text-(--bg-page)"
+                    : "border border-(--border-subtle) bg-(--bg-elevated) text-(--text-secondary) hover:border-(--brand-teal)/60 hover:text-(--text-primary)"
+                }`}
+              >
+                All sources
+              </button>
+              {appSources.map((src, idx) => {
+                const value = String(idx);
+                const label = matchedSources[idx]?.name ?? normalizeRepoSlug(src.source);
+                const isSelected = effectiveSourceFilter === value;
+                return (
+                  <button
+                    key={`${idx}-${src.source}`}
+                    type="button"
+                    aria-pressed={isSelected}
+                    onClick={() => onSourceFilterChange(value)}
+                    className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
+                      isSelected
+                        ? "bg-(--brand-teal) text-(--bg-page)"
+                        : "border border-(--border-subtle) bg-(--bg-elevated) text-(--text-secondary) hover:border-(--brand-teal)/60 hover:text-(--text-primary)"
+                    }`}
+                  >
+                    <BundleIcon
+                      sourceUrl={src.source}
+                      name={label}
+                      className="size-3.5 rounded-xs"
+                    />
+                    <span>{label}</span>
+                  </button>
+                );
+              })}
+            </div>
           )}
         </div>
 
@@ -290,6 +320,6 @@ export function PatchesSection({
           })}
         </div>
       )}
-    </section>
+    </div>
   );
 }

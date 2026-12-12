@@ -2,6 +2,7 @@ import { Plus, X } from "lucide-react";
 import type { PatchSourceConfig } from "../types";
 import { normalizeRepoSlug } from "../lib/catalogHelpers";
 import { INPUT_COMPACT_CLASS } from "../lib/styles";
+import { BundleIcon } from "./Icons";
 import { SelectMenu } from "./SelectMenu";
 
 interface PatchSourcesSectionProps {
@@ -22,7 +23,7 @@ export function PatchSourcesSection({
   onRemovePatchSource,
 }: PatchSourcesSectionProps) {
   return (
-    <div className="mt-5 border-t border-(--border-subtle) pt-4">
+    <div className="mb-5 border-b border-(--border-subtle) pb-5">
       <div className="mb-3 flex items-center justify-between gap-2">
         <h3 className="text-xs font-semibold tracking-wider text-(--text-tertiary) uppercase">
           Patch Sources ({appSources.length})
@@ -68,7 +69,17 @@ export function PatchSourcesSection({
                             normalizeRepoSlug(opt.value).toLowerCase(),
                       ),
                   )
-                  .map((opt) => ({ value: opt.value, label: opt.label }))}
+                  .map((opt) => ({
+                    value: opt.value,
+                    label: opt.label,
+                    icon: (
+                      <BundleIcon
+                        sourceUrl={opt.value}
+                        name={opt.label}
+                        className="size-4 rounded-sm"
+                      />
+                    ),
+                  }))}
               />
             </div>
 

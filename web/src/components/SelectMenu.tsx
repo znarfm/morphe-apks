@@ -5,6 +5,7 @@ import { useDismissOnOutsideClick } from "../lib/useDismissOnOutsideClick";
 export interface SelectOption<T extends string = string> {
   value: T;
   label: string;
+  icon?: React.ReactNode;
   disabled?: boolean;
 }
 
@@ -193,7 +194,10 @@ export function SelectMenu<T extends string = string>({
         onKeyDown={handleTriggerKeyDown}
         className={`flex w-full items-center justify-between border border-(--border-subtle) bg-(--bg-elevated) text-left text-(--text-primary) transition hover:border-(--border-hover) focus:border-(--brand-teal) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal) ${sizeClasses}`}
       >
-        <span className="min-w-0 truncate">{selectedOption?.label ?? "Select…"}</span>
+        <span className="flex min-w-0 items-center gap-2">
+          {selectedOption?.icon}
+          <span className="min-w-0 truncate">{selectedOption?.label ?? "Select…"}</span>
+        </span>
         <ChevronDown
           className={`size-3.5 shrink-0 text-(--text-tertiary) transition-transform duration-150 ${
             open ? "rotate-180 text-(--brand-teal)" : ""
@@ -240,7 +244,10 @@ export function SelectMenu<T extends string = string>({
                       : "text-(--text-primary) hover:bg-(--bg-hover)"
                 } disabled:cursor-not-allowed disabled:opacity-40`}
               >
-                <span className="min-w-0 flex-1 truncate">{opt.label}</span>
+                <span className="flex min-w-0 flex-1 items-center gap-2">
+                  {opt.icon}
+                  <span className="min-w-0 flex-1 truncate">{opt.label}</span>
+                </span>
                 {isSelected && <Check className="size-3.5 shrink-0 text-(--brand-teal)" />}
               </button>
             );
