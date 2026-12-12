@@ -63,7 +63,7 @@ ZIPS=(artifacts/*.zip)
     .apps | to_entries | sort_by(.key)[] |
     (.value.releaseTag // "") as $rt |
     (if $rt == $tag then "🆕 " else "" end) as $mark |
-    ((.value.apkFiles // []) | if length > 0 then . elif (.value.apkFile // "") != "" then [.value.apkFile] else [] end) as $files |
+    (.value as $v | ($v.apkFiles // []) | if length > 0 then . elif ($v.apkFile // "") != "" then [$v.apkFile] else [] end) as $files |
     (if $rt != "" and ($files | length) > 0 then
       ($files | map("[\(if endswith(".zip") then "module" else "apk" end)](https://github.com/\($repo)/releases/download/\($rt)/\(.))") | join(" · "))
     else "-" end) as $dl |
