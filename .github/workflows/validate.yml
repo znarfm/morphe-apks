@@ -8,6 +8,7 @@ on:
       - "options/**"
       - "build.sh"
       - "utils.sh"
+      - "lib/**"
       - "scripts/**"
       - "web/**"
       - ".github/workflows/**"
@@ -19,6 +20,7 @@ on:
       - "options/**"
       - "build.sh"
       - "utils.sh"
+      - "lib/**"
       - "scripts/**"
       - "web/**"
       - ".github/workflows/**"
@@ -43,7 +45,10 @@ jobs:
           node-version: "22"
 
       - name: Check shell syntax
-        run: bash -n build.sh utils.sh scripts/merge-release-state.sh
+        run: |
+          for f in build.sh utils.sh lib/*.sh lib/sources/*.sh scripts/merge-release-state.sh; do
+            bash -n "$f"
+          done
 
       - name: Validate config.json and options
         run: bash ./build.sh --validate config.json

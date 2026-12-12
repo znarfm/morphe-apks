@@ -62,11 +62,23 @@ jobs:
           GH_TOKEN: ${{ secrets.GH_TOKEN_ALT || secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ vars.REPO_ALT || github.repository }}
         run: |
-          TAG=$(gh release list -L 1 | awk -F '\t' '{print $3}')
-          if [[ "$TAG" =~ ^[0-9]+$ ]]; then
-            NEXT_VER_CODE=$((10#$TAG + 1))
-          else
+          TAGS=$(gh release list --limit 1000 --json tagName --jq '.[].tagName')
+          MAX_VER_CODE=-1
+          while IFS= read -r tag; do
+            if [[ "$tag" =~ ^[0-9]+$ ]]; then
+              val=$((10#$tag))
+              if (( val > MAX_VER_CODE )); then
+                MAX_VER_CODE=$val
+              fi
+            fi
+          done <<< "$TAGS"
+          if (( MAX_VER_CODE >= 0 )); then
+            NEXT_VER_CODE=$((MAX_VER_CODE + 1))
+          elif [[ -z "$TAGS" ]]; then
             NEXT_VER_CODE=1
+          else
+            echo "::error::No numeric release tags found in non-empty release history." >&2
+            exit 1
           fi
           echo "NEXT_VER_CODE=${NEXT_VER_CODE}" >> "$GITHUB_OUTPUT"
 
