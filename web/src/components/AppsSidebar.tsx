@@ -75,7 +75,7 @@ export function AppsSidebar({
           or pick one from <strong className="text-(--text-primary)">Sources &amp; Catalog</strong>.
         </div>
       ) : (
-        <div className="relative">
+        <div className="relative overflow-hidden">
           <div
             aria-hidden="true"
             className={`pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-linear-to-r from-(--bg-page) to-transparent transition-opacity duration-150 lg:hidden ${
@@ -100,7 +100,7 @@ export function AppsSidebar({
                     type="button"
                     aria-current={isSelected ? "true" : undefined}
                     onClick={() => onSelectApp(app.id)}
-                    className={`flex w-full items-center justify-between gap-2.5 rounded-xl border px-3 py-2.5 text-left text-sm transition ${
+                    className={`relative flex w-full items-center justify-between gap-2.5 rounded-xl border px-3 py-2.5 text-left text-sm transition ${
                       isSelected
                         ? "border-(--brand-teal)/60 bg-(--brand-teal)/10 text-(--text-primary)"
                         : "border-(--border-subtle) bg-(--bg-card) text-(--text-secondary) hover:border-(--border-hover)"

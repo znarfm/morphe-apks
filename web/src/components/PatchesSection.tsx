@@ -70,18 +70,18 @@ export function PatchesSection({
   return (
     <div>
       <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-        <div>
+        <div className="min-w-0">
           <h3 className="text-base font-semibold text-(--text-primary) tabular-nums">
             Patches &amp; Options ({enabledPatchCount}/{allPatchRowsCount} enabled
             {patchRows.length !== allPatchRowsCount ? `, showing ${patchRows.length}` : ""})
           </h3>
           <p className="text-xs text-(--text-tertiary)">
             Toggle patches and customize option values exported to{" "}
-            <code className="text-(--brand-teal)">{optionsFile}</code>.
+            <code className="wrap-anywhere text-(--brand-teal)">{optionsFile}</code>.
           </p>
         </div>
 
-        <div className="relative">
+        <div className="relative w-full sm:w-auto">
           <Search className="pointer-events-none absolute top-2 left-2.5 size-4 text-(--text-tertiary)" />
           <input
             type="search"
@@ -89,15 +89,15 @@ export function PatchesSection({
             value={patchQuery}
             onChange={(e) => onPatchQueryChange(e.target.value)}
             placeholder="Filter patches..."
-            className="rounded-lg border border-(--border-subtle) bg-(--bg-elevated) py-1.5 pr-3 pl-8 text-sm text-(--text-primary) focus:border-(--brand-teal) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal)"
+            className="w-full rounded-lg border border-(--border-subtle) bg-(--bg-elevated) py-1.5 pr-3 pl-8 text-sm text-(--text-primary) focus:border-(--brand-teal) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal) sm:w-auto"
           />
         </div>
       </div>
 
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-(--border-subtle) bg-(--bg-page) p-2.5">
-        <div className="flex min-w-0 flex-wrap items-center gap-2">
+        <div className="flex max-w-full min-w-0 flex-wrap items-center gap-2">
           <div
-            className="inline-flex max-w-full divide-x divide-(--border-subtle) overflow-hidden rounded-lg border border-(--border-subtle) bg-(--bg-elevated)"
+            className="no-scrollbar inline-flex max-w-full divide-x divide-(--border-subtle) overflow-x-auto rounded-lg border border-(--border-subtle) bg-(--bg-elevated)"
             role="group"
             aria-label="Patch filter"
           >
@@ -114,7 +114,7 @@ export function PatchesSection({
                 type="button"
                 aria-pressed={statusFilter === value}
                 onClick={() => onStatusFilterChange(value)}
-                className={`px-2.5 py-1 text-xs font-medium whitespace-nowrap transition-colors ${
+                className={`shrink-0 px-2.5 py-1 text-xs font-medium whitespace-nowrap transition-colors ${
                   statusFilter === value
                     ? "bg-(--brand-teal) text-(--bg-page)"
                     : "text-(--text-secondary) hover:bg-(--bg-hover) hover:text-(--text-primary)"
@@ -172,7 +172,7 @@ export function PatchesSection({
           )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex max-w-full min-w-0 flex-wrap items-center gap-2">
           <SelectMenu
             ariaLabel="Sort patches"
             size="sm"
@@ -189,7 +189,7 @@ export function PatchesSection({
           />
 
           <div
-            className="inline-flex divide-x divide-(--border-subtle) overflow-hidden rounded-lg border border-(--border-subtle) bg-(--bg-elevated)"
+            className="no-scrollbar inline-flex max-w-full divide-x divide-(--border-subtle) overflow-x-auto rounded-lg border border-(--border-subtle) bg-(--bg-elevated)"
             role="group"
             aria-label="Bulk patch actions"
           >
@@ -197,7 +197,7 @@ export function PatchesSection({
               type="button"
               onClick={() => onApplyBulkToFiltered(() => true)}
               disabled={patchRows.length === 0}
-              className="px-2.5 py-1 text-xs font-medium whitespace-nowrap text-(--text-primary) transition-colors hover:bg-(--bg-hover) disabled:opacity-40"
+              className="shrink-0 px-2 py-1 text-xs font-medium whitespace-nowrap text-(--text-primary) transition-colors hover:bg-(--bg-hover) disabled:opacity-40 sm:px-2.5"
             >
               Select all
             </button>
@@ -205,7 +205,7 @@ export function PatchesSection({
               type="button"
               onClick={() => onApplyBulkToFiltered(() => false)}
               disabled={patchRows.length === 0}
-              className="px-2.5 py-1 text-xs font-medium whitespace-nowrap text-(--text-primary) transition-colors hover:bg-(--bg-hover) disabled:opacity-40"
+              className="shrink-0 px-2 py-1 text-xs font-medium whitespace-nowrap text-(--text-primary) transition-colors hover:bg-(--bg-hover) disabled:opacity-40 sm:px-2.5"
             >
               Unselect all
             </button>
@@ -213,7 +213,7 @@ export function PatchesSection({
               type="button"
               onClick={() => onApplyBulkToFiltered((row) => row.meta?.enabledByDefault ?? true)}
               disabled={patchRows.length === 0}
-              className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium whitespace-nowrap text-(--text-primary) transition-colors hover:bg-(--bg-hover) disabled:opacity-40"
+              className="inline-flex shrink-0 items-center gap-1 px-2 py-1 text-xs font-medium whitespace-nowrap text-(--text-primary) transition-colors hover:bg-(--bg-hover) disabled:opacity-40 sm:px-2.5"
             >
               <RotateCcw className="size-3" />
               Recommended
@@ -282,7 +282,7 @@ export function PatchesSection({
                 </div>
 
                 {entry.enabled && optionKeys.length > 0 && (
-                  <div className="patch-options-enter mt-3 space-y-2.5 border-t border-(--border-subtle)/80 pt-3 pl-7">
+                  <div className="patch-options-enter mt-3 space-y-2.5 border-t border-(--border-subtle)/80 pt-3 pl-3 sm:pl-7">
                     {optionKeys.map((key) => {
                       const optDef: CatalogPatchOption = catalogOptMap.get(key) ?? {
                         key,
@@ -299,20 +299,20 @@ export function PatchesSection({
                           key={key}
                           className="grid grid-cols-1 gap-1 sm:grid-cols-3 sm:items-center"
                         >
-                          <div>
+                          <div className="min-w-0">
                             <label
                               htmlFor={`opt-${bundleIndex === 0 ? name : `${bundleIndex}-${name}`}-${key}`}
-                              className="text-xs font-medium text-(--text-secondary)"
+                              className="text-xs font-medium wrap-anywhere text-(--text-secondary)"
                             >
                               {optDef.title || optDef.key}
                             </label>
                             {optDef.description && (
-                              <p className="text-[11px] text-(--text-tertiary)">
+                              <p className="text-[11px] wrap-anywhere text-(--text-tertiary)">
                                 {optDef.description}
                               </p>
                             )}
                           </div>
-                          <div className="sm:col-span-2">
+                          <div className="min-w-0 sm:col-span-2">
                             <OptionValueInput
                               patchName={bundleIndex === 0 ? name : `${bundleIndex}-${name}`}
                               option={optDef}

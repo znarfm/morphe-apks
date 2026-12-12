@@ -106,7 +106,7 @@ export function OptionValueInput({ patchName, option, value, onChange }: OptionV
     const hasMatch = entries.some((e) => formatOptionValue(e.val) === displayedText);
 
     return (
-      <div className="flex flex-col gap-1.5 sm:flex-row">
+      <div className="flex min-w-0 flex-col gap-1.5 sm:flex-row">
         <SelectMenu
           id={inputId}
           ariaLabel={option.title || option.key}
@@ -127,7 +127,7 @@ export function OptionValueInput({ patchName, option, value, onChange }: OptionV
             })),
             ...(!hasMatch ? [{ value: "__custom__", label: `Custom (${displayedText})` }] : []),
           ]}
-          className="sm:min-w-40"
+          className="min-w-0 sm:min-w-40"
         />
         <input
           type="text"
@@ -146,7 +146,7 @@ export function OptionValueInput({ patchName, option, value, onChange }: OptionV
               setNumericDraft(null);
             }
           }}
-          className={`flex-1 ${INPUT_XS_CLASS}`}
+          className={`min-w-0 flex-1 ${INPUT_XS_CLASS}`}
         />
       </div>
     );

@@ -47,7 +47,7 @@ export function PatchSourcesSection({
         {appSources.map((src, idx) => (
           <div
             key={`${idx}-${src.source}`}
-            className="grid grid-cols-1 items-end gap-3 rounded-lg border border-(--border-subtle) bg-(--bg-page) p-3 md:grid-cols-[minmax(0,1fr)_10rem_auto_auto]"
+            className="grid grid-cols-1 items-end gap-3 rounded-lg border border-(--border-subtle) bg-(--bg-page) p-3 *:min-w-0 md:grid-cols-[minmax(0,1fr)_10rem_auto_auto]"
           >
             <div className="flex min-w-0 flex-col gap-1">
               <span className="text-xs font-medium text-(--text-secondary)">
