@@ -68,7 +68,7 @@ function App() {
               onOpenAddModal={() => setShowAddAppModal(true)}
             />
 
-            <div className="lg:col-span-9">
+            <div className="min-w-0 lg:col-span-9">
               {selectedApp ? (
                 <AppEditor
                   key={state.selectedEditorKey}

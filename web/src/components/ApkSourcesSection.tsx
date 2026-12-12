@@ -18,7 +18,7 @@ export function ApkSourcesSection({ apkSources, onUpdateApkSource }: ApkSourcesS
           <code className="text-(--brand-teal)">apkget</code>.
         </p>
       </div>
-      <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 *:min-w-0 md:grid-cols-2">
         <label className="flex flex-col gap-1">
           <span className="text-xs font-medium text-(--text-secondary)">APKMirror URL</span>
           <input

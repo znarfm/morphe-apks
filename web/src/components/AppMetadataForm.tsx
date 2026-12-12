@@ -25,7 +25,7 @@ export function AppMetadataForm({
     !compatibleVersions.includes(app.version);
 
   return (
-    <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+    <div className="grid grid-cols-1 gap-4 *:min-w-0 md:grid-cols-2 lg:grid-cols-3">
       <label className="flex flex-col gap-1">
         <span className="text-xs font-medium text-(--text-secondary)">App Name</span>
         <input

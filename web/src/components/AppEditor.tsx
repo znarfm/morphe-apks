@@ -284,6 +284,10 @@ export function AppEditor({
           onUpdateField={updateField}
         />
 
+        <ApkSourcesSection apkSources={app.apkSources} onUpdateApkSource={updateApkSource} />
+      </section>
+
+      <section className="rounded-2xl border border-(--border-subtle) bg-(--bg-card) p-4 sm:p-6">
         <PatchSourcesSection
           appSources={appSources}
           sourceOptions={sourceOptions}
@@ -293,28 +297,26 @@ export function AppEditor({
           onRemovePatchSource={removePatchSource}
         />
 
-        <ApkSourcesSection apkSources={app.apkSources} onUpdateApkSource={updateApkSource} />
+        <PatchesSection
+          optionsFile={app.optionsFile}
+          appSources={appSources}
+          matchedSources={matchedSources}
+          allPatchRowsCount={patches.allPatchRows.length}
+          enabledPatchCount={patches.enabledPatchCount}
+          patchRows={patches.patchRows}
+          patchQuery={patches.patchQuery}
+          onPatchQueryChange={patches.setPatchQuery}
+          statusFilter={patches.statusFilter}
+          onStatusFilterChange={patches.setStatusFilter}
+          effectiveSourceFilter={patches.effectiveSourceFilter}
+          onSourceFilterChange={patches.setSourceFilter}
+          sortMode={patches.sortMode}
+          onSortModeChange={patches.setSortMode}
+          onTogglePatch={patches.togglePatch}
+          onApplyBulkToFiltered={patches.applyBulkToFiltered}
+          onUpdatePatchOption={patches.updatePatchOption}
+        />
       </section>
-
-      <PatchesSection
-        optionsFile={app.optionsFile}
-        appSources={appSources}
-        matchedSources={matchedSources}
-        allPatchRowsCount={patches.allPatchRows.length}
-        enabledPatchCount={patches.enabledPatchCount}
-        patchRows={patches.patchRows}
-        patchQuery={patches.patchQuery}
-        onPatchQueryChange={patches.setPatchQuery}
-        statusFilter={patches.statusFilter}
-        onStatusFilterChange={patches.setStatusFilter}
-        effectiveSourceFilter={patches.effectiveSourceFilter}
-        onSourceFilterChange={patches.setSourceFilter}
-        sortMode={patches.sortMode}
-        onSortModeChange={patches.setSortMode}
-        onTogglePatch={patches.togglePatch}
-        onApplyBulkToFiltered={patches.applyBulkToFiltered}
-        onUpdatePatchOption={patches.updatePatchOption}
-      />
 
       {confirmRemoveApp && (
         <ConfirmDialog
