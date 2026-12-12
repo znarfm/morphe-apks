@@ -86,30 +86,37 @@ get_highest_ver() {
 _req() {
 	local ip="$1" op="$2"
 	shift 2
-	local dlp="$op"
+	local dlp="$op" lockdir=""
 	if [ "$op" != "-" ]; then
 		if [ -f "$op" ]; then return 0; fi
-		dlp="$(dirname "$op")/tmp.$(basename "$op")"
-		if [ -f "$dlp" ]; then
-			local waited=0
-			while [ -f "$dlp" ] && [ "$waited" -lt 120 ]; do
-				sleep 1
-				waited=$((waited + 1))
-			done
+		lockdir="$(dirname "$op")/tmp.$(basename "$op").lock"
+		local waited=0
+		while ! mkdir "$lockdir" 2>/dev/null; do
 			if [ -f "$op" ]; then return 0; fi
-			if [ -f "$dlp" ]; then
-				wpr "Stale lockfile '$dlp' timed out after ${waited}s; removing"
-				rm -f "$dlp"
+			if [ "$waited" -ge 120 ]; then
+				epr "Timed out waiting for download of '$op' after ${waited}s"
+				return 1
 			fi
+			sleep 1
+			waited=$((waited + 1))
+		done
+		if [ -f "$op" ]; then
+			rmdir "$lockdir" 2>/dev/null || :
+			return 0
 		fi
+		dlp="$(dirname "$op")/tmp.$(basename "$op").$$"
 	fi
 	if ! curl -L -c "$TEMP_DIR/cookie.txt" -b "$TEMP_DIR/cookie.txt" --connect-timeout 10 --retry 1 --fail -s -S "$@" "$ip" -o "$dlp"; then
 		epr "Request failed: $ip"
-		if [ "$dlp" != "-" ]; then rm -f "$dlp"; fi
+		if [ "$dlp" != "-" ]; then
+			rm -f "$dlp"
+			rmdir "$lockdir" 2>/dev/null || :
+		fi
 		return 1
 	fi
 	if [ "$dlp" != "-" ]; then
 		mv -f "$dlp" "$op"
+		rmdir "$lockdir" 2>/dev/null || :
 	fi
 }
 

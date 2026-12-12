@@ -23,28 +23,35 @@ get_prebuilts() {
 			ver=$(jq -e -r '.[] | .tag_name' <<<"$resp" | get_highest_ver) || return 1
 			resp=""
 		fi
+		file=""
+		grab_cl="false"
+		if [ "$tag" = "Patches" ]; then grab_cl="true"; fi
+
 		if [ "$ver" = "latest" ]; then
 			rv_rel+="/latest"
-			resp=$(gh_req "$rv_rel" -) || return 1
-			tag_name=$(jq -r '.tag_name' <<<"$resp") || return 1
-			ver="$tag_name"
-			name_ver="$tag_name"
+			if resp=$(gh_req "$rv_rel" -); then
+				tag_name=$(jq -r '.tag_name' <<<"$resp") || return 1
+				ver="$tag_name"
+				name_ver="$tag_name"
+			else
+				if [ "$tag" = "CLI" ]; then
+					file=$(find "$dir" -maxdepth 1 -name "morphe-desktop-*-all.jar" -type f 2>/dev/null | sort -Vr | head -1 || true)
+				elif [ "$tag" = "Patches" ]; then
+					file=$(find "$dir" -maxdepth 1 -name "*patches-*.mpp" -type f 2>/dev/null | sort -Vr | head -1 || true)
+				else
+					abort "unreachable"
+				fi
+				if [ -n "$file" ]; then
+					wpr "Failed to fetch latest release metadata for ${src}; reusing cached '${file}'"
+					grab_cl="false"
+				else
+					return 1
+				fi
+			fi
 		else
 			rv_rel+="/tags/${ver}"
 			name_ver="$ver"
 		fi
-
-		if [ "$tag" = "CLI" ]; then
-			file=$(find "$dir" -maxdepth 1 -name "morphe-desktop-${name_ver#v}*-all.jar" -type f 2>/dev/null || true)
-			grab_cl="false"
-		elif [ "$tag" = "Patches" ]; then
-			file=$(find "$dir" -maxdepth 1 -name "*patches-${name_ver#v}.mpp" -type f 2>/dev/null || true)
-			grab_cl="true"
-		else
-			abort "unreachable"
-		fi
-
-		file=$(grep "/[^/]*${ver#v}[^/]*\$" <<<"$file" | head -1 || true)
 
 		if [ -z "$file" ]; then
 			if [ -z "$resp" ]; then
@@ -53,8 +60,10 @@ get_prebuilts() {
 			fi
 			if [ "$tag" = "CLI" ]; then
 				matches=$(jq -e '.assets | map(select(.name | endswith("-all.jar")))' <<<"$resp") || return 1
-			else
+			elif [ "$tag" = "Patches" ]; then
 				matches=$(jq -e '.assets | map(select(.name | endswith(".mpp")))' <<<"$resp") || return 1
+			else
+				abort "unreachable"
 			fi
 			if [ "$(jq 'length' <<<"$matches")" -gt 1 ]; then
 				local matches_new
@@ -77,10 +86,12 @@ get_prebuilts() {
 			fi
 
 			file="${dir}/${name}"
-			gh_dl "$file" "$url" >&2 || return 1
-			echo "$tag: ${src}/${name}  " >>"${cl_dir}/changelog.md"
-		else
-			grab_cl="false"
+			if [ -f "$file" ]; then
+				grab_cl="false"
+			else
+				gh_dl "$file" "$url" >&2 || return 1
+				echo "$tag: ${src}/${name}  " >>"${cl_dir}/changelog.md"
+			fi
 		fi
 
 		if [ "$tag" = "Patches" ] && [ "$grab_cl" = "true" ]; then

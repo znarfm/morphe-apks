@@ -215,8 +215,8 @@ build_morphe() {
 
 	log "${app_id}: ${version}"
 	if [ -n "${args[patcher_args]}" ]; then
-		local -a extra_toks
-		read -r -a extra_toks <<<"${args[patcher_args]}"
+		local -a extra_toks=()
+		IFS=$' \t\r\n' read -r -d '' -a extra_toks < <(printf '%s\0' "${args[patcher_args]}") || true
 		p_patcher_args+=("${extra_toks[@]}")
 	fi
 

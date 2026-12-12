@@ -13,7 +13,7 @@ apkmirror_search() {
 	local appdpi=("nodpi" "anydpi")
 	if [ -n "$dpi" ]; then
 		local -a dpi_toks
-		read -r -a dpi_toks <<<"$dpi"
+		read -r -a dpi_toks <<<"${dpi//$'\n'/ }"
 		appdpi+=("${dpi_toks[@]}")
 	fi
 

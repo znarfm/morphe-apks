@@ -209,7 +209,7 @@ for ((i = 0; i < APP_COUNT; i++)); do
 		done
 		apk_files_json="[]"
 		if [ "${#LAST_BUILT_FILES[@]}" -gt 0 ]; then
-			apk_files_json=$(printf '%s\n' "${LAST_BUILT_FILES[@]}" | jq -R . | jq -cs .)
+			apk_files_json=$(jq -nc '$ARGS.positional' --args "${LAST_BUILT_FILES[@]}")
 		fi
 		cfg_hash=$(app_config_hash "$CONFIG_JSON" "$APP_JSON")
 		tmp_state=$(mktemp)
