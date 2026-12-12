@@ -47,9 +47,9 @@ export function Footer({ theme }: FooterProps) {
 
           <nav aria-label="Footer navigation" className="flex flex-wrap gap-12 sm:gap-16">
             <div>
-              <h3 className="text-xs font-semibold tracking-wider text-(--text-tertiary) uppercase">
+              <h2 className="text-xs font-semibold tracking-wider text-(--text-tertiary) uppercase">
                 Product
-              </h3>
+              </h2>
               <ul className="mt-3 space-y-2.5 text-sm">
                 {PRODUCT_LINKS.map((link) => (
                   <li key={link.href}>
@@ -67,9 +67,9 @@ export function Footer({ theme }: FooterProps) {
             </div>
 
             <div>
-              <h3 className="text-xs font-semibold tracking-wider text-(--text-tertiary) uppercase">
+              <h2 className="text-xs font-semibold tracking-wider text-(--text-tertiary) uppercase">
                 Community
-              </h3>
+              </h2>
               <ul className="mt-3 space-y-2.5 text-sm">
                 {COMMUNITY_LINKS.map((link) => (
                   <li key={link.href}>
