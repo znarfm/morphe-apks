@@ -306,3 +306,32 @@ test("mapWithConcurrency preserves input order", async () => {
   });
   assert.deepEqual(out, ["0:30", "1:5", "2:20", "3:1"]);
 });
+
+test("parseOptionsJson returns empty map on malformed JSON", () => {
+  const map = parseOptionsJson("{not valid json");
+  assert.equal(map.size, 0);
+});
+
+test("readBundleManifest returns null on corrupt or truncated ZIP archives", () => {
+  const dir = mkdtempSync(join(tmpdir(), "morphe-corrupt-zip-test-"));
+  try {
+    const validZip = createMinimalZip("META-INF/MANIFEST.MF", "Name: Test\r\n", false);
+    // Corrupt localHeaderOffset in Central Directory to point past EOF
+    const cdSigIdx = validZip.indexOf(Buffer.from([0x50, 0x4b, 0x01, 0x02]));
+    const corruptOffsetZip = Buffer.from(validZip);
+    corruptOffsetZip.writeUInt32LE(0x00ffffff, cdSigIdx + 42);
+    const corruptPath = join(dir, "corrupt-offset.mpp");
+    writeFileSync(corruptPath, corruptOffsetZip);
+    assert.equal(readBundleManifest(corruptPath), null);
+
+    // Corrupt compressedSize to exceed buffer length
+    const corruptSizeZip = Buffer.from(validZip);
+    corruptSizeZip.writeUInt32LE(0x00ffffff, cdSigIdx + 20);
+    const corruptSizePath = join(dir, "corrupt-size.mpp");
+    writeFileSync(corruptSizePath, corruptSizeZip);
+    assert.equal(readBundleManifest(corruptSizePath), null);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
