@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T19:27:26.488Z",
+  "generatedAt": "2026-12-13T18:57:29.395Z",
   "cliVersion": "2.7.0",
   "sources": [
     {
@@ -3393,7 +3393,7 @@
       "name": "Loki Patches",
       "url": "https://github.com/lokesh-sparrow/loki-patches",
       "prerelease": false,
-      "version": "v3.8.1",
+      "version": "v3.9.0",
       "apps": [
         {
           "packageName": "com.dv.adm",
@@ -3407,10 +3407,18 @@
           "packageName": "com.openai.chatgpt",
           "appName": "Chatgpt",
           "compatibleVersions": [
-            "1.2026.335",
-            "1.2026.328"
+            "1.2026.342",
+            "1.2026.335"
           ],
-          "recommendedVersion": "1.2026.328"
+          "recommendedVersion": "1.2026.335"
+        },
+        {
+          "packageName": "com.cricbuzz.android",
+          "appName": "Cricbuzz",
+          "compatibleVersions": [
+            "16.12.00"
+          ],
+          "recommendedVersion": "16.12.00"
         },
         {
           "packageName": "com.cv.docscanner",
@@ -3442,10 +3450,10 @@
           "packageName": "com.linkedin.android",
           "appName": "Linkedin",
           "compatibleVersions": [
-            "4.1.1280",
-            "4.1.1276"
+            "4.1.1283",
+            "4.1.1280"
           ],
-          "recommendedVersion": "4.1.1276"
+          "recommendedVersion": "4.1.1280"
         },
         {
           "packageName": "idm.internet.download.manager",
@@ -3459,10 +3467,10 @@
           "packageName": "com.google.android.apps.photos",
           "appName": "Photos",
           "compatibleVersions": [
-            "8.2.1.1030356022",
-            "8.2.1.1030128190"
+            "8.4.0.1038368332",
+            "8.2.1.1030356022"
           ],
-          "recommendedVersion": "8.2.1.1030128190"
+          "recommendedVersion": "8.2.1.1030356022"
         },
         {
           "packageName": "com.mxtech.videoplayer.pro",
@@ -3602,6 +3610,16 @@
           "description": "",
           "compatiblePackages": [
             "com.openai.chatgpt"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide ads (Cricbuzz)",
+          "description": "",
+          "compatiblePackages": [
+            "com.cricbuzz.android"
           ],
           "universal": false,
           "enabledByDefault": true,
@@ -4334,7 +4352,37 @@
           "options": []
         },
         {
+          "name": "Plain caller announcement (Truecaller)",
+          "description": "",
+          "compatiblePackages": [
+            "com.truecaller"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Hide bottom bar tabs (Truecaller)",
+          "description": "",
+          "compatiblePackages": [
+            "com.truecaller"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
           "name": "Enable premium features (Truecaller)",
+          "description": "",
+          "compatiblePackages": [
+            "com.truecaller"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Stop contact upload (Truecaller)",
           "description": "",
           "compatiblePackages": [
             "com.truecaller"
