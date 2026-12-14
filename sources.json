@@ -27,6 +27,13 @@
       "repo": "rushiranpise/morphe-patches",
       "url": "https://github.com/rushiranpise/morphe-patches",
       "defaultPrerelease": false
+    },
+    {
+      "id": "hushfeed",
+      "name": "Hushfeed",
+      "repo": "SysAdminDoc/hushfeed",
+      "url": "https://github.com/SysAdminDoc/hushfeed",
+      "defaultPrerelease": false
     }
   ]
 }
