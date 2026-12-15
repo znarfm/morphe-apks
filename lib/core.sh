@@ -7,7 +7,8 @@ BIN_DIR="bin"
 BUILD_DIR="build"
 DL_SRCS=("github" "archive" "apkmirror" "uptodown")
 
-if [ "${GH_TOKEN-}" ]; then GH_HEADER="Authorization: token ${GH_TOKEN}"; else GH_HEADER=""; fi
+GH_API_TOKEN="${GH_TOKEN:-${GITHUB_TOKEN-}}"
+if [ -n "$GH_API_TOKEN" ]; then GH_HEADER="Authorization: token ${GH_API_TOKEN}"; else GH_HEADER=""; fi
 if [ "${GH_REPO-}" ]; then GITHUB_REPOSITORY="${GH_REPO}"; fi
 NEXT_VER_CODE=${NEXT_VER_CODE:-$(date +'%Y%m%d')}
 
