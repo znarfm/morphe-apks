@@ -15,14 +15,16 @@ jobs:
       contents: read
       actions: write
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     outputs:
       SHOULD_BUILD: ${{ steps.should_build.outputs.SHOULD_BUILD }}
       APP_IDS: ${{ steps.should_build.outputs.APP_IDS }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Should build?
         id: should_build
@@ -53,7 +55,8 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GH_TOKEN || secrets.GITHUB_TOKEN }}
         run: |
-          gh run list --workflow ci.yml -L400 --json databaseId -q '.[].databaseId' | tail -n+10 | xargs -IID gh api "repos/$GITHUB_REPOSITORY/actions/runs/ID" -X DELETE || :
+          gh run list --workflow ci.yml --limit 400 --json databaseId --jq '.[10:][] | .databaseId' \
+            | xargs -r -P 4 -I {} gh api --method DELETE "repos/$GITHUB_REPOSITORY/actions/runs/{}" || true
 
   build:
     permissions:
