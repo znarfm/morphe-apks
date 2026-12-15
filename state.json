@@ -16,11 +16,17 @@
     },
     "reddit-morphe": {
       "patchesSource": "MorpheApp/morphe-patches",
-      "patchesTag": "v2.5.0",
+      "patchesTag": "v2.6.0",
       "appVersion": "2026.40.0",
       "configHash": "c4121987a9c4a07cfbb9db33210d3a8d5e267e4959aee961bbdc66e4ba3ba79c",
       "apkFile": "reddit-morphe-v2026.40.0-arm64-v8a.apk",
-      "releaseTag": "1"
+      "releaseTag": "5",
+      "patchesTags": {
+        "MorpheApp/morphe-patches": "v2.6.0"
+      },
+      "apkFiles": [
+        "reddit-morphe-v2026.40.0-arm64-v8a.apk"
+      ]
     },
     "strava-morphe-patches": {
       "patchesSource": "rushiranpise/morphe-patches",
@@ -28,10 +34,10 @@
       "appVersion": "480.15",
       "configHash": "f9f8f2db441fb26ea7f6c674e41200db30134dcce2455a8f400a903a87f175bf",
       "apkFile": "strava-morphe-v480.15-arm64-v8a.apk",
-      "releaseTag": "3",
+      "releaseTag": "5",
       "patchesTags": {
         "rushiranpise/morphe-patches": "v1.23.1",
-        "MorpheApp/morphe-patches": "v2.5.0"
+        "MorpheApp/morphe-patches": "v2.6.0"
       },
       "apkFiles": [
         "strava-morphe-v480.15-arm64-v8a.apk"
@@ -39,19 +45,31 @@
     },
     "youtube-morphe": {
       "patchesSource": "MorpheApp/morphe-patches",
-      "patchesTag": "v2.5.0",
+      "patchesTag": "v2.6.0",
       "appVersion": "21.35.448",
       "configHash": "a2d626658212a361f3ee6aaddb675a361c9b4319efaa2e81972c5ab5fb2e6b26",
       "apkFile": "youtube-morphe-v21.35.448-arm64-v8a.apk",
-      "releaseTag": "1"
+      "releaseTag": "5",
+      "patchesTags": {
+        "MorpheApp/morphe-patches": "v2.6.0"
+      },
+      "apkFiles": [
+        "youtube-morphe-v21.35.448-arm64-v8a.apk"
+      ]
     },
     "yt-music-morphe": {
       "patchesSource": "MorpheApp/morphe-patches",
-      "patchesTag": "v2.5.0",
+      "patchesTag": "v2.6.0",
       "appVersion": "9.35.54",
       "configHash": "f423bb97c6cd7dd063df27f9322fd0cdc130d821cb3a02a66cbf966efd514d9f",
       "apkFile": "yt-music-morphe-v9.35.54-arm64-v8a.apk",
-      "releaseTag": "1"
+      "releaseTag": "5",
+      "patchesTags": {
+        "MorpheApp/morphe-patches": "v2.6.0"
+      },
+      "apkFiles": [
+        "yt-music-morphe-v9.35.54-arm64-v8a.apk"
+      ]
     }
   }
 }
