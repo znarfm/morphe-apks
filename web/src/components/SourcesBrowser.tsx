@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ExternalLink, FileUp, Sparkles } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "../lib/toast";
 import type { AppConfig, Catalog, CatalogApp, CatalogSource } from "../types";
 import { buildForkDispatchUrl, detectRepoFromLocation } from "../lib/catalogHelpers";
 import { CatalogPickerControls, CatalogPickerList } from "./CatalogPicker";

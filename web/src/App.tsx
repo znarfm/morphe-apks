@@ -1,15 +1,36 @@
-import { useState } from "react";
-import { Toaster } from "sonner";
+import { Suspense, useState } from "react";
 import { notifyError, useConfigState } from "./lib/useConfigState";
 import { useTheme } from "./lib/useTheme";
-import { AddAppModal } from "./components/AddAppModal";
+import {
+  AddAppModal,
+  GlobalSettingsForm,
+  SourcesBrowser,
+  loadGlobalSettingsForm,
+  loadSourcesBrowser,
+} from "./lib/lazyComponents";
+import { ToastHost } from "./lib/toast";
 import { AppEditor } from "./components/AppEditor";
 import { AppsSidebar } from "./components/AppsSidebar";
 import { Footer } from "./components/Footer";
-import { GlobalSettingsForm } from "./components/GlobalSettingsForm";
 import { Header } from "./components/Header";
 import type { TabId } from "./components/Header";
-import { SourcesBrowser } from "./components/SourcesBrowser";
+
+function RouteFallback() {
+  return (
+    <div
+      role="status"
+      className="rounded-2xl border border-dashed border-(--border-subtle) bg-(--bg-card) p-10 text-center text-sm text-(--text-tertiary)"
+    >
+      Loading…
+    </div>
+  );
+}
+
+const TAB_LOADERS: Record<TabId, (() => Promise<object>) | undefined> = {
+  apps: undefined,
+  sources: loadSourcesBrowser,
+  global: loadGlobalSettingsForm,
+};
 
 function App() {
   const { theme, toggleTheme } = useTheme();
@@ -26,6 +47,9 @@ function App() {
         theme={theme}
         activeTab={activeTab}
         onSelectTab={setActiveTab}
+        onPrefetchTab={(tab) => {
+          void TAB_LOADERS[tab]?.();
+        }}
         onToggleTheme={toggleTheme}
         onImportConfigOrZip={(e) => {
           void state.handleImportConfigOrZip(e);
@@ -104,30 +128,36 @@ function App() {
         )}
 
         {activeTab === "sources" && (
-          <SourcesBrowser
-            catalog={catalog}
-            apps={config.apps}
-            onAddAppFromCatalog={state.handleAddAppFromCatalog}
-            onImportOptionsJson={state.handleImportOptionsJson}
-          />
+          <Suspense fallback={<RouteFallback />}>
+            <SourcesBrowser
+              catalog={catalog}
+              apps={config.apps}
+              onAddAppFromCatalog={state.handleAddAppFromCatalog}
+              onImportOptionsJson={state.handleImportOptionsJson}
+            />
+          </Suspense>
         )}
 
         {activeTab === "global" && (
-          <GlobalSettingsForm config={config} onChange={state.setConfig} />
+          <Suspense fallback={<RouteFallback />}>
+            <GlobalSettingsForm config={config} onChange={state.setConfig} />
+          </Suspense>
         )}
       </main>
 
       <Footer theme={theme} />
 
-      <Toaster theme={theme} position="bottom-right" richColors closeButton />
+      <ToastHost theme={theme} />
 
       {showAddAppModal && (
-        <AddAppModal
-          catalog={catalog}
-          onSelectFromCatalog={state.handleAddAppFromCatalog}
-          onAddBlankApp={state.handleAddCustomApp}
-          onClose={() => setShowAddAppModal(false)}
-        />
+        <Suspense fallback={null}>
+          <AddAppModal
+            catalog={catalog}
+            onSelectFromCatalog={state.handleAddAppFromCatalog}
+            onAddBlankApp={state.handleAddCustomApp}
+            onClose={() => setShowAddAppModal(false)}
+          />
+        </Suspense>
       )}
     </div>
   );
