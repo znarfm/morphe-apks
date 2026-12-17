@@ -56,8 +56,8 @@ jobs:
       - name: Validate config.json and options
         run: bash ./build.sh --validate config.json
 
-      - name: Run indexer tests
-        run: node --test scripts/index-patches.test.mjs
+      - name: Run indexer and property tests
+        run: node --test scripts/*.test.mjs
 
   validate-web:
     runs-on: ubuntu-latest

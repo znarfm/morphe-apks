@@ -55,8 +55,8 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-morphe-desktop-
 
-      - name: Run indexer tests
-        run: node --test scripts/index-patches.test.mjs
+      - name: Run indexer and property tests
+        run: node --test scripts/*.test.mjs
 
       - name: Index patch sources
         env:

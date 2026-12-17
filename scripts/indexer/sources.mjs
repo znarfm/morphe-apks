@@ -67,12 +67,16 @@ export function applySourceMutations(sourcesList, { addSources = [], removeSourc
   if (toRemove.length > 0) {
     const removeKeys = new Set();
     for (const raw of toRemove) {
-      removeKeys.add(normalizeUrlKey(raw));
+      const rawKey = normalizeUrlKey(raw);
+      removeKeys.add(rawKey);
       try {
         const normalized = normalizeSourceInput(raw);
-        removeKeys.add(normalizeUrlKey(normalized.url));
-        if (normalized.repo) removeKeys.add(normalizeUrlKey(normalized.repo));
-        if (normalized.id) removeKeys.add(normalizeUrlKey(normalized.id));
+        if (raw.includes("/")) {
+          removeKeys.add(normalizeUrlKey(normalized.url));
+          if (normalized.repo) removeKeys.add(normalizeUrlKey(normalized.repo));
+        } else if (normalized.id) {
+          removeKeys.add(normalizeUrlKey(normalized.id));
+        }
       } catch {
         // Treat as raw id/slug
       }

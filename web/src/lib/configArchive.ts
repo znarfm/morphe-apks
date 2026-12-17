@@ -1,6 +1,28 @@
 import type { Catalog, MorpheConfig, PatchBundle } from "../types";
-import { exportConfigJson, normalizeConfig, resolveOptionsPath } from "./configNormalize";
+import { exportConfigJson, isRecord, normalizeConfig, resolveOptionsPath } from "./configNormalize";
 import { buildOptionsForApp, exportOptionsJson, normalizeOptionsFile } from "./optionsNormalize";
+
+function canonicalOptionsContent(content: string): string {
+  try {
+    const parsed: unknown = JSON.parse(content);
+    if (!Array.isArray(parsed)) {
+      return content;
+    }
+    const bundles: Array<unknown> = parsed;
+    return JSON.stringify(
+      bundles.map((bundle: unknown) => {
+        if (!isRecord(bundle) || !isRecord(bundle.meta)) {
+          return bundle;
+        }
+        const meta = { ...bundle.meta };
+        delete meta.updated_at;
+        return { ...bundle, meta };
+      }),
+    );
+  } catch {
+    return content;
+  }
+}
 
 export async function exportConfigZip(
   config: MorpheConfig,
@@ -11,19 +33,23 @@ export async function exportConfigZip(
   const zip = new JSZip();
   zip.file("config.json", exportConfigJson(config));
 
-  const filesByPath = new Map<string, { content: string; appIds: Array<string> }>();
+  const filesByPath = new Map<
+    string,
+    { content: string; canonical: string; appIds: Array<string> }
+  >();
   const conflicts = new Map<string, Array<string>>();
 
   for (const app of config.apps) {
     const cleanPath = resolveOptionsPath(app);
     const bundles = buildOptionsForApp(app, catalog, optionsByAppId[app.id]);
     const content = exportOptionsJson(bundles);
+    const canonical = canonicalOptionsContent(content);
     const existing = filesByPath.get(cleanPath);
     if (!existing) {
-      filesByPath.set(cleanPath, { content, appIds: [app.id] });
+      filesByPath.set(cleanPath, { content, canonical, appIds: [app.id] });
     } else {
       existing.appIds.push(app.id);
-      if (existing.content !== content) {
+      if (existing.canonical !== canonical) {
         conflicts.set(cleanPath, existing.appIds);
       }
     }
