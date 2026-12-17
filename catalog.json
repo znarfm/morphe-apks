@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T15:15:06.521Z",
+  "generatedAt": "2026-12-17T10:52:58.567Z",
   "cliVersion": "2.7.0",
   "sources": [
     {
@@ -3619,7 +3619,7 @@
       "name": "Loki Patches",
       "url": "https://github.com/lokesh-sparrow/loki-patches",
       "prerelease": false,
-      "version": "v3.10.0",
+      "version": "v3.10.1",
       "apps": [
         {
           "packageName": "com.dv.adm",
@@ -5019,7 +5019,7 @@
       "name": "Doom's Morphe Patches",
       "url": "https://github.com/rushiranpise/morphe-patches",
       "prerelease": false,
-      "version": "v1.23.1",
+      "version": "v1.24.0",
       "apps": [
         {
           "packageName": "com.aaenabler.app",
@@ -17129,25 +17129,6 @@
           ]
         },
         {
-          "name": "Skip the splash ad",
-          "description": "",
-          "compatiblePackages": [
-            "com.zhiliaoapp.musically"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": [
-            {
-              "key": "skip_splash_ad",
-              "title": "skip_splash_ad",
-              "description": "",
-              "type": "String",
-              "default": false,
-              "values": []
-            }
-          ]
-        },
-        {
           "name": "Drop the animated image cache",
           "description": "",
           "compatiblePackages": [
@@ -17178,6 +17159,25 @@
             {
               "key": "skip_update_checks",
               "title": "skip_update_checks",
+              "description": "",
+              "type": "String",
+              "default": false,
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "Skip the splash ad",
+          "description": "",
+          "compatiblePackages": [
+            "com.zhiliaoapp.musically"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "skip_splash_ad",
+              "title": "skip_splash_ad",
               "description": "",
               "type": "String",
               "default": false,
