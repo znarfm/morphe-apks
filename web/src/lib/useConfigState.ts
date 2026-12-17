@@ -71,12 +71,14 @@ export function useConfigState(onSwitchToApps: () => void) {
     let cancelled = false;
 
     async function loadRuntimeFiles() {
-      const loadedCatalog = await fetchRuntimeCatalog();
+      const catalogPromise = fetchRuntimeCatalog();
+      const configPromise = fetchRuntimeConfig();
+      const loadedCatalog = await catalogPromise;
       if (!cancelled && loadedCatalog) {
         setCatalog(loadedCatalog);
       }
 
-      const loadedConfig = await fetchRuntimeConfig();
+      const loadedConfig = await configPromise;
       if (cancelled || !loadedConfig) {
         return;
       }

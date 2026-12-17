@@ -101,9 +101,13 @@ export function buildSourceCatalog({
 /**
  * Validate catalog.json structure against required schema.
  */
+function isPlainObject(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+
 export function validateCatalogSchema(catalog) {
   const errors = [];
-  if (!catalog || typeof catalog !== "object") {
+  if (!isPlainObject(catalog)) {
     return ["Catalog must be a JSON object"];
   }
   if (typeof catalog.generatedAt !== "string" || !catalog.generatedAt) {
@@ -119,6 +123,10 @@ export function validateCatalogSchema(catalog) {
 
   for (const [i, src] of catalog.sources.entries()) {
     const prefix = `sources[${i}]`;
+    if (!isPlainObject(src)) {
+      errors.push(`${prefix} must be an object`);
+      continue;
+    }
     for (const field of ["id", "name", "url"]) {
       if (typeof src[field] !== "string" || !src[field]) {
         errors.push(`${prefix}.${field} must be a non-empty string`);
@@ -131,11 +139,18 @@ export function validateCatalogSchema(catalog) {
       errors.push(`${prefix}.apps must be an array`);
     } else {
       for (const [j, app] of src.apps.entries()) {
-        if (typeof app.packageName !== "string") errors.push(`${prefix}.apps[${j}].packageName must be string`);
-        if (typeof app.appName !== "string") errors.push(`${prefix}.apps[${j}].appName must be string`);
-        if (!Array.isArray(app.compatibleVersions)) errors.push(`${prefix}.apps[${j}].compatibleVersions must be array`);
+        const appPrefix = `${prefix}.apps[${j}]`;
+        if (!isPlainObject(app)) {
+          errors.push(`${appPrefix} must be an object`);
+          continue;
+        }
+        if (typeof app.packageName !== "string") errors.push(`${appPrefix}.packageName must be string`);
+        if (typeof app.appName !== "string") errors.push(`${appPrefix}.appName must be string`);
+        if (!Array.isArray(app.compatibleVersions)) {
+          errors.push(`${appPrefix}.compatibleVersions must be array`);
+        }
         if (app.recommendedVersion !== null && typeof app.recommendedVersion !== "string") {
-          errors.push(`${prefix}.apps[${j}].recommendedVersion must be string or null`);
+          errors.push(`${appPrefix}.recommendedVersion must be string or null`);
         }
       }
     }
@@ -143,12 +158,25 @@ export function validateCatalogSchema(catalog) {
       errors.push(`${prefix}.patches must be an array`);
     } else {
       for (const [j, patch] of src.patches.entries()) {
-        if (typeof patch.name !== "string") errors.push(`${prefix}.patches[${j}].name must be string`);
-        if (typeof patch.description !== "string") errors.push(`${prefix}.patches[${j}].description must be string`);
-        if (!Array.isArray(patch.compatiblePackages)) errors.push(`${prefix}.patches[${j}].compatiblePackages must be array`);
-        if (typeof patch.universal !== "boolean") errors.push(`${prefix}.patches[${j}].universal must be boolean`);
-        if (typeof patch.enabledByDefault !== "boolean") errors.push(`${prefix}.patches[${j}].enabledByDefault must be boolean`);
-        if (!Array.isArray(patch.options)) errors.push(`${prefix}.patches[${j}].options must be array`);
+        const patchPrefix = `${prefix}.patches[${j}]`;
+        if (!isPlainObject(patch)) {
+          errors.push(`${patchPrefix} must be an object`);
+          continue;
+        }
+        if (typeof patch.name !== "string") errors.push(`${patchPrefix}.name must be string`);
+        if (typeof patch.description !== "string") {
+          errors.push(`${patchPrefix}.description must be string`);
+        }
+        if (!Array.isArray(patch.compatiblePackages)) {
+          errors.push(`${patchPrefix}.compatiblePackages must be array`);
+        }
+        if (typeof patch.universal !== "boolean") {
+          errors.push(`${patchPrefix}.universal must be boolean`);
+        }
+        if (typeof patch.enabledByDefault !== "boolean") {
+          errors.push(`${patchPrefix}.enabledByDefault must be boolean`);
+        }
+        if (!Array.isArray(patch.options)) errors.push(`${patchPrefix}.options must be array`);
       }
     }
   }

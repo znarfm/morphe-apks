@@ -26,7 +26,7 @@ Workflows: `ci.yml` (daily update check), `build.yml` (build + release + `update
 ```bash
 bash -n build.sh utils.sh lib/*.sh lib/sources/*.sh scripts/merge-release-state.sh
 bash ./build.sh --validate config.json
-node --test scripts/index-patches.test.mjs
+node --test scripts/*.test.mjs
 pnpm --dir web install --frozen-lockfile
 pnpm --dir web exec vp check && pnpm --dir web test && pnpm --dir web build
 ```

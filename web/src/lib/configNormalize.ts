@@ -20,7 +20,7 @@ type JsonValue =
 type RawObject = { [key: string]: JsonValue };
 
 export function isRecord(value: unknown): value is RawObject {
-  return value !== null && typeof value === "object";
+  return value !== null && typeof value === "object" && !Array.isArray(value);
 }
 
 function isArchOption(value: unknown): value is ArchOption {
