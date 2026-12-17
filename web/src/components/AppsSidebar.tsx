@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Plus } from "lucide-react";
 import type { AppConfig } from "../types";
+import { loadAddAppModal, prefetchOnHover } from "../lib/lazyComponents";
 import { AppIcon } from "./Icons";
 
 interface AppsSidebarProps {
@@ -61,6 +62,7 @@ export function AppsSidebar({
         <button
           id="add-app-btn"
           type="button"
+          {...prefetchOnHover(loadAddAppModal)}
           onClick={onOpenAddModal}
           className="inline-flex items-center gap-1 rounded-full bg-(--brand-teal)/15 px-2.5 py-1 text-xs font-medium text-(--brand-teal) transition hover:bg-(--brand-teal)/25"
         >

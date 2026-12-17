@@ -217,7 +217,7 @@ describe("Morphe APKs Web Configurator", () => {
 
     // Edit Global Settings
     await user.click(screen.getByRole("button", { name: /Global Settings/i }));
-    const brandInput = screen.getByLabelText("Default Brand");
+    const brandInput = await screen.findByLabelText("Default Brand");
     await user.clear(brandInput);
     await user.type(brandInput, "CustomBrand");
 
@@ -274,7 +274,7 @@ describe("Morphe APKs Web Configurator", () => {
 
     // Verify custom source instructions and workflow_dispatch link (no form)
     expect(screen.queryByLabelText(/Source Repo or Bundle URL/i)).not.toBeInTheDocument();
-    const dispatchLink = screen.getByRole("link", { name: /Open index\.yml/i });
+    const dispatchLink = await screen.findByRole("link", { name: /Open index\.yml/i });
     expect(dispatchLink).toHaveAttribute(
       "href",
       "https://github.com/MorpheApp/morphe-apks/actions/workflows/index.yml",

@@ -1,6 +1,7 @@
-import { useMemo, useState } from "react";
+import { Suspense, useMemo, useState } from "react";
 import { Download, FileUp, Trash2 } from "lucide-react";
 import type { AppConfig, Catalog, PatchBundle, PatchSourceConfig } from "../types";
+import { ConfirmDialog, loadConfirmDialog, prefetchOnHover } from "../lib/lazyComponents";
 import {
   findSourceForApp,
   getAppPatchSources,
@@ -13,7 +14,6 @@ import {
 import { useAppPatches } from "../lib/useAppPatches";
 import { ApkSourcesSection } from "./ApkSourcesSection";
 import { AppMetadataForm } from "./AppMetadataForm";
-import { ConfirmDialog } from "./ConfirmDialog";
 import { AppIcon } from "./Icons";
 import { PatchesSection } from "./PatchesSection";
 import { PatchSourcesSection } from "./PatchSourcesSection";
@@ -236,6 +236,7 @@ export function AppEditor({
 
             <button
               type="button"
+              {...prefetchOnHover(loadConfirmDialog)}
               onClick={() => setConfirmRemoveApp(true)}
               aria-label={`Remove ${app.appName || app.id}`}
               title={`Remove ${app.appName || app.id}`}
@@ -319,17 +320,19 @@ export function AppEditor({
       </section>
 
       {confirmRemoveApp && (
-        <ConfirmDialog
-          title={`Remove ${app.appName || app.id}?`}
-          description="This removes the app and its saved patch options from your current configuration."
-          confirmLabel="Remove app"
-          destructive
-          onConfirm={() => {
-            setConfirmRemoveApp(false);
-            onRemoveApp(app.id);
-          }}
-          onCancel={() => setConfirmRemoveApp(false)}
-        />
+        <Suspense fallback={null}>
+          <ConfirmDialog
+            title={`Remove ${app.appName || app.id}?`}
+            description="This removes the app and its saved patch options from your current configuration."
+            confirmLabel="Remove app"
+            destructive
+            onConfirm={() => {
+              setConfirmRemoveApp(false);
+              onRemoveApp(app.id);
+            }}
+            onCancel={() => setConfirmRemoveApp(false)}
+          />
+        </Suspense>
       )}
     </div>
   );

@@ -14,6 +14,7 @@ interface HeaderProps {
   theme: ColorScheme;
   activeTab: TabId;
   onSelectTab: (tab: TabId) => void;
+  onPrefetchTab: (tab: TabId) => void;
   onToggleTheme: () => void;
   onImportConfigOrZip: (e: React.ChangeEvent<HTMLInputElement>) => void;
   onImportCatalogFile: (e: React.ChangeEvent<HTMLInputElement>) => void;
@@ -25,6 +26,7 @@ export function Header({
   theme,
   activeTab,
   onSelectTab,
+  onPrefetchTab,
   onToggleTheme,
   onImportConfigOrZip,
   onImportCatalogFile,
@@ -56,6 +58,8 @@ export function Header({
                       key={id}
                       type="button"
                       aria-current={isActive ? "page" : undefined}
+                      onPointerEnter={() => onPrefetchTab(id)}
+                      onFocus={() => onPrefetchTab(id)}
                       onClick={() => {
                         onSelectTab(id);
                         close();
@@ -103,6 +107,8 @@ export function Header({
                   key={id}
                   type="button"
                   aria-current={isActive ? "page" : undefined}
+                  onPointerEnter={() => onPrefetchTab(id)}
+                  onFocus={() => onPrefetchTab(id)}
                   onClick={() => onSelectTab(id)}
                   className={`rounded-full px-3 py-1.5 text-xs font-medium transition ${
                     isActive
