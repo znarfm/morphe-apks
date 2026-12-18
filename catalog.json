@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T10:52:58.567Z",
+  "generatedAt": "2026-12-18T10:27:33.825Z",
   "cliVersion": "2.7.0",
   "sources": [
     {
@@ -17129,6 +17129,25 @@
           ]
         },
         {
+          "name": "Skip the splash ad",
+          "description": "",
+          "compatiblePackages": [
+            "com.zhiliaoapp.musically"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "skip_splash_ad",
+              "title": "skip_splash_ad",
+              "description": "",
+              "type": "String",
+              "default": false,
+              "values": []
+            }
+          ]
+        },
+        {
           "name": "Drop the animated image cache",
           "description": "",
           "compatiblePackages": [
@@ -17159,25 +17178,6 @@
             {
               "key": "skip_update_checks",
               "title": "skip_update_checks",
-              "description": "",
-              "type": "String",
-              "default": false,
-              "values": []
-            }
-          ]
-        },
-        {
-          "name": "Skip the splash ad",
-          "description": "",
-          "compatiblePackages": [
-            "com.zhiliaoapp.musically"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": [
-            {
-              "key": "skip_splash_ad",
-              "title": "skip_splash_ad",
               "description": "",
               "type": "String",
               "default": false,
