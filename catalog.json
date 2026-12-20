@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T09:56:44.217Z",
+  "generatedAt": "2026-12-20T09:59:56.432Z",
   "cliVersion": "2.7.0",
   "sources": [
     {
@@ -17102,6 +17102,44 @@
           ]
         },
         {
+          "name": "Drop the animated image cache",
+          "description": "",
+          "compatiblePackages": [
+            "com.zhiliaoapp.musically"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "drop_animated_image_cache",
+              "title": "drop_animated_image_cache",
+              "description": "",
+              "type": "File",
+              "default": false,
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "Skip update checks",
+          "description": "",
+          "compatiblePackages": [
+            "com.zhiliaoapp.musically"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "skip_update_checks",
+              "title": "skip_update_checks",
+              "description": "",
+              "type": "String",
+              "default": false,
+              "values": []
+            }
+          ]
+        },
+        {
           "name": "Limit background traffic",
           "description": "",
           "compatiblePackages": [
@@ -17140,44 +17178,6 @@
             {
               "key": "skip_splash_ad",
               "title": "skip_splash_ad",
-              "description": "",
-              "type": "String",
-              "default": false,
-              "values": []
-            }
-          ]
-        },
-        {
-          "name": "Drop the animated image cache",
-          "description": "",
-          "compatiblePackages": [
-            "com.zhiliaoapp.musically"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": [
-            {
-              "key": "drop_animated_image_cache",
-              "title": "drop_animated_image_cache",
-              "description": "",
-              "type": "File",
-              "default": false,
-              "values": []
-            }
-          ]
-        },
-        {
-          "name": "Skip update checks",
-          "description": "",
-          "compatiblePackages": [
-            "com.zhiliaoapp.musically"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": [
-            {
-              "key": "skip_update_checks",
-              "title": "skip_update_checks",
               "description": "",
               "type": "String",
               "default": false,
