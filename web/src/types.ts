@@ -37,6 +37,9 @@ export interface AppConfig {
   arch: ArchOption;
   buildMode: BuildMode;
   includeStock?: IncludeStockMode;
+  apkmirrorDpi?: string;
+  modulePropName?: string;
+  patcherArgs?: string;
   cliSource?: string;
   cliVersion?: string;
   patchesSource: string;
