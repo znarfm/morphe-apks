@@ -39,11 +39,11 @@ export function notifyError(err: unknown, fallback: string) {
 
 export function useConfigState(onSwitchToApps: () => void) {
   const [catalog, setCatalog] = useState<Catalog | null>(null);
-  const [config, setConfig] = useState<MorpheConfig>(() => createDefaultConfig());
+  const [config, setConfigState] = useState<MorpheConfig>(() => createDefaultConfig());
   const [baselineConfigJson, setBaselineConfigJson] = useState<string>(() =>
     exportConfigJson(createDefaultConfig()),
   );
-  const [optionsByAppId, setOptionsByAppId] = useState<Record<string, Array<PatchBundle>>>({});
+  const [optionsByAppId, setOptionsByAppIdState] = useState<Record<string, Array<PatchBundle>>>({});
   const [baselineOptionsByApp, setBaselineOptionsByApp] = useState<Map<string, string>>(
     () => new Map(),
   );
@@ -53,6 +53,20 @@ export function useConfigState(onSwitchToApps: () => void) {
   });
   const pendingUndoIdsRef = useRef<Set<string>>(new Set());
   const latestConfigRef = useRef(config);
+  const userTouchedRef = useRef(false);
+  const catalogTouchedRef = useRef(false);
+
+  const setConfig: React.Dispatch<React.SetStateAction<MorpheConfig>> = (value) => {
+    userTouchedRef.current = true;
+    setConfigState(value);
+  };
+
+  const setOptionsByAppId: React.Dispatch<
+    React.SetStateAction<Record<string, Array<PatchBundle>>>
+  > = (value) => {
+    userTouchedRef.current = true;
+    setOptionsByAppIdState(value);
+  };
 
   const setSelectedAppId = (id: string | null) => {
     setSelection((prev) => (prev.id === id ? prev : { id, key: prev.key + 1 }));
@@ -74,21 +88,21 @@ export function useConfigState(onSwitchToApps: () => void) {
       const catalogPromise = fetchRuntimeCatalog();
       const configPromise = fetchRuntimeConfig();
       const loadedCatalog = await catalogPromise;
-      if (!cancelled && loadedCatalog) {
+      if (!cancelled && loadedCatalog && !catalogTouchedRef.current) {
         setCatalog(loadedCatalog);
       }
 
       const loadedConfig = await configPromise;
-      if (cancelled || !loadedConfig) {
+      if (cancelled || !loadedConfig || userTouchedRef.current) {
         return;
       }
-      setConfig(loadedConfig);
+      setConfigState(loadedConfig);
       setBaselineConfigJson(exportConfigJson(loadedConfig));
       resetSelectedAppId(loadedConfig.apps[0]?.id ?? null);
 
       const loadedOptions = await fetchRuntimeOptions(loadedConfig);
-      if (!cancelled) {
-        setOptionsByAppId(loadedOptions);
+      if (!cancelled && !userTouchedRef.current) {
+        setOptionsByAppIdState(loadedOptions);
         setBaselineOptionsByApp(serializeOptionsByApp(loadedOptions));
       }
     }
@@ -107,6 +121,7 @@ export function useConfigState(onSwitchToApps: () => void) {
     if (!file) {
       return;
     }
+    catalogTouchedRef.current = true;
     try {
       const parsed = await parseCatalogFile(file);
       setCatalog(parsed);
@@ -122,14 +137,18 @@ export function useConfigState(onSwitchToApps: () => void) {
     if (!file) {
       return;
     }
+    userTouchedRef.current = true;
     try {
       const { config: nextConfig, optionsByAppId: mappedOptions } =
         await parseConfigOrZipFile(file);
-      setConfig(nextConfig);
+      setConfigState(nextConfig);
       setBaselineConfigJson(exportConfigJson(nextConfig));
       if (mappedOptions) {
-        setOptionsByAppId(mappedOptions);
+        setOptionsByAppIdState(mappedOptions);
         setBaselineOptionsByApp(serializeOptionsByApp(mappedOptions));
+      } else {
+        setOptionsByAppIdState({});
+        setBaselineOptionsByApp(new Map());
       }
       resetSelectedAppId(nextConfig.apps[0]?.id ?? null);
       toast.success(`Imported ${file.name} (${nextConfig.apps.length} app(s)).`);

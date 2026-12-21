@@ -136,12 +136,13 @@ export function getCompatiblePatches(
     return [];
   }
   const index = getSourceIndex(source);
-  const cached = index.compatibleCache.get(packageName);
+  const pkg = packageName.trim();
+  const cached = index.compatibleCache.get(pkg);
   if (cached) {
     return cached;
   }
-  const pkg = packageName.trim();
   if (!pkg) {
+    index.compatibleCache.set(pkg, index.dedupedPatches);
     return index.dedupedPatches;
   }
 
@@ -157,7 +158,7 @@ export function getCompatiblePatches(
     patchesByName.set(patch.name, patch);
   }
   const compatible = Array.from(patchesByName.values());
-  index.compatibleCache.set(packageName, compatible);
+  index.compatibleCache.set(pkg, compatible);
   return compatible;
 }
 

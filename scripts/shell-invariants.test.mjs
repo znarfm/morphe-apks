@@ -42,6 +42,7 @@ function cleanEnv(overrides = {}) {
     "GH_REPO",
     "GITHUB_REPOSITORY",
     "NEXT_VER_CODE",
+    "PLANNED_APP_IDS",
     "FAKE_CURL_LOG",
     "FAKE_CURL_FAIL",
   ]) {
@@ -254,6 +255,94 @@ test("property: merge-release-state.sh renders every apkFiles/apkFile combinatio
         }
       }
       assert.match(readFileSync(outputFile, "utf8"), /BUILD_LOG<</);
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("property: merge-release-state.sh drops planned apps with no state artifact for retry", () => {
+  const dir = mkdtempSync(join(tmpdir(), "morphe-release-retry-property-"));
+  try {
+    setupReleaseStateRepo(dir);
+    writeFileSync(
+      join(dir, "config.json"),
+      JSON.stringify(
+        { apps: [{ id: "app-a", enabled: true }, { id: "app-b", enabled: true }] },
+        null,
+        2
+      ) + "\n"
+    );
+    writeFileSync(
+      join(dir, "state.json"),
+      JSON.stringify({
+        apps: {
+          "app-a": {
+            releaseTag: "41",
+            appVersion: "1.0",
+            patchesSource: "Org/patches",
+            patchesTag: "v1",
+            apkFile: "old-a.apk",
+          },
+          "app-b": {
+            releaseTag: "41",
+            appVersion: "1.0",
+            patchesSource: "Org/patches",
+            patchesTag: "v1",
+            apkFile: "old-b.apk",
+          },
+        },
+      })
+    );
+    writeFileSync(
+      join(dir, "artifacts/state-app-a.json"),
+      JSON.stringify(
+        {
+          apps: {
+            "app-a": {
+              appVersion: "2.0",
+              patchesSource: "Org/patches",
+              patchesTag: "v2",
+              apkFile: "new-a.apk",
+            },
+          },
+        },
+        null,
+        2
+      ) + "\n"
+    );
+    runGit(dir, ["add", "config.json", "state.json"]);
+    runGit(dir, ["commit", "-qm", "add app-b"]);
+    runGit(dir, ["update-ref", "refs/remotes/origin/update", "HEAD"]);
+
+    const runMerge = (plannedAppIds) => {
+      const outputFile = join(dir, "github-output.txt");
+      writeFileSync(outputFile, "");
+      const env = {
+        TAG: "42",
+        RELEASE_REPO: "owner/repo",
+        GITHUB_REPOSITORY: "owner/repo",
+        GITHUB_OUTPUT: outputFile,
+      };
+      if (plannedAppIds !== undefined) env.PLANNED_APP_IDS = plannedAppIds;
+      const result = spawnSync("bash", [join(repoRoot, "scripts/merge-release-state.sh")], {
+        cwd: dir,
+        env: cleanEnv(env),
+        encoding: "utf8",
+      });
+      assert.equal(result.status, 0, result.stderr);
+      return JSON.parse(readFileSync(join(dir, "merged-state.tmp"), "utf8"));
+    };
+
+    const retried = runMerge(JSON.stringify(["app-a", "app-b"]));
+    assert.deepEqual(Object.keys(retried.apps), ["app-a"]);
+    assert.equal(retried.apps["app-a"].releaseTag, "42");
+    assert.match(readFileSync(join(dir, "build.md"), "utf8"), /CLI: test-cli/);
+
+    for (const invalid of [undefined, "", "not-json", '{"apps":[]}']) {
+      const preserved = runMerge(invalid);
+      assert.deepEqual(Object.keys(preserved.apps).sort(), ["app-a", "app-b"]);
+      assert.equal(preserved.apps["app-b"].releaseTag, "41");
     }
   } finally {
     rmSync(dir, { recursive: true, force: true });

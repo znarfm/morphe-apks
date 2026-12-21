@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import JSZip from "jszip";
 import App from "../App";
@@ -135,6 +135,13 @@ const sampleYoutubeOptions: Array<PatchBundle> = [
     },
   },
 ];
+
+function createJsonFile(content: unknown, name = "config.json"): File {
+  const text = JSON.stringify(content);
+  const file = new File([text], name, { type: "application/json" });
+  Object.defineProperty(file, "text", { value: () => Promise.resolve(text) });
+  return file;
+}
 
 function mockFetchWithFixtures() {
   return vi.spyOn(globalThis, "fetch").mockImplementation(async (input) => {
@@ -417,6 +424,171 @@ describe("Morphe APKs Web Configurator", () => {
     // Only the universal patch from the second source should appear, not its app-specific patch
     expect(screen.getByText("Universal dark mode")).toBeInTheDocument();
     expect(screen.queryByText("Other app only patch")).not.toBeInTheDocument();
+  });
+
+  it("imports plain config.json, clears stale options, and preserves documented app fields on export", async () => {
+    mockFetchWithFixtures();
+    const user = userEvent.setup();
+    render(<App />);
+
+    await waitFor(() => {
+      expect(screen.getByText("Custom branding")).toBeInTheDocument();
+    });
+
+    const importedConfig = {
+      enableModuleUpdate: true,
+      compressionLevel: 9,
+      cliSource: "MorpheApp/morphe-desktop",
+      cliVersion: "latest",
+      defaultPatchesSource: "MorpheApp/morphe-patches",
+      defaultPatchesVersion: "latest",
+      defaultBrand: "Morphe",
+      apps: [
+        {
+          id: "youtube",
+          enabled: true,
+          appName: "Plain YouTube",
+          packageName: "com.example.plain",
+          brand: "Morphe",
+          arch: "arm64-v8a",
+          buildMode: "apk",
+          patchesSource: "MorpheApp/morphe-patches",
+          patchesVersion: "latest",
+          prerelease: false,
+          optionsFile: "options/youtube.json",
+          version: "auto",
+          apkSources: {},
+          apkmirrorDpi: "nodpi anydpi",
+          modulePropName: "plain-youtube-morphe",
+          patcherArgs: "--verbose",
+        },
+      ],
+    };
+
+    await user.click(screen.getByRole("button", { name: /Import or export files/i }));
+    const fileInput = screen.getByLabelText(/Import config \/ zip/i);
+    await user.upload(fileInput, createJsonFile(importedConfig));
+
+    await waitFor(() => {
+      expect(screen.getByDisplayValue("Plain YouTube")).toBeInTheDocument();
+    });
+    expect(screen.queryByText("Custom branding")).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: /Export morphe-config\.zip/i }));
+    await waitFor(() => {
+      expect(capturedBlobs.length).toBeGreaterThan(0);
+    });
+
+    const zipBlob = capturedBlobs.at(-1)!.blob;
+    const arrayBuffer = await new Promise<ArrayBuffer>((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (reader.result && typeof reader.result !== "string") {
+          resolve(reader.result);
+        } else {
+          reject(new Error("Expected ArrayBuffer from FileReader"));
+        }
+      };
+      reader.onerror = () => reject(reader.error);
+      reader.readAsArrayBuffer(zipBlob);
+    });
+    const zip = await JSZip.loadAsync(arrayBuffer);
+
+    const exportedConfigRaw = await zip.file("config.json")?.async("string");
+    expect(exportedConfigRaw).toBeDefined();
+    const exportedConfig: MorpheConfig = JSON.parse(exportedConfigRaw!);
+    expect(exportedConfig.apps[0]).toMatchObject({
+      apkmirrorDpi: "nodpi anydpi",
+      modulePropName: "plain-youtube-morphe",
+      patcherArgs: "--verbose",
+    });
+
+    const exportedOptionsRaw = await zip.file("options/youtube.json")?.async("string");
+    expect(exportedOptionsRaw).toBeDefined();
+    const exportedOptions: Array<PatchBundle> = JSON.parse(exportedOptionsRaw!);
+    const patchNames = exportedOptions.flatMap((bundle) => Object.keys(bundle.patches));
+    expect(patchNames).not.toContain("Custom branding");
+    expect(patchNames).not.toContain("Hide ads");
+  });
+
+  it("does not let the initial runtime config load overwrite a config edit", async () => {
+    let resolveConfig!: (response: Response) => void;
+    const configResponse = new Promise<Response>((resolve) => {
+      resolveConfig = resolve;
+    });
+    vi.spyOn(globalThis, "fetch").mockImplementation((input) => {
+      const url = typeof input === "string" ? input : "href" in input ? input.href : input.url;
+      if (url.endsWith("/catalog.json") || url === "./catalog.json") {
+        return Promise.resolve(new Response(JSON.stringify(sampleCatalog), { status: 200 }));
+      }
+      if (url.endsWith("/config.json") || url === "./config.json") {
+        return configResponse;
+      }
+      return Promise.resolve(new Response("Not Found", { status: 404 }));
+    });
+
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.click(screen.getByRole("button", { name: /Global Settings/i }));
+    const brandInput = await screen.findByLabelText("Default Brand");
+    await user.clear(brandInput);
+    await user.type(brandInput, "Edited Brand");
+
+    await act(async () => {
+      resolveConfig(new Response(JSON.stringify(sampleConfig), { status: 200 }));
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+
+    expect(screen.getByLabelText("Default Brand")).toHaveValue("Edited Brand");
+    expect(screen.getByText("Apps: 0/0 enabled")).toBeInTheDocument();
+  });
+
+  it("does not let the initial runtime config load overwrite an imported config", async () => {
+    let resolveConfig!: (response: Response) => void;
+    const configResponse = new Promise<Response>((resolve) => {
+      resolveConfig = resolve;
+    });
+    vi.spyOn(globalThis, "fetch").mockImplementation((input) => {
+      const url = typeof input === "string" ? input : "href" in input ? input.href : input.url;
+      if (url.endsWith("/catalog.json") || url === "./catalog.json") {
+        return Promise.resolve(new Response(JSON.stringify(sampleCatalog), { status: 200 }));
+      }
+      if (url.endsWith("/config.json") || url === "./config.json") {
+        return configResponse;
+      }
+      return Promise.resolve(new Response("Not Found", { status: 404 }));
+    });
+
+    const user = userEvent.setup();
+    render(<App />);
+
+    const importedConfig = {
+      ...sampleConfig,
+      apps: [
+        {
+          ...sampleConfig.apps[0],
+          appName: "Imported During Load",
+          packageName: "com.example.imported",
+        },
+      ],
+    };
+    await user.click(screen.getByRole("button", { name: /Import or export files/i }));
+    const fileInput = screen.getByLabelText(/Import config \/ zip/i);
+    await user.upload(fileInput, createJsonFile(importedConfig));
+    await waitFor(() => {
+      expect(screen.getByDisplayValue("Imported During Load")).toBeInTheDocument();
+    });
+
+    await act(async () => {
+      resolveConfig(new Response(JSON.stringify(sampleConfig), { status: 200 }));
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+
+    expect(screen.getByDisplayValue("Imported During Load")).toBeInTheDocument();
+    expect(screen.queryByDisplayValue("YouTube")).not.toBeInTheDocument();
   });
 
   it("disables per-app Export options when config.json has unsaved changes and re-enables after export", async () => {

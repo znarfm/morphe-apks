@@ -16,7 +16,9 @@ import {
 } from "../lib/catalogHelpers";
 import { exportConfigZip, importConfigZip } from "../lib/configArchive";
 import {
+  createDefaultAppConfig,
   createUniqueAppId,
+  exportConfigJson,
   normalizeConfig,
   resolveOptionsPath,
   slugifyAppId,
@@ -250,6 +252,53 @@ describe("property tests", () => {
     }
   });
 
+  it("preserves documented app fields through normalize/export round-trip", () => {
+    const normalized = normalizeConfig({
+      apps: [
+        {
+          id: "youtube",
+          appName: "YouTube",
+          packageName: "com.google.android.youtube",
+          apkmirrorDpi: "nodpi anydpi 120-640dpi",
+          modulePropName: "youtube-morphe-custom",
+          patcherArgs: "--verbose --force",
+        },
+      ],
+    });
+    expect(normalized.apps[0]).toMatchObject({
+      apkmirrorDpi: "nodpi anydpi 120-640dpi",
+      modulePropName: "youtube-morphe-custom",
+      patcherArgs: "--verbose --force",
+    });
+    expect(normalizeConfig(JSON.parse(exportConfigJson(normalized)))).toEqual(normalized);
+
+    const partial = createDefaultAppConfig({
+      id: "custom",
+      apkmirrorDpi: "nodpi",
+      modulePropName: "custom-prop",
+      patcherArgs: "--flag",
+    });
+    expect(partial).toMatchObject({
+      apkmirrorDpi: "nodpi",
+      modulePropName: "custom-prop",
+      patcherArgs: "--flag",
+    });
+
+    const dropped = normalizeConfig({
+      apps: [
+        {
+          id: "empty",
+          apkmirrorDpi: "",
+          modulePropName: 42,
+          patcherArgs: null,
+        },
+      ],
+    });
+    expect(dropped.apps[0]).not.toHaveProperty("apkmirrorDpi");
+    expect(dropped.apps[0]).not.toHaveProperty("modulePropName");
+    expect(dropped.apps[0]).not.toHaveProperty("patcherArgs");
+  });
+
   it("property: slugifyAppId is idempotent and createUniqueAppId never collides", () => {
     const rng = createRng(0x5e_ed_10_02);
     const alphabet = "abcXYZ0123 -_./!";
@@ -448,9 +497,13 @@ describe("property tests", () => {
       expect(first).toContain(specific);
       expect(first).not.toContain(other);
       expect(getCompatiblePatches(source, ` ${packageName} `)).toEqual(first);
+      expect(getCompatiblePatches(source, ` ${packageName} `)).toBe(
+        getCompatiblePatches(source, packageName),
+      );
       expect(getCompatiblePatches(source, "").map((patch) => patch.name)).toEqual(
         Array.from(new Set(getCompatiblePatches(source, "").map((patch) => patch.name))),
       );
+      expect(getCompatiblePatches(source, "   ")).toBe(getCompatiblePatches(source, ""));
       expect(sourceHasAppPatches(source, packageName)).toBe(true);
       expect(sourceHasAppPatches(source, "com.none")).toBe(false);
       expect(sourceHasUniversalPatches(source)).toBe(true);

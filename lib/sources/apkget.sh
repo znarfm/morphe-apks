@@ -50,7 +50,7 @@ ensure_apkget() {
 		APKGET=$(command -v apkget)
 		return 0
 	fi
-	local os arch asset_suffix rel_url resp dlurl tmpzip
+	local os arch asset_suffix rel_url resp asset_json dlurl digest expected actual tmpzip
 	os=$(uname -s | tr '[:upper:]' '[:lower:]')
 	[ "$os" = "darwin" ] && os="macos"
 	arch=$(uname -m)
@@ -68,9 +68,35 @@ ensure_apkget() {
 	fi
 	pr "Downloading apkget ${APKGET_VERSION} (${os}/${arch})" >&2
 	resp=$(gh_req "$rel_url" -) || return 1
-	dlurl=$(jq -e -r --arg s "$asset_suffix" '.assets[] | select(.name | endswith($s)) | .browser_download_url' <<<"$resp" | head -1) || return 1
+	asset_json=$(jq -e -c --arg s "$asset_suffix" '[.assets[] | select(.name | endswith($s))][0] // empty' <<<"$resp") || return 1
+	dlurl=$(jq -r '.browser_download_url // empty' <<<"$asset_json")
+	if [ -z "$dlurl" ]; then
+		epr "No download URL found for apkget asset (${os}/${arch})"
+		return 1
+	fi
+	digest=$(jq -r '.digest // empty' <<<"$asset_json")
 	tmpzip="${TEMP_DIR}/apkget.zip"
 	gh_dl "$tmpzip" "$dlurl" >/dev/null || return 1
+	if [ -n "$digest" ]; then
+		case "$digest" in
+			sha256:*) expected=$(tr '[:upper:]' '[:lower:]' <<<"${digest#sha256:}") ;;
+			*) epr "Unsupported apkget asset digest: $digest"; rm -f "$tmpzip"; return 1 ;;
+		esac
+		if command -v sha256sum >/dev/null 2>&1; then
+			actual=$(sha256sum "$tmpzip" | awk '{print tolower($1)}')
+		elif command -v shasum >/dev/null 2>&1; then
+			actual=$(shasum -a 256 "$tmpzip" | awk '{print tolower($1)}')
+		else
+			epr "Cannot verify apkget asset digest: sha256sum or shasum is required"
+			rm -f "$tmpzip"
+			return 1
+		fi
+		if [ "$actual" != "$expected" ]; then
+			epr "apkget asset digest mismatch for '$dlurl': expected sha256:$expected, got sha256:$actual"
+			rm -f "$tmpzip"
+			return 1
+		fi
+	fi
 	unzip -o -j "$tmpzip" "apkget" -d "$TEMP_DIR" >/dev/null 2>&1 || { rm -f "$tmpzip"; return 1; }
 	rm -f "$tmpzip"
 	chmod +x "$APKGET"

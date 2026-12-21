@@ -1,11 +1,5 @@
 #!/usr/bin/env bash
 
-vtf() {
-	if ! isoneof "${1}" "true" "false"; then
-		abort "ERROR: '${1}' is not a valid option for '${2}': only true or false is allowed"
-	fi
-}
-
 validate_config() {
 	local cfg_file=$1
 	if [ ! -f "$cfg_file" ]; then
@@ -68,15 +62,22 @@ validate_config() {
 		fi
 		seen_ids["$app_id"]=1
 
-		enabled=$(jq -r 'if has("enabled") then (.enabled | tostring) else "true" end' <<<"$app_json")
-		vtf "$enabled" "apps[$i].enabled ($app_id)"
+		local enabled_type
+		enabled_type=$(jq -r 'if has("enabled") then (.enabled | type) else "boolean" end' <<<"$app_json")
+		if [ "$enabled_type" != "boolean" ]; then
+			abort "apps[$i].enabled ($app_id) must be a boolean"
+		fi
+		enabled=$(jq -r 'if has("enabled") then .enabled else true end' <<<"$app_json")
 		if [ "$enabled" = "true" ]; then
 			enabled_count=$((enabled_count + 1))
 		fi
 
 		if jq -e 'has("prerelease")' <<<"$app_json" >/dev/null; then
-			prerelease=$(jq -r '.prerelease | tostring' <<<"$app_json")
-			vtf "$prerelease" "apps[$i].prerelease ($app_id)"
+			local prerelease_type
+			prerelease_type=$(jq -r '.prerelease | type' <<<"$app_json")
+			if [ "$prerelease_type" != "boolean" ]; then
+				abort "apps[$i].prerelease ($app_id) must be a boolean"
+			fi
 		fi
 
 		build_mode=$(jq -r '.buildMode // "apk"' <<<"$app_json")
@@ -92,6 +93,26 @@ validate_config() {
 		include_stock=$(jq -r '.includeStock // "merged"' <<<"$app_json")
 		if ! isoneof "$include_stock" "merged" "split" "disable"; then
 			abort "Invalid includeStock '$include_stock' for '$app_id': only 'merged', 'split', or 'disable' is allowed"
+		fi
+
+		if jq -e 'has("apkSources") and (.apkSources | type) != "object"' <<<"$app_json" >/dev/null; then
+			abort "apkSources for '$app_id' must be an object"
+		fi
+		local bad_src
+		bad_src=$(jq -r '
+			first(
+				(.apkSources // {})
+				| to_entries[]
+				| select(.key == "apkmirror" or .key == "uptodown" or .key == "archive" or .key == "github")
+				| select(
+					((.value | type) != "string" and .value != null)
+					or ((.value | type) == "string" and (.value | length) > 0 and (.value | startswith("https://") | not))
+				)
+				| "\(.key)=\(.value)"
+			) // empty
+		' <<<"$app_json")
+		if [ -n "$bad_src" ]; then
+			abort "Invalid URL '$bad_src' for '$app_id' in apkSources: only https:// URLs are allowed"
 		fi
 
 		local has_src pkg_name_cfg

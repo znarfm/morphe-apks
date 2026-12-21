@@ -78,6 +78,15 @@ export function createDefaultAppConfig(partial: Partial<AppConfig> = {}): AppCon
   if (partial.includeStock !== undefined) {
     config.includeStock = partial.includeStock;
   }
+  if (typeof partial.apkmirrorDpi === "string" && partial.apkmirrorDpi) {
+    config.apkmirrorDpi = partial.apkmirrorDpi;
+  }
+  if (typeof partial.modulePropName === "string" && partial.modulePropName) {
+    config.modulePropName = partial.modulePropName;
+  }
+  if (typeof partial.patcherArgs === "string" && partial.patcherArgs) {
+    config.patcherArgs = partial.patcherArgs;
+  }
   if (partial.cliSource) {
     config.cliSource = partial.cliSource;
   }
@@ -173,6 +182,15 @@ export function normalizeConfig(raw: unknown): MorpheConfig {
     };
     if (isIncludeStockMode(item.includeStock)) {
       appConfig.includeStock = item.includeStock;
+    }
+    if (typeof item.apkmirrorDpi === "string" && item.apkmirrorDpi) {
+      appConfig.apkmirrorDpi = item.apkmirrorDpi;
+    }
+    if (typeof item.modulePropName === "string" && item.modulePropName) {
+      appConfig.modulePropName = item.modulePropName;
+    }
+    if (typeof item.patcherArgs === "string" && item.patcherArgs) {
+      appConfig.patcherArgs = item.patcherArgs;
     }
     if (typeof item.cliSource === "string" && item.cliSource.trim()) {
       appConfig.cliSource = item.cliSource.trim();

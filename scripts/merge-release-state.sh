@@ -24,6 +24,21 @@ for sf in artifacts/state-*.json; do
   mv -f "$tmp_state" merged-state.json
 done
 
+# Drop planned apps that produced no state artifact so failed builds retry next run
+if [ -n "${PLANNED_APP_IDS:-}" ] && jq -e 'type == "array" and all(.[]; type == "string")' >/dev/null 2>&1 <<<"$PLANNED_APP_IDS"; then
+  STATE_FILES=(artifacts/state-*.json)
+  if [ "${#STATE_FILES[@]}" -gt 0 ]; then
+    PRODUCED_APP_IDS=$(jq -s '[.[] | (.apps // {}) | keys[]] | unique' "${STATE_FILES[@]}")
+  else
+    PRODUCED_APP_IDS='[]'
+  fi
+  tmp_state=$(mktemp)
+  jq --argjson planned "$PLANNED_APP_IDS" --argjson produced "$PRODUCED_APP_IDS" '
+    .apps |= with_entries(.key as $k | select(($planned | index($k)) == null or ($produced | index($k)) != null))
+  ' merged-state.json > "$tmp_state"
+  mv -f "$tmp_state" merged-state.json
+fi
+
 # Prune apps removed or disabled in config.json
 tmp_state=$(mktemp)
 jq --slurpfile cfg config.json '

@@ -60,8 +60,9 @@ export async function fetchJson(url) {
     Accept: "application/vnd.github+json",
     "User-Agent": "morphe-apks-indexer",
   };
-  if (process.env.GITHUB_TOKEN) {
-    headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+  const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
   }
   return fetchWithRetry(url, { headers }, { readBody: (res) => res.json() });
 }
@@ -124,8 +125,17 @@ export async function resolveSourceVersion(url, prerelease) {
         const [owner, repo] = parts;
         if (prerelease) {
           const releases = await fetchJson(`https://api.github.com/repos/${owner}/${repo}/releases?per_page=10`);
-          const found = releases.find((r) => !r.draft && r.prerelease) ?? releases.find((r) => !r.draft);
-          return found?.tag_name ?? null;
+          const published = (Array.isArray(releases) ? releases : []).filter(
+            (r) => r && !r.draft && typeof r.tag_name === "string" && r.tag_name
+          );
+          const prereleaseTags = published.filter((r) => r.prerelease).map((r) => r.tag_name);
+          const candidates = prereleaseTags.length > 0 ? prereleaseTags : published.map((r) => r.tag_name);
+          if (candidates.length === 0) return null;
+          try {
+            return [...candidates].sort(compareVersionsDesc)[0] ?? null;
+          } catch {
+            return candidates[0] ?? null;
+          }
         }
         const latest = await fetchJson(`https://api.github.com/repos/${owner}/${repo}/releases/latest`);
         return latest?.tag_name ?? null;
