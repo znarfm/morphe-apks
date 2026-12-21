@@ -183,6 +183,7 @@ jobs:
         env:
           RELEASE_REPO: ${{ vars.REPO_ALT || github.repository }}
           TAG: ${{ needs.plan.outputs.next_ver_code }}
+          PLANNED_APP_IDS: ${{ needs.plan.outputs.app_ids }}
         run: bash ./scripts/merge-release-state.sh
 
       - name: Upload release

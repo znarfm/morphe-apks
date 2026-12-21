@@ -18,7 +18,7 @@ import {
   readBundleManifest,
   validateCatalogSchema,
 } from "./index-patches.mjs";
-import { fetchJson, indexSingleSource } from "./indexer/runner.mjs";
+import { fetchJson, indexSingleSource, resolveSourceVersion } from "./indexer/runner.mjs";
 import { applySourceMutations } from "./indexer/sources.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -471,6 +471,157 @@ test("property: fetchJson does not retry malformed JSON or non-retryable 4xx", a
     assert.equal(calls, 2);
   } finally {
     globalThis.fetch = originalFetch;
+  }
+});
+
+test("property: fetchJson accepts GITHUB_TOKEN or GH_TOKEN fallback", async () => {
+  const originalFetch = globalThis.fetch;
+  const oldGithubToken = process.env.GITHUB_TOKEN;
+  const oldGhToken = process.env.GH_TOKEN;
+  try {
+    let auth;
+    globalThis.fetch = async (_url, options) => {
+      auth = options.headers.Authorization;
+      return new Response(JSON.stringify({ ok: true }), {
+        status: 200,
+        headers: { "content-type": "application/json" },
+      });
+    };
+    const cases = [
+      [{ GITHUB_TOKEN: "primary", GH_TOKEN: "fallback" }, "Bearer primary"],
+      [{ GITHUB_TOKEN: "", GH_TOKEN: "fallback" }, "Bearer fallback"],
+      [{ GH_TOKEN: "fallback" }, "Bearer fallback"],
+      [{}, undefined],
+    ];
+    for (const [env, expected] of cases) {
+      delete process.env.GITHUB_TOKEN;
+      delete process.env.GH_TOKEN;
+      if ("GITHUB_TOKEN" in env) process.env.GITHUB_TOKEN = env.GITHUB_TOKEN;
+      if ("GH_TOKEN" in env) process.env.GH_TOKEN = env.GH_TOKEN;
+      await fetchJson("https://example.test/token");
+      assert.equal(auth, expected);
+    }
+  } finally {
+    globalThis.fetch = originalFetch;
+    if (oldGithubToken === undefined) delete process.env.GITHUB_TOKEN;
+    else process.env.GITHUB_TOKEN = oldGithubToken;
+    if (oldGhToken === undefined) delete process.env.GH_TOKEN;
+    else process.env.GH_TOKEN = oldGhToken;
+  }
+});
+
+test("property: resolveSourceVersion picks highest semver and prefers prereleases in prerelease mode", async () => {
+  const originalFetch = globalThis.fetch;
+  try {
+    const requests = [];
+    const responses = new Map([
+      [
+        "https://api.github.com/repos/Org/Repo/releases?per_page=10",
+        [
+          { tag_name: "v9.0.0", draft: true, prerelease: false },
+          { tag_name: "v2.0.0-beta.2", draft: false, prerelease: true },
+          { tag_name: "v3.0.0", draft: false, prerelease: false },
+          { tag_name: "v2.0.0-beta.10", draft: false, prerelease: true },
+          { tag_name: "v1.9.0", draft: false, prerelease: false },
+        ],
+      ],
+      [
+        "https://api.github.com/repos/Org/StableOnly/releases?per_page=10",
+        [
+          { tag_name: "v1.9.0", draft: false, prerelease: false },
+          { tag_name: "v1.10.0", draft: false, prerelease: false },
+          { tag_name: "v5.0.0", draft: true, prerelease: false },
+        ],
+      ],
+      [
+        "https://api.github.com/repos/Org/Stable/releases/latest",
+        { tag_name: "v4.5.6", draft: false, prerelease: false },
+      ],
+    ]);
+    globalThis.fetch = async (url) => {
+      requests.push(url);
+      const body = responses.get(url);
+      return new Response(JSON.stringify(body ?? { message: "Not Found" }), {
+        status: body === undefined ? 404 : 200,
+        headers: { "content-type": "application/json" },
+      });
+    };
+
+    assert.equal(await resolveSourceVersion("https://github.com/Org/Repo", true), "v2.0.0-beta.10");
+    assert.equal(
+      await resolveSourceVersion("https://github.com/Org/StableOnly", true),
+      "v1.10.0"
+    );
+    assert.equal(await resolveSourceVersion("https://github.com/Org/Stable", false), "v4.5.6");
+    assert.ok(
+      requests.includes("https://api.github.com/repos/Org/Stable/releases/latest")
+    );
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("property: validateCatalogSchema validates patch options and compatiblePackages entries", () => {
+  const makeCatalog = (patchOverrides = {}) => ({
+    generatedAt: "2026-01-01T00:00:00.000Z",
+    cliVersion: null,
+    sources: [
+      {
+        id: "a",
+        name: "A",
+        url: "https://github.com/o/a",
+        prerelease: false,
+        apps: [],
+        patches: [
+          {
+            name: "P",
+            description: "",
+            compatiblePackages: ["com.example"],
+            universal: false,
+            enabledByDefault: true,
+            options: [],
+            ...patchOverrides,
+          },
+        ],
+      },
+    ],
+  });
+
+  const validOption = {
+    key: "k",
+    title: "Title",
+    description: "Desc",
+    type: "String",
+    default: "x",
+    values: [{ label: "Label", value: "x" }],
+  };
+  assert.deepEqual(
+    validateCatalogSchema(
+      makeCatalog({
+        compatiblePackages: ["com.example", { packageName: "com.other" }],
+        options: [validOption],
+      })
+    ),
+    []
+  );
+  assert.deepEqual(
+    validateCatalogSchema(
+      makeCatalog({
+        options: [{ key: "k", title: "Title", description: null, type: "Boolean", values: [] }],
+      })
+    ),
+    []
+  );
+
+  for (const option of [null, "x", [], {}, { key: "k", title: "T", description: 1, type: "String" }, { key: "k", title: "T", description: "D", type: "String", values: "x" }]) {
+    const errors = validateCatalogSchema(makeCatalog({ options: [option] }));
+    assert.ok(errors.length > 0, `expected errors for option ${JSON.stringify(option)}`);
+    assert.ok(errors.every((err) => err.startsWith("sources[0].patches[0].options[0]")));
+  }
+  for (const pkg of [null, 42, {}, { packageName: 42 }]) {
+    const errors = validateCatalogSchema(makeCatalog({ compatiblePackages: [pkg] }));
+    assert.ok(errors.length > 0, `expected errors for package ${JSON.stringify(pkg)}`);
+    assert.match(errors[0], /compatiblePackages\[0\]/);
   }
 });
 
