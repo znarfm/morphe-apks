@@ -2,6 +2,8 @@
 *.zip
 /temp
 /build
+build-state.json
+/.cache/
 /test*
 /logs
 build.md

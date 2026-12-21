@@ -45,6 +45,24 @@ check_sig() {
 	fi
 }
 
+patches_version_str() {
+	local patches_jars_str=$1
+	local -a jars=() versions=()
+	local jar base
+	IFS='|' read -r -a jars <<<"$patches_jars_str"
+	for jar in "${jars[@]}"; do
+		base=${jar##*/}
+		base=${base#patches-}
+		base=${base%.mpp}
+		versions+=("$base")
+	done
+	if [ "${#versions[@]}" -eq 0 ]; then
+		return 0
+	fi
+	local IFS=','
+	printf '%s' "${versions[*]}"
+}
+
 build_morphe() {
 	eval "declare -A args=${1#*=}"
 	local version="" pkg_name=""
@@ -274,7 +292,8 @@ build_morphe() {
 
 		module_config "$base_template" "$pkg_name" "$version" "$arch"
 
-		local patches_ver_str="${patches_jar##*-}"
+		local patches_ver_str
+		patches_ver_str=$(patches_version_str "$patches_jar")
 		module_prop \
 			"${args[module_prop_name]}" \
 			"${app_name} ${args[brand]}" \
