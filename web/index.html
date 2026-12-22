@@ -17,18 +17,56 @@
         }
       } catch {}
     </script>
-    <title>Morphe APKs Configurator</title>
+    <title>Morphe APKs Configurator — Android Patch &amp; Build Config Tool</title>
     <meta
       name="description"
-      content="Configure Morphe Android app builds, patch bundles, and per-app options for znarfm/morphe-apks."
+      content="Configure Morphe Android APK and module builds for znarfm/morphe-apks. Browse patch bundles, toggle patches, edit options, and export config.json or ZIP."
     />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://znarfm.github.io/morphe-apks/" />
+    <link rel="alternate" type="text/plain" href="./llms.txt" title="LLM Context" />
     <meta property="og:title" content="Morphe APKs Configurator" />
     <meta
       property="og:description"
-      content="Configure Morphe Android app builds, patch bundles, and per-app options for znarfm/morphe-apks."
+      content="Configure Morphe Android APK and module builds for znarfm/morphe-apks. Browse patch bundles, toggle patches, edit options, and export config.json or ZIP."
     />
     <meta property="og:type" content="website" />
-    <link rel="icon" type="image/svg+xml" href="/morphe.svg" />
+    <meta property="og:url" content="https://znarfm.github.io/morphe-apks/" />
+    <meta property="og:site_name" content="Morphe APKs Configurator" />
+    <meta property="og:image" content="https://znarfm.github.io/morphe-apks/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Morphe APKs Configurator" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Morphe APKs Configurator" />
+    <meta
+      name="twitter:description"
+      content="Configure Morphe Android APK and module builds for znarfm/morphe-apks. Browse patch bundles, toggle patches, edit options, and export config.json or ZIP."
+    />
+    <meta name="twitter:image" content="https://znarfm.github.io/morphe-apks/og-image.png" />
+    <meta name="twitter:image:alt" content="Morphe APKs Configurator" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Morphe APKs Configurator",
+        "url": "https://znarfm.github.io/morphe-apks/",
+        "description": "Configure Morphe Android APK and module builds for znarfm/morphe-apks. Browse patch bundles, toggle patches, edit options, and export config.json or ZIP.",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "All",
+        "browserRequirements": "Requires JavaScript and a modern web browser.",
+        "image": "https://znarfm.github.io/morphe-apks/og-image.png",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "sameAs": "https://github.com/znarfm/morphe-apks"
+      }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="./morphe.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -38,6 +76,20 @@
   </head>
   <body class="bg-(--bg-page) text-(--text-primary) antialiased selection:bg-(--brand-teal)/30">
     <div id="root"></div>
+    <noscript>
+      <main>
+        <h1>Morphe APKs Configurator</h1>
+        <p>
+          Configure Morphe Android APK and module builds for znarfm/morphe-apks. Browse patch
+          bundles, toggle patches, edit options, and export config.json or morphe-config.zip.
+        </p>
+        <p>
+          Enable JavaScript to use the interactive configurator, or see the
+          <a href="https://github.com/znarfm/morphe-apks">GitHub repository</a> and
+          <a href="./llms.txt">llms.txt</a>.
+        </p>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
