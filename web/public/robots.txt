@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://znarfm.github.io/morphe-apks/sitemap.xml

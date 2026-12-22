@@ -1,0 +1,24 @@
+# Morphe APKs Configurator
+
+> Client-side web UI for configuring automated Morphe Android APK and Magisk/KernelSU module builds in `znarfm/morphe-apks`.
+
+Browse indexed Morphe patch sources, select Android apps, toggle patches, edit typed patch options, and import or export `config.json` plus `options/*.json` (individually or as `morphe-config.zip`). Runs entirely in the browser with no required backend or environment variables.
+
+## Documentation
+
+- [Repository README](https://github.com/znarfm/morphe-apks/blob/main/README.md): Overview, CLI quickstart (`build.sh`), workflows, and validation checks.
+- [Configuration Reference](https://github.com/znarfm/morphe-apks/blob/main/CONFIG.md): Schema for `config.json` global keys, `apps[]` entries, and `options/<app>.json` format.
+- [Web Configurator README](https://github.com/znarfm/morphe-apks/blob/main/web/README.md): Local development, scripts, and project structure for the React + Vite+ app.
+
+## Live Data & Configuration
+
+- [Web Configurator](https://znarfm.github.io/morphe-apks/): Hosted GitHub Pages interface for editing build configs and patch options.
+- [Patch Catalog (`catalog.json`)](https://znarfm.github.io/morphe-apks/catalog.json): Indexed Morphe `.mpp` patch sources, supported apps, and option schemas.
+- [Default Config (`config.json`)](https://znarfm.github.io/morphe-apks/config.json): Repository build configuration loaded as defaults.
+
+## Optional
+
+- [Morphe](https://morphe.software): Official Morphe Android app patching project, changelog, FAQ, and MicroG download.
+- [MorpheApp on GitHub](https://github.com/MorpheApp): Upstream repositories including `morphe-desktop` and `morphe-patches`.
+- [More Apps](https://morphe-patches.software): Additional Morphe-compatible apps and patch directory.
+- [rvmm-config-gen](https://github.com/j-hc/rvmm-config-gen): Project that inspired this configurator UI.

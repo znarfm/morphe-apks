@@ -89,7 +89,18 @@ export function Footer({ theme }: FooterProps) {
         </div>
 
         <div className="mt-10 border-t border-(--border-subtle) pt-6 text-center text-xs text-(--text-tertiary)">
-          &copy; Morphe. Open source and free forever.
+          <p>&copy; Morphe. Open source and free forever.</p>
+          <p className="mt-1">
+            Web GUI made by{" "}
+            <a
+              href="https://meinard.dev"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-(--brand-teal) hover:underline"
+            >
+              Meinard
+            </a>
+          </p>
         </div>
       </div>
     </footer>
