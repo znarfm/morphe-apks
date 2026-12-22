@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T11:39:52.049Z",
+  "generatedAt": "2026-12-22T11:15:45.988Z",
   "cliVersion": "2.8.0",
   "sources": [
     {
@@ -7,7 +7,7 @@
       "name": "Morphe Patches",
       "url": "https://github.com/MorpheApp/morphe-patches",
       "prerelease": false,
-      "version": "v2.6.0",
+      "version": "v2.7.0",
       "apps": [
         {
           "packageName": "com.reddit.frontpage",
@@ -144,6 +144,16 @@
         },
         {
           "name": "Hide ads",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Ask Music",
           "description": "",
           "compatiblePackages": [
             "com.google.android.apps.youtube.music"
@@ -343,6 +353,16 @@
           "options": []
         },
         {
+          "name": "Save start time",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
           "name": "Disable swipe to change track",
           "description": "",
           "compatiblePackages": [
@@ -354,6 +374,16 @@
         },
         {
           "name": "Animated artwork",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Apple Music player",
           "description": "",
           "compatiblePackages": [
             "com.google.android.apps.youtube.music"
@@ -720,7 +750,27 @@
           ]
         },
         {
+          "name": "Player view count",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
           "name": "Play album songs",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Gemini support for Android Auto",
           "description": "",
           "compatiblePackages": [
             "com.google.android.apps.youtube.music"
@@ -840,6 +890,16 @@
           "options": []
         },
         {
+          "name": "Share links of other music services",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
           "name": "PoToken provider",
           "description": "",
           "compatiblePackages": [
@@ -900,6 +960,16 @@
           "options": []
         },
         {
+          "name": "Manual song replacement",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.youtube.music"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
           "name": "Spoof video streams",
           "description": "",
           "compatiblePackages": [
@@ -956,7 +1026,7 @@
             "com.google.android.apps.youtube.music"
           ],
           "universal": false,
-          "enabledByDefault": false,
+          "enabledByDefault": true,
           "options": []
         },
         {
@@ -1101,6 +1171,16 @@
         },
         {
           "name": "High-contrast navigation buttons",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Navigation icon size",
           "description": "",
           "compatiblePackages": [
             "com.reddit.frontpage"
@@ -1454,7 +1534,27 @@
           "options": []
         },
         {
+          "name": "Change start page",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
           "name": "Hide navigation buttons",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Disable swipe to delete notifications",
           "description": "",
           "compatiblePackages": [
             "com.reddit.frontpage"
@@ -1684,6 +1784,16 @@
           "options": []
         },
         {
+          "name": "Swipe posts",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
           "name": "Tablet grid feed",
           "description": "",
           "compatiblePackages": [
@@ -1754,6 +1864,16 @@
           "options": []
         },
         {
+          "name": "Hide viewed posts",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
           "name": "Volume key navigation",
           "description": "",
           "compatiblePackages": [
@@ -1785,6 +1905,16 @@
         },
         {
           "name": "Disable home feed auto-refresh",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Chat bubbles",
           "description": "",
           "compatiblePackages": [
             "com.reddit.frontpage"
@@ -2105,6 +2235,16 @@
         },
         {
           "name": "Hold gesture",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Keyboard shortcuts",
           "description": "",
           "compatiblePackages": [
             "com.google.android.youtube"
@@ -2448,6 +2588,16 @@
           ]
         },
         {
+          "name": "Glass player control buttons",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
           "name": "Hide player overlay buttons",
           "description": "",
           "compatiblePackages": [
@@ -2619,6 +2769,16 @@
         },
         {
           "name": "Hide info cards",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide music playlists",
           "description": "",
           "compatiblePackages": [
             "com.google.android.youtube"
@@ -2925,6 +3085,16 @@
         },
         {
           "name": "Reverse playlist autoplay",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Restore home feed",
           "description": "",
           "compatiblePackages": [
             "com.google.android.youtube"
