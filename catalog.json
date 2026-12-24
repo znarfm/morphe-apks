@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T11:19:37.989Z",
+  "generatedAt": "2026-12-24T11:19:02.263Z",
   "cliVersion": "2.8.0",
   "sources": [
     {
@@ -10400,7 +10400,7 @@
       "name": "Hushfeed",
       "url": "https://github.com/SysAdminDoc/hushfeed",
       "prerelease": false,
-      "version": "v0.89.0",
+      "version": "v0.90.0",
       "apps": [
         {
           "packageName": "com.zhiliaoapp.musically.go",
@@ -11437,6 +11437,41 @@
               "description": "",
               "type": "String",
               "default": true,
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "Hide caption extras",
+          "description": "",
+          "compatiblePackages": [
+            "com.zhiliaoapp.musically"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "hide_caption_search_words",
+              "title": "hide_caption_search_words",
+              "description": "",
+              "type": "String",
+              "default": false,
+              "values": []
+            },
+            {
+              "key": "hide_caption_hashtags",
+              "title": "hide_caption_hashtags",
+              "description": "",
+              "type": "String",
+              "default": false,
+              "values": []
+            },
+            {
+              "key": "hide_caption_translate_link",
+              "title": "hide_caption_translate_link",
+              "description": "",
+              "type": "String",
+              "default": false,
               "values": []
             }
           ]
@@ -13288,6 +13323,25 @@
           ]
         },
         {
+          "name": "Keep your LIVE's quality up",
+          "description": "",
+          "compatiblePackages": [
+            "com.zhiliaoapp.musically"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "keep_live_quality_up",
+              "title": "keep_live_quality_up",
+              "description": "",
+              "type": "String",
+              "default": false,
+              "values": []
+            }
+          ]
+        },
+        {
           "name": "Report a newer phone to game LIVE",
           "description": "",
           "compatiblePackages": [
@@ -13470,6 +13524,14 @@
             {
               "key": "hide_live_chat",
               "title": "hide_live_chat",
+              "description": "",
+              "type": "String",
+              "default": false,
+              "values": []
+            },
+            {
+              "key": "keep_deleted_live_comments",
+              "title": "keep_deleted_live_comments",
               "description": "",
               "type": "String",
               "default": false,
@@ -13764,6 +13826,14 @@
               "description": "",
               "type": "String",
               "default": false,
+              "values": []
+            },
+            {
+              "key": "slower_feed_swipes",
+              "title": "slower_feed_swipes",
+              "description": "",
+              "type": "String",
+              "default": "off",
               "values": []
             }
           ]
@@ -14504,6 +14574,14 @@
               "description": "",
               "type": "String",
               "default": false,
+              "values": []
+            },
+            {
+              "key": "keep_for_you_list_hours",
+              "title": "keep_for_you_list_hours",
+              "description": "",
+              "type": "String",
+              "default": "48",
               "values": []
             },
             {
@@ -15340,6 +15418,14 @@
               "values": []
             },
             {
+              "key": "center_tall_videos",
+              "title": "center_tall_videos",
+              "description": "",
+              "type": "String",
+              "default": false,
+              "values": []
+            },
+            {
               "key": "shift_wide_videos",
               "title": "shift_wide_videos",
               "description": "",
@@ -15595,6 +15681,14 @@
               "values": []
             },
             {
+              "key": "hide_ai_label",
+              "title": "hide_ai_label",
+              "description": "",
+              "type": "String",
+              "default": false,
+              "values": []
+            },
+            {
               "key": "hide_detail_comment_bar",
               "title": "hide_detail_comment_bar",
               "description": "",
@@ -15723,6 +15817,14 @@
               "values": []
             },
             {
+              "key": "hide_bottom_bar_line",
+              "title": "hide_bottom_bar_line",
+              "description": "",
+              "type": "String",
+              "default": false,
+              "values": []
+            },
+            {
               "key": "liquid_glass_bottom_bar",
               "title": "liquid_glass_bottom_bar",
               "description": "",
@@ -15752,6 +15854,14 @@
               "description": "",
               "type": "String",
               "default": 100,
+              "values": []
+            },
+            {
+              "key": "comment_sheet_blur",
+              "title": "comment_sheet_blur",
+              "description": "",
+              "type": "String",
+              "default": 0,
               "values": []
             },
             {
@@ -16790,6 +16900,14 @@
             {
               "key": "hide_comment_to_post_prompt",
               "title": "hide_comment_to_post_prompt",
+              "description": "",
+              "type": "String",
+              "default": false,
+              "values": []
+            },
+            {
+              "key": "hide_first_comment_label",
+              "title": "hide_first_comment_label",
               "description": "",
               "type": "String",
               "default": false,
@@ -18209,6 +18327,30 @@
               "values": []
             },
             {
+              "key": "hold_home_refresh",
+              "title": "hold_home_refresh",
+              "description": "",
+              "type": "String",
+              "default": false,
+              "values": []
+            },
+            {
+              "key": "hold_home_create",
+              "title": "hold_home_create",
+              "description": "",
+              "type": "String",
+              "default": false,
+              "values": []
+            },
+            {
+              "key": "hold_home_image_search",
+              "title": "hold_home_image_search",
+              "description": "",
+              "type": "File",
+              "default": false,
+              "values": []
+            },
+            {
               "key": "hold_home_settings",
               "title": "hold_home_settings",
               "description": "",
@@ -18474,26 +18616,6 @@
           ]
         },
         {
-          "name": "Remove creation tools",
-          "description": "",
-          "compatiblePackages": [
-            "com.zhiliaoapp.musically"
-          ],
-          "universal": false,
-          "enabledByDefault": false,
-          "options": []
-        },
-        {
-          "name": "Block P2P video relay",
-          "description": "",
-          "compatiblePackages": [
-            "com.zhiliaoapp.musically"
-          ],
-          "universal": false,
-          "enabledByDefault": false,
-          "options": []
-        },
-        {
           "name": "Remove content credential and card scanner assets",
           "description": "",
           "compatiblePackages": [
@@ -18523,6 +18645,16 @@
           ]
         },
         {
+          "name": "Remove LIVE extras",
+          "description": "",
+          "compatiblePackages": [
+            "com.zhiliaoapp.musically"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
           "name": "Remove voice tools",
           "description": "",
           "compatiblePackages": [
@@ -18533,7 +18665,17 @@
           "options": []
         },
         {
-          "name": "Remove LIVE extras",
+          "name": "Remove creation tools",
+          "description": "",
+          "compatiblePackages": [
+            "com.zhiliaoapp.musically"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Block P2P video relay",
           "description": "",
           "compatiblePackages": [
             "com.zhiliaoapp.musically"
@@ -20385,6 +20527,14 @@
             {
               "key": "hide_my_profile_photo",
               "title": "hide_my_profile_photo",
+              "description": "",
+              "type": "File",
+              "default": false,
+              "values": []
+            },
+            {
+              "key": "hide_profile_photo_plus",
+              "title": "hide_profile_photo_plus",
               "description": "",
               "type": "File",
               "default": false,
