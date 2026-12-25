@@ -20,7 +20,7 @@ export function GlobalSettingsForm({ config, onChange }: GlobalSettingsFormProps
         <h2 className="text-lg font-semibold text-(--text-primary)">Global Settings</h2>
         <p className="mt-1 text-sm text-(--text-tertiary)">
           Defaults applied across builds and apps in{" "}
-          <code className="text-(--brand-teal)">config.json</code>.
+          <code className="text-(--brand-teal-ink)">config.json</code>.
         </p>
       </div>
 

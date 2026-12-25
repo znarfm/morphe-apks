@@ -200,7 +200,7 @@ export function SelectMenu<T extends string = string>({
         </span>
         <ChevronDown
           className={`size-3.5 shrink-0 text-(--text-tertiary) transition-transform duration-150 ${
-            open ? "rotate-180 text-(--brand-teal)" : ""
+            open ? "rotate-180 text-(--brand-teal-ink)" : ""
           }`}
         />
       </button>
@@ -238,7 +238,7 @@ export function SelectMenu<T extends string = string>({
                   size === "sm" ? "text-xs" : "text-sm"
                 } ${
                   isSelected
-                    ? "bg-(--brand-teal)/10 font-medium text-(--brand-teal)"
+                    ? "bg-(--brand-teal)/10 font-medium text-(--brand-teal-ink)"
                     : isActive
                       ? "bg-(--bg-hover) text-(--text-primary)"
                       : "text-(--text-primary) hover:bg-(--bg-hover)"
@@ -248,7 +248,7 @@ export function SelectMenu<T extends string = string>({
                   {opt.icon}
                   <span className="min-w-0 flex-1 truncate">{opt.label}</span>
                 </span>
-                {isSelected && <Check className="size-3.5 shrink-0 text-(--brand-teal)" />}
+                {isSelected && <Check className="size-3.5 shrink-0 text-(--brand-teal-ink)" />}
               </button>
             );
           })}

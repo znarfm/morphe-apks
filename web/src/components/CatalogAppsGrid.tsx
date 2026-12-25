@@ -53,7 +53,7 @@ export function CatalogAppsGrid({ apps, query, gridColsClass, onSelectApp }: Cat
                 onClick={() => onSelectApp(primary.source, primary.app)}
                 title={`Add ${item.appName} from ${primary.source.name}`}
                 aria-label={`Add ${item.appName} from ${primary.source.name}`}
-                className="inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-(--border-subtle) bg-(--bg-card) text-(--text-tertiary) transition hover:border-(--brand-teal)/60 hover:text-(--brand-teal)"
+                className="inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-(--border-subtle) bg-(--bg-card) text-(--text-tertiary) transition hover:border-(--brand-teal)/60 hover:text-(--brand-teal-ink)"
               >
                 <Plus className="size-4" />
               </button>
@@ -66,7 +66,7 @@ export function CatalogAppsGrid({ apps, query, gridColsClass, onSelectApp }: Cat
                     key={`${source.id}-${source.prerelease}`}
                     type="button"
                     onClick={() => onSelectApp(source, app)}
-                    className="inline-flex items-center gap-1 rounded-full border border-(--border-subtle) bg-(--bg-card) px-2 py-0.5 text-[11px] text-(--text-secondary) transition hover:border-(--brand-teal)/60 hover:text-(--brand-teal)"
+                    className="inline-flex items-center gap-1 rounded-full border border-(--border-subtle) bg-(--bg-card) px-2 py-0.5 text-[11px] text-(--text-secondary) transition hover:border-(--brand-teal)/60 hover:text-(--brand-teal-ink)"
                     title={`Add ${app.appName} using ${source.name}`}
                   >
                     <Plus className="size-2.5" />

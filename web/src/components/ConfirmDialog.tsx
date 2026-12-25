@@ -70,7 +70,7 @@ export function ConfirmDialog({
             className={
               destructive
                 ? "rounded-lg border border-rose-500/40 bg-rose-600 px-4 py-2 text-sm font-semibold text-white hover:bg-rose-500"
-                : "rounded-lg bg-(--brand-teal) px-4 py-2 text-sm font-semibold text-(--bg-page) hover:opacity-90"
+                : "rounded-lg bg-(--brand-teal-ink) px-4 py-2 text-sm font-semibold text-(--bg-page) hover:opacity-90"
             }
           >
             {confirmLabel}

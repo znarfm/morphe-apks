@@ -70,7 +70,7 @@ export function AppIcon({ packageName, appName, size = "md" }: AppIconProps) {
         decoding="async"
         referrerPolicy="no-referrer"
         onError={() => setFailedUrl(url)}
-        className={`${SIZE_CLASSES[size]} shrink-0 bg-(--bg-elevated) object-cover ring-1 ring-white/10`}
+        className={`${SIZE_CLASSES[size]} shrink-0 bg-(--bg-elevated) object-cover ring-1 ring-(--border-subtle)`}
       />
     );
   }
@@ -78,7 +78,7 @@ export function AppIcon({ packageName, appName, size = "md" }: AppIconProps) {
   const initial = (appName || packageName || "?").trim().charAt(0).toUpperCase();
   return (
     <span
-      className={`${SIZE_CLASSES[size]} inline-flex shrink-0 items-center justify-center bg-(--bg-surface) font-semibold text-(--text-tertiary) ring-1 ring-white/10`}
+      className={`${SIZE_CLASSES[size]} inline-flex shrink-0 items-center justify-center bg-(--bg-surface) font-semibold text-(--text-tertiary) ring-1 ring-(--border-subtle)`}
       aria-hidden="true"
     >
       {initial || <Package className="size-4" />}
@@ -126,7 +126,7 @@ function BundleIconImage({
             setStage("none");
           }
         }}
-        className={`${className} shrink-0 rounded-lg bg-(--bg-elevated) object-cover ring-1 ring-white/10`}
+        className={`${className} shrink-0 rounded-lg bg-(--bg-elevated) object-cover ring-1 ring-(--border-subtle)`}
       />
     );
   }
@@ -134,7 +134,7 @@ function BundleIconImage({
   const initial = (name || sourceUrl || "P").trim().charAt(0).toUpperCase();
   return (
     <span
-      className={`${className} inline-flex shrink-0 items-center justify-center rounded-lg bg-(--bg-surface) text-sm font-semibold text-(--brand-teal) ring-1 ring-white/10`}
+      className={`${className} inline-flex shrink-0 items-center justify-center rounded-lg bg-(--bg-surface) text-sm font-semibold text-(--brand-teal-ink) ring-1 ring-(--border-subtle)`}
       aria-hidden="true"
     >
       {initial}

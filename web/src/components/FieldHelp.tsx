@@ -41,7 +41,7 @@ export function FieldHelp({ label, text }: FieldHelpProps) {
             setOpen(false);
           }
         }}
-        className="inline-flex size-4 items-center justify-center rounded-full text-(--text-tertiary) transition hover:text-(--brand-teal) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal)"
+        className="inline-flex size-6 items-center justify-center rounded-full text-(--text-tertiary) transition hover:text-(--brand-teal-ink) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal-ink)"
       >
         <HelpCircle className="size-3.5" />
       </button>

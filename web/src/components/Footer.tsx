@@ -21,7 +21,7 @@ export function Footer({ theme }: FooterProps) {
     <footer className="mt-16 bg-(--bg-card)">
       <div
         aria-hidden="true"
-        className="h-px w-full bg-linear-to-r from-[#1E5AA8]/50 via-[#00AFAE]/50 to-transparent"
+        className="h-px w-full bg-linear-to-r from-(--brand-cobalt)/50 via-(--brand-teal)/50 to-transparent"
       />
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
         <div className="flex flex-col justify-between gap-10 md:flex-row">
@@ -38,7 +38,7 @@ export function Footer({ theme }: FooterProps) {
                 href="https://github.com/znarfm/morphe-apks"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-mono text-(--brand-teal) hover:underline"
+                className="font-mono text-(--brand-teal-ink) hover:underline"
               >
                 znarfm/morphe-apks
               </a>
@@ -96,7 +96,7 @@ export function Footer({ theme }: FooterProps) {
               href="https://meinard.dev"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-(--brand-teal) hover:underline"
+              className="text-(--brand-teal-ink) hover:underline"
             >
               Meinard
             </a>

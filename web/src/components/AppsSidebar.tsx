@@ -64,7 +64,7 @@ export function AppsSidebar({
           type="button"
           {...prefetchOnHover(loadAddAppModal)}
           onClick={onOpenAddModal}
-          className="inline-flex items-center gap-1 rounded-full bg-(--brand-teal)/15 px-2.5 py-1 text-xs font-medium text-(--brand-teal) transition hover:bg-(--brand-teal)/25"
+          className="inline-flex items-center gap-1 rounded-full bg-(--brand-teal)/15 px-2.5 py-1 text-xs font-medium text-(--brand-teal-ink) transition hover:bg-(--brand-teal)/25"
         >
           <Plus className="size-3.5" />
           Add App
@@ -124,7 +124,7 @@ export function AppsSidebar({
                     <span
                       aria-hidden="true"
                       className={`ml-1 size-2 shrink-0 rounded-full ${
-                        app.enabled ? "bg-(--brand-teal)" : "bg-[#52525b]"
+                        app.enabled ? "bg-(--brand-teal)" : "bg-(--text-tertiary)"
                       }`}
                       title={app.enabled ? "Enabled" : "Disabled"}
                     />

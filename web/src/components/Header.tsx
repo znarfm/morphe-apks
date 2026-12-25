@@ -45,7 +45,7 @@ export function Header({
             title="Navigation menu"
             showCaret={false}
             align="left"
-            triggerClassName="inline-flex size-8 items-center justify-center rounded-full border border-(--border-subtle) bg-(--bg-card) text-(--text-secondary) transition hover:border-(--border-hover) hover:text-(--text-primary)"
+            triggerClassName="inline-flex size-9 items-center justify-center rounded-full border border-(--border-subtle) bg-(--bg-card) text-(--text-secondary) transition hover:border-(--border-hover) hover:text-(--text-primary) sm:size-8"
             menuClassName="w-56"
             trigger={<Menu className="size-4" />}
           >
@@ -66,7 +66,7 @@ export function Header({
                       }}
                       className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs font-medium transition ${
                         isActive
-                          ? "bg-(--brand-teal)/10 text-(--brand-teal)"
+                          ? "bg-(--brand-teal)/10 text-(--brand-teal-ink)"
                           : "text-(--text-secondary) hover:bg-(--bg-hover) hover:text-(--text-primary)"
                       }`}
                     >
@@ -112,7 +112,7 @@ export function Header({
                   onClick={() => onSelectTab(id)}
                   className={`rounded-full px-3 py-1.5 text-xs font-medium transition ${
                     isActive
-                      ? "bg-(--brand-teal)/12 text-(--brand-teal)"
+                      ? "bg-(--brand-teal)/12 text-(--brand-teal-ink)"
                       : "text-(--text-secondary) hover:bg-(--bg-hover) hover:text-(--text-primary)"
                   }`}
                 >
@@ -130,7 +130,7 @@ export function Header({
             onClick={onToggleTheme}
             aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
             title={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
-            className="inline-flex size-8 items-center justify-center rounded-full border border-(--border-subtle) bg-(--bg-card) text-(--text-secondary) transition hover:border-(--border-hover) hover:text-(--text-primary)"
+            className="inline-flex size-9 items-center justify-center rounded-full border border-(--border-subtle) bg-(--bg-card) text-(--text-secondary) transition hover:border-(--border-hover) hover:text-(--text-primary) sm:size-8"
           >
             {theme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}
           </button>
@@ -140,7 +140,7 @@ export function Header({
             menuId="file-menu-popover"
             ariaLabel="Import or export files"
             align="right"
-            triggerClassName="inline-flex h-8 items-center gap-1 rounded-full border border-(--border-subtle) bg-(--bg-card) px-2.5 text-xs font-medium text-(--text-secondary) transition hover:border-(--border-hover) hover:text-(--text-primary) sm:h-auto sm:gap-1.5 sm:px-3.5 sm:py-1.5"
+            triggerClassName="inline-flex h-9 items-center gap-1 rounded-full border border-(--border-subtle) bg-(--bg-card) px-2.5 text-xs font-medium text-(--text-secondary) transition hover:border-(--border-hover) hover:text-(--text-primary) sm:h-auto sm:gap-1.5 sm:px-3.5 sm:py-1.5"
             menuClassName="w-72"
             trigger={
               <>
@@ -152,7 +152,7 @@ export function Header({
             {(close) => (
               <>
                 <label className="flex cursor-pointer items-start gap-2.5 rounded-lg px-3 py-2 text-left transition focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-(--brand-teal) hover:bg-(--bg-hover)">
-                  <FileJson className="mt-0.5 size-4 shrink-0 text-(--brand-teal)" />
+                  <FileJson className="mt-0.5 size-4 shrink-0 text-(--brand-teal-ink)" />
                   <div>
                     <div className="text-xs font-medium text-(--text-primary)">
                       Import config / zip
@@ -173,7 +173,7 @@ export function Header({
                 </label>
 
                 <label className="flex cursor-pointer items-start gap-2.5 rounded-lg px-3 py-2 text-left transition focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-(--brand-teal) hover:bg-(--bg-hover)">
-                  <FolderUp className="mt-0.5 size-4 shrink-0 text-(--brand-teal)" />
+                  <FolderUp className="mt-0.5 size-4 shrink-0 text-(--brand-teal-ink)" />
                   <div>
                     <div className="text-xs font-medium text-(--text-primary)">
                       Import catalog.json
@@ -221,7 +221,7 @@ export function Header({
             id="export-zip-btn"
             type="button"
             onClick={onExportZip}
-            className="inline-flex items-center gap-1.5 rounded-full bg-linear-to-r from-[#1E5AA8] to-[#00AFAE] px-3 py-1.5 text-xs font-semibold text-white transition hover:opacity-90 sm:px-4"
+            className="inline-flex h-9 items-center gap-1.5 rounded-full bg-linear-to-r from-(--brand-cobalt) to-(--brand-gradient-end) px-3 py-1.5 text-xs font-semibold text-white transition hover:opacity-90 sm:h-auto sm:px-4"
           >
             <Archive className="size-3.5" />
             <span className="hidden sm:inline">Export morphe-config.zip</span>

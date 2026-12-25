@@ -76,7 +76,7 @@ export function AddAppModal({
               emptyCatalogMessage={
                 <>
                   No catalog loaded yet. Create a blank custom app below or import{" "}
-                  <code className="text-(--brand-teal)">catalog.json</code>.
+                  <code className="text-(--brand-teal-ink)">catalog.json</code>.
                 </>
               }
             />
@@ -92,7 +92,7 @@ export function AddAppModal({
                 onAddBlankApp();
                 onClose();
               }}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-(--border-subtle) bg-(--bg-elevated) px-3.5 py-1.5 text-xs font-medium text-(--text-primary) transition hover:border-(--brand-teal)/60 hover:text-(--brand-teal)"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-(--border-subtle) bg-(--bg-elevated) px-3.5 py-1.5 text-xs font-medium text-(--text-primary) transition hover:border-(--brand-teal)/60 hover:text-(--brand-teal-ink)"
             >
               <Plus className="size-3.5" />
               Add Blank Custom App

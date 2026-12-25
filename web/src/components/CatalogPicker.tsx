@@ -55,7 +55,7 @@ export function CatalogPickerControls({
           onClick={() => onViewChange("apps")}
           className={`inline-flex items-center justify-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition ${
             view === "apps"
-              ? "border-(--brand-teal)/50 bg-(--brand-teal)/15 text-(--brand-teal)"
+              ? "border-(--brand-teal)/50 bg-(--brand-teal)/15 text-(--brand-teal-ink)"
               : "border-(--border-subtle) bg-(--bg-page) text-(--text-tertiary) hover:border-(--border-hover) hover:text-(--text-primary)"
           }`}
         >
@@ -68,7 +68,7 @@ export function CatalogPickerControls({
           onClick={() => onViewChange("bundles")}
           className={`inline-flex items-center justify-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition ${
             view === "bundles"
-              ? "border-(--brand-teal)/50 bg-(--brand-teal)/15 text-(--brand-teal)"
+              ? "border-(--brand-teal)/50 bg-(--brand-teal)/15 text-(--brand-teal-ink)"
               : "border-(--border-subtle) bg-(--bg-page) text-(--text-tertiary) hover:border-(--border-hover) hover:text-(--text-primary)"
           }`}
         >
@@ -146,8 +146,8 @@ export function CatalogPickerList({
       <div className="rounded-xl border border-dashed border-(--border-subtle) bg-(--bg-surface) p-6 text-center text-sm text-(--text-tertiary)">
         {emptyCatalogMessage ?? (
           <>
-            No catalog loaded yet. Import <code className="text-(--brand-teal)">catalog.json</code>{" "}
-            from the header.
+            No catalog loaded yet. Import{" "}
+            <code className="text-(--brand-teal-ink)">catalog.json</code> from the header.
           </>
         )}
       </div>

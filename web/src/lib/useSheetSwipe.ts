@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import type { PointerEvent, RefObject } from "react";
 
 const DISMISS_DISTANCE = 80;
@@ -26,6 +26,15 @@ export function useSheetSwipe(sheetRef: RefObject<HTMLElement | null>, onDismiss
   const startY = useRef(0);
   const startTime = useRef(0);
   const currentDelta = useRef(0);
+  const dismissTimer = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (dismissTimer.current !== null) {
+        window.clearTimeout(dismissTimer.current);
+      }
+    };
+  }, []);
 
   const onPointerDown = (e: PointerEvent<HTMLElement>) => {
     if (activePointerId.current !== null) {
@@ -83,7 +92,11 @@ export function useSheetSwipe(sheetRef: RefObject<HTMLElement | null>, onDismiss
     if (!cancelled && delta > 0 && (delta >= DISMISS_DISTANCE || velocity > DISMISS_VELOCITY)) {
       sheet.style.transition = "transform 220ms var(--ease-drawer)";
       sheet.style.transform = "translateY(100%)";
-      window.setTimeout(() => {
+      if (dismissTimer.current !== null) {
+        window.clearTimeout(dismissTimer.current);
+      }
+      dismissTimer.current = window.setTimeout(() => {
+        dismissTimer.current = null;
         sheet.style.transition = "";
         sheet.style.transform = "";
         onDismiss();
@@ -98,5 +111,6 @@ export function useSheetSwipe(sheetRef: RefObject<HTMLElement | null>, onDismiss
     onPointerMove,
     onPointerUp: (e: PointerEvent<HTMLElement>) => finishDrag(e, false),
     onPointerCancel: (e: PointerEvent<HTMLElement>) => finishDrag(e, true),
+    onLostPointerCapture: (e: PointerEvent<HTMLElement>) => finishDrag(e, true),
   };
 }

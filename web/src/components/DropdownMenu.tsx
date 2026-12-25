@@ -68,7 +68,7 @@ export function DropdownMenu({
         {showCaret && (
           <ChevronDown
             className={`size-3.5 shrink-0 transition-transform duration-150 ${
-              open ? "rotate-180 text-(--brand-teal)" : ""
+              open ? "rotate-180 text-(--brand-teal-ink)" : ""
             }`}
           />
         )}

@@ -70,7 +70,7 @@ export function CatalogBundlesView({
                         <span
                           title="Official Morphe Patches"
                           aria-label="Official Morphe Patches"
-                          className="inline-flex shrink-0 text-(--brand-teal)"
+                          className="inline-flex shrink-0 text-(--brand-teal-ink)"
                         >
                           <BadgeCheck className="size-4" />
                         </span>
@@ -98,7 +98,7 @@ export function CatalogBundlesView({
                         href={href}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex max-w-full min-w-0 items-center gap-1 text-(--brand-teal) hover:underline"
+                        className="inline-flex max-w-full min-w-0 items-center gap-1 text-(--brand-teal-ink) hover:underline"
                       >
                         <span className="truncate">{source.url}</span>
                         <ExternalLink className="size-3 shrink-0" />
@@ -157,7 +157,7 @@ export function CatalogBundlesView({
                           </div>
                         </div>
                       </div>
-                      <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-full border border-(--border-subtle) bg-(--bg-page) text-(--text-tertiary) transition group-hover:border-(--brand-teal)/60 group-hover:text-(--brand-teal)">
+                      <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-full border border-(--border-subtle) bg-(--bg-page) text-(--text-tertiary) transition group-hover:border-(--brand-teal)/60 group-hover:text-(--brand-teal-ink)">
                         <Plus className="size-3.5" />
                       </span>
                     </button>

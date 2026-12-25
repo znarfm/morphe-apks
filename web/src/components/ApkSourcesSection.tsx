@@ -15,7 +15,7 @@ export function ApkSourcesSection({ apkSources, onUpdateApkSource }: ApkSourcesS
         </h3>
         <p className="mt-0.5 text-xs text-(--text-tertiary)">
           Optional — if left blank, the builder automatically falls back to{" "}
-          <code className="text-(--brand-teal)">apkget</code>.
+          <code className="text-(--brand-teal-ink)">apkget</code>.
         </p>
       </div>
       <div className="grid grid-cols-1 gap-3 *:min-w-0 md:grid-cols-2">
