@@ -20,3 +20,7 @@ node_modules/
 morphe-desktop-*.jar
 .agents/
 .claude/
+.impeccable/config.local.json
+.impeccable/tmp/
+.impeccable/shots/
+.impeccable/cache/
