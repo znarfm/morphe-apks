@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T11:19:02.263Z",
+  "generatedAt": "2026-12-25T11:26:02.950Z",
   "cliVersion": "2.8.0",
   "sources": [
     {
@@ -3789,33 +3789,34 @@
       "name": "Loki Patches",
       "url": "https://github.com/lokesh-sparrow/loki-patches",
       "prerelease": false,
-      "version": "v3.10.1",
+      "version": "v3.11.0",
       "apps": [
         {
           "packageName": "com.dv.adm",
           "appName": "Adm",
           "compatibleVersions": [
-            "14.0.43"
+            "14.0.45",
+            "14.0.44"
           ],
-          "recommendedVersion": "14.0.43"
+          "recommendedVersion": "14.0.44"
         },
         {
           "packageName": "com.openai.chatgpt",
           "appName": "Chatgpt",
           "compatibleVersions": [
-            "1.2026.342",
-            "1.2026.335"
+            "1.2026.349",
+            "1.2026.342"
           ],
-          "recommendedVersion": "1.2026.335"
+          "recommendedVersion": "1.2026.342"
         },
         {
           "packageName": "com.cricbuzz.android",
           "appName": "Cricbuzz",
           "compatibleVersions": [
-            "16.13.00",
-            "16.12.00"
+            "16.13.01",
+            "16.13.00"
           ],
-          "recommendedVersion": "16.12.00"
+          "recommendedVersion": "16.13.00"
         },
         {
           "packageName": "com.cv.docscanner",
@@ -3847,15 +3848,16 @@
           "packageName": "com.linkedin.android",
           "appName": "Linkedin",
           "compatibleVersions": [
-            "4.1.1283",
-            "4.1.1280"
+            "4.1.1288",
+            "4.1.1283"
           ],
-          "recommendedVersion": "4.1.1280"
+          "recommendedVersion": "4.1.1283"
         },
         {
           "packageName": "idm.internet.download.manager",
           "appName": "Manager",
           "compatibleVersions": [
+            "21.0",
             "20.0"
           ],
           "recommendedVersion": "20.0"
@@ -3906,10 +3908,10 @@
           "packageName": "com.truecaller",
           "appName": "Truecaller",
           "compatibleVersions": [
-            "26.47.6",
-            "26.46.7"
+            "26.49.9",
+            "26.47.6"
           ],
-          "recommendedVersion": "26.47.6"
+          "recommendedVersion": "26.49.9"
         }
       ],
       "patches": [
@@ -4001,6 +4003,26 @@
           ],
           "universal": false,
           "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Disable Play Store updates (ChatGPT)",
+          "description": "",
+          "compatiblePackages": [
+            "com.openai.chatgpt"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Remove screenshot detection (ChatGPT)",
+          "description": "",
+          "compatiblePackages": [
+            "com.openai.chatgpt"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
           "options": []
         },
         {
@@ -18559,25 +18581,6 @@
           ]
         },
         {
-          "name": "Skip the splash ad",
-          "description": "",
-          "compatiblePackages": [
-            "com.zhiliaoapp.musically"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": [
-            {
-              "key": "skip_splash_ad",
-              "title": "skip_splash_ad",
-              "description": "",
-              "type": "String",
-              "default": false,
-              "values": []
-            }
-          ]
-        },
-        {
           "name": "Drop the animated image cache",
           "description": "",
           "compatiblePackages": [
@@ -18591,6 +18594,25 @@
               "title": "drop_animated_image_cache",
               "description": "",
               "type": "File",
+              "default": false,
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "Skip the splash ad",
+          "description": "",
+          "compatiblePackages": [
+            "com.zhiliaoapp.musically"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "skip_splash_ad",
+              "title": "skip_splash_ad",
+              "description": "",
+              "type": "String",
               "default": false,
               "values": []
             }
