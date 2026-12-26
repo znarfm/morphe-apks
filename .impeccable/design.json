@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-25T13:26:00.000Z",
+  "generatedAt": "2026-12-26T00:34:00.000Z",
   "title": "Design System: Morphe APKs Configurator",
   "extensions": {
     "colorMeta": {
@@ -19,6 +19,21 @@
           "#ccf4f4"
         ]
       },
+      "brand-teal-ink": {
+        "role": "primary",
+        "displayName": "Morphe Teal Ink",
+        "canonical": "light-dark(#007574, #20cfce)",
+        "tonalRamp": [
+          "#002929",
+          "#004241",
+          "#005c5b",
+          "#007574",
+          "#009998",
+          "#20cfce",
+          "#6ee3e2",
+          "#ccf4f4"
+        ]
+      },
       "brand-cobalt": {
         "role": "primary",
         "displayName": "Morphe Cobalt",
@@ -32,6 +47,21 @@
           "#5c92d6",
           "#96b9e6",
           "#d6e5f7"
+        ]
+      },
+      "brand-gradient-end": {
+        "role": "primary",
+        "displayName": "Export Gradient End",
+        "canonical": "#007574",
+        "tonalRamp": [
+          "#002929",
+          "#004241",
+          "#005c5b",
+          "#007574",
+          "#009998",
+          "#20cfce",
+          "#6ee3e2",
+          "#ccf4f4"
         ]
       },
       "bg-page": {
@@ -157,12 +187,12 @@
       "text-tertiary": {
         "role": "neutral",
         "displayName": "Tertiary Ink",
-        "canonical": "light-dark(#71717a, #a1a1aa)",
+        "canonical": "light-dark(#5f5f67, #a1a1aa)",
         "tonalRamp": [
           "#18181b",
           "#323238",
           "#52525b",
-          "#71717a",
+          "#5f5f67",
           "#8d8d96",
           "#a1a1aa",
           "#d4d4d8",
@@ -187,14 +217,14 @@
       "text-warning": {
         "role": "neutral",
         "displayName": "Warning Amber",
-        "canonical": "light-dark(#b45309, #fcd34d)",
+        "canonical": "light-dark(#92400e, #fcd34d)",
         "tonalRamp": [
           "#451a03",
           "#78350f",
+          "#92400e",
           "#b45309",
           "#d97706",
           "#f59e0b",
-          "#fbbf24",
           "#fcd34d",
           "#fef3c7"
         ]
@@ -344,7 +374,7 @@
     "rules": [
       {
         "name": "The One-Accent Bench Rule",
-        "body": "Use Morphe Teal (`--brand-teal`) as the sole chromatic UI accent for active, selected, and focus states; reserve the Cobalt-to-Teal gradient (`#1E5AA8` → `#00AFAE`) strictly for the primary ZIP export CTA and the 1px footer hairline.",
+        "body": "Use Morphe Teal (`--brand-teal` / `--brand-teal-ink`) as the sole chromatic UI accent for active, selected, and focus states; reserve the Cobalt-to-Teal gradient (`#1E5AA8` → `#007574`) strictly for the primary ZIP export CTA and the 1px footer hairline.",
         "section": "colors"
       },
       {
@@ -364,14 +394,14 @@
       }
     ],
     "dos": [
-      "Do use the existing `light-dark()` CSS custom properties in `web/src/index.css` (`--bg-page`, `--bg-card`, `--bg-elevated`, `--border-subtle`, `--text-*`, `--brand-teal`) so both light and dark themes stay first-class.",
+      "Do use the existing `light-dark()` CSS custom properties in `web/src/index.css` (`--bg-page`, `--bg-card`, `--bg-elevated`, `--border-subtle`, `--text-*`, `--brand-teal`, `--brand-teal-ink`) so both light and dark themes stay first-class.",
       "Do reuse `INPUT_CLASS`, `INPUT_COMPACT_CLASS`, and `INPUT_XS_CLASS` from `web/src/lib/styles.ts` and existing primitives (`DropdownMenu`, `SelectMenu`, `ModalSheet`, `ConfirmDialog`).",
       "Do keep technical identifiers (package names, file paths, option keys, repo slugs) in `JetBrains Mono` (`.font-mono`) and counts in `tabular-nums`.",
-      "Do provide visible `2px` `--brand-teal` focus-visible outlines with `outline-offset-2` and preserve `aria-current`, `aria-pressed`, `role=\"status\"`, and accessible labels.",
+      "Do provide visible `2px` `--brand-teal-ink` focus-visible outlines with `outline-offset-2` and preserve `aria-current`, `aria-pressed`, `role=\"status\"`, and accessible labels.",
       "Do honor `prefers-reduced-motion: reduce` for every transition and preserve `@media (pointer: coarse)` `16px` input sizing."
     ],
     "donts": [
-      "Don't add marketing fluff, hero banners, testimonial sections, or decorative gradients anywhere outside the Morphe brand mark, the 1px footer hairline, and the primary `#1E5AA8` → `#00AFAE` export button.",
+      "Don't add marketing fluff, hero banners, testimonial sections, or decorative gradients anywhere outside the Morphe brand mark, the 1px footer hairline, and the primary `#1E5AA8` → `#007574` export button.",
       "Don't introduce competing accent colors beyond Morphe Teal (`#00afae` / `#20cfce`), Cobalt (`#1e5aa8`), and bounded semantic rose/amber states.",
       "Don't put drop shadows or glowing effects on resting cards, sidebar rows, inputs, or buttons.",
       "Don't hardcode light-only or dark-only hex values when a `light-dark()` token already exists.",
@@ -381,6 +411,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "98c8f7f31edddaf0406c7966aa3fa998f7796844f81d87ebb4f7d15a57cb3c17"
+    "digest": "47c342cd72edbd9678261a8c9503718649cde826a13c7095bd76d367933fe373"
   }
 }
