@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T00:49:48.568Z",
+  "generatedAt": "2026-12-26T10:53:50.540Z",
   "cliVersion": "2.8.0",
   "sources": [
     {
@@ -4363,16 +4363,6 @@
           "options": []
         },
         {
-          "name": "Disappearing messages (IMO)",
-          "description": "",
-          "compatiblePackages": [
-            "com.imo.android.imoimhd"
-          ],
-          "universal": false,
-          "enabledByDefault": false,
-          "options": []
-        },
-        {
           "name": "Allow story recording during calls (IMO)",
           "description": "",
           "compatiblePackages": [
@@ -4394,6 +4384,16 @@
         },
         {
           "name": "Hide Premium on Me page (IMO)",
+          "description": "",
+          "compatiblePackages": [
+            "com.imo.android.imoimhd"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Disappearing messages (IMO)",
           "description": "",
           "compatiblePackages": [
             "com.imo.android.imoimhd"
@@ -20410,7 +20410,7 @@
       "name": "KazeXor Patches",
       "url": "https://github.com/k4z3x0r/kazexor-patches",
       "prerelease": false,
-      "version": "v1.163.0",
+      "version": "v1.164.0",
       "apps": [
         {
           "packageName": "com.locket.Locket",
@@ -20436,6 +20436,14 @@
             "9.96.1 build 16 74920"
           ],
           "recommendedVersion": "9.96.1 build 16 74920"
+        },
+        {
+          "packageName": "com.facebook.orca",
+          "appName": "Orca",
+          "compatibleVersions": [
+            "591.1.0.72.94"
+          ],
+          "recommendedVersion": "591.1.0.72.94"
         },
         {
           "packageName": "com.google.android.apps.photos",
@@ -20683,6 +20691,26 @@
           "options": []
         },
         {
+          "name": "Locket Hardware Button Zoom",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Film Tones",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
           "name": "Locket 3D LUT Photo Grading",
           "description": "",
           "compatiblePackages": [
@@ -20764,16 +20792,6 @@
         },
         {
           "name": "Locket Camera Model for JPEG Copies",
-          "description": "",
-          "compatiblePackages": [
-            "com.locket.Locket"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
-          "name": "Locket Film Tones",
           "description": "",
           "compatiblePackages": [
             "com.locket.Locket"
@@ -20993,6 +21011,16 @@
           "options": []
         },
         {
+          "name": "Locket Email Sign-In Unlocker",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
           "name": "Locket Forced-Update Bypass",
           "description": "",
           "compatiblePackages": [
@@ -21004,16 +21032,6 @@
         },
         {
           "name": "Locket Live Flag Lab",
-          "description": "",
-          "compatiblePackages": [
-            "com.locket.Locket"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
-          "name": "Locket Email Sign-In Unlocker",
           "description": "",
           "compatiblePackages": [
             "com.locket.Locket"
@@ -21077,6 +21095,623 @@
           "description": "",
           "compatiblePackages": [
             "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Settings Screen",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Allow Landscape",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Disable Typing Indicator",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Hide Read Receipts",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Hide Inbox Subtabs",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Hide Inbox Promotions",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Hide Stories Tray",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Hide Facebook Button",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Hide Tab Bar",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Appear Offline",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Plain Search Bar",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Hide Avatar Stickers",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Hide AI Stickers",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger View Stories Anonymously",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Hold Stories",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Allow Screenshots",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Block Screenshot Detection",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Block Update Prompts",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Full Quality Photos",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Save Played Voice Messages",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Open Links Externally",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Keep a Message Log",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Quiet Mode",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Open Chat List From Notifications",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Auto Reply",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Custom Message Sound",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Silence Group Chats",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Hide Messages by Word",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Blur Behind Menus",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Limit Installed App List",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Hide Ads and Promotions",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Hide Clutter Prompts",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Hide Extra Tabs",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Hide Instants",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Hide Games",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Hide Story Interstitial Cards",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Hide Friend Cards",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Hide QR Code",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Hide New Message Button",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Hide Status Bar",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Highest Refresh Rate",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Hide Mark as Read",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Save Viewed Stories",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Hide Video Call Button",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Hide Quick Reaction Button",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Hide Chat Info Items",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Hide Community Chat Suggestions",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Hide Meta AI",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Separate Install",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Read-only Address Book",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Approximate Location Only",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Advertising ID Opt-out",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Remove QuickSnap Entry Points",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Disable Audience Network",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Stop Install Referrer",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Stop Nearby Scans",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Spoof Version",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": [
+            {
+              "key": "versionName",
+              "title": "versionName",
+              "description": "Letters, digits, dot, dash and underscore, up to 40 characters.",
+              "type": "String",
+              "default": "591.1.0.72.94",
+              "values": []
+            },
+            {
+              "key": "versionCode",
+              "title": "versionCode",
+              "description": "Integer from 1 to 2147483647.",
+              "type": "String",
+              "default": "348119500",
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "Messenger Block Telemetry Services",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Remove Conflicting Permission Declarations",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Stop Device ID Sharing",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
           ],
           "universal": false,
           "enabledByDefault": false,
@@ -21562,7 +22197,7 @@
             {
               "key": "skipIntros",
               "title": "skipIntros",
-              "description": "Automatically tap Skip Intro.",
+              "description": "Press Skip Intro when it shows.",
               "type": "String",
               "default": true,
               "values": []
@@ -21570,7 +22205,7 @@
             {
               "key": "skipRecaps",
               "title": "skipRecaps",
-              "description": "Automatically tap Skip Recap.",
+              "description": "Press Skip Recap when it shows.",
               "type": "String",
               "default": true,
               "values": []
@@ -21578,7 +22213,7 @@
             {
               "key": "autoNextEpisode",
               "title": "autoNextEpisode",
-              "description": "Automatically tap Next Episode as soon as the Post-Play CTA appears (skips countdown).",
+              "description": "Press Next Episode without waiting for the countdown.",
               "type": "String",
               "default": false,
               "values": []
@@ -21736,7 +22371,7 @@
             {
               "key": "disablePreviews",
               "title": "disablePreviews",
-              "description": "Stops preview trailers from auto-playing while browsing.",
+              "description": "Stop trailers playing while you browse.",
               "type": "String",
               "default": true,
               "values": []
@@ -21744,7 +22379,7 @@
             {
               "key": "disableNextEpisode",
               "title": "disableNextEpisode",
-              "description": "Stops the next episode from starting automatically when one ends.",
+              "description": "Stop the next episode starting on its own.",
               "type": "String",
               "default": true,
               "values": []
@@ -22559,6 +23194,16 @@
           "options": []
         },
         {
+          "name": "Clean share, EXIF scrub, link sanitizer & profiles",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
           "name": "Biometric & PBKDF2 PIN app lock",
           "description": "",
           "compatiblePackages": [
@@ -22580,16 +23225,6 @@
         },
         {
           "name": "Safe Delete & Cloud-Sync 2-tap warning guard",
-          "description": "",
-          "compatiblePackages": [
-            "com.google.android.apps.photos"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
-          "name": "Clean share, EXIF scrub, link sanitizer & profiles",
           "description": "",
           "compatiblePackages": [
             "com.google.android.apps.photos"
@@ -22826,7 +23461,7 @@
           "options": []
         },
         {
-          "name": "Viewer brightness, OLED night dimmer & Ultra HDR SDR",
+          "name": "120Hz gallery refresh & keep viewer awake",
           "description": "",
           "compatiblePackages": [
             "com.google.android.apps.photos"
@@ -22836,7 +23471,17 @@
           "options": []
         },
         {
-          "name": "120Hz gallery refresh & keep viewer awake",
+          "name": "TV Cast 2-tap guard & double-back exit",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Viewer brightness, OLED night dimmer & Ultra HDR SDR",
           "description": "",
           "compatiblePackages": [
             "com.google.android.apps.photos"
@@ -22926,16 +23571,6 @@
           ]
         },
         {
-          "name": "TV Cast 2-tap guard & double-back exit",
-          "description": "",
-          "compatiblePackages": [
-            "com.google.android.apps.photos"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
           "name": "Accessible Share Actions",
           "description": "",
           "compatiblePackages": [
@@ -23005,7 +23640,7 @@
             {
               "key": "photosPackage",
               "title": "photosPackage",
-              "description": "Package name of your patched Google Photos app. Its provider authority is derived as <package>.contentprovider.",
+              "description": "Package name of the Photos app to open. URI authorities and permissions are unchanged.",
               "type": "String",
               "default": "app.morphe.android.apps.photos",
               "values": []
@@ -23178,26 +23813,6 @@
           "options": []
         },
         {
-          "name": "EXIF Scrubber, CCCD Mosaic & Local .kxv Vault",
-          "description": "",
-          "compatiblePackages": [
-            "com.zing.zalo"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
-          "name": "Recents Shield, Message Blur & Lockscreen Redactor",
-          "description": "",
-          "compatiblePackages": [
-            "com.zing.zalo"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
           "name": "Biometric Chat & App Lock",
           "description": "",
           "compatiblePackages": [
@@ -23218,7 +23833,27 @@
           "options": []
         },
         {
+          "name": "Recents Shield, Message Blur & Lockscreen Redactor",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
           "name": "Protected Chat Screenshot & Copy Freedom",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "EXIF Scrubber, CCCD Mosaic & Local .kxv Vault",
           "description": "",
           "compatiblePackages": [
             "com.zing.zalo"
@@ -23777,66 +24412,6 @@
           "options": []
         },
         {
-          "name": "Conversation Notification Groups and Quiet Hours",
-          "description": "",
-          "compatiblePackages": [
-            "com.zing.zalo"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
-          "name": "Highlighted Chat Filter",
-          "description": "",
-          "compatiblePackages": [
-            "com.zing.zalo"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
-          "name": "Draft Countdown and Text Attachments",
-          "description": "",
-          "compatiblePackages": [
-            "com.zing.zalo"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
-          "name": "Chat Attachment Audit and PDF Export",
-          "description": "",
-          "compatiblePackages": [
-            "com.zing.zalo"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
-          "name": "Local OA List and Timed Chat Mute",
-          "description": "",
-          "compatiblePackages": [
-            "com.zing.zalo"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
-          "name": "Metered Network Photo Rules",
-          "description": "",
-          "compatiblePackages": [
-            "com.zing.zalo"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
           "name": "Composer Translation and Checked Copy",
           "description": "",
           "compatiblePackages": [
@@ -23904,6 +24479,66 @@
               "values": []
             }
           ]
+        },
+        {
+          "name": "Conversation Notification Groups and Quiet Hours",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Highlighted Chat Filter",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Draft Countdown and Text Attachments",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Chat Attachment Audit and PDF Export",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Local OA List and Timed Chat Mute",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Metered Network Photo Rules",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
         }
       ]
     }
