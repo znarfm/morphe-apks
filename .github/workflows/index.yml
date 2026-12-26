@@ -21,6 +21,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: index
@@ -81,14 +82,22 @@ jobs:
         env:
           REPO_OWNER: ${{ github.repository_owner }}
           REPO_OWNER_ID: ${{ github.repository_owner_id }}
+          GH_TOKEN: ${{ secrets.GH_TOKEN || secrets.GITHUB_TOKEN }}
         run: |
           git config user.name "$REPO_OWNER"
           git config user.email "${REPO_OWNER_ID}+${REPO_OWNER}@users.noreply.github.com"
           git add sources.json catalog.json
           if ! git diff --cached --quiet; then
+            CATALOG_CHANGED=false
+            if ! git diff --cached --quiet -- catalog.json; then
+              CATALOG_CHANGED=true
+            fi
             git commit -m "chore(catalog): update patch catalog"
             git pull --rebase
             git push
+            if [ "$CATALOG_CHANGED" = "true" ]; then
+              gh workflow run pages.yml --ref main
+            fi
           else
             echo "No changes to sources.json or catalog.json"
           fi
