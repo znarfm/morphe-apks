@@ -151,7 +151,7 @@ export function Header({
           >
             {(close) => (
               <>
-                <label className="flex cursor-pointer items-start gap-2.5 rounded-lg px-3 py-2 text-left transition focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-(--brand-teal) hover:bg-(--bg-hover)">
+                <label className="flex cursor-pointer items-start gap-2.5 rounded-lg px-3 py-2 text-left transition focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-(--brand-teal-ink) hover:bg-(--bg-hover)">
                   <FileJson className="mt-0.5 size-4 shrink-0 text-(--brand-teal-ink)" />
                   <div>
                     <div className="text-xs font-medium text-(--text-primary)">
@@ -172,7 +172,7 @@ export function Header({
                   />
                 </label>
 
-                <label className="flex cursor-pointer items-start gap-2.5 rounded-lg px-3 py-2 text-left transition focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-(--brand-teal) hover:bg-(--bg-hover)">
+                <label className="flex cursor-pointer items-start gap-2.5 rounded-lg px-3 py-2 text-left transition focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-(--brand-teal-ink) hover:bg-(--bg-hover)">
                   <FolderUp className="mt-0.5 size-4 shrink-0 text-(--brand-teal-ink)" />
                   <div>
                     <div className="text-xs font-medium text-(--text-primary)">

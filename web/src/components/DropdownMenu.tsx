@@ -59,7 +59,6 @@ export function DropdownMenu({
         aria-label={ariaLabel}
         title={title}
         aria-expanded={open}
-        aria-haspopup="menu"
         aria-controls={open ? resolvedMenuId : undefined}
         onClick={() => setOpen((prev) => !prev)}
         className={triggerClassName}

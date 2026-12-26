@@ -3,6 +3,7 @@ import { ExternalLink, FileUp, Sparkles } from "lucide-react";
 import { toast } from "../lib/toast";
 import type { AppConfig, Catalog, CatalogApp, CatalogSource } from "../types";
 import { buildForkDispatchUrl, detectRepoFromLocation } from "../lib/catalogHelpers";
+import { INPUT_XS_CLASS } from "../lib/styles";
 import { CatalogPickerControls, CatalogPickerList } from "./CatalogPicker";
 import type { CatalogView } from "./CatalogPicker";
 import { SelectMenu } from "./SelectMenu";
@@ -181,7 +182,7 @@ export function SourcesBrowser({
                 aria-label="Fork repository"
                 value={forkRepo}
                 onChange={(e) => setForkRepo(e.target.value)}
-                className="min-w-0 flex-1 rounded-lg border border-(--border-subtle) bg-(--bg-elevated) px-2.5 py-1.5 text-xs text-(--text-primary) focus:border-(--brand-teal) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal)"
+                className={`min-w-0 flex-1 ${INPUT_XS_CLASS}`}
               />
               <a
                 href={dispatchUrl}
@@ -209,7 +210,7 @@ export function SourcesBrowser({
 
           <form onSubmit={handleApplyOptions} className="mt-4 space-y-3">
             <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
-              <label className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-(--border-subtle) bg-(--bg-page) px-3 py-2 text-xs font-medium text-(--text-secondary) transition focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-(--brand-teal) hover:border-(--brand-teal)/60 sm:w-auto sm:py-1.5">
+              <label className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-(--border-subtle) bg-(--bg-page) px-3 py-2 text-xs font-medium text-(--text-secondary) transition focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-(--brand-teal-ink) hover:border-(--brand-teal)/60 sm:w-auto sm:py-1.5">
                 <FileUp className="size-3.5 shrink-0" />
                 Choose options.json file
                 <input
@@ -246,7 +247,7 @@ export function SourcesBrowser({
                   value={newAppName}
                   onChange={(e) => setNewAppName(e.target.value)}
                   placeholder="App Name (e.g. YouTube)"
-                  className="rounded-lg border border-(--border-subtle) bg-(--bg-page) px-3 py-1.5 text-xs text-(--text-primary) focus:border-(--brand-teal) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal)"
+                  className={INPUT_XS_CLASS}
                 />
                 <input
                   type="text"
@@ -254,7 +255,7 @@ export function SourcesBrowser({
                   value={newPackageName}
                   onChange={(e) => setNewPackageName(e.target.value)}
                   placeholder="Package (e.g. com.google.android.youtube)"
-                  className="rounded-lg border border-(--border-subtle) bg-(--bg-page) px-3 py-1.5 text-xs text-(--text-primary) focus:border-(--brand-teal) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal)"
+                  className={INPUT_XS_CLASS}
                 />
               </div>
             )}
@@ -265,12 +266,12 @@ export function SourcesBrowser({
               value={optionsText}
               onChange={(e) => setOptionsText(e.target.value)}
               placeholder='Paste options.json content here: [{"meta": {...}, "patches": {...}}]'
-              className="w-full rounded-xl border border-(--border-subtle) bg-(--bg-elevated) p-3 font-mono text-xs text-(--text-secondary) focus:border-(--brand-teal) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal)"
+              className={`w-full p-3 font-mono text-(--text-secondary)! ${INPUT_XS_CLASS}`}
             />
 
             <button
               type="submit"
-              className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-linear-to-r from-(--brand-cobalt) to-(--brand-gradient-end) px-4 py-2 text-sm font-medium text-white transition hover:opacity-90 sm:w-auto"
+              className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-(--brand-teal-ink) px-4 py-2 text-sm font-medium text-(--bg-page) transition hover:opacity-90 sm:w-auto"
             >
               Apply options.json
             </button>

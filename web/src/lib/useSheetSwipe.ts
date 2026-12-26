@@ -29,12 +29,24 @@ export function useSheetSwipe(sheetRef: RefObject<HTMLElement | null>, onDismiss
   const dismissTimer = useRef<number | null>(null);
 
   useEffect(() => {
+    const handleBlur = () => {
+      if (activePointerId.current === null) {
+        return;
+      }
+      activePointerId.current = null;
+      const sheet = sheetRef.current;
+      if (sheet) {
+        resetSheet(sheet);
+      }
+    };
+    window.addEventListener("blur", handleBlur);
     return () => {
+      window.removeEventListener("blur", handleBlur);
       if (dismissTimer.current !== null) {
         window.clearTimeout(dismissTimer.current);
       }
     };
-  }, []);
+  }, [sheetRef]);
 
   const onPointerDown = (e: PointerEvent<HTMLElement>) => {
     if (activePointerId.current !== null) {

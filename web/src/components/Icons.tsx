@@ -50,26 +50,41 @@ interface AppIconProps {
   size?: "sm" | "md" | "lg";
 }
 
+const failedIconUrls = new Set<string>();
+
 const SIZE_CLASSES = {
   sm: "h-6 w-6 rounded-md text-[10px]",
   md: "h-9 w-9 rounded-lg text-xs",
   lg: "h-11 w-11 rounded-xl text-sm",
 };
 
+const SIZE_PX = {
+  sm: 24,
+  md: 36,
+  lg: 44,
+};
+
 export function AppIcon({ packageName, appName, size = "md" }: AppIconProps) {
   const url = getPlayStoreIconUrl(packageName);
-  const [failedUrl, setFailedUrl] = useState<string | null>(null);
-  const showImg = url && failedUrl !== url;
+  const [failedUrl, setFailedUrl] = useState<string | null>(() =>
+    url && failedIconUrls.has(url) ? url : null,
+  );
+  const showImg = url && failedUrl !== url && !failedIconUrls.has(url);
 
   if (showImg) {
     return (
       <img
         src={url}
         alt=""
+        width={SIZE_PX[size]}
+        height={SIZE_PX[size]}
         loading="lazy"
         decoding="async"
         referrerPolicy="no-referrer"
-        onError={() => setFailedUrl(url)}
+        onError={() => {
+          failedIconUrls.add(url);
+          setFailedUrl(url);
+        }}
         className={`${SIZE_CLASSES[size]} shrink-0 bg-(--bg-elevated) object-cover ring-1 ring-(--border-subtle)`}
       />
     );
@@ -102,7 +117,15 @@ function BundleIconImage({
   className: string;
 }) {
   const info = getBundleAvatarInfo(sourceUrl);
-  const [stage, setStage] = useState<"primary" | "fallback" | "none">("primary");
+  const [stage, setStage] = useState<"primary" | "fallback" | "none">(() => {
+    if (info.primaryUrl && !failedIconUrls.has(info.primaryUrl)) {
+      return "primary";
+    }
+    if (info.fallbackUrl && !failedIconUrls.has(info.fallbackUrl)) {
+      return "fallback";
+    }
+    return "none";
+  });
 
   if (info.isMorpheOfficial) {
     return <MorpheLogo className={`${className} shrink-0 rounded-lg`} />;
@@ -116,11 +139,14 @@ function BundleIconImage({
       <img
         src={activeUrl}
         alt=""
+        width={36}
+        height={36}
         loading="lazy"
         decoding="async"
         referrerPolicy="no-referrer"
         onError={() => {
-          if (stage === "primary" && info.fallbackUrl) {
+          failedIconUrls.add(activeUrl);
+          if (stage === "primary" && info.fallbackUrl && !failedIconUrls.has(info.fallbackUrl)) {
             setStage("fallback");
           } else {
             setStage("none");

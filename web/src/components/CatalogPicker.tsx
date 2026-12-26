@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { LayoutGrid, Package, Search } from "lucide-react";
 import type { Catalog, CatalogApp, CatalogSource } from "../types";
 import { aggregateCatalogApps } from "../lib/catalogHelpers";
+import { INPUT_XS_CLASS } from "../lib/styles";
 import { CatalogAppsGrid } from "./CatalogAppsGrid";
 import { CatalogBundlesView } from "./CatalogBundlesView";
 
@@ -40,7 +41,7 @@ export function CatalogPickerControls({
           onChange={(e) => onQueryChange(e.target.value)}
           placeholder="Search apps or bundles..."
           aria-label="Search apps or bundles"
-          className="w-full rounded-full border border-(--border-subtle) bg-(--bg-elevated) py-1.5 pr-3 pl-8 text-xs text-(--text-primary) placeholder:text-(--text-tertiary) focus:border-(--brand-teal) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal)"
+          className={`w-full rounded-full! pr-3 pl-8 ${INPUT_XS_CLASS}`}
         />
       </div>
 

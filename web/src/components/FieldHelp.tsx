@@ -28,7 +28,6 @@ export function FieldHelp({ label, text }: FieldHelpProps) {
       <button
         type="button"
         aria-label={`About ${label}`}
-        aria-expanded={open}
         aria-describedby={open ? tooltipId : undefined}
         onClick={(e) => {
           e.preventDefault();
@@ -50,7 +49,7 @@ export function FieldHelp({ label, text }: FieldHelpProps) {
         <span
           id={tooltipId}
           role="tooltip"
-          className="select-menu-popover pointer-events-none absolute bottom-full left-1/2 z-30 mb-1.5 w-60 max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-lg border border-(--border-subtle) bg-(--bg-card) px-2.5 py-2 text-[11px] leading-relaxed font-normal tracking-normal text-(--text-secondary) normal-case shadow-xl"
+          className="select-menu-popover absolute bottom-full left-1/2 z-30 mb-1.5 w-60 max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-lg border border-(--border-subtle) bg-(--bg-card) px-2.5 py-2 text-[11px] leading-relaxed font-normal tracking-normal text-(--text-secondary) normal-case shadow-xl"
         >
           {text}
         </span>

@@ -7,6 +7,7 @@ import type {
   PatchSourceConfig,
 } from "../types";
 import { normalizeRepoSlug } from "../lib/catalogHelpers";
+import { INPUT_COMPACT_CLASS } from "../lib/styles";
 import { BundleIcon } from "./Icons";
 import { OptionValueInput } from "./OptionValueInput";
 import { SelectMenu } from "./SelectMenu";
@@ -89,7 +90,7 @@ export function PatchesSection({
             value={patchQuery}
             onChange={(e) => onPatchQueryChange(e.target.value)}
             placeholder="Filter patches..."
-            className="w-full rounded-lg border border-(--border-subtle) bg-(--bg-elevated) py-1.5 pr-3 pl-8 text-sm text-(--text-primary) focus:border-(--brand-teal) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal) sm:w-auto"
+            className={`w-full pr-3 pl-8 sm:w-auto ${INPUT_COMPACT_CLASS}`}
           />
         </div>
       </div>

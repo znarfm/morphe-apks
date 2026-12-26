@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useDeferredValue, useMemo, useState } from "react";
 import type { AppConfig, Catalog, CatalogSource, PatchBundle, PatchSourceConfig } from "../types";
 import { getCompatiblePatches, normalizeRepoSlug } from "./catalogHelpers";
 import { buildOptionsForApp } from "./configIO";
@@ -16,6 +16,7 @@ export function useAppPatches(
   onChangeOptions: (bundles: Array<PatchBundle>) => void,
 ) {
   const [patchQuery, setPatchQuery] = useState("");
+  const deferredPatchQuery = useDeferredValue(patchQuery);
   const [statusFilter, setStatusFilter] = useState<PatchStatusFilter>("all");
   const [sourceFilter, setSourceFilter] = useState<string>("all");
   const [sortMode, setSortMode] = useState<PatchSortMode>("default");
@@ -83,7 +84,7 @@ export function useAppPatches(
       : "all";
 
   const patchRows = useMemo(() => {
-    const q = patchQuery.trim().toLowerCase();
+    const q = deferredPatchQuery.trim().toLowerCase();
     const filtered = allPatchRows.filter((row) => {
       if (effectiveSourceFilter !== "all" && String(row.bundleIndex) !== effectiveSourceFilter) {
         return false;
@@ -125,7 +126,7 @@ export function useAppPatches(
       });
     }
     return sorted;
-  }, [allPatchRows, patchQuery, statusFilter, effectiveSourceFilter, sortMode]);
+  }, [allPatchRows, deferredPatchQuery, statusFilter, effectiveSourceFilter, sortMode]);
 
   const togglePatch = (bundleIndex: number, patchName: string, enabled: boolean) => {
     const nextBundles = mergedBundles.map((bundle, idx) => {

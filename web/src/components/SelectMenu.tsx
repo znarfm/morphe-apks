@@ -148,6 +148,8 @@ export function SelectMenu<T extends string = string>({
       } else if (last >= 0) {
         setActiveIndex(last);
       }
+    } else if (event.key === "Tab" && open) {
+      closeMenu(false);
     } else if (event.key === "Enter" || event.key === " ") {
       if (
         open &&
@@ -192,7 +194,7 @@ export function SelectMenu<T extends string = string>({
         aria-activedescendant={activeDescendantId}
         onClick={() => (open ? closeMenu() : openMenu())}
         onKeyDown={handleTriggerKeyDown}
-        className={`flex w-full items-center justify-between border border-(--border-subtle) bg-(--bg-elevated) text-left text-(--text-primary) transition hover:border-(--border-hover) focus:border-(--brand-teal) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal) ${sizeClasses}`}
+        className={`flex w-full items-center justify-between border border-(--border-subtle) bg-(--bg-elevated) text-left text-(--text-primary) transition hover:border-(--border-hover) focus:border-(--brand-teal-ink) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal-ink) ${sizeClasses}`}
       >
         <span className="flex min-w-0 items-center gap-2">
           {selectedOption?.icon}
@@ -224,6 +226,7 @@ export function SelectMenu<T extends string = string>({
                 id={`${listboxId}-opt-${idx}`}
                 type="button"
                 role="option"
+                tabIndex={-1}
                 aria-selected={isSelected}
                 disabled={opt.disabled}
                 onMouseEnter={() => setActiveIndex(idx)}

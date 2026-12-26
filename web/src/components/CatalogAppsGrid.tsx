@@ -60,13 +60,13 @@ export function CatalogAppsGrid({ apps, query, gridColsClass, onSelectApp }: Cat
             </div>
 
             {item.entries.length > 1 && (
-              <div className="flex flex-wrap gap-1.5 border-t border-(--border-subtle) pt-2">
+              <div className="flex flex-wrap gap-2 border-t border-(--border-subtle) pt-2">
                 {item.entries.map(({ source, app }) => (
                   <button
                     key={`${source.id}-${source.prerelease}`}
                     type="button"
                     onClick={() => onSelectApp(source, app)}
-                    className="inline-flex items-center gap-1 rounded-full border border-(--border-subtle) bg-(--bg-card) px-2 py-0.5 text-[11px] text-(--text-secondary) transition hover:border-(--brand-teal)/60 hover:text-(--brand-teal-ink)"
+                    className="inline-flex min-h-7 items-center gap-1 rounded-full border border-(--border-subtle) bg-(--bg-card) px-2.5 py-1 text-[11px] text-(--text-secondary) transition hover:border-(--brand-teal)/60 hover:text-(--brand-teal-ink)"
                     title={`Add ${app.appName} using ${source.name}`}
                   >
                     <Plus className="size-2.5" />

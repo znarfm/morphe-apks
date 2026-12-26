@@ -189,7 +189,7 @@ export function AppMetadataForm({
             text="JSON file inside options/ where this app's enabled patches and option values are saved."
           />
         </span>
-        <div className="flex items-center overflow-hidden rounded-lg border border-(--border-subtle) bg-(--bg-elevated) focus-within:border-(--brand-teal)">
+        <div className="flex items-center overflow-hidden rounded-lg border border-(--border-subtle) bg-(--bg-elevated) focus-within:border-(--brand-teal-ink)">
           <span
             className="shrink-0 border-r border-(--border-subtle) bg-(--bg-surface) px-2.5 py-2 font-mono text-xs text-(--text-tertiary) select-none"
             aria-hidden="true"
@@ -205,7 +205,7 @@ export function AppMetadataForm({
               onUpdateField("optionsFile", `options/${clean}`);
             }}
             placeholder="app-patches.json"
-            className="min-w-0 flex-1 bg-transparent px-2.5 py-2 font-mono text-sm text-(--text-primary) placeholder:text-(--text-tertiary) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal)"
+            className="min-w-0 flex-1 bg-transparent px-2.5 py-2 font-mono text-sm text-(--text-primary) placeholder:text-(--text-tertiary) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal-ink)"
           />
         </div>
       </label>

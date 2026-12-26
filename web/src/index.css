@@ -13,7 +13,7 @@
   --brand-teal: light-dark(#00afae, #20cfce);
   --brand-teal-ink: light-dark(#007574, #20cfce);
   --brand-cobalt: #1e5aa8;
-  --brand-gradient-end: light-dark(#007574, #00afae);
+  --brand-gradient-end: #007574;
 
   --bg-page: light-dark(#ffffff, #18181b);
   --bg-card: light-dark(#fafafa, #1f1f23);
@@ -28,9 +28,9 @@
 
   --text-primary: light-dark(#18181b, #fafafa);
   --text-secondary: light-dark(#52525b, #d4d4d8);
-  --text-tertiary: light-dark(#71717a, #a1a1aa);
+  --text-tertiary: light-dark(#5f5f67, #a1a1aa);
   --text-danger: light-dark(#be123c, #fda4af);
-  --text-warning: light-dark(#b45309, #fcd34d);
+  --text-warning: light-dark(#92400e, #fcd34d);
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
