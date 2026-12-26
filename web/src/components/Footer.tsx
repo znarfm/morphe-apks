@@ -18,12 +18,12 @@ const COMMUNITY_LINKS = [
 
 export function Footer({ theme }: FooterProps) {
   return (
-    <footer className="mt-16 bg-(--bg-card)">
+    <footer className="mt-10 bg-(--bg-card) md:mt-16">
       <div
         aria-hidden="true"
         className="h-px w-full bg-linear-to-r from-(--brand-cobalt)/50 via-(--brand-teal)/50 to-transparent"
       />
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 md:py-12">
         <div className="flex flex-col justify-between gap-10 md:flex-row">
           <div className="space-y-3">
             <img

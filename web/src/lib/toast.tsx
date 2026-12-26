@@ -96,5 +96,13 @@ export function ToastHost({ theme }: { theme: ColorScheme }) {
     return null;
   }
   const Toaster = ToasterComponent;
-  return <Toaster theme={theme} position="bottom-right" richColors closeButton />;
+  return (
+    <Toaster
+      theme={theme}
+      position="bottom-right"
+      mobileOffset={{ bottom: "calc(4.5rem + env(safe-area-inset-bottom, 0px))" }}
+      richColors
+      closeButton
+    />
+  );
 }
