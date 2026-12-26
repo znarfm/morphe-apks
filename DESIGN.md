@@ -170,7 +170,7 @@ A disciplined zinc neutral scale anchors both light and dark modes, energized by
 - **Section Heading** (600, 16px / `1rem`, line-height 1.4, `tabular-nums` for counts): Subsection headings such as Patches & Options counts and modal dialog titles.
 - **Body / Input** (400, 14px / `0.875rem`, line-height 1.5; forced to 16px on coarse pointers to prevent mobile auto-zoom): Primary descriptions, footer links, and form inputs.
 - **Label / Control** (500, 12px / `0.75rem`, line-height 1.35): Nav tabs, buttons, status pills, dropdown options, and helper lines.
-- **Micro Label / Eyebrow** (600, 11px / `0.6875rem`, line-height 1.2, tracking `0.05em`, uppercase): Sidebar headers, `APKS` pill, and footer column headings.
+- **Micro Label / Eyebrow** (600, 11px / `0.6875rem`, line-height 1.2, tracking `0.05em`, uppercase): Sidebar headers, `APKS` pill, patch source/universal badges (11px floor), and footer column headings.
 - **Technical Mono** (400, 12px / `0.75rem` or 11px in dense sidebar rows, line-height 1.45): Package IDs, option filenames, and repository slugs.
 
 ### Named Rules
@@ -225,14 +225,15 @@ Tonal and hairline-flat: resting surfaces rely on zinc background shifts (`--bg-
 - **Segmented Filter Group:** Joined `rounded-lg` group divided by `--border-subtle` (`min-h-8 sm:min-h-0`). Active segment fills solid `--brand-teal-ink` with `--bg-page` text and `aria-pressed="true"`.
 
 ### Cards & Sidebar Items
-- **Editor Panel Card:** `rounded-2xl`, `1px` `--border-subtle`, `--bg-card`, `16px` mobile / `24px` desktop padding.
+- **Editor Panel Card:** `rounded-2xl`, `1px` `--border-subtle`, `--bg-card`, `16px` mobile / `24px` desktop padding (`p-4 sm:p-6` across `AppEditor`, `GlobalSettingsForm`, and `SourcesBrowser`).
 - **Sidebar App Row:** `rounded-xl`, `1px` border, icon + truncated app name + mono package ID + `8px` status dot (`--brand-teal` enabled, `#52525b` disabled). Selected state uses `--brand-teal/60` border and `--brand-teal/10` fill with `aria-current="true"`.
 
 ### Chips / Status Pills
 - **Workspace Status Pill:** `rounded-full`, `1px` `--border-subtle`, `--bg-card`, `12px` `--text-secondary`. Unsaved state switches to `amber-500/30` border, `amber-500/10` fill, and `--text-warning` medium ink with `role="status" aria-live="polite"`.
 
-### Overlays (DropdownMenu, SelectMenu & ModalSheet)
-- **DropdownMenu:** Disclosure popover (`aria-expanded` + `aria-controls`), `rounded-xl`, `--bg-card`, `border-subtle`, `shadow-xl`, `6px` inner padding, enters with `.select-menu-popover` (`160ms` scale `0.96` + `-4px` Y slide).
+### Overlays (DropdownMenu, SelectMenu, FieldHelp & ModalSheet)
+- **DropdownMenu:** Disclosure popover (`aria-expanded` + `aria-controls`), rendered with `position: fixed` and `useLayoutEffect` viewport clamping (`12px` safe margin, resize + capture-phase scroll tracking), `rounded-xl`, `--bg-card`, `border-subtle`, `shadow-xl`, `6px` inner padding, enters with `.select-menu-popover` (`160ms` scale `0.96` + `-4px` Y slide).
+- **FieldHelp:** Hoverable tooltip (`aria-describedby`) rendered with `position: fixed` viewport clamping (`12px` safe margin, auto-flip below near viewport top, resize + capture-phase scroll tracking), `rounded-lg`, `--bg-card`, `border-subtle`, `shadow-xl`, `11px` `--text-secondary`.
 - **SelectMenu:** Combobox listbox rendered with `position: fixed` and `useLayoutEffect` viewport clamping (`12px` safe margin, auto flip upward/downward, resize + capture-phase scroll tracking) so menus never clip off mobile or nested card edges; options use `tabIndex={-1}` and close on `Tab`.
 - **ModalSheet:** Native `<dialog>` with `closedby="any"`, `rounded-2xl`, `--bg-card`, `border-subtle`, `shadow-2xl`. Docks as a swipe-dismissable bottom sheet on `< 640px` with a `40px × 4px` `--border-hover` handle, `window.blur` drag cleanup, and `320ms` `--ease-drawer` slide-up transition.
 

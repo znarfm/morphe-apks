@@ -14,7 +14,7 @@ export function GlobalSettingsForm({ config, onChange }: GlobalSettingsFormProps
   return (
     <section
       aria-label="Global settings"
-      className="rounded-2xl border border-(--border-subtle) bg-(--bg-card) p-6"
+      className="rounded-2xl border border-(--border-subtle) bg-(--bg-card) p-4 sm:p-6"
     >
       <div className="mb-6">
         <h2 className="text-lg font-semibold text-(--text-primary)">Global Settings</h2>
