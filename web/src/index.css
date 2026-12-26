@@ -241,7 +241,7 @@ dialog.app-modal::backdrop {
 
 .patch-options-enter {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
   transition:
     opacity 180ms var(--ease-out),
     transform 180ms var(--ease-out);
