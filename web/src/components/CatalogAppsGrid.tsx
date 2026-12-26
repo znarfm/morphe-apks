@@ -53,7 +53,7 @@ export function CatalogAppsGrid({ apps, query, gridColsClass, onSelectApp }: Cat
                 onClick={() => onSelectApp(primary.source, primary.app)}
                 title={`Add ${item.appName} from ${primary.source.name}`}
                 aria-label={`Add ${item.appName} from ${primary.source.name}`}
-                className="inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-(--border-subtle) bg-(--bg-card) text-(--text-tertiary) transition hover:border-(--brand-teal)/60 hover:text-(--brand-teal-ink)"
+                className="inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-(--border-subtle) bg-(--bg-card) text-(--text-tertiary) transition hover:border-(--brand-teal)/60 hover:text-(--brand-teal-ink) sm:size-8"
               >
                 <Plus className="size-4" />
               </button>

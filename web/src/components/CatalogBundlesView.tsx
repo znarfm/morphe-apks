@@ -119,7 +119,7 @@ export function CatalogBundlesView({
                 onClick={() => onToggleSource(sourceKey, defaultExpanded)}
                 aria-expanded={isExpanded}
                 aria-label={`${isExpanded ? "Hide" : "Show"} apps in ${source.name}`}
-                className="inline-flex shrink-0 items-center gap-1 rounded-full bg-(--bg-control) px-2.5 py-1 text-xs font-medium text-(--text-secondary) transition hover:bg-(--bg-hover) hover:text-(--text-primary)"
+                className="inline-flex min-h-8 shrink-0 items-center gap-1 rounded-full bg-(--bg-control) px-2.5 py-1.5 text-xs font-medium text-(--text-secondary) transition hover:bg-(--bg-hover) hover:text-(--text-primary) sm:min-h-0 sm:py-1"
               >
                 {isExpanded ? (
                   <>

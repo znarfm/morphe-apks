@@ -90,7 +90,7 @@ export function PatchesSection({
             value={patchQuery}
             onChange={(e) => onPatchQueryChange(e.target.value)}
             placeholder="Filter patches..."
-            className={`w-full pr-3 pl-8 sm:w-auto ${INPUT_COMPACT_CLASS}`}
+            className={`${INPUT_COMPACT_CLASS} w-full pr-3 pl-8 sm:w-auto`}
           />
         </div>
       </div>
@@ -263,12 +263,12 @@ export function PatchesSection({
                           {name}
                         </span>
                         {appSources.length > 1 && (
-                          <span className="shrink-0 rounded-sm bg-(--brand-teal)/15 px-1.5 py-0.5 text-[10px] font-medium whitespace-nowrap text-(--brand-teal-ink)">
+                          <span className="shrink-0 rounded-sm bg-(--brand-teal)/15 px-1.5 py-0.5 text-[11px] font-medium whitespace-nowrap text-(--brand-teal-ink)">
                             {sourceLabel}
                           </span>
                         )}
                         {meta?.universal && (
-                          <span className="shrink-0 rounded-sm bg-(--bg-surface) px-1.5 py-0.5 text-[10px] tracking-wider whitespace-nowrap text-(--text-secondary) uppercase">
+                          <span className="shrink-0 rounded-sm bg-(--bg-surface) px-1.5 py-0.5 text-[11px] tracking-wider whitespace-nowrap text-(--text-secondary) uppercase">
                             universal
                           </span>
                         )}

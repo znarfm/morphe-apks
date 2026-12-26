@@ -37,7 +37,7 @@ export function PatchSourcesSection({
               ? "Add another patch source"
               : "No other patch sources available for this app"
           }
-          className="inline-flex items-center gap-1 rounded-md border border-(--border-subtle) bg-(--bg-elevated) px-2.5 py-1 text-xs font-medium text-(--text-primary) hover:border-(--brand-teal)/60 disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex min-h-8 items-center gap-1 rounded-md border border-(--border-subtle) bg-(--bg-elevated) px-2.5 py-1.5 text-xs font-medium text-(--text-primary) hover:border-(--brand-teal)/60 disabled:cursor-not-allowed disabled:opacity-40 sm:min-h-0 sm:py-1"
         >
           <Plus className="size-3.5" />
           Add source
@@ -110,7 +110,7 @@ export function PatchSourcesSection({
                 type="button"
                 onClick={() => onRemovePatchSource(idx)}
                 aria-label={`Remove patch source ${idx + 1}`}
-                className="inline-flex items-center justify-center rounded-lg border border-rose-500/30 bg-rose-500/10 p-1.5 text-(--text-danger) hover:bg-rose-500/20"
+                className="inline-flex size-9 items-center justify-center rounded-lg border border-rose-500/30 bg-rose-500/10 text-(--text-danger) hover:bg-rose-500/20 sm:size-auto sm:p-1.5"
               >
                 <X className="size-4" />
               </button>

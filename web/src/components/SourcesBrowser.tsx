@@ -133,7 +133,7 @@ export function SourcesBrowser({
       </section>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <section className="rounded-2xl border border-(--border-subtle) bg-(--bg-card) p-6">
+        <section className="rounded-2xl border border-(--border-subtle) bg-(--bg-card) p-4 sm:p-6">
           <h3 className="flex items-center gap-2 text-base font-semibold text-(--text-primary)">
             <Sparkles className="size-4 text-(--brand-teal-ink)" />
             Add Custom Patch Source
@@ -197,7 +197,7 @@ export function SourcesBrowser({
           </div>
         </section>
 
-        <section className="rounded-2xl border border-(--border-subtle) bg-(--bg-card) p-6">
+        <section className="rounded-2xl border border-(--border-subtle) bg-(--bg-card) p-4 sm:p-6">
           <h3 className="flex items-center gap-2 text-base font-semibold text-(--text-primary)">
             <FileUp className="size-4 text-(--brand-teal-ink)" />
             Import Local options.json
