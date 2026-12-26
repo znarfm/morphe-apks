@@ -15,13 +15,6 @@
       "defaultPrerelease": false
     },
     {
-      "id": "morphe-google-photos",
-      "name": "MGP Patch",
-      "repo": "Akash-Sriram/morphe-google-photos",
-      "url": "https://github.com/Akash-Sriram/morphe-google-photos",
-      "defaultPrerelease": false
-    },
-    {
       "id": "morphe-patches",
       "name": "Doom's Morphe Patches",
       "repo": "rushiranpise/morphe-patches",
@@ -33,6 +26,13 @@
       "name": "Hushfeed",
       "repo": "SysAdminDoc/hushfeed",
       "url": "https://github.com/SysAdminDoc/hushfeed",
+      "defaultPrerelease": false
+    },
+    {
+      "id": "kazexor-patches",
+      "name": "KazeXor Patches",
+      "repo": "k4z3x0r/kazexor-patches",
+      "url": "https://github.com/k4z3x0r/kazexor-patches",
       "defaultPrerelease": false
     }
   ]

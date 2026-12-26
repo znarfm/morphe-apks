@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T11:26:02.950Z",
+  "generatedAt": "2026-12-26T00:49:48.568Z",
   "cliVersion": "2.8.0",
   "sources": [
     {
@@ -7,7 +7,7 @@
       "name": "Morphe Patches",
       "url": "https://github.com/MorpheApp/morphe-patches",
       "prerelease": false,
-      "version": "v2.7.0",
+      "version": "v2.8.0",
       "apps": [
         {
           "packageName": "com.reddit.frontpage",
@@ -52,7 +52,7 @@
             {
               "key": "packageName",
               "title": "packageName",
-              "description": "Package name to use for the cloned app.",
+              "description": "Package name to use for the cloned app. For YouTube and YouTube Music, \"MicroG support\" adds \"app.morphe.\" to the start if the name does not have it, unless it is the original package name of the app.",
               "type": "String",
               "default": "Default",
               "values": [
@@ -860,7 +860,7 @@
           "options": []
         },
         {
-          "name": "GmsCore support",
+          "name": "MicroG support",
           "description": "",
           "compatiblePackages": [
             "com.google.android.apps.youtube.music"
@@ -891,16 +891,6 @@
         },
         {
           "name": "Share links of other music services",
-          "description": "",
-          "compatiblePackages": [
-            "com.google.android.apps.youtube.music"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
-          "name": "PoToken provider",
           "description": "",
           "compatiblePackages": [
             "com.google.android.apps.youtube.music"
@@ -1026,7 +1016,7 @@
             "com.google.android.apps.youtube.music"
           ],
           "universal": false,
-          "enabledByDefault": true,
+          "enabledByDefault": false,
           "options": []
         },
         {
@@ -1574,6 +1564,16 @@
           "options": []
         },
         {
+          "name": "Hide pinned posts",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
           "name": "Video playback speed",
           "description": "",
           "compatiblePackages": [
@@ -1684,6 +1684,16 @@
           "options": []
         },
         {
+          "name": "Hide search bar logo",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
           "name": "Custom Feeds sidebar row",
           "description": "",
           "compatiblePackages": [
@@ -1695,6 +1705,16 @@
         },
         {
           "name": "Hide sidebar components",
+          "description": "",
+          "compatiblePackages": [
+            "com.reddit.frontpage"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Recently visited community limit",
           "description": "",
           "compatiblePackages": [
             "com.reddit.frontpage"
@@ -2698,6 +2718,16 @@
           "options": []
         },
         {
+          "name": "Restore old YouTube font",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
           "name": "Change form factor",
           "description": "",
           "compatiblePackages": [
@@ -2886,6 +2916,16 @@
         },
         {
           "name": "Hide timestamp",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Liquid glass",
           "description": "",
           "compatiblePackages": [
             "com.google.android.youtube"
@@ -3213,6 +3253,16 @@
           "options": []
         },
         {
+          "name": "Shorts seekbar position",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.youtube"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
           "name": "Snackbar",
           "description": "",
           "compatiblePackages": [
@@ -3474,7 +3524,7 @@
           "options": []
         },
         {
-          "name": "GmsCore support",
+          "name": "MicroG support",
           "description": "",
           "compatiblePackages": [
             "com.google.android.youtube"
@@ -3541,16 +3591,6 @@
               "values": []
             }
           ]
-        },
-        {
-          "name": "PoToken provider",
-          "description": "",
-          "compatiblePackages": [
-            "com.google.android.youtube"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
         },
         {
           "name": "Disable post history",
@@ -4323,6 +4363,16 @@
           "options": []
         },
         {
+          "name": "Disappearing messages (IMO)",
+          "description": "",
+          "compatiblePackages": [
+            "com.imo.android.imoimhd"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
           "name": "Allow story recording during calls (IMO)",
           "description": "",
           "compatiblePackages": [
@@ -4344,16 +4394,6 @@
         },
         {
           "name": "Hide Premium on Me page (IMO)",
-          "description": "",
-          "compatiblePackages": [
-            "com.imo.android.imoimhd"
-          ],
-          "universal": false,
-          "enabledByDefault": false,
-          "options": []
-        },
-        {
-          "name": "Disappearing messages (IMO)",
           "description": "",
           "compatiblePackages": [
             "com.imo.android.imoimhd"
@@ -4860,349 +4900,6 @@
           "universal": false,
           "enabledByDefault": false,
           "options": []
-        }
-      ]
-    },
-    {
-      "id": "morphe-google-photos",
-      "name": "MGP Patch",
-      "url": "https://github.com/Akash-Sriram/morphe-google-photos",
-      "prerelease": false,
-      "version": "v1.20.0",
-      "apps": [
-        {
-          "packageName": "com.google.android.apps.photos",
-          "appName": "Photos",
-          "compatibleVersions": [
-            "8.3.0.1032258758"
-          ],
-          "recommendedVersion": "8.3.0.1032258758"
-        }
-      ],
-      "patches": [
-        {
-          "name": "Custom branding",
-          "description": "",
-          "compatiblePackages": [
-            "com.google.android.apps.photos"
-          ],
-          "universal": false,
-          "enabledByDefault": false,
-          "options": [
-            {
-              "key": "app-name",
-              "title": "app-name",
-              "description": "The application name displayed on the launcher and system.",
-              "type": "String",
-              "default": "Morphe Google Photos",
-              "values": []
-            },
-            {
-              "key": "change-icon",
-              "title": "change-icon",
-              "description": "Replaces the launcher icon, in-app logos, and collapsing pinwheel animation with custom Morphe branding. Turn off to keep the stock Google Photos icons.",
-              "type": "File",
-              "default": true,
-              "values": []
-            }
-          ]
-        },
-        {
-          "name": "Restore Made for You & creation downloads",
-          "description": "",
-          "compatiblePackages": [
-            "com.google.android.apps.photos"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
-          "name": "DCIM & backup folder control",
-          "description": "",
-          "compatiblePackages": [
-            "com.google.android.apps.photos"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": [
-            {
-              "key": "decouple-dcim",
-              "title": "decouple-dcim",
-              "description": "Treats DCIM subdirectories separately from Camera backup by default. Disable for stock Camera inheritance (e.g. burst camera subfolders); can also be toggled in Morphe Settings.",
-              "type": "String",
-              "default": true,
-              "values": []
-            },
-            {
-              "key": "photos-only-backup",
-              "title": "photos-only-backup",
-              "description": "Controls whether automatic backup skips videos. Default keeps stock backup (photos + videos) while exposing the 'Upload photos only' toggle inside Morphe Settings.",
-              "type": "String",
-              "default": "toggle-off",
-              "values": [
-                {
-                  "label": "In Morphe Settings (OFF by default)",
-                  "value": "toggle-off"
-                },
-                {
-                  "label": "In Morphe Settings (ON by default)",
-                  "value": "toggle-on"
-                },
-                {
-                  "label": "Disabled (Stock)",
-                  "value": "disabled"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "name": "Timeline folder filter",
-          "description": "",
-          "compatiblePackages": [
-            "com.google.android.apps.photos"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
-          "name": "Auto-download AI models",
-          "description": "",
-          "compatiblePackages": [
-            "com.google.android.apps.photos"
-          ],
-          "universal": false,
-          "enabledByDefault": false,
-          "options": [
-            {
-              "key": "bypass-auto-download",
-              "title": "bypass-auto-download",
-              "description": "Skip automatic background downloads and ModelDownloadManager overrides on startup, keeping AI & ML Model Manager available in Morphe Settings for manual installs.",
-              "type": "String",
-              "default": false,
-              "values": []
-            }
-          ]
-        },
-        {
-          "name": "Story fonts & Memory carousel",
-          "description": "",
-          "compatiblePackages": [
-            "com.google.android.apps.photos"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
-          "name": "Spoof features",
-          "description": "",
-          "compatiblePackages": [
-            "com.google.android.apps.photos"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": [
-            {
-              "key": "default-profile",
-              "title": "default-profile",
-              "description": "Select the default spoofing profile used by Google Photos when Morphe Settings is omitted or unchanged.",
-              "type": "File",
-              "default": "auto",
-              "values": [
-                {
-                  "label": "Auto (Follows backup quality)",
-                  "value": "auto"
-                },
-                {
-                  "label": "Hybrid (Pixel XL 4K + Pixel 10 AI)",
-                  "value": "hybrid-4k-ai"
-                },
-                {
-                  "label": "Pixel XL (Original quality)",
-                  "value": "pixel-xl"
-                },
-                {
-                  "label": "Pixel 5 (Storage saver)",
-                  "value": "pixel-5"
-                },
-                {
-                  "label": "Original device (Disabled)",
-                  "value": "original"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "name": "Floating tab bar",
-          "description": "",
-          "compatiblePackages": [
-            "com.google.android.apps.photos"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": [
-            {
-              "key": "default-mode",
-              "title": "default-mode",
-              "description": "Select the initial navigation bar style before or without Morphe Settings customization.",
-              "type": "String",
-              "default": "stock",
-              "values": [
-                {
-                  "label": "Stock (Classic text labels)",
-                  "value": "stock"
-                },
-                {
-                  "label": "Compact (Unselected tabs as icons)",
-                  "value": "compact"
-                },
-                {
-                  "label": "Minimal (Icon only)",
-                  "value": "icon_only"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "name": "Phenotype flag manager",
-          "description": "",
-          "compatiblePackages": [
-            "com.google.android.apps.photos"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": [
-            {
-              "key": "apply-curated-presets",
-              "title": "apply-curated-presets",
-              "description": "Automatically enables curated UI, AI Search, and Editor flag bundles on startup. Turn off to keep stock flags until applied manually in Morphe Settings -> Curated Flag Presets.",
-              "type": "String",
-              "default": true,
-              "values": []
-            }
-          ]
-        },
-        {
-          "name": "Morphe settings",
-          "description": "",
-          "compatiblePackages": [
-            "com.google.android.apps.photos"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
-          "name": "Google Photos toolkit",
-          "description": "",
-          "compatiblePackages": [
-            "com.google.android.apps.photos"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
-          "name": "GmsCore support",
-          "description": "",
-          "compatiblePackages": [
-            "com.google.android.apps.photos"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": [
-            {
-              "key": "package-name",
-              "title": "package-name",
-              "description": "Select a preset or tap the field to type a custom package name. Presets: Morphe default (app.morphe.android.apps.photos), Official (com.google.android.apps.photos), Clone (app.morphe.android.apps.photos.clone).",
-              "type": "String",
-              "default": "app.morphe.android.apps.photos",
-              "values": [
-                {
-                  "label": "Morphe default",
-                  "value": "app.morphe.android.apps.photos"
-                },
-                {
-                  "label": "Official package",
-                  "value": "com.google.android.apps.photos"
-                },
-                {
-                  "label": "Clone variant",
-                  "value": "app.morphe.android.apps.photos.clone"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "name": "Share privacy & EXIF scrubber",
-          "description": "",
-          "compatiblePackages": [
-            "com.google.android.apps.photos"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
-          "name": "Remove telemetry & analytics",
-          "description": "",
-          "compatiblePackages": [
-            "com.google.android.apps.photos"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
-          "name": "AMOLED dark theme",
-          "description": "",
-          "compatiblePackages": [
-            "com.google.android.apps.photos"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
-          "name": "External storage & USB media scanner",
-          "description": "",
-          "compatiblePackages": [
-            "com.google.android.apps.photos"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": [
-            {
-              "key": "bypass200MbLimit",
-              "title": "bypass200MbLimit",
-              "description": "Raises scanner max file size to 10 GiB and replaces hardcoded 200 MiB (209715200L) DEX constants if present.",
-              "type": "String",
-              "default": true,
-              "values": []
-            },
-            {
-              "key": "alwaysMirrorMediaStore",
-              "title": "alwaysMirrorMediaStore",
-              "description": "Off (recommended): zero-overhead passthrough until a USB/SAF/custom folder is added. On: always mirror MediaStore (for broken OS MediaStore devices).",
-              "type": "String",
-              "default": false,
-              "values": []
-            },
-            {
-              "key": "customScanRoots",
-              "title": "customScanRoots",
-              "description": "Semicolon- or newline-separated absolute directory paths to scan directly (e.g., /storage/usb0/DVR).",
-              "type": "String",
-              "default": "",
-              "values": []
-            }
-          ]
         }
       ]
     },
@@ -18581,25 +18278,6 @@
           ]
         },
         {
-          "name": "Drop the animated image cache",
-          "description": "",
-          "compatiblePackages": [
-            "com.zhiliaoapp.musically"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": [
-            {
-              "key": "drop_animated_image_cache",
-              "title": "drop_animated_image_cache",
-              "description": "",
-              "type": "File",
-              "default": false,
-              "values": []
-            }
-          ]
-        },
-        {
           "name": "Skip the splash ad",
           "description": "",
           "compatiblePackages": [
@@ -18613,6 +18291,25 @@
               "title": "skip_splash_ad",
               "description": "",
               "type": "String",
+              "default": false,
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "Drop the animated image cache",
+          "description": "",
+          "compatiblePackages": [
+            "com.zhiliaoapp.musically"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "drop_animated_image_cache",
+              "title": "drop_animated_image_cache",
+              "description": "",
+              "type": "File",
               "default": false,
               "values": []
             }
@@ -20702,6 +20399,3508 @@
               "description": "",
               "type": "String",
               "default": false,
+              "values": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kazexor-patches",
+      "name": "KazeXor Patches",
+      "url": "https://github.com/k4z3x0r/kazexor-patches",
+      "prerelease": false,
+      "version": "v1.163.0",
+      "apps": [
+        {
+          "packageName": "com.locket.Locket",
+          "appName": "Locket",
+          "compatibleVersions": [
+            "2.6.2",
+            "2.6.0"
+          ],
+          "recommendedVersion": "2.6.2"
+        },
+        {
+          "packageName": "com.lemon.lvoverseas",
+          "appName": "Lvoverseas",
+          "compatibleVersions": [
+            "20.8.0"
+          ],
+          "recommendedVersion": "20.8.0"
+        },
+        {
+          "packageName": "com.netflix.mediaclient",
+          "appName": "Mediaclient",
+          "compatibleVersions": [
+            "9.96.1 build 16 74920"
+          ],
+          "recommendedVersion": "9.96.1 build 16 74920"
+        },
+        {
+          "packageName": "com.google.android.apps.photos",
+          "appName": "Photos",
+          "compatibleVersions": [
+            "8.4.0.1038368332"
+          ],
+          "recommendedVersion": "8.4.0.1038368332"
+        },
+        {
+          "packageName": "com.zing.zalo",
+          "appName": "Zalo",
+          "compatibleVersions": [
+            "26.12.01"
+          ],
+          "recommendedVersion": "26.12.01"
+        }
+      ],
+      "patches": [
+        {
+          "name": "CapCut Creator Accessibility",
+          "description": "",
+          "compatiblePackages": [
+            "com.lemon.lvoverseas"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "CapCut Isolated Workspace",
+          "description": "",
+          "compatiblePackages": [
+            "com.lemon.lvoverseas"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Locket Black System Bars",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Text Size",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Refresh Rate and Keep Awake",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Manual Cache Cleanup",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Custom Launcher Label",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": [
+            {
+              "key": "clonePackageName",
+              "title": "clonePackageName",
+              "description": "Keep com.locket.Locket for sign-in. The diagnostic mode creates an isolated .x0r build without working sign-in on 2.6.2.",
+              "type": "String",
+              "default": "com.locket.Locket",
+              "values": []
+            },
+            {
+              "key": "customLabel",
+              "title": "customLabel",
+              "description": "Custom application name displayed under the Locket icon on your launcher.",
+              "type": "String",
+              "default": "Locket X0R",
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "Locket Shorter Shutter Delay",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Mute Camera Sounds",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Horizontal Photo Flip",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Ultra-Wide Lens",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Camera Zoom Stops",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Photo Brightness",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Camera Grid and Level",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Screen Fill Light",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Volume Key Countdown",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Viewfinder Rotation",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket JPEG Quality",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Gallery Photo Studio",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Camera JPEG Size Limit",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Pocket Shutter Protection",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket 3D LUT Photo Grading",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Two-Photo Collage",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Local Date Stamp",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Photo Drawing",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Silent Video Copy",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Private Photo Draft",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Film Strip Poster",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Studio Share Sheet",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Camera Model for JPEG Copies",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Film Tones",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Video Upload Size",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Photo Upload Size",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Local Gold & Upsell Blocker",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Nimbus Startup Control",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Music Captions",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Caption Templates",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Copy Current Time",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Custom Quick Emoji Reactions",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Account Export & ZIP Media Saver",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Moment Recall & Deleted Vault",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket History Catch Up",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Monthly Media ZIP",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Offline Caption Phrases",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Stealth Moment & Chat Ghost",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Local PIN Prompt",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Screen and Notification Privacy",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket JPEG Metadata Cleanup",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Notification Quiet Hours",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Profile Contact Mask",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Limit Analytics",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Aurora Control Hub",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Forced-Update Bypass",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Live Flag Lab",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Email Sign-In Unlocker",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Multi-Window Support",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Widget Refresh & Battery Guard",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Private Widget Placeholder",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Widget Image Styling",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Quick Tile & Shortcut Launcher",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Play Store Update Shield",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Block UMA Promo & Upsell Popups",
+          "description": "",
+          "compatiblePackages": [
+            "com.netflix.mediaclient"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "blockCriticalBlockingUma",
+              "title": "blockCriticalBlockingUma",
+              "description": "When off (recommended), only non-blocking promo/upsell UMAs are suppressed.",
+              "type": "String",
+              "default": false,
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "Declutter Home Feed & Anti-Spoiler Blur",
+          "description": "",
+          "compatiblePackages": [
+            "com.netflix.mediaclient"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "hideBillboard",
+              "title": "hideBillboard",
+              "description": "Hide the large top promo Billboard row on Home.",
+              "type": "String",
+              "default": false,
+              "values": []
+            },
+            {
+              "key": "hideComingSoon",
+              "title": "hideComingSoon",
+              "description": "Hide upcoming promo rows, reminders, and trailer carousels.",
+              "type": "String",
+              "default": true,
+              "values": []
+            },
+            {
+              "key": "hideTopTen",
+              "title": "hideTopTen",
+              "description": "Hide Top 10 (mostWatched) ranking rows.",
+              "type": "String",
+              "default": false,
+              "values": []
+            },
+            {
+              "key": "hideTrendingClips",
+              "title": "hideTrendingClips",
+              "description": "Hide verticalClipSingleModule, verticalClipGallery, fastLaughs, trendingNow, and behind-the-scenes promo rows.",
+              "type": "String",
+              "default": true,
+              "values": []
+            },
+            {
+              "key": "hidePodcasts",
+              "title": "hidePodcasts",
+              "description": "Hide Netflix Podcasts / PinotCuratedPodcast / PinotTimelyPodcast rows from Home.",
+              "type": "String",
+              "default": true,
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "Hide Netflix Games Rows",
+          "description": "",
+          "compatiblePackages": [
+            "com.netflix.mediaclient"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide Household Verification Prompts",
+          "description": "",
+          "compatiblePackages": [
+            "com.netflix.mediaclient"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide Pause-Screen Ads",
+          "description": "",
+          "compatiblePackages": [
+            "com.netflix.mediaclient"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide Cluttered Player Buttons",
+          "description": "",
+          "compatiblePackages": [
+            "com.netflix.mediaclient"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "hideMomentsButton",
+              "title": "hideMomentsButton",
+              "description": "Remove the Moments clip button from the player bottom bar.",
+              "type": "String",
+              "default": true,
+              "values": []
+            },
+            {
+              "key": "hideCastButton",
+              "title": "hideCastButton",
+              "description": "Remove the Cast icon from the top bar and Altcast from the bottom bar.",
+              "type": "String",
+              "default": false,
+              "values": []
+            },
+            {
+              "key": "hideLockButton",
+              "title": "hideLockButton",
+              "description": "Remove the screen Lock button from the player top bar.",
+              "type": "String",
+              "default": false,
+              "values": []
+            },
+            {
+              "key": "hideReportButton",
+              "title": "hideReportButton",
+              "description": "Remove the Report a Problem button from the player top bar.",
+              "type": "String",
+              "default": false,
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "Hide Play Store Rating Prompts",
+          "description": "",
+          "compatiblePackages": [
+            "com.netflix.mediaclient"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Mute Browse & Home Trailers",
+          "description": "",
+          "compatiblePackages": [
+            "com.netflix.mediaclient"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Remove Unwanted Bottom Nav Tabs",
+          "description": "",
+          "compatiblePackages": [
+            "com.netflix.mediaclient"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "hideClips",
+              "title": "hideClips",
+              "description": "Hide the VerticalVideoFeed / Clips tab when present.",
+              "type": "String",
+              "default": true,
+              "values": []
+            },
+            {
+              "key": "hideUpNext",
+              "title": "hideUpNext",
+              "description": "Hide the UpNext (New & Hot) tab.",
+              "type": "String",
+              "default": true,
+              "values": []
+            },
+            {
+              "key": "hideSearch",
+              "title": "hideSearch",
+              "description": "Hide the Search tab from the bottom navigation bar.",
+              "type": "String",
+              "default": false,
+              "values": []
+            },
+            {
+              "key": "hideMyNetflix",
+              "title": "hideMyNetflix",
+              "description": "Hide the My Netflix profile tab from the bottom navigation bar.",
+              "type": "String",
+              "default": false,
+              "values": []
+            },
+            {
+              "key": "hideGamesTab",
+              "title": "hideGamesTab",
+              "description": "Hide the Games tab from the bottom navigation bar when present.",
+              "type": "String",
+              "default": false,
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "Ad-Free Video & Ad Break Skipper",
+          "description": "",
+          "compatiblePackages": [
+            "com.netflix.mediaclient"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "True-Black OLED Cinema Theme",
+          "description": "",
+          "compatiblePackages": [
+            "com.netflix.mediaclient"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "elevatedSurfaces",
+              "title": "elevatedSurfaces",
+              "description": "Use #0E0E0E on elevated cards/sheets instead of flattening everything to #000000.",
+              "type": "String",
+              "default": true,
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "Auto-Select Default Profile",
+          "description": "",
+          "compatiblePackages": [
+            "com.netflix.mediaclient"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "coldLaunchOnly",
+              "title": "coldLaunchOnly",
+              "description": "Only auto-select on the first profile gate after launch so manual Switch Profile still works.",
+              "type": "String",
+              "default": true,
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "Netflix custom app name",
+          "description": "",
+          "compatiblePackages": [
+            "com.netflix.mediaclient"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": [
+            {
+              "key": "appName",
+              "title": "appName",
+              "description": "Custom application label shown in the Android launcher.",
+              "type": "String",
+              "default": "Netflix Aurora",
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "120Hz Refresh, Thermal Governor & Browse Typography",
+          "description": "",
+          "compatiblePackages": [
+            "com.netflix.mediaclient"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "382 Hidden Genre Codes & IMDb/TMDB",
+          "description": "",
+          "compatiblePackages": [
+            "com.netflix.mediaclient"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Skip Startup Splash & Tudum",
+          "description": "",
+          "compatiblePackages": [
+            "com.netflix.mediaclient"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Artwork Cache Cleaner & Error 12001 Fix",
+          "description": "",
+          "compatiblePackages": [
+            "com.netflix.mediaclient"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Split-Screen, Double-Back Exit & Watchlist Notes",
+          "description": "",
+          "compatiblePackages": [
+            "com.netflix.mediaclient"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unlock Regional Catalog Languages",
+          "description": "",
+          "compatiblePackages": [
+            "com.netflix.mediaclient"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "defaultCatalogLocale",
+              "title": "defaultCatalogLocale",
+              "description": "Locale tag sent on GraphQL/Falkor/manifest requests when 'Unlock catalog languages' is enabled in Netflix Aurora.",
+              "type": "String",
+              "default": "en-US",
+              "values": [
+                {
+                  "label": "English (US)",
+                  "value": "en-US"
+                },
+                {
+                  "label": "English (UK)",
+                  "value": "en-GB"
+                },
+                {
+                  "label": "Japanese (ja)",
+                  "value": "ja"
+                },
+                {
+                  "label": "Korean (ko)",
+                  "value": "ko"
+                },
+                {
+                  "label": "Traditional Chinese (zh-Hant)",
+                  "value": "zh-Hant"
+                },
+                {
+                  "label": "French (fr)",
+                  "value": "fr"
+                },
+                {
+                  "label": "Spanish (es)",
+                  "value": "es"
+                },
+                {
+                  "label": "German (de)",
+                  "value": "de"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Watch-Time Binge Guard & Sparkline",
+          "description": "",
+          "compatiblePackages": [
+            "com.netflix.mediaclient"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "watchGuardIntervalMinutes",
+              "title": "watchGuardIntervalMinutes",
+              "description": "Continuous playback minutes before showing a gentle local break reminder.",
+              "type": "String",
+              "default": 60,
+              "values": [
+                {
+                  "label": "30 min",
+                  "value": "30"
+                },
+                {
+                  "label": "45 min",
+                  "value": "45"
+                },
+                {
+                  "label": "60 min",
+                  "value": "60"
+                },
+                {
+                  "label": "90 min",
+                  "value": "90"
+                },
+                {
+                  "label": "120 min",
+                  "value": "120"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Cinema Loudness Boost, 5-Band EQ & Channel Balance",
+          "description": "",
+          "compatiblePackages": [
+            "com.netflix.mediaclient"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "defaultAudioBoostDb",
+              "title": "defaultAudioBoostDb",
+              "description": "Initial LoudnessEnhancer boost level (0–15 dB).",
+              "type": "String",
+              "default": 6,
+              "values": []
+            },
+            {
+              "key": "defaultAudioDspPreset",
+              "title": "defaultAudioDspPreset",
+              "description": "Initial EQ/DRC preset (off, night, dialogue, bass).",
+              "type": "String",
+              "default": "off",
+              "values": []
+            },
+            {
+              "key": "defaultAudioBalancePct",
+              "title": "defaultAudioBalancePct",
+              "description": "Initial Left/Right channel bias (-100 to +100).",
+              "type": "String",
+              "default": 0,
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "Headphone Disconnect Auto-Pause",
+          "description": "",
+          "compatiblePackages": [
+            "com.netflix.mediaclient"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Smart Auto-Skip Intros & Recaps",
+          "description": "",
+          "compatiblePackages": [
+            "com.netflix.mediaclient"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "skipIntros",
+              "title": "skipIntros",
+              "description": "Automatically tap Skip Intro.",
+              "type": "String",
+              "default": true,
+              "values": []
+            },
+            {
+              "key": "skipRecaps",
+              "title": "skipRecaps",
+              "description": "Automatically tap Skip Recap.",
+              "type": "String",
+              "default": true,
+              "values": []
+            },
+            {
+              "key": "autoNextEpisode",
+              "title": "autoNextEpisode",
+              "description": "Automatically tap Next Episode as soon as the Post-Play CTA appears (skips countdown).",
+              "type": "String",
+              "default": false,
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "Background Audio Playback",
+          "description": "",
+          "compatiblePackages": [
+            "com.netflix.mediaclient"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Custom Subtitle Studio & Dual Subs",
+          "description": "",
+          "compatiblePackages": [
+            "com.netflix.mediaclient"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "defaultSubtitleColor",
+              "title": "defaultSubtitleColor",
+              "description": "Initial subtitle text color when enabled (changeable live in Settings).",
+              "type": "String",
+              "default": "white",
+              "values": [
+                {
+                  "label": "White",
+                  "value": "white"
+                },
+                {
+                  "label": "Yellow",
+                  "value": "yellow"
+                },
+                {
+                  "label": "Cyan",
+                  "value": "cyan"
+                },
+                {
+                  "label": "Lime",
+                  "value": "lime"
+                }
+              ]
+            },
+            {
+              "key": "defaultSubtitleSizePercent",
+              "title": "defaultSubtitleSizePercent",
+              "description": "Initial subtitle size percentage when enabled (changeable live in Settings).",
+              "type": "String",
+              "default": 125,
+              "values": [
+                {
+                  "label": "75%",
+                  "value": "75"
+                },
+                {
+                  "label": "100%",
+                  "value": "100"
+                },
+                {
+                  "label": "125%",
+                  "value": "125"
+                },
+                {
+                  "label": "150%",
+                  "value": "150"
+                },
+                {
+                  "label": "175%",
+                  "value": "175"
+                }
+              ]
+            },
+            {
+              "key": "defaultSubtitleBottomMarginPct",
+              "title": "defaultSubtitleBottomMarginPct",
+              "description": "Initial bottom padding fraction for subtitles (live-adjustable in Settings).",
+              "type": "String",
+              "default": 8,
+              "values": [
+                {
+                  "label": "2% (Low)",
+                  "value": "2"
+                },
+                {
+                  "label": "5%",
+                  "value": "5"
+                },
+                {
+                  "label": "8% (Default)",
+                  "value": "8"
+                },
+                {
+                  "label": "14% (Raised)",
+                  "value": "14"
+                },
+                {
+                  "label": "22% (High)",
+                  "value": "22"
+                }
+              ]
+            },
+            {
+              "key": "defaultSubtitleFontFamily",
+              "title": "defaultSubtitleFontFamily",
+              "description": "Initial subtitle typeface when enabled (live-adjustable in Settings).",
+              "type": "String",
+              "default": "default",
+              "values": [
+                {
+                  "label": "Default Sans",
+                  "value": "default"
+                },
+                {
+                  "label": "Bold Sans",
+                  "value": "bold"
+                },
+                {
+                  "label": "Serif",
+                  "value": "serif"
+                },
+                {
+                  "label": "Monospace",
+                  "value": "mono"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Default Fill-Screen Video Zoom",
+          "description": "",
+          "compatiblePackages": [
+            "com.netflix.mediaclient"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Disable Trailer & Episode Autoplay",
+          "description": "",
+          "compatiblePackages": [
+            "com.netflix.mediaclient"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "disablePreviews",
+              "title": "disablePreviews",
+              "description": "Stops preview trailers from auto-playing while browsing.",
+              "type": "String",
+              "default": true,
+              "values": []
+            },
+            {
+              "key": "disableNextEpisode",
+              "title": "disableNextEpisode",
+              "description": "Stops the next episode from starting automatically when one ends.",
+              "type": "String",
+              "default": true,
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "Disable Player Pause Timeout",
+          "description": "",
+          "compatiblePackages": [
+            "com.netflix.mediaclient"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Always-On Picture-in-Picture (PiP)",
+          "description": "",
+          "compatiblePackages": [
+            "com.netflix.mediaclient"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Persistent 3.0x Playback Speed",
+          "description": "",
+          "compatiblePackages": [
+            "com.netflix.mediaclient"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "defaultPersistentSpeedX100",
+              "title": "defaultPersistentSpeedX100",
+              "description": "Initial saved playback speed when enabled (automatically updated when you change speed in player).",
+              "type": "String",
+              "default": 125,
+              "values": [
+                {
+                  "label": "1.0x",
+                  "value": "100"
+                },
+                {
+                  "label": "1.25x",
+                  "value": "125"
+                },
+                {
+                  "label": "1.5x",
+                  "value": "150"
+                },
+                {
+                  "label": "1.75x",
+                  "value": "175"
+                },
+                {
+                  "label": "2.0x",
+                  "value": "200"
+                },
+                {
+                  "label": "2.5x",
+                  "value": "250"
+                },
+                {
+                  "label": "3.0x",
+                  "value": "300"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "MX Brightness/Volume Swipes, Seek & Touch Lock",
+          "description": "",
+          "compatiblePackages": [
+            "com.netflix.mediaclient"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Player Orientation & System Rotation Lock",
+          "description": "",
+          "compatiblePackages": [
+            "com.netflix.mediaclient"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Keep Screen Awake, Brightness & Controls Timeout",
+          "description": "",
+          "compatiblePackages": [
+            "com.netflix.mediaclient"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Player Toolbox, A-B Loop, Bookmarks & Downloads",
+          "description": "",
+          "compatiblePackages": [
+            "com.netflix.mediaclient"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Preferred Audio & Clean Non-SDH Subs",
+          "description": "",
+          "compatiblePackages": [
+            "com.netflix.mediaclient"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "defaultAudioLanguage",
+              "title": "defaultAudioLanguage",
+              "description": "Initial preferred audio track when enabled (changeable live in Settings).",
+              "type": "String",
+              "default": "original",
+              "values": [
+                {
+                  "label": "Default (Netflix)",
+                  "value": "default"
+                },
+                {
+                  "label": "Original Audio",
+                  "value": "original"
+                },
+                {
+                  "label": "English (en)",
+                  "value": "en"
+                },
+                {
+                  "label": "Japanese (ja)",
+                  "value": "ja"
+                },
+                {
+                  "label": "Korean (ko)",
+                  "value": "ko"
+                },
+                {
+                  "label": "Vietnamese (vi)",
+                  "value": "vi"
+                },
+                {
+                  "label": "Chinese (zh)",
+                  "value": "zh"
+                }
+              ]
+            },
+            {
+              "key": "defaultSubtitleLanguage",
+              "title": "defaultSubtitleLanguage",
+              "description": "Initial preferred subtitle track when enabled (changeable live in Settings).",
+              "type": "String",
+              "default": "default",
+              "values": [
+                {
+                  "label": "Default (Netflix)",
+                  "value": "default"
+                },
+                {
+                  "label": "Vietnamese (vi)",
+                  "value": "vi"
+                },
+                {
+                  "label": "English (en)",
+                  "value": "en"
+                },
+                {
+                  "label": "Japanese (ja)",
+                  "value": "ja"
+                },
+                {
+                  "label": "Korean (ko)",
+                  "value": "ko"
+                },
+                {
+                  "label": "Chinese (zh)",
+                  "value": "zh"
+                },
+                {
+                  "label": "Off (None)",
+                  "value": "off"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Uncapped Cellular Streaming Bitrate",
+          "description": "",
+          "compatiblePackages": [
+            "com.netflix.mediaclient"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Skip 'Are You Still Watching?'",
+          "description": "",
+          "compatiblePackages": [
+            "com.netflix.mediaclient"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "AV1, HDR10 & Dolby Vision Unlocker",
+          "description": "",
+          "compatiblePackages": [
+            "com.netflix.mediaclient"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "forceAv1",
+              "title": "forceAv1",
+              "description": "Force DeviceConfigData.isAV1Enabled to true.",
+              "type": "String",
+              "default": true,
+              "values": []
+            },
+            {
+              "key": "forceHdr10",
+              "title": "forceHdr10",
+              "description": "Force DeviceConfigData.isHdr10Enabled to true.",
+              "type": "String",
+              "default": true,
+              "values": []
+            },
+            {
+              "key": "forceDolbyVision",
+              "title": "forceDolbyVision",
+              "description": "Force DeviceConfigData.isDolbyVisionEnabled to true.",
+              "type": "String",
+              "default": true,
+              "values": []
+            },
+            {
+              "key": "forceAv1Hdr10Plus",
+              "title": "forceAv1Hdr10Plus",
+              "description": "Force DeviceConfigData.isAV1Hdr10PlusEnabled to true.",
+              "type": "String",
+              "default": false,
+              "values": []
+            },
+            {
+              "key": "forceSdr",
+              "title": "forceSdr",
+              "description": "Disable HDR10, Dolby Vision, and AV1 HDR10+ for brighter SDR playback on dim displays.",
+              "type": "String",
+              "default": false,
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "Block Promotional Push Alerts",
+          "description": "",
+          "compatiblePackages": [
+            "com.netflix.mediaclient"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Zero-Telemetry & Analytics Blocker",
+          "description": "",
+          "compatiblePackages": [
+            "com.netflix.mediaclient"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "stripAdId",
+              "title": "stripAdId",
+              "description": "Removes com.google.android.gms.permission.AD_ID and Play Install Referrer permissions from AndroidManifest.xml.",
+              "type": "String",
+              "default": true,
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "Bypass Forced Version Updates",
+          "description": "",
+          "compatiblePackages": [
+            "com.netflix.mediaclient"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Mask Device IDs, VPN & Bluetooth",
+          "description": "",
+          "compatiblePackages": [
+            "com.netflix.mediaclient"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "spoofAndroidId",
+              "title": "spoofAndroidId",
+              "description": "Return a zeroed android_id to Netflix SDKs.",
+              "type": "String",
+              "default": true,
+              "values": []
+            },
+            {
+              "key": "zeroAdvertisingId",
+              "title": "zeroAdvertisingId",
+              "description": "Return 00000000-0000-0000-0000-000000000000 with limitAdTracking=true.",
+              "type": "String",
+              "default": true,
+              "values": []
+            },
+            {
+              "key": "minimizeNetworkFingerprint",
+              "title": "minimizeNetworkFingerprint",
+              "description": "Blank local LAN IP, gateway address, Wi-Fi networkId, and Wi-Fi SSID.",
+              "type": "String",
+              "default": true,
+              "values": []
+            },
+            {
+              "key": "hideCarrier",
+              "title": "hideCarrier",
+              "description": "Blank or spoof TelephonyManager / SubscriptionInfo operator name, MCC/MNC, carrier ID, and SIM info JSON.",
+              "type": "String",
+              "default": false,
+              "values": []
+            },
+            {
+              "key": "customCarrierName",
+              "title": "customCarrierName",
+              "description": "Leave blank to hide carrier completely, or specify a custom carrier name when Hide carrier is enabled.",
+              "type": "String",
+              "default": "",
+              "values": []
+            },
+            {
+              "key": "hideVpn",
+              "title": "hideVpn",
+              "description": "Hide TRANSPORT_VPN in NetworkCapabilities.hasTransport(4).",
+              "type": "String",
+              "default": true,
+              "values": []
+            },
+            {
+              "key": "spoofWifi",
+              "title": "spoofWifi",
+              "description": "Report TRANSPORT_WIFI and unmetered Wi-Fi across NetworkCapabilities, ConnectivityManager, and nf_net.",
+              "type": "String",
+              "default": false,
+              "values": []
+            },
+            {
+              "key": "blockBluetoothScan",
+              "title": "blockBluetoothScan",
+              "description": "Prevents background Bluetooth/BLE beacon discovery and hides paired device lists without affecting audio output.",
+              "type": "String",
+              "default": false,
+              "values": []
+            },
+            {
+              "key": "stripBackgroundLocation",
+              "title": "stripBackgroundLocation",
+              "description": "Removes android.permission.ACCESS_BACKGROUND_LOCATION from AndroidManifest.xml if declared.",
+              "type": "String",
+              "default": true,
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "Fail-Closed Biometric & PIN Lock",
+          "description": "",
+          "compatiblePackages": [
+            "com.netflix.mediaclient"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "appLockTimeoutSec",
+              "title": "appLockTimeoutSec",
+              "description": "Seconds in background before Netflix requires Biometric or Device PIN authentication.",
+              "type": "String",
+              "default": 60,
+              "values": [
+                {
+                  "label": "Immediate (0s)",
+                  "value": "0"
+                },
+                {
+                  "label": "1 minute",
+                  "value": "60"
+                },
+                {
+                  "label": "5 minutes",
+                  "value": "300"
+                },
+                {
+                  "label": "15 minutes",
+                  "value": "900"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Per-app SOCKS5 / HTTP proxy",
+          "description": "",
+          "compatiblePackages": [
+            "com.netflix.mediaclient"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "defaultProxyType",
+              "title": "defaultProxyType",
+              "description": "Protocol used when Per-app Proxy is enabled.",
+              "type": "String",
+              "default": "socks",
+              "values": [
+                {
+                  "label": "SOCKS5",
+                  "value": "socks"
+                },
+                {
+                  "label": "HTTP",
+                  "value": "http"
+                }
+              ]
+            },
+            {
+              "key": "defaultProxyHost",
+              "title": "defaultProxyHost",
+              "description": "Initial proxy hostname or IP (e.g. 127.0.0.1 for Orbot/Tor; configurable live in Settings).",
+              "type": "String",
+              "default": "",
+              "values": []
+            },
+            {
+              "key": "defaultProxyPort",
+              "title": "defaultProxyPort",
+              "description": "Initial proxy port (e.g. 9050 for Tor SOCKS5; 0 = configure in Settings).",
+              "type": "String",
+              "default": 0,
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "Sanitize Shared Tracking Links",
+          "description": "",
+          "compatiblePackages": [
+            "com.netflix.mediaclient"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "stripLocalePrefix",
+              "title": "stripLocalePrefix",
+              "description": "Shorten /vn/title/ID or /us/title/ID to /title/ID.",
+              "type": "String",
+              "default": true,
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "Netflix A/B Experiments & Flag Lab",
+          "description": "",
+          "compatiblePackages": [
+            "com.netflix.mediaclient"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Netflix Aurora Settings Hub",
+          "description": "",
+          "compatiblePackages": [
+            "com.netflix.mediaclient"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "defaultLanguage",
+              "title": "defaultLanguage",
+              "description": "Initial language for the Netflix Aurora in-app settings hub (switchable live anytime).",
+              "type": "String",
+              "default": "auto",
+              "values": [
+                {
+                  "label": "Auto (Follow System)",
+                  "value": "auto"
+                },
+                {
+                  "label": "Tiếng Việt",
+                  "value": "vi"
+                },
+                {
+                  "label": "Türkçe",
+                  "value": "tr"
+                },
+                {
+                  "label": "English",
+                  "value": "en"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "libkxguard.so Native Launch Guard",
+          "description": "",
+          "compatiblePackages": [
+            "com.netflix.mediaclient"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Side-by-Side Netflix Clone Package",
+          "description": "",
+          "compatiblePackages": [
+            "com.netflix.mediaclient"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": [
+            {
+              "key": "clonePackageName",
+              "title": "clonePackageName",
+              "description": "Target Android applicationId for side-by-side installation.",
+              "type": "String",
+              "default": "com.netflix.mediaclient.x0r",
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "Netflix Play Store update shield",
+          "description": "",
+          "compatiblePackages": [
+            "com.netflix.mediaclient"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": [
+            {
+              "key": "versionCodeOffset",
+              "title": "versionCodeOffset",
+              "description": "Amount added to AndroidManifest android:versionCode (capped at Int.MAX_VALUE).",
+              "type": "String",
+              "default": 10000000,
+              "values": [
+                {
+                  "label": "+10,000,000 (Recommended)",
+                  "value": "10000000"
+                },
+                {
+                  "label": "+100,000,000",
+                  "value": "100000000"
+                },
+                {
+                  "label": "Max (2,147,483,647)",
+                  "value": "2147483647"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Hide AI & Gemini tools",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide Google One, storage & print store promos",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hide Memories nags & top stories carousel",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Customize bottom nav, floating dock & Story fonts",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "hideAskTab",
+              "title": "hideAskTab",
+              "description": "Hides the Ask Photos AI tab from the bottom navigation bar.",
+              "type": "String",
+              "default": true,
+              "values": []
+            },
+            {
+              "key": "hideCreateTab",
+              "title": "hideCreateTab",
+              "description": "Hides the Create tab from the bottom navigation bar.",
+              "type": "String",
+              "default": false,
+              "values": []
+            },
+            {
+              "key": "hideUpdatesTab",
+              "title": "hideUpdatesTab",
+              "description": "Hides the Updates/Sharing tab from the bottom navigation bar.",
+              "type": "String",
+              "default": false,
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "Photos zero-telemetry privacy shield",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Restore Creations & Made-for-You archive",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Proactive on-device AI & MDD prefetcher",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Pro AI video boost, stabilization & relighting",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Local face clustering & private album filters",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "RAW retention & Locked Folder readiness",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Immich and WebDAV Configuration Preview",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "DCIM Camera roll & per-folder backup control",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Local, SD card & USB OTG media scanner",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Lift 200 MiB media cap to 10 GiB (4K)",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Smart 4K upload cap, grace window & power guard",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "videoBackupCapMb",
+              "title": "videoBackupCapMb",
+              "description": "Initial smart video backup limit (adjustable live in Photos Aurora without restarting).",
+              "type": "String",
+              "default": "-1",
+              "values": [
+                {
+                  "label": "Unlimited (Up to 10 GiB 4K — Default)",
+                  "value": "-1"
+                },
+                {
+                  "label": "Skip videos > 50 MB",
+                  "value": "50"
+                },
+                {
+                  "label": "Skip videos > 200 MB",
+                  "value": "200"
+                },
+                {
+                  "label": "Skip videos > 500 MB",
+                  "value": "500"
+                },
+                {
+                  "label": "Photos Only (Skip all videos)",
+                  "value": "0"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Timeline folder filter & filename EXIF date restorer",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Biometric & PBKDF2 PIN app lock",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Recents thumbnail & capture privacy shield",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Safe Delete & Cloud-Sync 2-tap warning guard",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Clean share, EXIF scrub, link sanitizer & profiles",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Photos Phenotype & Dynamic Flag Lab",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Storage hygiene, cache & screenshot auto-expiry",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Photos Aurora Settings Hub",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "defaultLanguage",
+              "title": "defaultLanguage",
+              "description": "Initial language for the Photos Aurora in-app Aurora v5.1 control hub (switchable live anytime).",
+              "type": "String",
+              "default": "auto",
+              "values": [
+                {
+                  "label": "Auto (Follow System)",
+                  "value": "auto"
+                },
+                {
+                  "label": "Tiếng Việt",
+                  "value": "vi"
+                },
+                {
+                  "label": "Türkçe",
+                  "value": "tr"
+                },
+                {
+                  "label": "English",
+                  "value": "en"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Custom app name & launcher icons",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": [
+            {
+              "key": "appName",
+              "title": "appName",
+              "description": "Display name shown on the launcher and Android Recents.",
+              "type": "String",
+              "default": "Photos Aurora",
+              "values": []
+            },
+            {
+              "key": "iconPreset",
+              "title": "iconPreset",
+              "description": "Uses the official Google Photos logo by default, plus 5 sleek rounded-pinwheel adaptive presets switchable live inside Photos Aurora.",
+              "type": "File",
+              "default": "stock",
+              "values": [
+                {
+                  "label": "Stock Pinwheel (Default)",
+                  "value": "stock"
+                },
+                {
+                  "label": "KazeXor Prism Aperture",
+                  "value": "prism"
+                },
+                {
+                  "label": "AMOLED Pure Black",
+                  "value": "amoled"
+                },
+                {
+                  "label": "Emerald Optical",
+                  "value": "emerald"
+                },
+                {
+                  "label": "Cyber Indigo",
+                  "value": "indigo"
+                },
+                {
+                  "label": "Stealth Gallery",
+                  "value": "stealth"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Spoof Pixel device profile",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "deviceProfile",
+              "title": "deviceProfile",
+              "description": "Auto-locks to generation-isolated Pixel XL 4K Unlimited Original Quality by default, or use Hybrid (4K Unlimited + Pixel 10 AI in 1 app; switchable live in Photos Aurora).",
+              "type": "File",
+              "default": "auto",
+              "values": [
+                {
+                  "label": "Auto — Pixel XL 4K Unlimited Original (Recommended)",
+                  "value": "auto"
+                },
+                {
+                  "label": "Hybrid — Pixel XL 4K Unlimited + Pixel 10 Pro XL AI (1 App)",
+                  "value": "hybrid_4k_ai"
+                },
+                {
+                  "label": "Pixel XL (4K Unlimited Original Quality)",
+                  "value": "pixel_xl"
+                },
+                {
+                  "label": "Pixel 5 (Unlimited Storage Saver)",
+                  "value": "pixel_5"
+                },
+                {
+                  "label": "Pixel 9 Pro XL (Modern Pixel Editor & AI)",
+                  "value": "pixel_9_pro_xl"
+                },
+                {
+                  "label": "Pixel 10 Pro XL (Max AI 2025-2027 Studio — Keep Backup OFF)",
+                  "value": "pixel_10_pro_xl"
+                },
+                {
+                  "label": "Stock (Real Device — Passthrough)",
+                  "value": "stock"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "GmsCore / MicroG-RE support",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "microgVariant",
+              "title": "microgVariant",
+              "description": "Choose MicroG-RE (app.revanced.android.gms) or Morphe GmsCore (app.morphe.android.gms) for non-root phones, or Original MicroG on signature-spoofing custom ROMs.",
+              "type": "String",
+              "default": "microg_re",
+              "values": [
+                {
+                  "label": "MicroG-RE / ReVanced GmsCore (Non-Root — Recommended)",
+                  "value": "microg_re"
+                },
+                {
+                  "label": "Morphe GmsCore (app.morphe.android.gms)",
+                  "value": "morphe_gms"
+                },
+                {
+                  "label": "Original MicroG ROM (Signature-Spoofing ROMs)",
+                  "value": "original_microg"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Install beside stock Photos (Clone)",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": [
+            {
+              "key": "clonePackageName",
+              "title": "clonePackageName",
+              "description": "Target Android package name for side-by-side install alongside preinstalled stock Google Photos.",
+              "type": "String",
+              "default": "com.google.android.apps.photos.x0r",
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "Photos Play Store update shield",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "AMOLED pure black dark theme",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Viewer brightness, OLED night dimmer & Ultra HDR SDR",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "120Hz gallery refresh & keep viewer awake",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "MX-style edge brightness & volume viewer gestures",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Live EXIF & camera info viewer HUD",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Video speed, loop, autoplay & grid preview guard",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "defaultVideoSpeedX100",
+              "title": "defaultVideoSpeedX100",
+              "description": "Initial video playback speed inside Google Photos viewer (switchable live via the compact viewer pill).",
+              "type": "String",
+              "default": "100",
+              "values": [
+                {
+                  "label": "0.5× (Slow)",
+                  "value": "50"
+                },
+                {
+                  "label": "0.75×",
+                  "value": "75"
+                },
+                {
+                  "label": "1.0× (Normal)",
+                  "value": "100"
+                },
+                {
+                  "label": "1.25×",
+                  "value": "125"
+                },
+                {
+                  "label": "1.5×",
+                  "value": "150"
+                },
+                {
+                  "label": "2.0× (Fast)",
+                  "value": "200"
+                }
+              ]
+            },
+            {
+              "key": "loopVideos",
+              "title": "loopVideos",
+              "description": "Automatically loops videos in full-screen viewer (toggleable live).",
+              "type": "String",
+              "default": false,
+              "values": []
+            },
+            {
+              "key": "startVideosMuted",
+              "title": "startVideosMuted",
+              "description": "Starts full-screen videos muted until unmuted.",
+              "type": "String",
+              "default": false,
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "TV Cast 2-tap guard & double-back exit",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Accessible Share Actions",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "True-Black OLED Static Theme",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Zalo Core & Aurora Hub",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "feedbackEndpoint",
+              "title": "feedbackEndpoint",
+              "description": "Cloudflare Worker endpoint for 1-tap bug reports & feedback.",
+              "type": "String",
+              "default": "https://zaxor-feedback.k4z3x0r.workers.dev/v1/report",
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "Zalo custom app name",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": [
+            {
+              "key": "appName",
+              "title": "appName",
+              "description": "Custom home-screen display name for Zalo.",
+              "type": "String",
+              "default": "Zalo Aurora",
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "Google Photos Picker Redirect",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": [
+            {
+              "key": "photosPackage",
+              "title": "photosPackage",
+              "description": "Package name of your patched Google Photos app. Its provider authority is derived as <package>.contentprovider.",
+              "type": "String",
+              "default": "app.morphe.android.apps.photos",
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "Side-by-side app clone",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": [
+            {
+              "key": "packageName",
+              "title": "packageName",
+              "description": "Unique Android package for this clone. Do not select the stock package.",
+              "type": "String",
+              "default": "com.zing.zalo.clone",
+              "values": []
+            },
+            {
+              "key": "appName",
+              "title": "appName",
+              "description": "Name displayed in the launcher and Android app settings.",
+              "type": "String",
+              "default": "Zalo Aurora",
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "Compact Close-Friend Birthday Cards",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Adaptive Launcher Icon Studio",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "customForeground",
+              "title": "customForeground",
+              "description": "Adaptive icon foreground layer, 432x432 (108dp at xxxhdpi). Keep the art inside the centre 288x288.",
+              "type": "String",
+              "default": null,
+              "values": []
+            },
+            {
+              "key": "customMonochrome",
+              "title": "customMonochrome",
+              "description": "Themed-icon silhouette (Android 13+), 432x432, white on transparent.",
+              "type": "String",
+              "default": null,
+              "values": []
+            },
+            {
+              "key": "customNotification",
+              "title": "customNotification",
+              "description": "Status-bar notification icon, 96x96, white on transparent.",
+              "type": "String",
+              "default": null,
+              "values": []
+            },
+            {
+              "key": "customBackgroundImage",
+              "title": "customBackgroundImage",
+              "description": "Adaptive icon background layer, 432x432. Set this or the background color, not both.",
+              "type": "File",
+              "default": null,
+              "values": []
+            },
+            {
+              "key": "customBackgroundColor",
+              "title": "customBackgroundColor",
+              "description": "Solid adaptive icon background. Set this or the background image, not both.",
+              "type": "String",
+              "default": null,
+              "values": []
+            },
+            {
+              "key": "alternateAppName",
+              "title": "alternateAppName",
+              "description": "Optional custom disguise launcher name (e.g. \"Work Notes\") switchable live inside Aurora Settings without re-patching.",
+              "type": "String",
+              "default": null,
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "Video Call Speaker Volume Fix",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Quiet Reaction Picker",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": [
+            {
+              "key": "keepFavoritesHint",
+              "title": "keepFavoritesHint",
+              "description": "Turn off to hide both introductory hints.",
+              "type": "String",
+              "default": true,
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "Readable Chat Resume Button",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Readable Mention Jump Buttons",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Readable Photo Selection Count",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Punycode Anti-Phishing & Link Redirect Sandbox",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "EXIF Scrubber, CCCD Mosaic & Local .kxv Vault",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Recents Shield, Message Blur & Lockscreen Redactor",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Biometric Chat & App Lock",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Passcode Relock Grace Timer",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Protected Chat Screenshot & Copy Freedom",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "1-Tap Master Ghost Mode & Stealth Receipts",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Stealth Story Viewer, Online Status & Peek",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Anti-Recall Keeper & Recalled Message Vault",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Read-Only Composer Lock, Custom TTL & E2EE",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Call, Send & Sticker Confirmation Guards",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unfriend & Group Leave Protection",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Stealth Hidden Chat Search & Biometric Shield",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Pure-Java 1:1 & Group Voice/Video Call Recorder",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Video Call Beauty, Rotation, Volume Boost & HUD",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Floating Mini Chat Heads & Foldable Bounds Guard",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Pro Camera & 1080p Video Capture",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Lossless Original Photos & Wall Picker",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "1-Tap Media, Story Saver & Expired Media",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Chat File Keeper & Bulk Media Purge",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Per-Contact Call Auto-Record & Auto-Mute",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Voice Note Mic Gain & Noise Gate DSP",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "44.1kHz Studio Voice Notes, Speed & .m4a Saver",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Sticker/GIF Saver, Hidden Packs & Compact Tray",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "On-Device Image OCR, QR Scanner & Media Inspector",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Offline VietQR Invoice, Bill Splitter & Entity Studio",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "CRM Contact Notes, Bookmarks, Reminders & Drafts",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Glass Inbox Filter Chips, Tags & Work Labels",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "My Cloud PIN Lock, 10-Chat & Share Pinning",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Group Member Nicknames & Quick Header Rename",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Scheduled Message Queue & Birthday Auto-Sender",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Offline HTML/TXT Chat History Exporter",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Rich Text Toolbar, Inline VN Calculator & Quick Replies",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Inline 8-Language Chat Translator & Smart Auto-Reply",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Chat Ergonomics, Multi-Select & Pin Jump",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "External Link Opener, Partial Copy & Exact Time",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Custom Reactions, Thanos Delete & Disable Chat FX",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "PrismGlass AGSL Nav Dock, Chat & Context Menu",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Dynamic Accent Colors, Bubble Text & Avatar Comet",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Custom Wallpaper, Typeface, Font Scale & Timestamps",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "OLED Night Comfort Dimmer & 120Hz Refresh Lock",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Bottom Navigation Customizer & Minimal Top Bar",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Inbox Privacy Declutter & Compact Layout",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Official Accounts & zStyle Blocker",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Timeline, Stories, zCloud & UI Clutter Blocker",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "5x2 Contacts Grid, Focus Reader & Profile MP3 Music",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Non-Root Fast Push Accelerator & Keep-Alive",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "VN Notification Keyword Rules & @All Mute",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Notification Burst Cooldown & History Log",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Notification Quick Mark-Read, Promo & Stranger Filter",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Custom & Per-Contact Notification Ringtones",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Ad-Free Inbox, Timeline, Stories & ZVideo Blocker",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Zero-Telemetry, Background Trackers & QoS Blocker",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Clean Search, Private DNS & Block Update/Rating Nags",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "MicroG-RE Drive Backup, OAuth, Intervals & Media Age",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "MicroG Dynamite Google Maps Location Bridge",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "mapsApiKey",
+              "title": "mapsApiKey",
+              "description": "Optional Google Maps SDK API key to inject into com.google.android.geo.API_KEY in AndroidManifest.xml (enables Maps directly without MicroG).",
+              "type": "String",
+              "default": null,
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "Smart Media & Cache Auto-Purge",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Hidden Zalo Client Features Lab (Undo, HTTP/3, CameraX, PDF)",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Confirm Calls in Floating Chats",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Sculpted Glass Chat Controls",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Conversation Notification Groups and Quiet Hours",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Highlighted Chat Filter",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Draft Countdown and Text Attachments",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Chat Attachment Audit and PDF Export",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Local OA List and Timed Chat Mute",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Metered Network Photo Rules",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Composer Translation and Checked Copy",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Conversation Tints and Bubble Contrast",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Wristwatch Video Speaker Routing",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Visible Profile Image Export",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Offline Chat Image Text Search",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Personal Maps SDK Credential",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": [
+            {
+              "key": "personalMapsKey",
+              "title": "personalMapsKey",
+              "description": "This key is embedded in the APK. Restrict it to your signed application.",
+              "type": "String",
+              "default": null,
               "values": []
             }
           ]
