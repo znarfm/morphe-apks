@@ -115,7 +115,7 @@ export function PatchesSection({
                 type="button"
                 aria-pressed={statusFilter === value}
                 onClick={() => onStatusFilterChange(value)}
-                className={`shrink-0 px-2.5 py-1 text-xs font-medium whitespace-nowrap transition-colors ${
+                className={`min-h-8 shrink-0 px-2.5 py-1.5 text-xs font-medium whitespace-nowrap transition-colors sm:min-h-0 sm:py-1 ${
                   statusFilter === value
                     ? "bg-(--brand-teal-ink) text-(--bg-page)"
                     : "text-(--text-secondary) hover:bg-(--bg-hover) hover:text-(--text-primary)"
@@ -136,7 +136,7 @@ export function PatchesSection({
                 type="button"
                 aria-pressed={effectiveSourceFilter === "all"}
                 onClick={() => onSourceFilterChange("all")}
-                className={`shrink-0 px-2.5 py-1 text-xs font-medium whitespace-nowrap transition-colors ${
+                className={`min-h-8 shrink-0 px-2.5 py-1.5 text-xs font-medium whitespace-nowrap transition-colors sm:min-h-0 sm:py-1 ${
                   effectiveSourceFilter === "all"
                     ? "bg-(--brand-teal-ink) text-(--bg-page)"
                     : "text-(--text-secondary) hover:bg-(--bg-hover) hover:text-(--text-primary)"
@@ -154,7 +154,7 @@ export function PatchesSection({
                     type="button"
                     aria-pressed={isSelected}
                     onClick={() => onSourceFilterChange(value)}
-                    className={`inline-flex shrink-0 items-center gap-1.5 px-2.5 py-1 text-xs font-medium whitespace-nowrap transition-colors ${
+                    className={`inline-flex min-h-8 shrink-0 items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium whitespace-nowrap transition-colors sm:min-h-0 sm:py-1 ${
                       isSelected
                         ? "bg-(--brand-teal-ink) text-(--bg-page)"
                         : "text-(--text-secondary) hover:bg-(--bg-hover) hover:text-(--text-primary)"
@@ -198,7 +198,7 @@ export function PatchesSection({
               type="button"
               onClick={() => onApplyBulkToFiltered(() => true)}
               disabled={patchRows.length === 0}
-              className="shrink-0 px-2 py-1 text-xs font-medium whitespace-nowrap text-(--text-primary) transition-colors hover:bg-(--bg-hover) disabled:opacity-40 sm:px-2.5"
+              className="min-h-8 shrink-0 px-2.5 py-1.5 text-xs font-medium whitespace-nowrap text-(--text-primary) transition-colors hover:bg-(--bg-hover) disabled:opacity-40 sm:min-h-0 sm:py-1"
             >
               Select all
             </button>
@@ -206,7 +206,7 @@ export function PatchesSection({
               type="button"
               onClick={() => onApplyBulkToFiltered(() => false)}
               disabled={patchRows.length === 0}
-              className="shrink-0 px-2 py-1 text-xs font-medium whitespace-nowrap text-(--text-primary) transition-colors hover:bg-(--bg-hover) disabled:opacity-40 sm:px-2.5"
+              className="min-h-8 shrink-0 px-2.5 py-1.5 text-xs font-medium whitespace-nowrap text-(--text-primary) transition-colors hover:bg-(--bg-hover) disabled:opacity-40 sm:min-h-0 sm:py-1"
             >
               Unselect all
             </button>
@@ -214,7 +214,7 @@ export function PatchesSection({
               type="button"
               onClick={() => onApplyBulkToFiltered((row) => row.meta?.enabledByDefault ?? true)}
               disabled={patchRows.length === 0}
-              className="inline-flex shrink-0 items-center gap-1 px-2 py-1 text-xs font-medium whitespace-nowrap text-(--text-primary) transition-colors hover:bg-(--bg-hover) disabled:opacity-40 sm:px-2.5"
+              className="inline-flex min-h-8 shrink-0 items-center gap-1 px-2.5 py-1.5 text-xs font-medium whitespace-nowrap text-(--text-primary) transition-colors hover:bg-(--bg-hover) disabled:opacity-40 sm:min-h-0 sm:py-1"
             >
               <RotateCcw className="size-3" />
               Recommended

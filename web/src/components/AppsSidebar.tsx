@@ -64,7 +64,7 @@ export function AppsSidebar({
           type="button"
           {...prefetchOnHover(loadAddAppModal)}
           onClick={onOpenAddModal}
-          className="inline-flex items-center gap-1 rounded-full bg-(--brand-teal)/15 px-2.5 py-1 text-xs font-medium text-(--brand-teal-ink) transition hover:bg-(--brand-teal)/25"
+          className="inline-flex min-h-8 items-center gap-1 rounded-full bg-(--brand-teal)/15 px-3 py-1.5 text-xs font-medium text-(--brand-teal-ink) transition hover:bg-(--brand-teal)/25 sm:min-h-0 sm:px-2.5 sm:py-1"
         >
           <Plus className="size-3.5" />
           Add App
@@ -97,7 +97,7 @@ export function AppsSidebar({
             {apps.map((app) => {
               const isSelected = selectedAppId === app.id;
               return (
-                <li key={app.id} className="w-48 shrink-0 snap-start lg:w-full">
+                <li key={app.id} className="w-44 shrink-0 snap-start sm:w-48 lg:w-full">
                   <button
                     type="button"
                     aria-current={isSelected ? "true" : undefined}

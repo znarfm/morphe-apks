@@ -240,7 +240,7 @@ export function AppEditor({
               onClick={() => setConfirmRemoveApp(true)}
               aria-label={`Remove ${app.appName || app.id}`}
               title={`Remove ${app.appName || app.id}`}
-              className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-rose-500/30 bg-rose-500/10 p-2 text-xs font-medium text-(--text-danger) hover:bg-rose-500/20 sm:px-2.5 sm:py-1.5"
+              className="inline-flex size-10 shrink-0 items-center justify-center gap-1 rounded-lg border border-rose-500/30 bg-rose-500/10 text-xs font-medium text-(--text-danger) hover:bg-rose-500/20 sm:size-auto sm:px-2.5 sm:py-1.5"
             >
               <Trash2 className="size-3.5" />
               <span className="hidden sm:inline">Remove</span>
@@ -248,7 +248,7 @@ export function AppEditor({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-(--border-subtle) bg-(--bg-elevated) px-3 py-1.5 text-xs font-medium text-(--text-primary) focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-(--brand-teal-ink) hover:border-(--brand-teal)/60">
+            <label className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-(--border-subtle) bg-(--bg-elevated) px-3 py-1.5 text-xs font-medium text-(--text-primary) focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-(--brand-teal-ink) hover:border-(--brand-teal)/60 sm:min-h-0">
               <FileUp className="size-3.5" />
               Import options
               <input
@@ -269,7 +269,7 @@ export function AppEditor({
                   ? "config.json has unsaved changes — use Export ZIP (or export config.json first) to keep files in sync"
                   : `Download ${app.id}.json`
               }
-              className="inline-flex items-center gap-1.5 rounded-lg border border-(--border-subtle) bg-(--bg-elevated) px-3 py-1.5 text-xs font-medium text-(--text-primary) hover:border-(--brand-teal)/60 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-(--border-subtle)"
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-(--border-subtle) bg-(--bg-elevated) px-3 py-1.5 text-xs font-medium text-(--text-primary) hover:border-(--brand-teal)/60 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-(--border-subtle) sm:min-h-0"
             >
               <Download className="size-3.5" />
               Export options

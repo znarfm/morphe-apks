@@ -1,4 +1,4 @@
-import { Archive, Download, FileJson, FolderUp, Menu, Moon, Sun } from "lucide-react";
+import { Archive, Download, FileJson, FolderUp, Moon, Sun } from "lucide-react";
 import type { ColorScheme } from "../lib/useTheme";
 import { DropdownMenu } from "./DropdownMenu";
 
@@ -37,48 +37,6 @@ export function Header({
     <header className="sticky top-0 z-20 border-b border-(--border-subtle) bg-(--bg-glass) backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-2.5 sm:gap-x-4 sm:px-6 lg:py-3.5">
         <div className="flex min-w-0 items-center gap-2 sm:gap-3">
-          <DropdownMenu
-            className="md:hidden"
-            triggerId="nav-menu-trigger"
-            menuId="nav-menu-popover"
-            ariaLabel="Open navigation menu"
-            title="Navigation menu"
-            showCaret={false}
-            align="left"
-            triggerClassName="inline-flex size-9 items-center justify-center rounded-full border border-(--border-subtle) bg-(--bg-card) text-(--text-secondary) transition hover:border-(--border-hover) hover:text-(--text-primary) sm:size-8"
-            menuClassName="w-56"
-            trigger={<Menu className="size-4" />}
-          >
-            {(close) => (
-              <nav aria-label="Configurator sections" className="flex flex-col gap-0.5">
-                {NAV_TABS.map(({ id, label }) => {
-                  const isActive = activeTab === id;
-                  return (
-                    <button
-                      key={id}
-                      type="button"
-                      aria-current={isActive ? "page" : undefined}
-                      onPointerEnter={() => onPrefetchTab(id)}
-                      onFocus={() => onPrefetchTab(id)}
-                      onClick={() => {
-                        onSelectTab(id);
-                        close();
-                      }}
-                      className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-xs font-medium transition ${
-                        isActive
-                          ? "bg-(--brand-teal)/10 text-(--brand-teal-ink)"
-                          : "text-(--text-secondary) hover:bg-(--bg-hover) hover:text-(--text-primary)"
-                      }`}
-                    >
-                      <span>{label}</span>
-                      {isActive && <span className="size-1.5 rounded-full bg-(--brand-teal)" />}
-                    </button>
-                  );
-                })}
-              </nav>
-            )}
-          </DropdownMenu>
-
           <a
             href="https://morphe.software/"
             target="_blank"
@@ -89,7 +47,7 @@ export function Header({
             <img
               src={theme === "dark" ? "./morphe_wordmark_dark.svg" : "./morphe_wordmark_light.svg"}
               alt="Morphe"
-              className="h-6 w-auto shrink-0 sm:h-8"
+              className="h-7 w-auto shrink-0 sm:h-8"
             />
           </a>
           <span className="hidden rounded-full border border-(--border-subtle) bg-(--bg-control) px-2.5 py-0.5 text-[11px] font-semibold tracking-wider text-(--text-tertiary) uppercase sm:inline-block">
@@ -130,7 +88,7 @@ export function Header({
             onClick={onToggleTheme}
             aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
             title={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
-            className="inline-flex size-9 items-center justify-center rounded-full border border-(--border-subtle) bg-(--bg-card) text-(--text-secondary) transition hover:border-(--border-hover) hover:text-(--text-primary) sm:size-8"
+            className="inline-flex size-10 items-center justify-center rounded-full border border-(--border-subtle) bg-(--bg-card) text-(--text-secondary) transition hover:border-(--border-hover) hover:text-(--text-primary) sm:size-8"
           >
             {theme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}
           </button>
@@ -140,7 +98,7 @@ export function Header({
             menuId="file-menu-popover"
             ariaLabel="Import or export files"
             align="right"
-            triggerClassName="inline-flex h-9 items-center gap-1 rounded-full border border-(--border-subtle) bg-(--bg-card) px-2.5 text-xs font-medium text-(--text-secondary) transition hover:border-(--border-hover) hover:text-(--text-primary) sm:h-auto sm:gap-1.5 sm:px-3.5 sm:py-1.5"
+            triggerClassName="inline-flex h-10 items-center gap-1 rounded-full border border-(--border-subtle) bg-(--bg-card) px-3 text-xs font-medium text-(--text-secondary) transition hover:border-(--border-hover) hover:text-(--text-primary) sm:h-auto sm:gap-1.5 sm:px-3.5 sm:py-1.5"
             menuClassName="w-72"
             trigger={
               <>
@@ -221,7 +179,7 @@ export function Header({
             id="export-zip-btn"
             type="button"
             onClick={onExportZip}
-            className="inline-flex h-9 items-center gap-1.5 rounded-full bg-linear-to-r from-(--brand-cobalt) to-(--brand-gradient-end) px-3 py-1.5 text-xs font-semibold text-white transition hover:opacity-90 sm:h-auto sm:px-4"
+            className="inline-flex h-10 items-center gap-1.5 rounded-full bg-linear-to-r from-(--brand-cobalt) to-(--brand-gradient-end) px-3.5 py-1.5 text-xs font-semibold text-white transition hover:opacity-90 sm:h-auto sm:px-4"
           >
             <Archive className="size-3.5" />
             <span className="hidden sm:inline">Export morphe-config.zip</span>

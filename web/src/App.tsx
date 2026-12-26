@@ -14,6 +14,7 @@ import { AppsSidebar } from "./components/AppsSidebar";
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
 import type { TabId } from "./components/Header";
+import { MobileBottomNav } from "./components/MobileBottomNav";
 
 function RouteFallback() {
   return (
@@ -42,7 +43,7 @@ function App() {
   const enabledAppsCount = config.apps.filter((a) => a.enabled).length;
 
   return (
-    <div className="flex min-h-dvh flex-col bg-(--bg-page) text-(--text-primary)">
+    <div className="flex min-h-dvh flex-col bg-(--bg-page) pb-[calc(3.5rem+env(safe-area-inset-bottom,0px))] text-(--text-primary) md:pb-0">
       <Header
         theme={theme}
         activeTab={activeTab}
@@ -63,9 +64,9 @@ function App() {
         }}
       />
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6">
+      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-5 sm:p-6">
         <h1 className="sr-only">Morphe APKs Configurator</h1>
-        <div className="mb-5 grid grid-cols-2 gap-2 text-xs text-(--text-tertiary) sm:flex sm:flex-wrap sm:items-center">
+        <div className="mb-4 grid grid-cols-2 gap-2 text-xs text-(--text-tertiary) sm:mb-5 sm:flex sm:flex-wrap sm:items-center">
           <span className="truncate rounded-full border border-(--border-subtle) bg-(--bg-card) px-2.5 py-1 text-center text-(--text-secondary) sm:py-0.5 sm:text-left">
             {catalog ? `Catalog: ${catalog.sources.length} source(s)` : "Catalog: not loaded"}
           </span>
@@ -146,6 +147,14 @@ function App() {
       </main>
 
       <Footer theme={theme} />
+
+      <MobileBottomNav
+        activeTab={activeTab}
+        onSelectTab={setActiveTab}
+        onPrefetchTab={(tab) => {
+          void TAB_LOADERS[tab]?.();
+        }}
+      />
 
       <ToastHost theme={theme} />
 
