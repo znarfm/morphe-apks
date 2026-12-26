@@ -3,7 +3,9 @@ name: Morphe APKs Configurator
 description: Calm, precision zinc-and-teal patch configurator for morphe-apks build configs.
 colors:
   brand-teal: "light-dark(#00afae, #20cfce)"
+  brand-teal-ink: "light-dark(#007574, #20cfce)"
   brand-cobalt: "#1e5aa8"
+  brand-gradient-end: "#007574"
   bg-page: "light-dark(#ffffff, #18181b)"
   bg-card: "light-dark(#fafafa, #1f1f23)"
   bg-elevated: "light-dark(#ffffff, #141417)"
@@ -12,9 +14,9 @@ colors:
   border-hover: "light-dark(#d4d4d8, #3f3f46)"
   text-primary: "light-dark(#18181b, #fafafa)"
   text-secondary: "light-dark(#52525b, #d4d4d8)"
-  text-tertiary: "light-dark(#71717a, #a1a1aa)"
+  text-tertiary: "light-dark(#5f5f67, #a1a1aa)"
   text-danger: "light-dark(#be123c, #fda4af)"
-  text-warning: "light-dark(#b45309, #fcd34d)"
+  text-warning: "light-dark(#92400e, #fcd34d)"
 typography:
   title:
     fontFamily: "Onest, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif"
@@ -131,8 +133,9 @@ Both light and dark appearances are first-class via native CSS `light-dark()` to
 A disciplined zinc neutral scale anchors both light and dark modes, energized by one Morphe teal accent and bounded semantic rose/amber signals.
 
 ### Primary
-- **Morphe Teal** (`light-dark(#00afae, #20cfce)`): Primary interactive accent for active tabs, selected app borders/tints, focus outlines, inline code paths, check accents, and soft primary pills (`10%–25%` opacity fills).
-- **Morphe Cobalt** (`#1e5aa8`): Brand partner paired with `#00afae` in linear gradients exclusively for the primary **Export morphe-config.zip** button and the subtle footer top rule.
+- **Morphe Teal** (`light-dark(#00afae, #20cfce)`): Primary graphic accent for active dots, checkboxes, selected borders/tints (`10%–25%` opacity fills), and hairline rules.
+- **Morphe Teal Ink** (`light-dark(#007574, #20cfce)`): AA-safe interactive text, focus-visible outlines, input focus borders, inline code paths, active tab labels, and solid secondary-primary CTA fills (5.53:1 light, 9.18:1 dark).
+- **Morphe Cobalt** (`#1e5aa8`): Brand partner paired with `--brand-gradient-end` (`#007574`, 5.53:1 with white in both themes) in linear gradients exclusively for the primary **Export morphe-config.zip** button and the subtle footer top rule.
 
 ### Neutral
 - **Page Canvas** (`light-dark(#ffffff, #18181b)`): Main document background (`--bg-page`), used directly behind the app grid and footer text contrast.
@@ -146,14 +149,14 @@ A disciplined zinc neutral scale anchors both light and dark modes, energized by
 - **Hairline Hover Border** (`light-dark(#d4d4d8, #3f3f46)`): Emphasized 1px border on hover states and sheet drag handles (`--border-hover`).
 - **Primary Ink** (`light-dark(#18181b, #fafafa)`): Headings, active labels, and primary input text (`--text-primary`).
 - **Secondary Ink** (`light-dark(#52525b, #d4d4d8)`): Nav items, descriptions, status pills, and muted button text (`--text-secondary`).
-- **Tertiary Ink** (`light-dark(#71717a, #a1a1aa)`): Metadata captions, placeholders, uppercase section headers, and footer copyright (`--text-tertiary`).
+- **Tertiary Ink** (`light-dark(#5f5f67, #a1a1aa)`): Metadata captions, placeholders, uppercase section headers, and footer copyright (`--text-tertiary`; 5.65–6.33:1 light, 5.81–6.41:1 dark).
 
 ### Semantic Signals
 - **Danger Rose** (`light-dark(#be123c, #fda4af)`): Destructive actions (Remove app) and error copy (`--text-danger`), paired with `rose-500/10` fill and `rose-500/30` border (`rose-600` solid confirm button with white text).
-- **Warning Amber** (`light-dark(#b45309, #fcd34d)`): Unsaved config changes badge and cautionary notices (`--text-warning`), paired with `amber-500/10` fill and `amber-500/30` border.
+- **Warning Amber** (`light-dark(#92400e, #fcd34d)`): Unsaved config changes badge, prerelease pills, and cautionary notices (`--text-warning`; 6.31–7.09:1 light), paired with `amber-500/10` or `amber-500/15` fill and `amber-500/30` border.
 
 ### Named Rules
-**The One-Accent Bench Rule.** Use Morphe Teal (`--brand-teal`) as the sole chromatic UI accent for active, selected, and focus states; reserve the Cobalt-to-Teal gradient (`#1E5AA8` → `#00AFAE`) strictly for the primary ZIP export CTA and the 1px footer hairline.
+**The One-Accent Bench Rule.** Use Morphe Teal (`--brand-teal` / `--brand-teal-ink`) as the sole chromatic UI accent for active, selected, and focus states; reserve the Cobalt-to-Teal gradient (`#1E5AA8` → `#007574`) strictly for the primary ZIP export CTA and the 1px footer hairline.
 
 **The Native Dual-Theme Rule.** Author every surface, border, and ink color with `light-dark()` custom properties on `:root` so light and dark themes share one token graph without duplicating utility classes.
 
@@ -178,10 +181,10 @@ A disciplined zinc neutral scale anchors both light and dark modes, energized by
 - **Max container width:** Centered `max-w-7xl` (`1280px`) with horizontal padding `16px` on mobile (`px-4`) and `24px` on `sm` and wider (`sm:px-6`).
 - **Sticky chrome:** Top header sticks to `top-0 z-20` with safe-area top inset padding (`env(safe-area-inset-top)`).
 - **Primary workspace grid:** Single column on mobile/tablet; 12-column grid (`gap-6` / `24px`) at `lg` (`1024px`), split `3` columns for the sticky scrollable `AppsSidebar` (`lg:top-20`, `max-h-[calc(100dvh-6rem)]`) and `9` columns for the active `AppEditor`.
-- **Responsive sidebar:** Below `lg`, `AppsSidebar` switches to a horizontal snap-scrolling strip (`w-48` cards, `snap-x snap-mandatory`, left/right fade masks driven by scroll position).
-- **Status bar:** Two-column compact pill grid on mobile, wrapping horizontal row on `sm+` (`gap-2`, `mb-5`).
-- **Vertical rhythm:** Editor cards stack with `24px` (`space-y-6`); internal card padding scales `16px` (`p-4`) on mobile to `24px` (`sm:p-6`) on `sm+`; footer separates with `64px` top margin (`mt-16`).
-- **Breakpoints:** Tailwind defaults (`sm: 640px`, `md: 768px`, `lg: 1024px`). Navigation collapses into a header menu dropdown below `md`; modal dialogs dock as bottom sheets below `sm`.
+- **Responsive sidebar:** Below `lg`, `AppsSidebar` switches to a horizontal snap-scrolling strip (`w-44` cards on mobile, `sm:w-48`, `snap-x snap-mandatory`, left/right fade masks driven by scroll position).
+- **Status bar:** Two-column compact pill grid on mobile, wrapping horizontal row on `sm+` (`gap-2`, `mb-4 sm:mb-5`).
+- **Vertical rhythm:** Editor cards stack with `24px` (`space-y-6`); internal card padding scales `16px` (`p-4`) on mobile to `24px` (`sm:p-6`) on `sm+`; root clears the fixed mobile bottom bar with `pb-[calc(3.5rem+env(safe-area-inset-bottom,0px))] md:pb-0`; footer separates with `mt-10 md:mt-16` (`py-8 md:py-12`).
+- **Breakpoints:** Tailwind defaults (`sm: 640px`, `md: 768px`, `lg: 1024px`). Navigation moves from header pill tabs (`md+`) to a fixed bottom navigation bar below `md`; modal dialogs dock as bottom sheets below `sm`.
 
 ## Elevation & Depth
 
@@ -207,19 +210,19 @@ Tonal and hairline-flat: resting surfaces rely on zinc background shifts (`--bg-
 ## Components
 
 ### Buttons
-- **Primary Export Button:** Pill-shaped (`9999px`), cobalt-to-teal linear gradient (`#1E5AA8` → `#00AFAE`), white semibold `12px` text, `6px 16px` padding (`6px 12px` mobile). Hover drops opacity to `90%`; active scales to `0.97` (160ms `--ease-out`, reduced-motion safe).
-- **Header Utility / Icon Button:** Pill-shaped (`9999px`), `--bg-card` fill, `1px` `--border-subtle`, `--text-secondary` ink. Theme toggle is `32px × 32px`. Hover shifts border to `--border-hover` and ink to `--text-primary`.
-- **Editor Action Button:** Rounded (`8px`), `--bg-elevated` fill, `1px` `--border-subtle`, `--text-primary` `12px` medium text, `6px 12px` padding. Hover shifts border to `--brand-teal` at 60%; disabled drops to `50%` opacity with `cursor-not-allowed`.
-- **Soft Primary Pill (Add App):** Pill-shaped (`9999px`), `--brand-teal` at `15%` opacity (`25%` on hover), `--brand-teal` text, `4px 10px` padding.
-- **Destructive Action (Remove):** Rounded (`8px`), `rose-500/10` fill (`rose-500/20` hover), `rose-500/30` border, `--text-danger` text. Inside `ConfirmDialog`, solid `rose-600` fill (`rose-500` hover) with white semibold text.
+- **Primary Export Button:** Pill-shaped (`9999px`), cobalt-to-teal linear gradient (`#1E5AA8` → `#007574`), white semibold `12px` text, `h-10` on mobile (`sm:h-auto sm:px-4 sm:py-1.5`). Hover drops opacity to `90%`; active scales to `0.97` (160ms `--ease-out`, reduced-motion safe).
+- **Header Utility / Icon Button:** Pill-shaped (`9999px`), `--bg-card` fill, `1px` `--border-subtle`, `--text-secondary` ink. Theme toggle is `40px × 40px` on mobile (`sm:size-8`). Hover shifts border to `--border-hover` and ink to `--text-primary`.
+- **Editor Action Button:** Rounded (`8px`), `--bg-elevated` fill, `1px` `--border-subtle`, `--text-primary` `12px` medium text, `min-h-9 sm:min-h-0`, `6px 12px` padding. Hover shifts border to `--brand-teal` at 60%; disabled drops to `50%` opacity with `cursor-not-allowed`.
+- **Soft Primary Pill (Add App):** Pill-shaped (`9999px`), `--brand-teal` at `15%` opacity (`25%` on hover), `--brand-teal-ink` text, `min-h-8 sm:min-h-0`, `6px 12px` mobile / `4px 10px` desktop.
+- **Destructive Action (Remove):** Rounded (`8px`), `rose-500/10` fill (`rose-500/20` hover), `rose-500/30` border, `--text-danger` text, `40px × 40px` icon-only on mobile (`sm:size-auto sm:px-2.5 sm:py-1.5`). Inside `ConfirmDialog`, solid `rose-600` fill (`rose-500` hover) with white semibold text.
 
 ### Navigation
-- **Desktop Tab Bar:** Inline pill tabs inside the sticky header (`md+`). Active tab uses `--brand-teal` at `12%` opacity with `--brand-teal` text and `aria-current="page"`; inactive uses `--text-secondary` with `--bg-hover` on hover.
-- **Mobile Nav Dropdown:** Triggered from a `32px × 32px` hamburger pill below `md`, displaying full-width `rounded-lg` buttons with a `6px` teal dot indicator on the active tab.
+- **Desktop Tab Bar:** Inline pill tabs inside the sticky header (`md+`). Active tab uses `--brand-teal` at `12%` opacity with `--brand-teal-ink` text and `aria-current="page"`; inactive uses `--text-secondary` with `--bg-hover` on hover.
+- **Mobile Bottom Nav Bar:** Fixed `inset-x-0 bottom-0 z-20 md:hidden` frosted bar (`--bg-glass`, `backdrop-blur-md`, `1px` top `--border-subtle`, `env(safe-area-inset-bottom)` padding). Three equal `56px`-min thumb targets (`Apps`, `Sources`, `Settings`) with active `--brand-teal/15` icon pill, `--brand-teal-ink` label, and `aria-current="page"`. Toasts offset above it via `sonner` `mobileOffset`.
 
 ### Inputs & Filters
-- **Standard / Compact / XS Inputs:** `--bg-elevated` fill, `1px` `--border-subtle` border, `--text-primary` ink, `--text-tertiary` placeholder. Padding: `8px 12px` (`INPUT_CLASS`), `6px 12px` (`INPUT_COMPACT_CLASS`), `6px 10px` (`INPUT_XS_CLASS`). Focus sets border to `--brand-teal` and draws a `2px` `--brand-teal` `outline-offset-2` ring.
-- **Segmented Filter Group:** Joined `rounded-lg` group divided by `--border-subtle`. Active segment fills solid `--brand-teal` with `--bg-page` text and `aria-pressed="true"`.
+- **Standard / Compact / XS Inputs:** `--bg-elevated` fill, `1px` `--border-subtle` border, `--text-primary` ink, `--text-tertiary` placeholder. Padding: `8px 12px` (`INPUT_CLASS`), `6px 12px` (`INPUT_COMPACT_CLASS`), `6px 10px` (`INPUT_XS_CLASS`). Focus sets border to `--brand-teal-ink` and draws a `2px` `--brand-teal-ink` `outline-offset-2` ring.
+- **Segmented Filter Group:** Joined `rounded-lg` group divided by `--border-subtle` (`min-h-8 sm:min-h-0`). Active segment fills solid `--brand-teal-ink` with `--bg-page` text and `aria-pressed="true"`.
 
 ### Cards & Sidebar Items
 - **Editor Panel Card:** `rounded-2xl`, `1px` `--border-subtle`, `--bg-card`, `16px` mobile / `24px` desktop padding.
@@ -228,21 +231,22 @@ Tonal and hairline-flat: resting surfaces rely on zinc background shifts (`--bg-
 ### Chips / Status Pills
 - **Workspace Status Pill:** `rounded-full`, `1px` `--border-subtle`, `--bg-card`, `12px` `--text-secondary`. Unsaved state switches to `amber-500/30` border, `amber-500/10` fill, and `--text-warning` medium ink with `role="status" aria-live="polite"`.
 
-### Overlays (DropdownMenu & ModalSheet)
-- **DropdownMenu:** `rounded-xl`, `--bg-card`, `border-subtle`, `shadow-xl`, `6px` inner padding, enters with `.select-menu-popover` (`160ms` scale `0.96` + `-4px` Y slide).
-- **ModalSheet:** Native `<dialog>` with `closedby="any"`, `rounded-2xl`, `--bg-card`, `border-subtle`, `shadow-2xl`. Docks as a swipe-dismissable bottom sheet on `< 640px` with a `40px × 4px` `--border-hover` handle and `320ms` `--ease-drawer` slide-up transition.
+### Overlays (DropdownMenu, SelectMenu & ModalSheet)
+- **DropdownMenu:** Disclosure popover (`aria-expanded` + `aria-controls`), `rounded-xl`, `--bg-card`, `border-subtle`, `shadow-xl`, `6px` inner padding, enters with `.select-menu-popover` (`160ms` scale `0.96` + `-4px` Y slide).
+- **SelectMenu:** Combobox listbox rendered with `position: fixed` and `useLayoutEffect` viewport clamping (`12px` safe margin, auto flip upward/downward, resize + capture-phase scroll tracking) so menus never clip off mobile or nested card edges; options use `tabIndex={-1}` and close on `Tab`.
+- **ModalSheet:** Native `<dialog>` with `closedby="any"`, `rounded-2xl`, `--bg-card`, `border-subtle`, `shadow-2xl`. Docks as a swipe-dismissable bottom sheet on `< 640px` with a `40px × 4px` `--border-hover` handle, `window.blur` drag cleanup, and `320ms` `--ease-drawer` slide-up transition.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** use the existing `light-dark()` CSS custom properties in `web/src/index.css` (`--bg-page`, `--bg-card`, `--bg-elevated`, `--border-subtle`, `--text-*`, `--brand-teal`) so both light and dark themes stay first-class.
+- **Do** use the existing `light-dark()` CSS custom properties in `web/src/index.css` (`--bg-page`, `--bg-card`, `--bg-elevated`, `--border-subtle`, `--text-*`, `--brand-teal`, `--brand-teal-ink`) so both light and dark themes stay first-class.
 - **Do** reuse `INPUT_CLASS`, `INPUT_COMPACT_CLASS`, and `INPUT_XS_CLASS` from `web/src/lib/styles.ts` and existing primitives (`DropdownMenu`, `SelectMenu`, `ModalSheet`, `ConfirmDialog`).
 - **Do** keep technical identifiers (package names, file paths, option keys, repo slugs) in `JetBrains Mono` (`.font-mono`) and counts in `tabular-nums`.
-- **Do** provide visible `2px` `--brand-teal` focus-visible outlines with `outline-offset-2` and preserve `aria-current`, `aria-pressed`, `role="status"`, and accessible labels.
+- **Do** provide visible `2px` `--brand-teal-ink` focus-visible outlines with `outline-offset-2` and preserve `aria-current`, `aria-pressed`, `role="status"`, and accessible labels.
 - **Do** honor `prefers-reduced-motion: reduce` for every transition and preserve `@media (pointer: coarse)` `16px` input sizing.
 
 ### Don't:
-- **Don't** add marketing fluff, hero banners, testimonial sections, or decorative gradients anywhere outside the Morphe brand mark, the 1px footer hairline, and the primary `#1E5AA8` → `#00AFAE` export button.
+- **Don't** add marketing fluff, hero banners, testimonial sections, or decorative gradients anywhere outside the Morphe brand mark, the 1px footer hairline, and the primary `#1E5AA8` → `#007574` export button.
 - **Don't** introduce competing accent colors beyond Morphe Teal (`#00afae` / `#20cfce`), Cobalt (`#1e5aa8`), and bounded semantic rose/amber states.
 - **Don't** put drop shadows or glowing effects on resting cards, sidebar rows, inputs, or buttons.
 - **Don't** hardcode light-only or dark-only hex values when a `light-dark()` token already exists.

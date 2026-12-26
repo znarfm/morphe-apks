@@ -1,5 +1,6 @@
 import { Check, ChevronDown } from "lucide-react";
-import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import type { CSSProperties } from "react";
 import { useDismissOnOutsideClick } from "../lib/useDismissOnOutsideClick";
 
 export interface SelectOption<T extends string = string> {
@@ -8,6 +9,10 @@ export interface SelectOption<T extends string = string> {
   icon?: React.ReactNode;
   disabled?: boolean;
 }
+
+const VIEWPORT_PADDING = 12;
+const MENU_OFFSET = 6;
+const MENU_MAX_HEIGHT = 240;
 
 interface SelectMenuProps<T extends string = string> {
   value: T;
@@ -34,6 +39,7 @@ export function SelectMenu<T extends string = string>({
 }: SelectMenuProps<T>) {
   const [open, setOpen] = useState(false);
   const [openUpward, setOpenUpward] = useState(false);
+  const [menuStyle, setMenuStyle] = useState<CSSProperties | undefined>(undefined);
   const [activeIndex, setActiveIndex] = useState(-1);
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -43,11 +49,64 @@ export function SelectMenu<T extends string = string>({
 
   const selectedOption = options.find((opt) => opt.value === value);
 
+  const updatePosition = useCallback(() => {
+    const trigger = triggerRef.current;
+    const list = listRef.current;
+    if (!trigger) {
+      return;
+    }
+
+    const rect = trigger.getBoundingClientRect();
+    const viewportWidth = window.innerWidth;
+    const viewportHeight = window.innerHeight;
+    const availableWidth = Math.max(120, viewportWidth - VIEWPORT_PADDING * 2);
+
+    const spaceBelow = viewportHeight - rect.bottom - VIEWPORT_PADDING;
+    const spaceAbove = rect.top - VIEWPORT_PADDING;
+    const upward = spaceBelow < MENU_MAX_HEIGHT && spaceAbove > spaceBelow;
+    setOpenUpward(upward);
+
+    const maxHeight = Math.max(
+      120,
+      Math.min(MENU_MAX_HEIGHT, (upward ? spaceAbove : spaceBelow) - MENU_OFFSET),
+    );
+
+    const style: CSSProperties = {
+      maxWidth: `${availableWidth}px`,
+      maxHeight: `${maxHeight}px`,
+    };
+
+    if (upward) {
+      style.bottom = `${Math.max(VIEWPORT_PADDING, viewportHeight - rect.top + MENU_OFFSET)}px`;
+    } else {
+      style.top = `${Math.max(VIEWPORT_PADDING, rect.bottom + MENU_OFFSET)}px`;
+    }
+
+    if (menuMinWidth === "trigger") {
+      const targetWidth = Math.min(rect.width, availableWidth);
+      const maxLeft = viewportWidth - VIEWPORT_PADDING - targetWidth;
+      style.width = `${targetWidth}px`;
+      style.left = `${Math.max(VIEWPORT_PADDING, Math.min(rect.left, maxLeft))}px`;
+    } else {
+      const minWidth = Math.min(Math.max(rect.width, 176), availableWidth);
+      const measuredWidth = list
+        ? Math.min(Math.max(list.offsetWidth, minWidth), availableWidth)
+        : minWidth;
+      const preferredLeft = menuAlign === "right" ? rect.right - measuredWidth : rect.left;
+      const maxLeft = viewportWidth - VIEWPORT_PADDING - measuredWidth;
+      style.minWidth = `${minWidth}px`;
+      style.left = `${Math.max(VIEWPORT_PADDING, Math.min(preferredLeft, maxLeft))}px`;
+    }
+
+    setMenuStyle(style);
+  }, [menuAlign, menuMinWidth]);
+
   const openMenu = (initialIndex?: number) => {
     if (triggerRef.current) {
       const rect = triggerRef.current.getBoundingClientRect();
-      const spaceBelow = window.innerHeight - rect.bottom;
-      setOpenUpward(spaceBelow < 240 && rect.top > spaceBelow);
+      const spaceBelow = window.innerHeight - rect.bottom - VIEWPORT_PADDING;
+      const spaceAbove = rect.top - VIEWPORT_PADDING;
+      setOpenUpward(spaceBelow < MENU_MAX_HEIGHT && spaceAbove > spaceBelow);
     }
     if (initialIndex !== undefined) {
       setActiveIndex(initialIndex);
@@ -57,6 +116,19 @@ export function SelectMenu<T extends string = string>({
     }
     setOpen(true);
   };
+
+  useLayoutEffect(() => {
+    if (!open) {
+      return;
+    }
+    updatePosition();
+    window.addEventListener("resize", updatePosition);
+    window.addEventListener("scroll", updatePosition, true);
+    return () => {
+      window.removeEventListener("resize", updatePosition);
+      window.removeEventListener("scroll", updatePosition, true);
+    };
+  }, [open, updatePosition, options.length]);
 
   const closeMenu = useCallback((restoreFocus = false) => {
     setOpen(false);
@@ -169,12 +241,6 @@ export function SelectMenu<T extends string = string>({
       ? "rounded-md px-2.5 py-1.5 text-xs gap-1.5"
       : "rounded-lg px-3 py-2 text-sm gap-2";
 
-  const alignClasses = menuAlign === "right" ? "right-0" : "left-0";
-  const widthClasses =
-    menuMinWidth === "trigger"
-      ? "min-w-full max-w-[calc(100vw-2rem)]"
-      : "min-w-[11rem] w-max max-w-[calc(100vw-2rem)]";
-
   const activeDescendantId =
     open && resolvedActiveIndex >= 0 && resolvedActiveIndex < options.length
       ? `${listboxId}-opt-${resolvedActiveIndex}`
@@ -213,8 +279,9 @@ export function SelectMenu<T extends string = string>({
           id={listboxId}
           role="listbox"
           aria-label={ariaLabel}
-          className={`select-menu-popover absolute z-30 max-h-60 overflow-y-auto overscroll-contain rounded-xl border border-(--border-subtle) bg-(--bg-card) p-1.5 text-(--text-primary) shadow-xl ${alignClasses} ${widthClasses} ${
-            openUpward ? "bottom-full mb-1.5 origin-bottom" : "top-full mt-1.5 origin-top"
+          style={menuStyle}
+          className={`select-menu-popover fixed z-30 overflow-y-auto overscroll-contain rounded-xl border border-(--border-subtle) bg-(--bg-card) p-1.5 text-(--text-primary) shadow-xl ${
+            openUpward ? "origin-bottom" : "origin-top"
           }`}
         >
           {options.map((opt, idx) => {
