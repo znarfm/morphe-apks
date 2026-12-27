@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T10:53:50.540Z",
+  "generatedAt": "2026-12-27T11:02:23.989Z",
   "cliVersion": "2.8.0",
   "sources": [
     {
@@ -3829,7 +3829,7 @@
       "name": "Loki Patches",
       "url": "https://github.com/lokesh-sparrow/loki-patches",
       "prerelease": false,
-      "version": "v3.11.0",
+      "version": "v3.12.0",
       "apps": [
         {
           "packageName": "com.dv.adm",
@@ -3844,10 +3844,10 @@
           "packageName": "com.openai.chatgpt",
           "appName": "Chatgpt",
           "compatibleVersions": [
-            "1.2026.349",
-            "1.2026.342"
+            "1.2026.356",
+            "1.2026.349"
           ],
-          "recommendedVersion": "1.2026.342"
+          "recommendedVersion": "1.2026.349"
         },
         {
           "packageName": "com.cricbuzz.android",
@@ -3871,6 +3871,7 @@
           "packageName": "com.imo.android.imoimhd",
           "appName": "Imoimhd",
           "compatibleVersions": [
+            "2026.11.1048",
             "2026.10.1048"
           ],
           "recommendedVersion": "2026.10.1048"
@@ -3923,10 +3924,10 @@
           "packageName": "com.Splitwise.SplitwiseMobile",
           "appName": "Splitwise Mobile",
           "compatibleVersions": [
-            "26.12.1",
-            "26.11.3"
+            "26.12.2",
+            "26.12.1"
           ],
-          "recommendedVersion": "26.11.3"
+          "recommendedVersion": "26.12.1"
         },
         {
           "packageName": "net.dinglisch.android.taskerm",
@@ -3940,6 +3941,7 @@
           "packageName": "com.metalsoft.trackchecker_mobile",
           "appName": "Trackchecker Mobile",
           "compatibleVersions": [
+            "2.30.10",
             "2.30.7"
           ],
           "recommendedVersion": "2.30.7"
@@ -18278,25 +18280,6 @@
           ]
         },
         {
-          "name": "Skip the splash ad",
-          "description": "",
-          "compatiblePackages": [
-            "com.zhiliaoapp.musically"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": [
-            {
-              "key": "skip_splash_ad",
-              "title": "skip_splash_ad",
-              "description": "",
-              "type": "String",
-              "default": false,
-              "values": []
-            }
-          ]
-        },
-        {
           "name": "Drop the animated image cache",
           "description": "",
           "compatiblePackages": [
@@ -18310,6 +18293,25 @@
               "title": "drop_animated_image_cache",
               "description": "",
               "type": "File",
+              "default": false,
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "Skip the splash ad",
+          "description": "",
+          "compatiblePackages": [
+            "com.zhiliaoapp.musically"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "skip_splash_ad",
+              "title": "skip_splash_ad",
+              "description": "",
+              "type": "String",
               "default": false,
               "values": []
             }
@@ -20701,7 +20703,7 @@
           "options": []
         },
         {
-          "name": "Locket Film Tones",
+          "name": "Locket 3D LUT Photo Grading",
           "description": "",
           "compatiblePackages": [
             "com.locket.Locket"
@@ -20711,7 +20713,7 @@
           "options": []
         },
         {
-          "name": "Locket 3D LUT Photo Grading",
+          "name": "Locket Film Tones",
           "description": "",
           "compatiblePackages": [
             "com.locket.Locket"
@@ -21231,167 +21233,7 @@
           "options": []
         },
         {
-          "name": "Messenger View Stories Anonymously",
-          "description": "",
-          "compatiblePackages": [
-            "com.facebook.orca"
-          ],
-          "universal": false,
-          "enabledByDefault": false,
-          "options": []
-        },
-        {
           "name": "Messenger Hold Stories",
-          "description": "",
-          "compatiblePackages": [
-            "com.facebook.orca"
-          ],
-          "universal": false,
-          "enabledByDefault": false,
-          "options": []
-        },
-        {
-          "name": "Messenger Allow Screenshots",
-          "description": "",
-          "compatiblePackages": [
-            "com.facebook.orca"
-          ],
-          "universal": false,
-          "enabledByDefault": false,
-          "options": []
-        },
-        {
-          "name": "Messenger Block Screenshot Detection",
-          "description": "",
-          "compatiblePackages": [
-            "com.facebook.orca"
-          ],
-          "universal": false,
-          "enabledByDefault": false,
-          "options": []
-        },
-        {
-          "name": "Messenger Block Update Prompts",
-          "description": "",
-          "compatiblePackages": [
-            "com.facebook.orca"
-          ],
-          "universal": false,
-          "enabledByDefault": false,
-          "options": []
-        },
-        {
-          "name": "Messenger Full Quality Photos",
-          "description": "",
-          "compatiblePackages": [
-            "com.facebook.orca"
-          ],
-          "universal": false,
-          "enabledByDefault": false,
-          "options": []
-        },
-        {
-          "name": "Messenger Save Played Voice Messages",
-          "description": "",
-          "compatiblePackages": [
-            "com.facebook.orca"
-          ],
-          "universal": false,
-          "enabledByDefault": false,
-          "options": []
-        },
-        {
-          "name": "Messenger Open Links Externally",
-          "description": "",
-          "compatiblePackages": [
-            "com.facebook.orca"
-          ],
-          "universal": false,
-          "enabledByDefault": false,
-          "options": []
-        },
-        {
-          "name": "Messenger Keep a Message Log",
-          "description": "",
-          "compatiblePackages": [
-            "com.facebook.orca"
-          ],
-          "universal": false,
-          "enabledByDefault": false,
-          "options": []
-        },
-        {
-          "name": "Messenger Quiet Mode",
-          "description": "",
-          "compatiblePackages": [
-            "com.facebook.orca"
-          ],
-          "universal": false,
-          "enabledByDefault": false,
-          "options": []
-        },
-        {
-          "name": "Messenger Open Chat List From Notifications",
-          "description": "",
-          "compatiblePackages": [
-            "com.facebook.orca"
-          ],
-          "universal": false,
-          "enabledByDefault": false,
-          "options": []
-        },
-        {
-          "name": "Messenger Auto Reply",
-          "description": "",
-          "compatiblePackages": [
-            "com.facebook.orca"
-          ],
-          "universal": false,
-          "enabledByDefault": false,
-          "options": []
-        },
-        {
-          "name": "Messenger Custom Message Sound",
-          "description": "",
-          "compatiblePackages": [
-            "com.facebook.orca"
-          ],
-          "universal": false,
-          "enabledByDefault": false,
-          "options": []
-        },
-        {
-          "name": "Messenger Silence Group Chats",
-          "description": "",
-          "compatiblePackages": [
-            "com.facebook.orca"
-          ],
-          "universal": false,
-          "enabledByDefault": false,
-          "options": []
-        },
-        {
-          "name": "Messenger Hide Messages by Word",
-          "description": "",
-          "compatiblePackages": [
-            "com.facebook.orca"
-          ],
-          "universal": false,
-          "enabledByDefault": false,
-          "options": []
-        },
-        {
-          "name": "Messenger Blur Behind Menus",
-          "description": "",
-          "compatiblePackages": [
-            "com.facebook.orca"
-          ],
-          "universal": false,
-          "enabledByDefault": false,
-          "options": []
-        },
-        {
-          "name": "Messenger Limit Installed App List",
           "description": "",
           "compatiblePackages": [
             "com.facebook.orca"
@@ -21572,6 +21414,166 @@
         },
         {
           "name": "Messenger Hide Meta AI",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger View Stories Anonymously",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Allow Screenshots",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Block Screenshot Detection",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Block Update Prompts",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Full Quality Photos",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Save Played Voice Messages",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Open Links Externally",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Keep a Message Log",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Quiet Mode",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Open Chat List From Notifications",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Auto Reply",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Custom Message Sound",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Silence Group Chats",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Hide Messages by Word",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Blur Behind Menus",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Limit Installed App List",
           "description": "",
           "compatiblePackages": [
             "com.facebook.orca"
@@ -23054,7 +23056,7 @@
           "options": []
         },
         {
-          "name": "Restore Creations & Made-for-You archive",
+          "name": "Proactive on-device AI & MDD prefetcher",
           "description": "",
           "compatiblePackages": [
             "com.google.android.apps.photos"
@@ -23064,7 +23066,7 @@
           "options": []
         },
         {
-          "name": "Proactive on-device AI & MDD prefetcher",
+          "name": "Restore Creations & Made-for-You archive",
           "description": "",
           "compatiblePackages": [
             "com.google.android.apps.photos"
@@ -23461,7 +23463,7 @@
           "options": []
         },
         {
-          "name": "120Hz gallery refresh & keep viewer awake",
+          "name": "TV Cast 2-tap guard & double-back exit",
           "description": "",
           "compatiblePackages": [
             "com.google.android.apps.photos"
@@ -23471,7 +23473,7 @@
           "options": []
         },
         {
-          "name": "TV Cast 2-tap guard & double-back exit",
+          "name": "120Hz gallery refresh & keep viewer awake",
           "description": "",
           "compatiblePackages": [
             "com.google.android.apps.photos"
@@ -23803,7 +23805,27 @@
           "options": []
         },
         {
+          "name": "Protected Chat Screenshot & Copy Freedom",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
           "name": "Punycode Anti-Phishing & Link Redirect Sandbox",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "My Cloud PIN Lock, 10-Chat & Share Pinning",
           "description": "",
           "compatiblePackages": [
             "com.zing.zalo"
@@ -23833,36 +23855,6 @@
           "options": []
         },
         {
-          "name": "Recents Shield, Message Blur & Lockscreen Redactor",
-          "description": "",
-          "compatiblePackages": [
-            "com.zing.zalo"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
-          "name": "Protected Chat Screenshot & Copy Freedom",
-          "description": "",
-          "compatiblePackages": [
-            "com.zing.zalo"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
-          "name": "EXIF Scrubber, CCCD Mosaic & Local .kxv Vault",
-          "description": "",
-          "compatiblePackages": [
-            "com.zing.zalo"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
           "name": "1-Tap Master Ghost Mode & Stealth Receipts",
           "description": "",
           "compatiblePackages": [
@@ -23873,7 +23865,27 @@
           "options": []
         },
         {
+          "name": "Recents Shield, Message Blur & Lockscreen Redactor",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
           "name": "Stealth Story Viewer, Online Status & Peek",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "EXIF Scrubber, CCCD Mosaic & Local .kxv Vault",
           "description": "",
           "compatiblePackages": [
             "com.zing.zalo"
@@ -24074,16 +24086,6 @@
         },
         {
           "name": "Glass Inbox Filter Chips, Tags & Work Labels",
-          "description": "",
-          "compatiblePackages": [
-            "com.zing.zalo"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
-          "name": "My Cloud PIN Lock, 10-Chat & Share Pinning",
           "description": "",
           "compatiblePackages": [
             "com.zing.zalo"
@@ -24412,46 +24414,6 @@
           "options": []
         },
         {
-          "name": "Composer Translation and Checked Copy",
-          "description": "",
-          "compatiblePackages": [
-            "com.zing.zalo"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
-          "name": "Conversation Tints and Bubble Contrast",
-          "description": "",
-          "compatiblePackages": [
-            "com.zing.zalo"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
-          "name": "Wristwatch Video Speaker Routing",
-          "description": "",
-          "compatiblePackages": [
-            "com.zing.zalo"
-          ],
-          "universal": false,
-          "enabledByDefault": false,
-          "options": []
-        },
-        {
-          "name": "Visible Profile Image Export",
-          "description": "",
-          "compatiblePackages": [
-            "com.zing.zalo"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
           "name": "Offline Chat Image Text Search",
           "description": "",
           "compatiblePackages": [
@@ -24532,6 +24494,46 @@
         },
         {
           "name": "Metered Network Photo Rules",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Composer Translation and Checked Copy",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Conversation Tints and Bubble Contrast",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Wristwatch Video Speaker Routing",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Visible Profile Image Export",
           "description": "",
           "compatiblePackages": [
             "com.zing.zalo"
