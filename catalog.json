@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-27T11:02:23.989Z",
-  "cliVersion": "2.8.0",
+  "generatedAt": "2026-12-28T12:56:19.278Z",
+  "cliVersion": "2.9.0",
   "sources": [
     {
       "id": "morphe-official",
@@ -4910,7 +4910,7 @@
       "name": "Doom's Morphe Patches",
       "url": "https://github.com/rushiranpise/morphe-patches",
       "prerelease": false,
-      "version": "v1.24.0",
+      "version": "v1.25.0",
       "apps": [
         {
           "packageName": "com.aaenabler.app",
@@ -5084,9 +5084,9 @@
           "packageName": "com.paget96.batteryguru",
           "appName": "Batteryguru",
           "compatibleVersions": [
-            "2.5.0.9"
+            "2.5.1.5"
           ],
-          "recommendedVersion": "2.5.0.9"
+          "recommendedVersion": "2.5.1.5"
         },
         {
           "packageName": "it.mirko.beta",
@@ -6228,9 +6228,9 @@
           "packageName": "com.life360.android.safetymapd",
           "appName": "Safetymapd",
           "compatibleVersions": [
-            "26.45.0"
+            "26.48.0"
           ],
-          "recommendedVersion": "26.45.0"
+          "recommendedVersion": "26.48.0"
         },
         {
           "packageName": "com.mtv.sai",
@@ -7900,7 +7900,7 @@
           "options": []
         },
         {
-          "name": "GmsCore support",
+          "name": "MicroG support",
           "description": "",
           "compatiblePackages": [
             "com.google.android.apps.photos"
@@ -9298,7 +9298,7 @@
           "options": []
         },
         {
-          "name": "GmsCore support (MicroG)",
+          "name": "MicroG support (universal)",
           "description": "",
           "compatiblePackages": [],
           "universal": true,
@@ -9309,15 +9309,15 @@
               "title": "gmsCoreVendor",
               "description": "Which MicroG / GmsCore app is installed on your device. Check your device's app list for \"MicroG\" or \"GmsCore\" if unsure — most users should leave this as the default.",
               "type": "String",
-              "default": "app.revanced.android.gms",
+              "default": "app.morphe.android.gms",
               "values": [
                 {
-                  "label": "app.revanced.android.gms (default)",
-                  "value": "app.revanced.android.gms"
+                  "label": "app.morphe.android.gms (default)",
+                  "value": "app.morphe.android.gms"
                 },
                 {
-                  "label": "app.morphe.android.gms",
-                  "value": "app.morphe.android.gms"
+                  "label": "app.revanced.android.gms (MicroG 7 and older)",
+                  "value": "app.revanced.android.gms"
                 },
                 {
                   "label": "app.morphe.manager",
@@ -20412,8 +20412,16 @@
       "name": "KazeXor Patches",
       "url": "https://github.com/k4z3x0r/kazexor-patches",
       "prerelease": false,
-      "version": "v1.164.0",
+      "version": "v1.166.2",
       "apps": [
+        {
+          "packageName": "com.booking",
+          "appName": "Booking",
+          "compatibleVersions": [
+            "71.8.1"
+          ],
+          "recommendedVersion": "71.8.1"
+        },
         {
           "packageName": "com.locket.Locket",
           "appName": "Locket",
@@ -20422,14 +20430,6 @@
             "2.6.0"
           ],
           "recommendedVersion": "2.6.2"
-        },
-        {
-          "packageName": "com.lemon.lvoverseas",
-          "appName": "Lvoverseas",
-          "compatibleVersions": [
-            "20.8.0"
-          ],
-          "recommendedVersion": "20.8.0"
         },
         {
           "packageName": "com.netflix.mediaclient",
@@ -20466,33 +20466,93 @@
       ],
       "patches": [
         {
-          "name": "CapCut Creator Accessibility",
+          "name": "Booking Travel Controls",
           "description": "",
           "compatiblePackages": [
-            "com.lemon.lvoverseas"
+            "com.booking"
           ],
           "universal": false,
           "enabledByDefault": true,
           "options": []
         },
         {
-          "name": "CapCut Isolated Workspace",
+          "name": "Booking Stay Details Privacy",
           "description": "",
           "compatiblePackages": [
-            "com.lemon.lvoverseas"
+            "com.booking"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Booking Attraction Schedule Privacy",
+          "description": "",
+          "compatiblePackages": [
+            "com.booking"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Booking Flight Link Only",
+          "description": "",
+          "compatiblePackages": [
+            "com.booking"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Booking Readable Loading Status",
+          "description": "",
+          "compatiblePackages": [
+            "com.booking"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Booking Recent Search Limit",
+          "description": "",
+          "compatiblePackages": [
+            "com.booking"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Booking Reduced Press Motion",
+          "description": "",
+          "compatiblePackages": [
+            "com.booking"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Booking Summary Spacing",
+          "description": "",
+          "compatiblePackages": [
+            "com.booking"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Booking Isolated Travel Profile",
+          "description": "",
+          "compatiblePackages": [
+            "com.booking"
           ],
           "universal": false,
           "enabledByDefault": false,
-          "options": []
-        },
-        {
-          "name": "Locket Black System Bars",
-          "description": "",
-          "compatiblePackages": [
-            "com.locket.Locket"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
           "options": []
         },
         {
@@ -20551,6 +20611,16 @@
               "values": []
             }
           ]
+        },
+        {
+          "name": "Locket Black System Bars",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
         },
         {
           "name": "Locket Shorter Shutter Delay",
@@ -20703,7 +20773,7 @@
           "options": []
         },
         {
-          "name": "Locket 3D LUT Photo Grading",
+          "name": "Locket Full Photo Fit",
           "description": "",
           "compatiblePackages": [
             "com.locket.Locket"
@@ -20713,7 +20783,17 @@
           "options": []
         },
         {
-          "name": "Locket Film Tones",
+          "name": "Locket Extended Captions",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket 3D LUT Photo Grading",
           "description": "",
           "compatiblePackages": [
             "com.locket.Locket"
@@ -20803,6 +20883,16 @@
           "options": []
         },
         {
+          "name": "Locket Film Tones",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
           "name": "Locket Video Upload Size",
           "description": "",
           "compatiblePackages": [
@@ -20823,7 +20913,67 @@
           "options": []
         },
         {
-          "name": "Locket Local Gold & Upsell Blocker",
+          "name": "Locket Default Back Camera",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Battery Time Caption",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Time Caption Offset",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Weather Location Override",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Upload Failure Notice",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Custom Accent Colour",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Local Streak Number",
           "description": "",
           "compatiblePackages": [
             "com.locket.Locket"
@@ -20834,6 +20984,16 @@
         },
         {
           "name": "Locket Nimbus Startup Control",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Local Gold & Upsell Blocker",
           "description": "",
           "compatiblePackages": [
             "com.locket.Locket"
@@ -20933,6 +21093,96 @@
           "options": []
         },
         {
+          "name": "Locket Auto-Save Moments",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket History Video Sound",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Fix History Reactions",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Fix History Swipe Stall",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Streak Silencer",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Friend Nicknames",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Gallery Video Upload",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Limit Analytics",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Chat Peek",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
           "name": "Locket Stealth Moment & Chat Ghost",
           "description": "",
           "compatiblePackages": [
@@ -20993,7 +21243,7 @@
           "options": []
         },
         {
-          "name": "Locket Limit Analytics",
+          "name": "Locket Private Upload",
           "description": "",
           "compatiblePackages": [
             "com.locket.Locket"
@@ -21004,6 +21254,646 @@
         },
         {
           "name": "Locket Aurora Control Hub",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket High-Quality JPEG Thumbnails",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Profile Cache Stale Limit",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Camera Quality Setting",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Selfie Camera Setting",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Haptic Feedback Flag",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket History Friend Cards",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket QR Discovery Tooltips",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Seasonal Widget Frame",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Year of the Horse Icon",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Privacy Choices Setting",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Username Suggestions",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Username Tip Banner",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket History Ads Blocker",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Gold Subscribe Button Hider",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Promotional Popups Blocker",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Store Review Prompts Blocker",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Fresher Friend Cache",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Larger History Pages",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Groups Heartbeat Data Saver",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket QR Code Scanner",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket All History Share Destinations",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Full Screen Brightness",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Locket Auto-Save Sent Photos",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Locket Birthday Prompt Hider",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Caption Tips Hider",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Gold Badge Display",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Gold Entitlements Unlock",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Upsell Features Blocker",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Paywall V2 Blocker",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Caption Overlays Unlock",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Rollcall & Groups Unlock",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Longer Video Recording",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Raise Friend Limit",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Daily Reminders Blocker",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Early History Ads Blocker",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Ad Reporting Blocker",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Referral Popups Blocker",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket High Refresh Rate 120Hz",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Keep Screen Awake",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Mute Touch Haptics",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Locket Screenshot Privacy",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Locket Notification Privacy Shield",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Locket Ghost Mode Moment Views",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Locket Ghost Mode Chat Receipts",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Locket Camera Grid Overlay",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Camera Level Line",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket AppsFlyer Analytics Blocker",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Sentry Crash Telemetry Blocker",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket SSL Pinning Bypass",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket reCAPTCHA Gates Bypass",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Status Bar Pure Black",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Navigation Bar Pure Black",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Volume Up Self-Timer",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Locket Volume Down Self-Timer",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Locket Pocket Touch Lock",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Locket Landscape Orientation Lock",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Locket Widget Refresh Guard",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Locket Widget Battery Guard",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Locket Widget Rounded Corners",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Widget Night Dimmer",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Quick Settings Tile",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Launcher Settings Shortcut",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Profile Discovery Popups Blocker",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket History Cache Window",
           "description": "",
           "compatiblePackages": [
             "com.locket.Locket"
@@ -21044,6 +21934,86 @@
         },
         {
           "name": "Locket Multi-Window Support",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Viewfinder Tools",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Square Video Import",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Motion Photo Still",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Double Tap Like",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket History Search and Bookmarks",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Widget Double Tap Like",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Widget Friend Filter",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Camera Torch Hold",
           "description": "",
           "compatiblePackages": [
             "com.locket.Locket"
@@ -21213,6 +22183,26 @@
           "options": []
         },
         {
+          "name": "Messenger Lock Chats",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Show Unsent Messages",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
           "name": "Messenger Hide Avatar Stickers",
           "description": "",
           "compatiblePackages": [
@@ -21224,16 +22214,6 @@
         },
         {
           "name": "Messenger Hide AI Stickers",
-          "description": "",
-          "compatiblePackages": [
-            "com.facebook.orca"
-          ],
-          "universal": false,
-          "enabledByDefault": false,
-          "options": []
-        },
-        {
-          "name": "Messenger Hold Stories",
           "description": "",
           "compatiblePackages": [
             "com.facebook.orca"
@@ -21424,6 +22404,16 @@
         },
         {
           "name": "Messenger View Stories Anonymously",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Hold Stories",
           "description": "",
           "compatiblePackages": [
             "com.facebook.orca"
@@ -23056,7 +24046,7 @@
           "options": []
         },
         {
-          "name": "Proactive on-device AI & MDD prefetcher",
+          "name": "Restore Creations & Made-for-You archive",
           "description": "",
           "compatiblePackages": [
             "com.google.android.apps.photos"
@@ -23066,7 +24056,7 @@
           "options": []
         },
         {
-          "name": "Restore Creations & Made-for-You archive",
+          "name": "Proactive on-device AI & MDD prefetcher",
           "description": "",
           "compatiblePackages": [
             "com.google.android.apps.photos"
@@ -23292,6 +24282,16 @@
           ]
         },
         {
+          "name": "Fix wallpaper & permission crashes",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
           "name": "Custom app name & launcher icons",
           "description": "",
           "compatiblePackages": [
@@ -23403,16 +24403,16 @@
             {
               "key": "microgVariant",
               "title": "microgVariant",
-              "description": "Choose MicroG-RE (app.revanced.android.gms) or Morphe GmsCore (app.morphe.android.gms) for non-root phones, or Original MicroG on signature-spoofing custom ROMs.",
+              "description": "Choose MicroG-RE 8.0+ (app.morphe.android.gms) or legacy ReVanced (app.revanced.android.gms) for non-root phones, or Original MicroG on signature-spoofing custom ROMs.",
               "type": "String",
-              "default": "microg_re",
+              "default": "morphe_gms",
               "values": [
                 {
-                  "label": "MicroG-RE / ReVanced GmsCore (Non-Root — Recommended)",
+                  "label": "Legacy ReVanced GmsCore (fallback)",
                   "value": "microg_re"
                 },
                 {
-                  "label": "Morphe GmsCore (app.morphe.android.gms)",
+                  "label": "MicroG-RE 8.0+ (app.morphe.android.gms)",
                   "value": "morphe_gms"
                 },
                 {
@@ -23463,7 +24463,7 @@
           "options": []
         },
         {
-          "name": "TV Cast 2-tap guard & double-back exit",
+          "name": "120Hz gallery refresh & keep viewer awake",
           "description": "",
           "compatiblePackages": [
             "com.google.android.apps.photos"
@@ -23473,7 +24473,7 @@
           "options": []
         },
         {
-          "name": "120Hz gallery refresh & keep viewer awake",
+          "name": "TV Cast 2-tap guard & double-back exit",
           "description": "",
           "compatiblePackages": [
             "com.google.android.apps.photos"
@@ -23805,16 +24805,6 @@
           "options": []
         },
         {
-          "name": "Protected Chat Screenshot & Copy Freedom",
-          "description": "",
-          "compatiblePackages": [
-            "com.zing.zalo"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
           "name": "Punycode Anti-Phishing & Link Redirect Sandbox",
           "description": "",
           "compatiblePackages": [
@@ -23825,7 +24815,7 @@
           "options": []
         },
         {
-          "name": "My Cloud PIN Lock, 10-Chat & Share Pinning",
+          "name": "EXIF Scrubber, CCCD Mosaic & Local .kxv Vault",
           "description": "",
           "compatiblePackages": [
             "com.zing.zalo"
@@ -23855,16 +24845,6 @@
           "options": []
         },
         {
-          "name": "1-Tap Master Ghost Mode & Stealth Receipts",
-          "description": "",
-          "compatiblePackages": [
-            "com.zing.zalo"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
           "name": "Recents Shield, Message Blur & Lockscreen Redactor",
           "description": "",
           "compatiblePackages": [
@@ -23875,7 +24855,7 @@
           "options": []
         },
         {
-          "name": "Stealth Story Viewer, Online Status & Peek",
+          "name": "Protected Chat Screenshot & Copy Freedom",
           "description": "",
           "compatiblePackages": [
             "com.zing.zalo"
@@ -23885,7 +24865,17 @@
           "options": []
         },
         {
-          "name": "EXIF Scrubber, CCCD Mosaic & Local .kxv Vault",
+          "name": "1-Tap Master Ghost Mode & Stealth Receipts",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Stealth Story Viewer, Online Status & Peek",
           "description": "",
           "compatiblePackages": [
             "com.zing.zalo"
@@ -24086,6 +25076,16 @@
         },
         {
           "name": "Glass Inbox Filter Chips, Tags & Work Labels",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "My Cloud PIN Lock, 10-Chat & Share Pinning",
           "description": "",
           "compatiblePackages": [
             "com.zing.zalo"
@@ -24394,7 +25394,27 @@
           "options": []
         },
         {
-          "name": "Confirm Calls in Floating Chats",
+          "name": "Custom Location Picker (Map, Search & Coordinates)",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Per-Conversation Notifications & Inbox Typing",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Smartwatch Call Notice & Bluetooth Audio Guard",
           "description": "",
           "compatiblePackages": [
             "com.zing.zalo"
@@ -24405,6 +25425,56 @@
         },
         {
           "name": "Sculpted Glass Chat Controls",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Confirm Calls in Floating Chats",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Composer Translation and Checked Copy",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Conversation Tints and Bubble Contrast",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Wristwatch Video Speaker Routing",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Visible Profile Image Export",
           "description": "",
           "compatiblePackages": [
             "com.zing.zalo"
@@ -24494,46 +25564,6 @@
         },
         {
           "name": "Metered Network Photo Rules",
-          "description": "",
-          "compatiblePackages": [
-            "com.zing.zalo"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
-          "name": "Composer Translation and Checked Copy",
-          "description": "",
-          "compatiblePackages": [
-            "com.zing.zalo"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
-          "name": "Conversation Tints and Bubble Contrast",
-          "description": "",
-          "compatiblePackages": [
-            "com.zing.zalo"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
-          "name": "Wristwatch Video Speaker Routing",
-          "description": "",
-          "compatiblePackages": [
-            "com.zing.zalo"
-          ],
-          "universal": false,
-          "enabledByDefault": false,
-          "options": []
-        },
-        {
-          "name": "Visible Profile Image Export",
           "description": "",
           "compatiblePackages": [
             "com.zing.zalo"
