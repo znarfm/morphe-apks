@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T12:56:19.278Z",
+  "generatedAt": "2026-12-29T12:13:35.877Z",
   "cliVersion": "2.9.0",
   "sources": [
     {
@@ -3829,7 +3829,7 @@
       "name": "Loki Patches",
       "url": "https://github.com/lokesh-sparrow/loki-patches",
       "prerelease": false,
-      "version": "v3.12.0",
+      "version": "v3.12.2",
       "apps": [
         {
           "packageName": "com.dv.adm",
@@ -4165,16 +4165,6 @@
           ]
         },
         {
-          "name": "Pixel features (Gboard)",
-          "description": "",
-          "compatiblePackages": [
-            "com.google.android.inputmethod.latin"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
           "name": "Pixel look (Gboard)",
           "description": "",
           "compatiblePackages": [
@@ -4186,6 +4176,16 @@
         },
         {
           "name": "Clipboard history (Gboard)",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.inputmethod.latin"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Pixel features (Gboard)",
           "description": "",
           "compatiblePackages": [
             "com.google.android.inputmethod.latin"
@@ -18337,6 +18337,16 @@
           ]
         },
         {
+          "name": "Block P2P video relay",
+          "description": "",
+          "compatiblePackages": [
+            "com.zhiliaoapp.musically"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
           "name": "Remove content credential and card scanner assets",
           "description": "",
           "compatiblePackages": [
@@ -18387,16 +18397,6 @@
         },
         {
           "name": "Remove creation tools",
-          "description": "",
-          "compatiblePackages": [
-            "com.zhiliaoapp.musically"
-          ],
-          "universal": false,
-          "enabledByDefault": false,
-          "options": []
-        },
-        {
-          "name": "Block P2P video relay",
           "description": "",
           "compatiblePackages": [
             "com.zhiliaoapp.musically"
@@ -20633,26 +20633,6 @@
           "options": []
         },
         {
-          "name": "Locket Mute Camera Sounds",
-          "description": "",
-          "compatiblePackages": [
-            "com.locket.Locket"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
-          "name": "Locket Horizontal Photo Flip",
-          "description": "",
-          "compatiblePackages": [
-            "com.locket.Locket"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
           "name": "Locket Ultra-Wide Lens",
           "description": "",
           "compatiblePackages": [
@@ -20784,6 +20764,26 @@
         },
         {
           "name": "Locket Extended Captions",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Mute Camera Sounds",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Horizontal Photo Flip",
           "description": "",
           "compatiblePackages": [
             "com.locket.Locket"
@@ -20993,16 +20993,6 @@
           "options": []
         },
         {
-          "name": "Locket Local Gold & Upsell Blocker",
-          "description": "",
-          "compatiblePackages": [
-            "com.locket.Locket"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
           "name": "Locket Music Captions",
           "description": "",
           "compatiblePackages": [
@@ -21014,6 +21004,16 @@
         },
         {
           "name": "Locket Caption Templates",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Local Gold & Upsell Blocker",
           "description": "",
           "compatiblePackages": [
             "com.locket.Locket"
@@ -24106,7 +24106,7 @@
           "options": []
         },
         {
-          "name": "DCIM Camera roll & per-folder backup control",
+          "name": "Lift 200 MiB media cap to 10 GiB (4K)",
           "description": "",
           "compatiblePackages": [
             "com.google.android.apps.photos"
@@ -24117,16 +24117,6 @@
         },
         {
           "name": "Local, SD card & USB OTG media scanner",
-          "description": "",
-          "compatiblePackages": [
-            "com.google.android.apps.photos"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
-          "name": "Lift 200 MiB media cap to 10 GiB (4K)",
           "description": "",
           "compatiblePackages": [
             "com.google.android.apps.photos"
@@ -24186,7 +24176,7 @@
           "options": []
         },
         {
-          "name": "Clean share, EXIF scrub, link sanitizer & profiles",
+          "name": "DCIM Camera roll & per-folder backup control",
           "description": "",
           "compatiblePackages": [
             "com.google.android.apps.photos"
@@ -24217,6 +24207,16 @@
         },
         {
           "name": "Safe Delete & Cloud-Sync 2-tap warning guard",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Clean share, EXIF scrub, link sanitizer & profiles",
           "description": "",
           "compatiblePackages": [
             "com.google.android.apps.photos"
@@ -24493,16 +24493,6 @@
           "options": []
         },
         {
-          "name": "MX-style edge brightness & volume viewer gestures",
-          "description": "",
-          "compatiblePackages": [
-            "com.google.android.apps.photos"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
           "name": "Live EXIF & camera info viewer HUD",
           "description": "",
           "compatiblePackages": [
@@ -24571,6 +24561,16 @@
               "values": []
             }
           ]
+        },
+        {
+          "name": "MX-style edge brightness & volume viewer gestures",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.photos"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
         },
         {
           "name": "Accessible Share Actions",
@@ -24815,26 +24815,6 @@
           "options": []
         },
         {
-          "name": "EXIF Scrubber, CCCD Mosaic & Local .kxv Vault",
-          "description": "",
-          "compatiblePackages": [
-            "com.zing.zalo"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
-          "name": "Biometric Chat & App Lock",
-          "description": "",
-          "compatiblePackages": [
-            "com.zing.zalo"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
           "name": "Passcode Relock Grace Timer",
           "description": "",
           "compatiblePackages": [
@@ -24845,7 +24825,7 @@
           "options": []
         },
         {
-          "name": "Recents Shield, Message Blur & Lockscreen Redactor",
+          "name": "EXIF Scrubber, CCCD Mosaic & Local .kxv Vault",
           "description": "",
           "compatiblePackages": [
             "com.zing.zalo"
@@ -24865,7 +24845,7 @@
           "options": []
         },
         {
-          "name": "1-Tap Master Ghost Mode & Stealth Receipts",
+          "name": "Stealth Story Viewer, Online Status & Peek",
           "description": "",
           "compatiblePackages": [
             "com.zing.zalo"
@@ -24875,7 +24855,27 @@
           "options": []
         },
         {
-          "name": "Stealth Story Viewer, Online Status & Peek",
+          "name": "Recents Shield, Message Blur & Lockscreen Redactor",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Biometric Chat & App Lock",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "1-Tap Master Ghost Mode & Stealth Receipts",
           "description": "",
           "compatiblePackages": [
             "com.zing.zalo"
@@ -25444,6 +25444,66 @@
           "options": []
         },
         {
+          "name": "Conversation Notification Groups and Quiet Hours",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Highlighted Chat Filter",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Draft Countdown and Text Attachments",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Chat Attachment Audit and PDF Export",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Local OA List and Timed Chat Mute",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Metered Network Photo Rules",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
           "name": "Composer Translation and Checked Copy",
           "description": "",
           "compatiblePackages": [
@@ -25511,66 +25571,6 @@
               "values": []
             }
           ]
-        },
-        {
-          "name": "Conversation Notification Groups and Quiet Hours",
-          "description": "",
-          "compatiblePackages": [
-            "com.zing.zalo"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
-          "name": "Highlighted Chat Filter",
-          "description": "",
-          "compatiblePackages": [
-            "com.zing.zalo"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
-          "name": "Draft Countdown and Text Attachments",
-          "description": "",
-          "compatiblePackages": [
-            "com.zing.zalo"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
-          "name": "Chat Attachment Audit and PDF Export",
-          "description": "",
-          "compatiblePackages": [
-            "com.zing.zalo"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
-          "name": "Local OA List and Timed Chat Mute",
-          "description": "",
-          "compatiblePackages": [
-            "com.zing.zalo"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
-          "name": "Metered Network Photo Rules",
-          "description": "",
-          "compatiblePackages": [
-            "com.zing.zalo"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
         }
       ]
     }
