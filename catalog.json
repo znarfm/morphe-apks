@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T12:13:35.877Z",
+  "generatedAt": "2026-12-30T11:42:09.895Z",
   "cliVersion": "2.9.0",
   "sources": [
     {
@@ -4165,6 +4165,16 @@
           ]
         },
         {
+          "name": "Pixel features (Gboard)",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.inputmethod.latin"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
           "name": "Pixel look (Gboard)",
           "description": "",
           "compatiblePackages": [
@@ -4176,16 +4186,6 @@
         },
         {
           "name": "Clipboard history (Gboard)",
-          "description": "",
-          "compatiblePackages": [
-            "com.google.android.inputmethod.latin"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
-          "name": "Pixel features (Gboard)",
           "description": "",
           "compatiblePackages": [
             "com.google.android.inputmethod.latin"
@@ -18337,16 +18337,6 @@
           ]
         },
         {
-          "name": "Block P2P video relay",
-          "description": "",
-          "compatiblePackages": [
-            "com.zhiliaoapp.musically"
-          ],
-          "universal": false,
-          "enabledByDefault": false,
-          "options": []
-        },
-        {
           "name": "Remove content credential and card scanner assets",
           "description": "",
           "compatiblePackages": [
@@ -18397,6 +18387,16 @@
         },
         {
           "name": "Remove creation tools",
+          "description": "",
+          "compatiblePackages": [
+            "com.zhiliaoapp.musically"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Block P2P video relay",
           "description": "",
           "compatiblePackages": [
             "com.zhiliaoapp.musically"
@@ -20633,6 +20633,26 @@
           "options": []
         },
         {
+          "name": "Locket Mute Camera Sounds",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Locket Horizontal Photo Flip",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
           "name": "Locket Ultra-Wide Lens",
           "description": "",
           "compatiblePackages": [
@@ -20764,26 +20784,6 @@
         },
         {
           "name": "Locket Extended Captions",
-          "description": "",
-          "compatiblePackages": [
-            "com.locket.Locket"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
-          "name": "Locket Mute Camera Sounds",
-          "description": "",
-          "compatiblePackages": [
-            "com.locket.Locket"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
-          "name": "Locket Horizontal Photo Flip",
           "description": "",
           "compatiblePackages": [
             "com.locket.Locket"
@@ -20993,6 +20993,16 @@
           "options": []
         },
         {
+          "name": "Locket Local Gold & Upsell Blocker",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
           "name": "Locket Music Captions",
           "description": "",
           "compatiblePackages": [
@@ -21004,16 +21014,6 @@
         },
         {
           "name": "Locket Caption Templates",
-          "description": "",
-          "compatiblePackages": [
-            "com.locket.Locket"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
-          "name": "Locket Local Gold & Upsell Blocker",
           "description": "",
           "compatiblePackages": [
             "com.locket.Locket"
@@ -21273,6 +21273,16 @@
           "options": []
         },
         {
+          "name": "Locket Selfie Camera Setting",
+          "description": "",
+          "compatiblePackages": [
+            "com.locket.Locket"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
           "name": "Locket Profile Cache Stale Limit",
           "description": "",
           "compatiblePackages": [
@@ -21284,16 +21294,6 @@
         },
         {
           "name": "Locket Camera Quality Setting",
-          "description": "",
-          "compatiblePackages": [
-            "com.locket.Locket"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
-          "name": "Locket Selfie Camera Setting",
           "description": "",
           "compatiblePackages": [
             "com.locket.Locket"
@@ -22573,16 +22573,6 @@
           "options": []
         },
         {
-          "name": "Messenger Separate Install",
-          "description": "",
-          "compatiblePackages": [
-            "com.facebook.orca"
-          ],
-          "universal": false,
-          "enabledByDefault": false,
-          "options": []
-        },
-        {
           "name": "Messenger Read-only Address Book",
           "description": "",
           "compatiblePackages": [
@@ -22701,6 +22691,16 @@
         },
         {
           "name": "Messenger Stop Device ID Sharing",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Messenger Separate Install",
           "description": "",
           "compatiblePackages": [
             "com.facebook.orca"
@@ -24046,7 +24046,7 @@
           "options": []
         },
         {
-          "name": "Restore Creations & Made-for-You archive",
+          "name": "Proactive on-device AI & MDD prefetcher",
           "description": "",
           "compatiblePackages": [
             "com.google.android.apps.photos"
@@ -24056,7 +24056,7 @@
           "options": []
         },
         {
-          "name": "Proactive on-device AI & MDD prefetcher",
+          "name": "Restore Creations & Made-for-You archive",
           "description": "",
           "compatiblePackages": [
             "com.google.android.apps.photos"
@@ -24106,7 +24106,7 @@
           "options": []
         },
         {
-          "name": "Lift 200 MiB media cap to 10 GiB (4K)",
+          "name": "Local, SD card & USB OTG media scanner",
           "description": "",
           "compatiblePackages": [
             "com.google.android.apps.photos"
@@ -24116,7 +24116,7 @@
           "options": []
         },
         {
-          "name": "Local, SD card & USB OTG media scanner",
+          "name": "Lift 200 MiB media cap to 10 GiB (4K)",
           "description": "",
           "compatiblePackages": [
             "com.google.android.apps.photos"
@@ -24186,7 +24186,7 @@
           "options": []
         },
         {
-          "name": "Biometric & PBKDF2 PIN app lock",
+          "name": "Clean share, EXIF scrub, link sanitizer & profiles",
           "description": "",
           "compatiblePackages": [
             "com.google.android.apps.photos"
@@ -24216,7 +24216,7 @@
           "options": []
         },
         {
-          "name": "Clean share, EXIF scrub, link sanitizer & profiles",
+          "name": "Biometric & PBKDF2 PIN app lock",
           "description": "",
           "compatiblePackages": [
             "com.google.android.apps.photos"
@@ -24815,37 +24815,7 @@
           "options": []
         },
         {
-          "name": "Passcode Relock Grace Timer",
-          "description": "",
-          "compatiblePackages": [
-            "com.zing.zalo"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
-          "name": "EXIF Scrubber, CCCD Mosaic & Local .kxv Vault",
-          "description": "",
-          "compatiblePackages": [
-            "com.zing.zalo"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
-          "name": "Protected Chat Screenshot & Copy Freedom",
-          "description": "",
-          "compatiblePackages": [
-            "com.zing.zalo"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
-          "name": "Stealth Story Viewer, Online Status & Peek",
+          "name": "Biometric Chat & App Lock",
           "description": "",
           "compatiblePackages": [
             "com.zing.zalo"
@@ -24865,7 +24835,27 @@
           "options": []
         },
         {
-          "name": "Biometric Chat & App Lock",
+          "name": "EXIF Scrubber, CCCD Mosaic & Local .kxv Vault",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Passcode Relock Grace Timer",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Protected Chat Screenshot & Copy Freedom",
           "description": "",
           "compatiblePackages": [
             "com.zing.zalo"
@@ -24876,6 +24866,16 @@
         },
         {
           "name": "1-Tap Master Ghost Mode & Stealth Receipts",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Stealth Story Viewer, Online Status & Peek",
           "description": "",
           "compatiblePackages": [
             "com.zing.zalo"
