@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T12:04:08.806Z",
+  "generatedAt": "2027-01-01T12:28:05.226Z",
   "cliVersion": "2.9.0",
   "sources": [
     {
@@ -18623,25 +18623,6 @@
           ]
         },
         {
-          "name": "Skip the splash ad",
-          "description": "",
-          "compatiblePackages": [
-            "com.zhiliaoapp.musically"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": [
-            {
-              "key": "skip_splash_ad",
-              "title": "skip_splash_ad",
-              "description": "",
-              "type": "String",
-              "default": false,
-              "values": []
-            }
-          ]
-        },
-        {
           "name": "Limit background traffic",
           "description": "",
           "compatiblePackages": [
@@ -18661,6 +18642,25 @@
             {
               "key": "limit_background_traffic",
               "title": "limit_background_traffic",
+              "description": "",
+              "type": "String",
+              "default": false,
+              "values": []
+            }
+          ]
+        },
+        {
+          "name": "Skip the splash ad",
+          "description": "",
+          "compatiblePackages": [
+            "com.zhiliaoapp.musically"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": [
+            {
+              "key": "skip_splash_ad",
+              "title": "skip_splash_ad",
               "description": "",
               "type": "String",
               "default": false,
@@ -20842,7 +20842,7 @@
       "name": "KazeXor Patches",
       "url": "https://github.com/k4z3x0r/kazexor-patches",
       "prerelease": false,
-      "version": "v1.167.0",
+      "version": "v1.168.0",
       "apps": [
         {
           "packageName": "com.booking",
@@ -21065,6 +21065,16 @@
           "options": []
         },
         {
+          "name": "Facebook Lite PYMK And Suggestions Hider",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.lite"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
           "name": "Facebook Lite Keyword Content Filter",
           "description": "",
           "compatiblePackages": [
@@ -21076,16 +21086,6 @@
         },
         {
           "name": "Facebook Lite Upsell And Backup Nudge Blocker",
-          "description": "",
-          "compatiblePackages": [
-            "com.facebook.lite"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
-          "name": "Facebook Lite PYMK And Suggestions Hider",
           "description": "",
           "compatiblePackages": [
             "com.facebook.lite"
@@ -21245,6 +21245,16 @@
           "options": []
         },
         {
+          "name": "Facebook Lite Direct Creator Profile Router",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.lite"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
           "name": "Facebook Lite Short Video Scrubber Bar",
           "description": "",
           "compatiblePackages": [
@@ -21276,16 +21286,6 @@
         },
         {
           "name": "Facebook Lite Doomscroll Focus Guard",
-          "description": "",
-          "compatiblePackages": [
-            "com.facebook.lite"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
-          "name": "Facebook Lite Direct Creator Profile Router",
           "description": "",
           "compatiblePackages": [
             "com.facebook.lite"
@@ -21495,16 +21495,6 @@
           "options": []
         },
         {
-          "name": "Facebook Lite Custom Launcher Label",
-          "description": "",
-          "compatiblePackages": [
-            "com.facebook.lite"
-          ],
-          "universal": false,
-          "enabledByDefault": false,
-          "options": []
-        },
-        {
           "name": "Facebook Lite Side-by-Side Clone Package",
           "description": "",
           "compatiblePackages": [
@@ -21526,6 +21516,16 @@
         },
         {
           "name": "Facebook Lite Meta Ecosystem Coexistence",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.lite"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Facebook Lite Custom Launcher Label",
           "description": "",
           "compatiblePackages": [
             "com.facebook.lite"
@@ -21650,26 +21650,6 @@
           "options": []
         },
         {
-          "name": "Hide bottom Meet & Chat tabs",
-          "description": "",
-          "compatiblePackages": [
-            "com.google.android.gm"
-          ],
-          "universal": false,
-          "enabledByDefault": false,
-          "options": []
-        },
-        {
-          "name": "Biometric & PIN mail lock",
-          "description": "",
-          "compatiblePackages": [
-            "com.google.android.gm"
-          ],
-          "universal": false,
-          "enabledByDefault": false,
-          "options": []
-        },
-        {
           "name": "Privacy recents shield",
           "description": "",
           "compatiblePackages": [
@@ -21700,7 +21680,27 @@
           "options": []
         },
         {
-          "name": "Hide AI",
+          "name": "Hide bottom Meet & Chat tabs",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.gm"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Biometric & PIN mail lock",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.gm"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": []
+        },
+        {
+          "name": "Hide upsells",
           "description": "",
           "compatiblePackages": [
             "com.google.android.gm"
@@ -21710,7 +21710,7 @@
           "options": []
         },
         {
-          "name": "Hide upsells",
+          "name": "Hide AI",
           "description": "",
           "compatiblePackages": [
             "com.google.android.gm"
@@ -21818,16 +21818,6 @@
           "options": []
         },
         {
-          "name": "Instagram Hide Instants Shelf",
-          "description": "",
-          "compatiblePackages": [
-            "com.instagram.android"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
           "name": "Instagram Hide Notes on Profile Avatars",
           "description": "",
           "compatiblePackages": [
@@ -21839,6 +21829,16 @@
         },
         {
           "name": "Instagram Hide Notes Tray in Inbox",
+          "description": "",
+          "compatiblePackages": [
+            "com.instagram.android"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Instagram Hide Instants Shelf",
           "description": "",
           "compatiblePackages": [
             "com.instagram.android"
@@ -22158,6 +22158,16 @@
           "options": []
         },
         {
+          "name": "Instagram Double-Back Exit Guard",
+          "description": "",
+          "compatiblePackages": [
+            "com.instagram.android"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
           "name": "Instagram Mute Heart & UI Haptics",
           "description": "",
           "compatiblePackages": [
@@ -22179,16 +22189,6 @@
         },
         {
           "name": "Instagram Ear Health Safe Volume Ceiling",
-          "description": "",
-          "compatiblePackages": [
-            "com.instagram.android"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
-          "name": "Instagram Double-Back Exit Guard",
           "description": "",
           "compatiblePackages": [
             "com.instagram.android"
@@ -22358,7 +22358,7 @@
           "options": []
         },
         {
-          "name": "Instagram Recalled DM Vault & View-Once Archive",
+          "name": "Instagram Accidental Like, Follow & Call Guard",
           "description": "",
           "compatiblePackages": [
             "com.instagram.android"
@@ -22368,7 +22368,7 @@
           "options": []
         },
         {
-          "name": "Instagram Accidental Like, Follow & Call Guard",
+          "name": "Instagram Recalled DM Vault & View-Once Archive",
           "description": "",
           "compatiblePackages": [
             "com.instagram.android"
@@ -22478,6 +22478,16 @@
           "options": []
         },
         {
+          "name": "Instagram Hide Instants Read Receipts",
+          "description": "",
+          "compatiblePackages": [
+            "com.instagram.android"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
           "name": "Instagram Block Reels Watch History Pings",
           "description": "",
           "compatiblePackages": [
@@ -22499,16 +22509,6 @@
         },
         {
           "name": "Instagram Block Blend Visit Reporting",
-          "description": "",
-          "compatiblePackages": [
-            "com.instagram.android"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
-          "name": "Instagram Hide Instants Read Receipts",
           "description": "",
           "compatiblePackages": [
             "com.instagram.android"
@@ -22638,7 +22638,7 @@
           "options": []
         },
         {
-          "name": "Instagram Ghost Story Viewer Shield",
+          "name": "Instagram Ghost DM Read-Receipt Blocker",
           "description": "",
           "compatiblePackages": [
             "com.instagram.android"
@@ -22648,7 +22648,7 @@
           "options": []
         },
         {
-          "name": "Instagram Ghost DM Read-Receipt Blocker",
+          "name": "Instagram Ghost Story Viewer Shield",
           "description": "",
           "compatiblePackages": [
             "com.instagram.android"
@@ -22718,7 +22718,17 @@
           "options": []
         },
         {
-          "name": "Instagram Anonymous Live & Instants Shield",
+          "name": "Instagram Stealth Active Status & Online Ledger",
+          "description": "",
+          "compatiblePackages": [
+            "com.instagram.android"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Instagram Watch & Feed History Blocker",
           "description": "",
           "compatiblePackages": [
             "com.instagram.android"
@@ -22748,17 +22758,7 @@
           "options": []
         },
         {
-          "name": "Instagram Stealth Active Status & Online Ledger",
-          "description": "",
-          "compatiblePackages": [
-            "com.instagram.android"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
-          "name": "Instagram Watch & Feed History Blocker",
+          "name": "Instagram Anonymous Live & Instants Shield",
           "description": "",
           "compatiblePackages": [
             "com.instagram.android"
@@ -22858,6 +22858,25 @@
           "options": []
         },
         {
+          "name": "Instagram Custom Version Code Override",
+          "description": "",
+          "compatiblePackages": [
+            "com.instagram.android"
+          ],
+          "universal": false,
+          "enabledByDefault": false,
+          "options": [
+            {
+              "key": "customVersionCode",
+              "title": "customVersionCode",
+              "description": "Numeric android:versionCode written to AndroidManifest.xml to prevent unintended store overwrites.",
+              "type": "String",
+              "default": "999999999",
+              "values": []
+            }
+          ]
+        },
+        {
           "name": "Instagram Strip Unused Manifest Permissions",
           "description": "",
           "compatiblePackages": [
@@ -22876,25 +22895,6 @@
           "universal": false,
           "enabledByDefault": true,
           "options": []
-        },
-        {
-          "name": "Instagram Custom Version Code Override",
-          "description": "",
-          "compatiblePackages": [
-            "com.instagram.android"
-          ],
-          "universal": false,
-          "enabledByDefault": false,
-          "options": [
-            {
-              "key": "customVersionCode",
-              "title": "customVersionCode",
-              "description": "Numeric android:versionCode written to AndroidManifest.xml to prevent unintended store overwrites.",
-              "type": "String",
-              "default": "999999999",
-              "values": []
-            }
-          ]
         },
         {
           "name": "Instagram Virtual GPS Location Spoofer",
@@ -23671,7 +23671,7 @@
           "options": []
         },
         {
-          "name": "Locket High-Quality JPEG Thumbnails",
+          "name": "Locket Selfie Camera Setting",
           "description": "",
           "compatiblePackages": [
             "com.locket.Locket"
@@ -23681,7 +23681,7 @@
           "options": []
         },
         {
-          "name": "Locket Selfie Camera Setting",
+          "name": "Locket High-Quality JPEG Thumbnails",
           "description": "",
           "compatiblePackages": [
             "com.locket.Locket"
@@ -23981,7 +23981,7 @@
           "options": []
         },
         {
-          "name": "Locket Raise Friend Limit",
+          "name": "Locket Camera Quality Setting",
           "description": "",
           "compatiblePackages": [
             "com.locket.Locket"
@@ -23991,7 +23991,7 @@
           "options": []
         },
         {
-          "name": "Locket Camera Quality Setting",
+          "name": "Locket Raise Friend Limit",
           "description": "",
           "compatiblePackages": [
             "com.locket.Locket"
@@ -24481,7 +24481,7 @@
           "options": []
         },
         {
-          "name": "Collapsed Search, Elevated Nav Controls & Full POI Discovery",
+          "name": "Universal Nav Vehicle Avatar, Hybrid Theme & Freeform Status",
           "description": "",
           "compatiblePackages": [
             "com.google.android.apps.maps"
@@ -24491,7 +24491,7 @@
           "options": []
         },
         {
-          "name": "Universal Nav Vehicle Avatar, Hybrid Theme & Freeform Status",
+          "name": "Collapsed Search, Elevated Nav Controls & Full POI Discovery",
           "description": "",
           "compatiblePackages": [
             "com.google.android.apps.maps"
@@ -24591,17 +24591,7 @@
           "options": []
         },
         {
-          "name": "VietMap Live & WYN Non-Root Alert Widget Companion",
-          "description": "",
-          "compatiblePackages": [
-            "com.google.android.apps.maps"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
-          "name": "G-Force Telemetry, Impact Guard & 1-Tap Emergency SOS",
+          "name": "Offline GPX Recorder, Importer & Waypoint Notes Vault",
           "description": "",
           "compatiblePackages": [
             "com.google.android.apps.maps"
@@ -24621,7 +24611,7 @@
           "options": []
         },
         {
-          "name": "Offline Parked-Car Saver, Meter & Digital Compass Radar",
+          "name": "VietMap Live & WYN Non-Root Alert Widget Companion",
           "description": "",
           "compatiblePackages": [
             "com.google.android.apps.maps"
@@ -24631,7 +24621,7 @@
           "options": []
         },
         {
-          "name": "GNSS Satellite Skyplot Radar, Anti-Spoof & Tunnel Dead-Reckoning",
+          "name": "Offline Parked-Car Saver, Meter & Digital Compass Radar",
           "description": "",
           "compatiblePackages": [
             "com.google.android.apps.maps"
@@ -24651,7 +24641,17 @@
           "options": []
         },
         {
-          "name": "Offline GPX Recorder, Importer & Waypoint Notes Vault",
+          "name": "G-Force Telemetry, Impact Guard & 1-Tap Emergency SOS",
+          "description": "",
+          "compatiblePackages": [
+            "com.google.android.apps.maps"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "GNSS Satellite Skyplot Radar, Anti-Spoof & Tunnel Dead-Reckoning",
           "description": "",
           "compatiblePackages": [
             "com.google.android.apps.maps"
@@ -25014,16 +25014,12 @@
             {
               "key": "microgVariant",
               "title": "microgVariant",
-              "description": "Choose MicroG-RE (app.revanced.android.gms) or Morphe GmsCore (app.morphe.android.gms) for non-root phones, or Original MicroG on signature-spoofing custom ROMs.",
+              "description": "Choose Morphe MicroG (app.morphe.android.gms) for non-root phones, or Original MicroG on signature-spoofing custom ROMs.",
               "type": "String",
-              "default": "microg_re",
+              "default": "morphe_gms",
               "values": [
                 {
-                  "label": "MicroG-RE / ReVanced GmsCore (Non-Root Side-by-Side)",
-                  "value": "microg_re"
-                },
-                {
-                  "label": "Morphe GmsCore (app.morphe.android.gms)",
+                  "label": "Morphe MicroG (app.morphe.android.gms, Non-Root — Recommended)",
                   "value": "morphe_gms"
                 },
                 {
@@ -25682,7 +25678,17 @@
           "options": []
         },
         {
-          "name": "Privacy anti-peep blur mode",
+          "name": "Free voice playback speed (0.75x-3.0x)",
+          "description": "",
+          "compatiblePackages": [
+            "com.facebook.orca"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Quick macros & slash commands",
           "description": "",
           "compatiblePackages": [
             "com.facebook.orca"
@@ -25702,17 +25708,7 @@
           "options": []
         },
         {
-          "name": "Free voice playback speed (0.75x-3.0x)",
-          "description": "",
-          "compatiblePackages": [
-            "com.facebook.orca"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
-          "name": "Quick macros & slash commands",
+          "name": "Privacy anti-peep blur mode",
           "description": "",
           "compatiblePackages": [
             "com.facebook.orca"
@@ -25822,7 +25818,7 @@
           "options": []
         },
         {
-          "name": "Sensitive data leak guard (CCCD / Card / OTP)",
+          "name": "Pre-send photo anti-fraud watermark",
           "description": "",
           "compatiblePackages": [
             "com.facebook.orca"
@@ -25832,7 +25828,7 @@
           "options": []
         },
         {
-          "name": "Pre-send photo anti-fraud watermark",
+          "name": "Sensitive data leak guard (CCCD / Card / OTP)",
           "description": "",
           "compatiblePackages": [
             "com.facebook.orca"
@@ -25862,7 +25858,7 @@
           "options": []
         },
         {
-          "name": "Smart bank & parcel extractor",
+          "name": "Smart 24MB video compressor",
           "description": "",
           "compatiblePackages": [
             "com.facebook.orca"
@@ -25872,7 +25868,7 @@
           "options": []
         },
         {
-          "name": "Smart 24MB video compressor",
+          "name": "Smart bank & parcel extractor",
           "description": "",
           "compatiblePackages": [
             "com.facebook.orca"
@@ -25962,7 +25958,7 @@
           "options": []
         },
         {
-          "name": "Multi-photo to PDF bundler",
+          "name": "Unread mentions & links digest",
           "description": "",
           "compatiblePackages": [
             "com.facebook.orca"
@@ -25982,7 +25978,7 @@
           "options": []
         },
         {
-          "name": "Unread mentions & links digest",
+          "name": "Multi-photo to PDF bundler",
           "description": "",
           "compatiblePackages": [
             "com.facebook.orca"
@@ -28943,16 +28939,12 @@
             {
               "key": "microgVariant",
               "title": "microgVariant",
-              "description": "Choose MicroG-RE 8.0+ (app.morphe.android.gms) or legacy ReVanced (app.revanced.android.gms) for non-root phones, or Original MicroG on signature-spoofing custom ROMs.",
+              "description": "Choose Morphe MicroG (app.morphe.android.gms) for non-root phones, or Original MicroG on signature-spoofing custom ROMs.",
               "type": "String",
               "default": "morphe_gms",
               "values": [
                 {
-                  "label": "Legacy ReVanced GmsCore (fallback)",
-                  "value": "microg_re"
-                },
-                {
-                  "label": "MicroG-RE 8.0+ (app.morphe.android.gms)",
+                  "label": "Morphe MicroG (app.morphe.android.gms)",
                   "value": "morphe_gms"
                 },
                 {
@@ -29113,7 +29105,7 @@
           "options": []
         },
         {
-          "name": "SoundCloud Privacy, Telemetry & Ad Shield",
+          "name": "SoundCloud Command Hub & Declutter Suite",
           "description": "",
           "compatiblePackages": [
             "com.soundcloud.android"
@@ -29123,7 +29115,7 @@
           "options": []
         },
         {
-          "name": "SoundCloud Command Hub & Declutter Suite",
+          "name": "SoundCloud Privacy, Telemetry & Ad Shield",
           "description": "",
           "compatiblePackages": [
             "com.soundcloud.android"
@@ -29976,37 +29968,7 @@
           "options": []
         },
         {
-          "name": "Passcode Relock Grace Timer",
-          "description": "",
-          "compatiblePackages": [
-            "com.zing.zalo"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
-          "name": "Recents Shield, Message Blur & Lockscreen Redactor",
-          "description": "",
-          "compatiblePackages": [
-            "com.zing.zalo"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
           "name": "Punycode Anti-Phishing & Link Redirect Sandbox",
-          "description": "",
-          "compatiblePackages": [
-            "com.zing.zalo"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
-          "name": "My Cloud PIN Lock, 10-Chat & Share Pinning",
           "description": "",
           "compatiblePackages": [
             "com.zing.zalo"
@@ -30026,7 +29988,7 @@
           "options": []
         },
         {
-          "name": "Read-Only Composer Lock, Custom TTL & E2EE",
+          "name": "Protected Chat Screenshot & Copy Freedom",
           "description": "",
           "compatiblePackages": [
             "com.zing.zalo"
@@ -30036,57 +29998,7 @@
           "options": []
         },
         {
-          "name": "Stealth Hidden Chat Search & Biometric Shield",
-          "description": "",
-          "compatiblePackages": [
-            "com.zing.zalo"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
-          "name": "Unfriend & Group Leave Protection",
-          "description": "",
-          "compatiblePackages": [
-            "com.zing.zalo"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
-          "name": "Anti-Recall Keeper & Recalled Message Vault",
-          "description": "",
-          "compatiblePackages": [
-            "com.zing.zalo"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
-          "name": "Call, Send & Sticker Confirmation Guards",
-          "description": "",
-          "compatiblePackages": [
-            "com.zing.zalo"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
-          "name": "Pure-Java 1:1 & Group Voice/Video Call Recorder",
-          "description": "",
-          "compatiblePackages": [
-            "com.zing.zalo"
-          ],
-          "universal": false,
-          "enabledByDefault": true,
-          "options": []
-        },
-        {
-          "name": "Pro Camera & 1080p Video Capture",
+          "name": "My Cloud PIN Lock, 10-Chat & Share Pinning",
           "description": "",
           "compatiblePackages": [
             "com.zing.zalo"
@@ -30106,7 +30018,7 @@
           "options": []
         },
         {
-          "name": "Floating Mini Chat Heads & Foldable Bounds Guard",
+          "name": "Pro Camera & 1080p Video Capture",
           "description": "",
           "compatiblePackages": [
             "com.zing.zalo"
@@ -30116,7 +30028,7 @@
           "options": []
         },
         {
-          "name": "Protected Chat Screenshot & Copy Freedom",
+          "name": "Biometric Chat & App Lock",
           "description": "",
           "compatiblePackages": [
             "com.zing.zalo"
@@ -30126,7 +30038,37 @@
           "options": []
         },
         {
-          "name": "1-Tap Master Ghost Mode & Stealth Receipts",
+          "name": "Anti-Recall Keeper & Recalled Message Vault",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Read-Only Composer Lock, Custom TTL & E2EE",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Unfriend & Group Leave Protection",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Call, Send & Sticker Confirmation Guards",
           "description": "",
           "compatiblePackages": [
             "com.zing.zalo"
@@ -30146,7 +30088,57 @@
           "options": []
         },
         {
-          "name": "Biometric Chat & App Lock",
+          "name": "Stealth Hidden Chat Search & Biometric Shield",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Pure-Java 1:1 & Group Voice/Video Call Recorder",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Passcode Relock Grace Timer",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "1-Tap Master Ghost Mode & Stealth Receipts",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Recents Shield, Message Blur & Lockscreen Redactor",
+          "description": "",
+          "compatiblePackages": [
+            "com.zing.zalo"
+          ],
+          "universal": false,
+          "enabledByDefault": true,
+          "options": []
+        },
+        {
+          "name": "Floating Mini Chat Heads & Foldable Bounds Guard",
           "description": "",
           "compatiblePackages": [
             "com.zing.zalo"
@@ -30615,7 +30607,7 @@
           "options": []
         },
         {
-          "name": "Conversation Notification Groups and Quiet Hours",
+          "name": "Sculpted Glass Chat Controls",
           "description": "",
           "compatiblePackages": [
             "com.zing.zalo"
@@ -30625,7 +30617,7 @@
           "options": []
         },
         {
-          "name": "Sculpted Glass Chat Controls",
+          "name": "Conversation Notification Groups and Quiet Hours",
           "description": "",
           "compatiblePackages": [
             "com.zing.zalo"
