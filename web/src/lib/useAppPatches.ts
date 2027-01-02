@@ -83,6 +83,17 @@ export function useAppPatches(
       ? sourceFilter
       : "all";
 
+  const patchSearchTextByKey = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const row of allPatchRows) {
+      map.set(
+        row.key,
+        `${row.name}\n${row.meta?.description ?? ""}\n${row.sourceLabel}`.toLowerCase(),
+      );
+    }
+    return map;
+  }, [allPatchRows]);
+
   const patchRows = useMemo(() => {
     const q = deferredPatchQuery.trim().toLowerCase();
     const filtered = allPatchRows.filter((row) => {
@@ -101,12 +112,7 @@ export function useAppPatches(
       if (!q) {
         return true;
       }
-      const desc = row.meta?.description ?? "";
-      return (
-        row.name.toLowerCase().includes(q) ||
-        desc.toLowerCase().includes(q) ||
-        row.sourceLabel.toLowerCase().includes(q)
-      );
+      return (patchSearchTextByKey.get(row.key) ?? "").includes(q);
     });
 
     if (sortMode === "default") {
@@ -126,7 +132,14 @@ export function useAppPatches(
       });
     }
     return sorted;
-  }, [allPatchRows, deferredPatchQuery, statusFilter, effectiveSourceFilter, sortMode]);
+  }, [
+    allPatchRows,
+    patchSearchTextByKey,
+    deferredPatchQuery,
+    statusFilter,
+    effectiveSourceFilter,
+    sortMode,
+  ]);
 
   const togglePatch = (bundleIndex: number, patchName: string, enabled: boolean) => {
     const nextBundles = mergedBundles.map((bundle, idx) => {

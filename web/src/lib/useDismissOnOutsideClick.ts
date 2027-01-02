@@ -6,12 +6,13 @@ function isNode(target: EventTarget | null): target is Node {
 }
 
 /**
- * Dismisses a popover/menu when clicking outside `rootRef` or pressing Escape.
+ * Dismisses a popover/menu when clicking outside `rootRef` (and optional `floatingRef`) or pressing Escape.
  */
 export function useDismissOnOutsideClick(
   open: boolean,
   rootRef: RefObject<HTMLElement | null>,
   onDismiss: (viaEscape: boolean) => void,
+  floatingRef?: RefObject<HTMLElement | null>,
 ) {
   useEffect(() => {
     if (!open) {
@@ -19,7 +20,13 @@ export function useDismissOnOutsideClick(
     }
 
     const handlePointerDown = (event: PointerEvent) => {
-      if (!isNode(event.target) || !rootRef.current?.contains(event.target)) {
+      if (!isNode(event.target)) {
+        onDismiss(false);
+        return;
+      }
+      const insideRoot = rootRef.current?.contains(event.target) ?? false;
+      const insideFloating = floatingRef?.current?.contains(event.target) ?? false;
+      if (!insideRoot && !insideFloating) {
         onDismiss(false);
       }
     };
@@ -37,5 +44,5 @@ export function useDismissOnOutsideClick(
       document.removeEventListener("pointerdown", handlePointerDown);
       document.removeEventListener("keydown", handleKeyDown);
     };
-  }, [open, rootRef, onDismiss]);
+  }, [open, rootRef, onDismiss, floatingRef]);
 }

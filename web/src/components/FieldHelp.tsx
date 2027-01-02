@@ -1,9 +1,9 @@
 import { HelpCircle } from "lucide-react";
-import { useCallback, useId, useLayoutEffect, useRef, useState } from "react";
-import type { CSSProperties } from "react";
+import { useCallback, useId, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useDismissOnOutsideClick } from "../lib/useDismissOnOutsideClick";
+import { useFloatingPosition } from "../lib/useFloatingPosition";
 
-const VIEWPORT_PADDING = 12;
 const TOOLTIP_OFFSET = 6;
 
 interface FieldHelpProps {
@@ -13,7 +13,6 @@ interface FieldHelpProps {
 
 export function FieldHelp({ label, text }: FieldHelpProps) {
   const [open, setOpen] = useState(false);
-  const [tooltipStyle, setTooltipStyle] = useState<CSSProperties | undefined>(undefined);
   const rootRef = useRef<HTMLSpanElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const tooltipRef = useRef<HTMLSpanElement>(null);
@@ -23,48 +22,18 @@ export function FieldHelp({ label, text }: FieldHelpProps) {
     setOpen(false);
   }, []);
 
-  useDismissOnOutsideClick(open, rootRef, handleDismiss);
+  useDismissOnOutsideClick(open, rootRef, handleDismiss, tooltipRef);
 
-  const updatePosition = useCallback(() => {
-    const trigger = buttonRef.current;
-    const tip = tooltipRef.current;
-    if (!trigger) {
-      return;
-    }
-    const rect = trigger.getBoundingClientRect();
-    const viewportWidth = window.innerWidth;
-    const viewportHeight = window.innerHeight;
-    const availableWidth = Math.max(160, viewportWidth - VIEWPORT_PADDING * 2);
-    const width = tip ? Math.min(tip.offsetWidth, availableWidth) : Math.min(240, availableWidth);
-    const centeredLeft = rect.left + rect.width / 2 - width / 2;
-    const maxLeft = viewportWidth - VIEWPORT_PADDING - width;
-    const tipHeight = tip?.offsetHeight ?? 64;
-    const placeBelow = rect.top - tipHeight - TOOLTIP_OFFSET < VIEWPORT_PADDING;
-
-    const style: CSSProperties = {
-      left: `${Math.max(VIEWPORT_PADDING, Math.min(centeredLeft, maxLeft))}px`,
-      maxWidth: `${availableWidth}px`,
-    };
-    if (placeBelow) {
-      style.top = `${Math.min(viewportHeight - VIEWPORT_PADDING, rect.bottom + TOOLTIP_OFFSET)}px`;
-    } else {
-      style.bottom = `${Math.max(VIEWPORT_PADDING, viewportHeight - rect.top + TOOLTIP_OFFSET)}px`;
-    }
-    setTooltipStyle(style);
-  }, []);
-
-  useLayoutEffect(() => {
-    if (!open) {
-      return;
-    }
-    updatePosition();
-    window.addEventListener("resize", updatePosition);
-    window.addEventListener("scroll", updatePosition, true);
-    return () => {
-      window.removeEventListener("resize", updatePosition);
-      window.removeEventListener("scroll", updatePosition, true);
-    };
-  }, [open, updatePosition]);
+  const { style: tooltipStyle, portalTarget } = useFloatingPosition({
+    open,
+    triggerRef: buttonRef,
+    floatingRef: tooltipRef,
+    offset: TOOLTIP_OFFSET,
+    align: "center",
+    placement: "top",
+    defaultWidth: 240,
+    defaultHeight: 64,
+  });
 
   return (
     <span
@@ -94,17 +63,20 @@ export function FieldHelp({ label, text }: FieldHelpProps) {
         <HelpCircle className="size-3.5" />
       </button>
 
-      {open && (
-        <span
-          ref={tooltipRef}
-          id={tooltipId}
-          role="tooltip"
-          style={tooltipStyle}
-          className="select-menu-popover fixed z-30 w-60 rounded-lg border border-(--border-subtle) bg-(--bg-card) px-2.5 py-2 text-[11px] leading-relaxed font-normal tracking-normal text-(--text-secondary) normal-case shadow-xl"
-        >
-          {text}
-        </span>
-      )}
+      {open &&
+        portalTarget &&
+        createPortal(
+          <span
+            ref={tooltipRef}
+            id={tooltipId}
+            role="tooltip"
+            style={tooltipStyle}
+            className="select-menu-popover fixed z-30 w-60 rounded-lg border border-(--border-subtle) bg-(--bg-card) px-2.5 py-2 text-[11px] leading-relaxed font-normal tracking-normal text-(--text-secondary) normal-case shadow-xl"
+          >
+            {text}
+          </span>,
+          portalTarget,
+        )}
     </span>
   );
 }
