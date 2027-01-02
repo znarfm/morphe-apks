@@ -42,6 +42,7 @@ export function SelectMenu<T extends string = string>({
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
+  const suppressNextClickRef = useRef(false);
   const generatedId = useId();
   const listboxId = `${id ?? generatedId}-listbox`;
 
@@ -163,14 +164,21 @@ export function SelectMenu<T extends string = string>({
     } else if (event.key === "Tab" && open) {
       closeMenu(false);
     } else if (event.key === "Enter" || event.key === " ") {
-      if (
-        open &&
+      event.preventDefault();
+      suppressNextClickRef.current = true;
+      window.setTimeout(() => {
+        suppressNextClickRef.current = false;
+      }, 0);
+      if (!open) {
+        openMenu();
+      } else if (
         resolvedActiveIndex >= 0 &&
         options[resolvedActiveIndex] &&
         !options[resolvedActiveIndex].disabled
       ) {
-        event.preventDefault();
         onChange(options[resolvedActiveIndex].value);
+        closeMenu(true);
+      } else {
         closeMenu(true);
       }
     }
@@ -198,7 +206,17 @@ export function SelectMenu<T extends string = string>({
         aria-haspopup="listbox"
         aria-controls={open ? listboxId : undefined}
         aria-activedescendant={activeDescendantId}
-        onClick={() => (open ? closeMenu() : openMenu())}
+        onClick={() => {
+          if (suppressNextClickRef.current) {
+            suppressNextClickRef.current = false;
+            return;
+          }
+          if (open) {
+            closeMenu();
+          } else {
+            openMenu();
+          }
+        }}
         onKeyDown={handleTriggerKeyDown}
         className={`flex w-full items-center justify-between border border-(--border-subtle) bg-(--bg-elevated) text-left text-(--text-primary) transition hover:border-(--border-hover) focus:border-(--brand-teal-ink) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--brand-teal-ink) ${sizeClasses}`}
       >

@@ -1,10 +1,19 @@
 import { ChevronDown } from "lucide-react";
-import { useCallback, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useDismissOnOutsideClick } from "../lib/useDismissOnOutsideClick";
 import { useFloatingPosition } from "../lib/useFloatingPosition";
 
 const MENU_OFFSET = 8;
+const FOCUSABLE_SELECTOR =
+  'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+function getMenuItems(container: HTMLElement | null): Array<HTMLElement> {
+  if (!container) {
+    return [];
+  }
+  return Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR));
+}
 
 interface DropdownMenuProps {
   trigger: React.ReactNode;
@@ -34,6 +43,7 @@ export function DropdownMenu({
   children,
 }: DropdownMenuProps) {
   const [open, setOpen] = useState(false);
+  const pendingFocusRef = useRef<"first" | "last" | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -50,7 +60,18 @@ export function DropdownMenu({
     defaultWidth: 224,
   });
 
+  useEffect(() => {
+    if (!open || !portalTarget || !pendingFocusRef.current) {
+      return;
+    }
+    const items = getMenuItems(menuRef.current);
+    const target = pendingFocusRef.current === "last" ? items[items.length - 1] : items[0];
+    pendingFocusRef.current = null;
+    target?.focus();
+  }, [open, portalTarget]);
+
   const closeMenu = useCallback((restoreFocus = false) => {
+    pendingFocusRef.current = null;
     setOpen(false);
     if (restoreFocus) {
       triggerRef.current?.focus();
@@ -58,10 +79,65 @@ export function DropdownMenu({
   }, []);
 
   const dismissMenu = useCallback(() => {
+    pendingFocusRef.current = null;
     setOpen(false);
   }, []);
 
   useDismissOnOutsideClick(open, rootRef, closeMenu, menuRef);
+
+  const handleTriggerKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>) => {
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      if (!open) {
+        pendingFocusRef.current = "first";
+        setOpen(true);
+      } else {
+        getMenuItems(menuRef.current)[0]?.focus();
+      }
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault();
+      if (!open) {
+        pendingFocusRef.current = "last";
+        setOpen(true);
+      } else {
+        const items = getMenuItems(menuRef.current);
+        items[items.length - 1]?.focus();
+      }
+    } else if (event.key === "Tab" && open) {
+      if (event.shiftKey) {
+        closeMenu(false);
+      } else {
+        const first = getMenuItems(menuRef.current)[0];
+        if (first) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    }
+  };
+
+  const handleMenuKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    const items = getMenuItems(menuRef.current);
+    if (items.length === 0) {
+      return;
+    }
+    const currentIndex = items.indexOf(document.activeElement as HTMLElement);
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      items[(currentIndex + 1) % items.length]?.focus();
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault();
+      items[(currentIndex - 1 + items.length) % items.length]?.focus();
+    } else if (event.key === "Home") {
+      event.preventDefault();
+      items[0]?.focus();
+    } else if (event.key === "End") {
+      event.preventDefault();
+      items[items.length - 1]?.focus();
+    } else if (event.key === "Tab") {
+      closeMenu(true);
+    }
+  };
 
   const originClass = align === "right" ? "origin-top-right" : "origin-top-left";
 
@@ -76,6 +152,7 @@ export function DropdownMenu({
         aria-expanded={open}
         aria-controls={open ? resolvedMenuId : undefined}
         onClick={() => setOpen((prev) => !prev)}
+        onKeyDown={handleTriggerKeyDown}
         className={triggerClassName}
       >
         {trigger}
@@ -95,6 +172,7 @@ export function DropdownMenu({
             ref={menuRef}
             id={resolvedMenuId}
             style={menuStyle}
+            onKeyDown={handleMenuKeyDown}
             className={`select-menu-popover fixed z-30 overflow-y-auto overscroll-contain rounded-xl border border-(--border-subtle) bg-(--bg-card) p-1.5 text-(--text-primary) shadow-xl ${originClass} ${menuClassName}`}
           >
             {children(dismissMenu)}

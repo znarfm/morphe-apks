@@ -38,7 +38,20 @@ function App() {
   const [activeTab, setActiveTab] = useState<TabId>("apps");
   const [showAddAppModal, setShowAddAppModal] = useState(false);
 
-  const state = useConfigState(() => setActiveTab("apps"));
+  const selectTab = (tab: TabId) => {
+    setActiveTab(tab);
+    window.scrollTo({ top: 0 });
+  };
+
+  const state = useConfigState(() => {
+    selectTab("apps");
+    requestAnimationFrame(() => {
+      const target = document.querySelector<HTMLElement>(
+        "#app-editor button, #app-editor input, #app-editor a[href]",
+      );
+      target?.focus();
+    });
+  });
   const { catalog, config, optionsByAppId, selectedApp, isConfigDirty, hasUnsavedChanges } = state;
   const enabledAppsCount = config.apps.filter((a) => a.enabled).length;
 
@@ -47,7 +60,7 @@ function App() {
       <Header
         theme={theme}
         activeTab={activeTab}
-        onSelectTab={setActiveTab}
+        onSelectTab={selectTab}
         onPrefetchTab={(tab) => {
           void TAB_LOADERS[tab]?.();
         }}
@@ -93,7 +106,7 @@ function App() {
               onOpenAddModal={() => setShowAddAppModal(true)}
             />
 
-            <div className="min-w-0 lg:col-span-9">
+            <div id="app-editor" className="min-w-0 lg:col-span-9">
               {selectedApp ? (
                 <AppEditor
                   key={state.selectedEditorKey}
@@ -150,7 +163,7 @@ function App() {
 
       <MobileBottomNav
         activeTab={activeTab}
-        onSelectTab={setActiveTab}
+        onSelectTab={selectTab}
         onPrefetchTab={(tab) => {
           void TAB_LOADERS[tab]?.();
         }}

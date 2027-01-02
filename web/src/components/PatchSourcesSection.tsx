@@ -1,4 +1,5 @@
 import { Plus, X } from "lucide-react";
+import { useRef } from "react";
 import type { PatchSourceConfig } from "../types";
 import { normalizeRepoSlug } from "../lib/catalogHelpers";
 import { INPUT_COMPACT_CLASS } from "../lib/styles";
@@ -22,6 +23,29 @@ export function PatchSourcesSection({
   onUpdateSourceAt,
   onRemovePatchSource,
 }: PatchSourcesSectionProps) {
+  const addButtonRef = useRef<HTMLButtonElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+
+  const handleRemove = (idx: number) => {
+    const nextLength = appSources.length - 1;
+    onRemovePatchSource(idx);
+    requestAnimationFrame(() => {
+      if (nextLength <= 1) {
+        addButtonRef.current?.focus();
+        return;
+      }
+      const removeButtons = listRef.current?.querySelectorAll<HTMLButtonElement>(
+        'button[aria-label^="Remove patch source "]',
+      );
+      if (removeButtons && removeButtons.length > 0) {
+        const target = removeButtons[Math.min(idx, removeButtons.length - 1)];
+        target?.focus();
+      } else {
+        addButtonRef.current?.focus();
+      }
+    });
+  };
+
   return (
     <div className="mb-5 border-b border-(--border-subtle) pb-5">
       <div className="mb-3 flex items-center justify-between gap-2">
@@ -29,6 +53,7 @@ export function PatchSourcesSection({
           Patch Sources ({appSources.length})
         </h3>
         <button
+          ref={addButtonRef}
           type="button"
           onClick={onAddPatchSource}
           disabled={!canAddPatchSource}
@@ -43,10 +68,10 @@ export function PatchSourcesSection({
           Add source
         </button>
       </div>
-      <div className="space-y-2.5">
+      <div ref={listRef} className="space-y-2.5">
         {appSources.map((src, idx) => (
           <div
-            key={`${idx}-${src.source}`}
+            key={idx}
             className="grid grid-cols-1 items-end gap-3 rounded-lg border border-(--border-subtle) bg-(--bg-page) p-3 *:min-w-0 md:grid-cols-[minmax(0,1fr)_10rem_auto_auto]"
           >
             <div className="flex min-w-0 flex-col gap-1">
@@ -108,7 +133,7 @@ export function PatchSourcesSection({
             {appSources.length > 1 && (
               <button
                 type="button"
-                onClick={() => onRemovePatchSource(idx)}
+                onClick={() => handleRemove(idx)}
                 aria-label={`Remove patch source ${idx + 1}`}
                 className="inline-flex size-9 items-center justify-center rounded-lg border border-rose-500/30 bg-rose-500/10 text-(--text-danger) hover:bg-rose-500/20 sm:size-auto sm:p-1.5"
               >

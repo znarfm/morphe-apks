@@ -78,6 +78,13 @@ body {
 html {
   -webkit-tap-highlight-color: transparent;
   -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 4.75rem;
+}
+
+@media (max-width: 767px) {
+  html {
+    scroll-padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+  }
 }
 
 body {
