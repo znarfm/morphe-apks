@@ -61,17 +61,20 @@ export function DropdownMenu({
   });
 
   useEffect(() => {
-    if (!open || !portalTarget || !pendingFocusRef.current) {
+    if (!open) {
+      pendingFocusRef.current = null;
+      return;
+    }
+    if (!portalTarget || !pendingFocusRef.current) {
       return;
     }
     const items = getMenuItems(menuRef.current);
-    const target = pendingFocusRef.current === "last" ? items[items.length - 1] : items[0];
+    const target = pendingFocusRef.current === "last" ? items.at(-1) : items[0];
     pendingFocusRef.current = null;
     target?.focus();
   }, [open, portalTarget]);
 
   const closeMenu = useCallback((restoreFocus = false) => {
-    pendingFocusRef.current = null;
     setOpen(false);
     if (restoreFocus) {
       triggerRef.current?.focus();
@@ -79,7 +82,6 @@ export function DropdownMenu({
   }, []);
 
   const dismissMenu = useCallback(() => {
-    pendingFocusRef.current = null;
     setOpen(false);
   }, []);
 
@@ -101,7 +103,7 @@ export function DropdownMenu({
         setOpen(true);
       } else {
         const items = getMenuItems(menuRef.current);
-        items[items.length - 1]?.focus();
+        items.at(-1)?.focus();
       }
     } else if (event.key === "Tab" && open) {
       if (event.shiftKey) {
@@ -121,7 +123,13 @@ export function DropdownMenu({
     if (items.length === 0) {
       return;
     }
-    const currentIndex = items.indexOf(document.activeElement as HTMLElement);
+    let currentIndex = -1;
+    for (let i = 0; i < items.length; i += 1) {
+      if (items[i] === document.activeElement) {
+        currentIndex = i;
+        break;
+      }
+    }
     if (event.key === "ArrowDown") {
       event.preventDefault();
       items[(currentIndex + 1) % items.length]?.focus();
@@ -133,7 +141,7 @@ export function DropdownMenu({
       items[0]?.focus();
     } else if (event.key === "End") {
       event.preventDefault();
-      items[items.length - 1]?.focus();
+      items.at(-1)?.focus();
     } else if (event.key === "Tab") {
       closeMenu(true);
     }

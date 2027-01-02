@@ -102,7 +102,9 @@ export function useFloatingPosition({
       nextStyle.left = `${Math.max(viewportPadding, Math.min(rect.left, maxLeft))}px`;
     } else {
       const resolvedMin =
-        minWidth !== undefined ? Math.min(Math.max(rect.width, minWidth), availableWidth) : undefined;
+        minWidth !== undefined
+          ? Math.min(Math.max(rect.width, minWidth), availableWidth)
+          : undefined;
       const fallbackWidth = resolvedMin ?? Math.min(defaultWidth, availableWidth);
       const measuredWidth = floating
         ? Math.min(Math.max(floating.offsetWidth, resolvedMin ?? 0), availableWidth)
@@ -152,6 +154,6 @@ export function useFloatingPosition({
   return {
     style,
     placedAbove,
-    portalTarget: open ? (portalTarget ?? getPortalTarget(triggerRef.current)) : null,
+    portalTarget: open ? portalTarget : null,
   };
 }

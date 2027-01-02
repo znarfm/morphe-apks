@@ -48,7 +48,11 @@ export function SelectMenu<T extends string = string>({
 
   const selectedOption = options.find((opt) => opt.value === value);
 
-  const { style: menuStyle, placedAbove: openUpward, portalTarget } = useFloatingPosition({
+  const {
+    style: menuStyle,
+    placedAbove: openUpward,
+    portalTarget,
+  } = useFloatingPosition({
     open,
     triggerRef,
     floatingRef: listRef,
